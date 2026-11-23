@@ -51,10 +51,11 @@ export default function AboutPage() {
           <p className="font-math-serif text-lg text-[var(--text-secondary)] leading-relaxed">
             <strong>wanna math</strong> is an open-source, interactive
             engineering mathematics textbook organized across six core volumes —
-            spanning 65 chapters and 82 synchronized 2D/3D laboratories from
-            single-variable calculus through multivariable vector calculus,
-            linear algebra, differential equations, complex transforms, and
-            numerical methods.
+            spanning 80 chapters and 99 synchronized 2D/3D laboratories (plus
+            13 verified formula reference sheets and an 18-chapter Statistics
+            Volume) from single-variable calculus through multivariable vector
+            calculus, linear algebra, differential equations, complex transforms,
+            and numerical methods.
           </p>
         </div>
 

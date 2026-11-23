@@ -22,6 +22,31 @@ import {
   StokesTheoremLesson,
   DivergenceTheoremLesson,
 } from "@/components/lessons/VectorIntegralTheoremsLessons";
+import {
+  VectorSpacesSubspacesLesson,
+  IndependenceBasisDimensionLesson,
+  RankNullityLesson,
+  GaussEliminationSystemsLesson,
+  LinearTransformationsRepLesson,
+  OrthogonalityGramSchmidtLesson,
+  InnerProductCauchySchwarzLesson,
+  DiagonalizationEigenLesson,
+  HermitianUnitaryCayleyLesson,
+} from "@/components/lessons/Vol2WrittenLessons";
+import {
+  JacobiGaussSeidelLesson,
+  TranscendentalRootsLesson,
+  FiniteDifferencesInterpolationLesson,
+  QuadratureRulesLesson,
+  RungeKuttaLesson,
+} from "@/components/lessons/Vol6WrittenLessons";
+import {
+  ComplexAnalyticityHarmonicLesson,
+  ComplexLineIntegralsLesson,
+  CauchyIntegralDerivativesLesson,
+  SingularitiesLaurentLesson,
+  ResidueRealIntegralsLesson,
+} from "@/components/lessons/Vol5WrittenLessons";
 import { buildChapterJsonLd } from "@/lib/seo/structuredData";
 import { buildPageMetadata } from "@/lib/seo/siteConfig";
 import { getAdaptiveAccentInk } from "@/lib/accentInk";
@@ -2859,6 +2884,8 @@ export default async function ChapterPage({
               </div>
             </div>
           </section>
+
+          <VectorSpacesSubspacesLesson />
         </div>
       )}
 
@@ -2919,6 +2946,8 @@ export default async function ChapterPage({
               </div>
             </div>
           </section>
+
+          <IndependenceBasisDimensionLesson />
         </div>
       )}
 
@@ -2981,6 +3010,15 @@ export default async function ChapterPage({
               </div>
             </div>
           </section>
+
+          <RankNullityLesson />
+        </div>
+      )}
+
+      {chapter.slug === "linear-systems-gauss-elimination" && (
+        <div className="space-y-10">
+          <DynamicLabRenderer name="GaussEliminationRrefLab" />
+          <GaussEliminationSystemsLesson />
         </div>
       )}
 
@@ -3034,6 +3072,8 @@ export default async function ChapterPage({
               </div>
             </div>
           </section>
+
+          <LinearTransformationsRepLesson />
         </div>
       )}
 
@@ -3138,6 +3178,15 @@ export default async function ChapterPage({
               </div>
             </div>
           </section>
+
+          <OrthogonalityGramSchmidtLesson />
+        </div>
+      )}
+
+      {chapter.slug === "inner-products-norms-cauchy-schwarz" && (
+        <div className="space-y-10">
+          <DynamicLabRenderer name="InnerProductNormCauchySchwarzLab" />
+          <InnerProductCauchySchwarzLesson />
         </div>
       )}
 
@@ -3190,6 +3239,8 @@ export default async function ChapterPage({
               </div>
             </div>
           </section>
+
+          <DiagonalizationEigenLesson />
         </div>
       )}
 
@@ -3297,6 +3348,13 @@ export default async function ChapterPage({
         </div>
       )}
 
+      {chapter.slug === "hermitian-unitary-cayley-hamilton" && (
+        <div className="space-y-10">
+          <DynamicLabRenderer name="ComplexMatrixSpectrumCayleyLab" />
+          <HermitianUnitaryCayleyLesson />
+        </div>
+      )}
+
       {chapter.slug === "euler-formula-complex-plane" && (
         <div className="space-y-8">
           <DynamicLabRenderer name="EulerHelixPhasorLab" />
@@ -3349,158 +3407,38 @@ export default async function ChapterPage({
       )}
 
       {chapter.slug === "cauchy-riemann-conformal" && (
-        <div className="space-y-8">
+        <div className="space-y-10">
+          <DynamicLabRenderer name="ComplexLimitHarmonicLab" />
           <DynamicLabRenderer name="ConformalMappingLab" />
+          <ComplexAnalyticityHarmonicLesson />
+        </div>
+      )}
 
-          <section className="border border-[var(--border-subtle)] bg-[var(--bg-panel)] p-6 space-y-4">
-            <h2 className="font-math-serif text-lg font-semibold text-[var(--text-primary)]">
-              Analyticity & Angle-Preserving Conformal Theory
-            </h2>
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-              <div className="p-4 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] space-y-2">
-                <span className="text-xs font-tabular-mono font-semibold text-[var(--math-ink-z)] block">
-                  1. CAUCHY–RIEMANN INVARIANCE
-                </span>
-                <div className="p-2 border border-[var(--border-subtle)] bg-[var(--bg-panel)] text-xs overflow-x-auto">
-                  <KaTeXMath math="u_x = v_y, \qquad u_y = -v_x" block />
-                </div>
-                <p className="text-xs text-[var(--text-secondary)] font-math-serif">
-                  Complex differentiability forces real and imaginary limits along <KaTeXMath math="\Delta x" /> and{" "}
-                  <KaTeXMath math="i\Delta y" /> to agree identically.
-                </p>
-              </div>
-
-              <div className="p-4 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] space-y-2">
-                <span className="text-xs font-tabular-mono font-semibold text-[var(--math-ink-lower)] block">
-                  2. SCALED ROTATION JACOBIAN
-                </span>
-                <div className="p-2 border border-[var(--border-subtle)] bg-[var(--bg-panel)] text-xs overflow-x-auto">
-                  <KaTeXMath math="J_f = |f'(z)|\begin{bmatrix} \cos\alpha & -\sin\alpha \\ \sin\alpha & \cos\alpha \end{bmatrix}" block />
-                </div>
-                <p className="text-xs text-[var(--text-secondary)] font-math-serif">
-                  Locally, any analytic map with <KaTeXMath math="f'(z)\neq 0" /> acts as a pure isotropic zoom +
-                  rigid rotation, preserving 90° intersections.
-                </p>
-              </div>
-
-              <div className="p-4 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] space-y-2">
-                <span className="text-xs font-tabular-mono font-semibold text-[var(--math-ink-x)] block">
-                  3. HARMONIC CONJUGATES
-                </span>
-                <div className="p-2 border border-[var(--border-subtle)] bg-[var(--bg-panel)] text-xs overflow-x-auto">
-                  <KaTeXMath math="\nabla^2 u = 0,\quad \nabla^2 v = 0,\quad \nabla u \cdot \nabla v = 0" block />
-                </div>
-                <p className="text-xs text-[var(--text-secondary)] font-math-serif">
-                  Both real and imaginary parts solve Laplace&apos;s equation automatically, yielding orthogonal
-                  equipotential and flow streamlines.
-                </p>
-              </div>
-            </div>
-          </section>
+      {chapter.slug === "complex-line-integrals-path-independence" && (
+        <div className="space-y-10">
+          <DynamicLabRenderer name="ComplexLineIntegralPathLab" />
+          <ComplexLineIntegralsLesson />
         </div>
       )}
 
       {chapter.slug === "cauchy-integral-formula" && (
-        <div className="space-y-8">
+        <div className="space-y-10">
           <DynamicLabRenderer name="CauchyContourLab" />
+          <CauchyIntegralDerivativesLesson />
+        </div>
+      )}
 
-          <section className="border border-[var(--border-subtle)] bg-[var(--bg-panel)] p-6 space-y-4">
-            <h2 className="font-math-serif text-lg font-semibold text-[var(--text-primary)]">
-              Contour Homotopy, Green&apos;s Theorem & Cauchy&apos;s Integral Formula
-            </h2>
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-              <div className="p-4 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] space-y-2">
-                <span className="text-xs font-tabular-mono font-semibold text-[var(--math-ink-upper)] block">
-                  1. CAUCHY–GOURSAT INVARIANCE
-                </span>
-                <div className="p-2 border border-[var(--border-subtle)] bg-[var(--bg-panel)] text-xs overflow-x-auto">
-                  <KaTeXMath math="\oint_C (u + iv)(dx + i\,dy) = 0 \iff u_x = v_y,\, u_y = -v_x" block />
-                </div>
-                <p className="text-xs text-[var(--text-secondary)] font-math-serif">
-                  When a domain is analytic throughout its interior, Green&apos;s Theorem reduces both real and
-                  imaginary curls to zero by Cauchy–Riemann symmetry.
-                </p>
-              </div>
-
-              <div className="p-4 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] space-y-2">
-                <span className="text-xs font-tabular-mono font-semibold text-[var(--math-ink-z)] block">
-                  2. TOPOLOGICAL WINDING NUMBER
-                </span>
-                <div className="p-2 border border-[var(--border-subtle)] bg-[var(--bg-panel)] text-xs overflow-x-auto">
-                  <KaTeXMath math="\oint_C \frac{dz}{z - z_0} = 2\pi i \cdot W(C, z_0)" block />
-                </div>
-                <p className="text-xs text-[var(--text-secondary)] font-math-serif">
-                  Stretching the path across open analytic regions leaves the integral completely untouched—only crossing
-                  the pole <KaTeXMath math="z_0" /> jumps the winding integer <KaTeXMath math="W" />.
-                </p>
-              </div>
-
-              <div className="p-4 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] space-y-2">
-                <span className="text-xs font-tabular-mono font-semibold text-[var(--math-ink-x)] block">
-                  3. BOUNDARY RECONSTRUCTION
-                </span>
-                <div className="p-2 border border-[var(--border-subtle)] bg-[var(--bg-panel)] text-xs overflow-x-auto">
-                  <KaTeXMath math="f(z_0) = \frac{1}{2\pi i}\oint_C \frac{f(z)}{z - z_0}\,dz" block />
-                </div>
-                <p className="text-xs text-[var(--text-secondary)] font-math-serif">
-                  Every analytic function&apos;s interior value <KaTeXMath math="f(z_0)" /> is uniquely locked and
-                  computable from its boundary values along <KaTeXMath math="C" />.
-                </p>
-              </div>
-            </div>
-          </section>
+      {chapter.slug === "singularities-taylor-laurent-series" && (
+        <div className="space-y-10">
+          <DynamicLabRenderer name="TaylorLaurentAnnulusLab" />
+          <SingularitiesLaurentLesson />
         </div>
       )}
 
       {chapter.slug === "poles-residue-theorem" && (
-        <div className="space-y-8">
+        <div className="space-y-10">
           <DynamicLabRenderer name="ResidueTheoremLab" />
-
-          <section className="border border-[var(--border-subtle)] bg-[var(--bg-panel)] p-6 space-y-4">
-            <h2 className="font-math-serif text-lg font-semibold text-[var(--text-primary)]">
-              Laurent Principal Parts, Residues & Real Improper Integrals
-            </h2>
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-              <div className="p-4 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] space-y-2">
-                <span className="text-xs font-tabular-mono font-semibold text-[var(--math-ink-upper)] block">
-                  1. LAURENT SERIES RESIDUE
-                </span>
-                <div className="p-2 border border-[var(--border-subtle)] bg-[var(--bg-panel)] text-xs overflow-x-auto">
-                  <KaTeXMath math="f(z) = \sum_{n=-\infty}^{\infty} a_n (z-z_0)^n \implies \oint_C f\,dz = 2\pi i\,a_{-1}" block />
-                </div>
-                <p className="text-xs text-[var(--text-secondary)] font-math-serif">
-                  Every power <KaTeXMath math="(z-z_0)^n" /> except <KaTeXMath math="n = -1" /> possesses an
-                  antiderivative on punctured circles and integrates to zero around closed loops.
-                </p>
-              </div>
-
-              <div className="p-4 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] space-y-2">
-                <span className="text-xs font-tabular-mono font-semibold text-[var(--math-ink-z)] block">
-                  2. RESIDUE SUMMATION LAW
-                </span>
-                <div className="p-2 border border-[var(--border-subtle)] bg-[var(--bg-panel)] text-xs overflow-x-auto">
-                  <KaTeXMath math="\oint_C f(z)\,dz = 2\pi i \sum_{z_k \in \operatorname{int}(C)} \operatorname{Res}(f, z_k)" block />
-                </div>
-                <p className="text-xs text-[var(--text-secondary)] font-math-serif">
-                  Higher-order poles of order <KaTeXMath math="m" /> extract <KaTeXMath math="a_{-1}" /> via{" "}
-                  <KaTeXMath math="\frac{1}{(m-1)!}\lim_{z\to z_0}\frac{d^{m-1}}{dz^{m-1}}[(z-z_0)^m f(z)]" />.
-                </p>
-              </div>
-
-              <div className="p-4 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] space-y-2">
-                <span className="text-xs font-tabular-mono font-semibold text-[var(--math-ink-sweep)] block">
-                  3. UPPER-HALF-PLANE CLOSURE
-                </span>
-                <div className="p-2 border border-[var(--border-subtle)] bg-[var(--bg-panel)] text-xs overflow-x-auto">
-                  <KaTeXMath math="\int_{-\infty}^{\infty} \frac{dx}{x^2+1} = 2\pi i\,\operatorname{Res}\!\left(f, +i\right) = \pi" block />
-                </div>
-                <p className="text-xs text-[var(--text-secondary)] font-math-serif">
-                  Closing the real axis with a large upper semicircle whose arc contribution vanishes as{" "}
-                  <KaTeXMath math="R \to \infty" /> evaluates improper real integrals algebraically.
-                </p>
-              </div>
-            </div>
-          </section>
+          <ResidueRealIntegralsLesson />
         </div>
       )}
 
@@ -3815,6 +3753,29 @@ export default async function ChapterPage({
         </div>
       )}
 
+      {chapter.slug === "iterative-linear-solvers" && (
+        <div className="space-y-10">
+          <DynamicLabRenderer name="JacobiGaussSeidelLab" />
+          <JacobiGaussSeidelLesson />
+        </div>
+      )}
+
+      {chapter.slug === "transcendental-root-finding" && (
+        <div className="space-y-10">
+          <DynamicLabRenderer name="BracketingRootFindingLab" />
+          <DynamicLabRenderer name="OpenRootFindingLab" />
+          <TranscendentalRootsLesson />
+        </div>
+      )}
+
+      {chapter.slug === "finite-differences-interpolation" && (
+        <div className="space-y-10">
+          <DynamicLabRenderer name="FiniteDifferenceNewtonLab" />
+          <DynamicLabRenderer name="LagrangeInterpolationLab" />
+          <FiniteDifferencesInterpolationLesson />
+        </div>
+      )}
+
       {chapter.slug === "numerical-quadrature-error" && (
         <div className="space-y-8">
           <DynamicLabRenderer name="NumericalQuadratureLab" />
@@ -3864,6 +3825,8 @@ export default async function ChapterPage({
               </div>
             </div>
           </section>
+
+          <QuadratureRulesLesson />
         </div>
       )}
 
@@ -3916,6 +3879,8 @@ export default async function ChapterPage({
               </div>
             </div>
           </section>
+
+          <RungeKuttaLesson />
         </div>
       )}
 

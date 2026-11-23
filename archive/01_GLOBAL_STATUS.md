@@ -1,6 +1,6 @@
 # 01 — Global 6-Volume Curriculum & Build Status (`wanna math` v2.0)
 
-> **Last Updated:** 2026-11-21 — All 6 Core Volumes 100% Published (`72` Chapters, `88` Labs) + `9` Formula Reference Sheets (`/formulas` across Volumes I & III) + **Statistics Volume (`Volume S`, `/statistics`) 100% Published (`18/18` Chapters, `18` Labs Live; `106` Labs Textbook-Wide)**
+> **Last Updated:** 2026-11-24 — All 6 Core Volumes 100% Published (`80` Chapters, `99` Labs) + `13` Formula Reference Sheets (`/formulas` across Volumes I, II, III, V & VI) + **Statistics Volume (`Volume S`, `/statistics`) 100% Published (`18/18` Chapters, `18` Labs Live; `98` Chapters & `117` Labs Textbook-Wide)**
 > **Active Branch:** `main` (`https://github.com/swapnonil2007/WannaMath.git`)
 > **Master Architecture Plan:** [`archive/00_MASTER_TEXTBOOK_PLAN.md`](./00_MASTER_TEXTBOOK_PLAN.md)
 
@@ -11,11 +11,11 @@
 | Volume | Slug | Accent Token | Modules | Chapters | Status |
 | :--- | :--- | :--- | :---: | :---: | :--- |
 | **Volume I: Single-Variable Calculus** | `/single-variable-calculus` | `#8D9FCE` (Periwinkle) | 4 | 17 | **`published` (17/17 Published — 17 Labs + 4 Formula Sheets Live)** |
-| **Volume II: Linear Algebra & Space Geometry** | `/linear-algebra` | `#96B898` (Sage Green) | 3 | 9 | **`published` (9/9 Published — 9 Labs Live)** |
+| **Volume II: Linear Algebra & Space Geometry** | `/linear-algebra` | `#96B898` (Sage Green) | 3 | 12 | **`published` (12/12 Published — 12 Labs + 2 Formula Sheets Live)** |
 | **Volume III: Multivariable & Vector Calculus** | `/multivariable-calculus` | `#029091` (Deep Teal) | 3 | 26 | **`published` (26/26 Published — 42 Labs + 5 Formula Sheets Live)** |
 | **Volume IV: Differential Equations & Dynamical Systems** | `/differential-equations` | `#D35323` (Persimmon) | 4 | 8 | **`published` (8/8 Published — 8 Labs Live)** |
-| **Volume V: Transforms & Complex Analysis** | `/transforms-complex-analysis` | `#D5658B` (Dusty Rose) | 4 | 8 | **`published` (8/8 Published — 8 Labs Live)** |
-| **Volume VI: Probability, Statistics & Numerical Methods** | `/probability-numerical-methods` | `#AAA36D` (Olive Gold) | 2 | 4 | **`published` (4/4 Published — 4 Labs Live)** |
+| **Volume V: Transforms & Complex Analysis** | `/transforms-complex-analysis` | `#D5658B` (Dusty Rose) | 4 | 10 | **`published` (10/10 Published — 11 Labs + 1 Formula Sheet Live)** |
+| **Volume VI: Probability, Statistics & Numerical Methods** | `/probability-numerical-methods` | `#AAA36D` (Olive Gold) | 2 | 7 | **`published` (7/7 Published — 9 Labs + 1 Formula Sheet Live)** |
 | **Statistics Volume (`Volume S`): Statistics & Inference** *(Separate `Statistics TOC`)* | `/statistics` | `#D5658B` (Dusty Rose) | 6 | 18 | **`published` (18/18 Published — All 6 Modules S.1–S.6 Live)** |
 
 ---
@@ -103,6 +103,11 @@
 | `3.3.7b` | `/multivariable-calculus/vector-calculus/divergence-theorem` | *Sub-Parent: Vector Integral Theorems* — Gauss's Divergence Theorem: Closed-Shell Flux & Volume Divergence | **`published`** | `DivergenceTheoremLab` *(+ Hero Link -> `/formulas/vector-calculus`)* |
 
 > **Volume III Formula Reference Sheets (`/formulas`):** All `26` Volume III chapters include box-free `heroIntro` briefs (`The Question You Should Ask` & `In Simple Words & Math`), first-principles written prose across `3.1.1`–`3.3.7b`, and `5` dedicated Volume III reference sheets (`/formulas/multivariable-derivatives`, `/formulas/ode-methods`, `/formulas/multiple-integrals-jacobians`, `/formulas/convergence-gamma-beta`, `/formulas/vector-calculus`).
+>
+> **Volume II, Volume V (Complex Analysis) & Volume VI (Numerical Analysis) Expansions (`/formulas`):**
+> - **Volume II (`linear-algebra` — `12/12` Chapters, `12` Labs):** Added `heroIntro` briefs (`12/12`), `2` Formula Reference Sheets (`/formulas/linear-algebra-spaces-systems`, `/formulas/linear-algebra-eigen-decompositions`), `Vol2WrittenLessons.tsx` (`9` chapters), and `3` new interactive chapters (`2.1.4` `GaussEliminationRrefLab`, `2.2.4` `InnerProductNormCauchySchwarzLab`, `2.3.4` `ComplexMatrixSpectrumCayleyLab`).
+> - **Volume VI (`numerical-methods` — `7/7` Chapters, `9` Labs):** Added `heroIntro` briefs (`7/7`), `/formulas/numerical-analysis`, `Vol6WrittenLessons.tsx` (`5` chapters), and `3` new interactive chapters (`6.2.1` `JacobiGaussSeidelLab`, `6.2.2` `BracketingRootFindingLab` + `OpenRootFindingLab`, `6.2.3` `FiniteDifferenceNewtonLab` + `LagrangeInterpolationLab`), preserving canonical URLs `6.2.4` (`numerical-quadrature-error`) and `6.2.5` (`runge-kutta-ode-solvers`).
+> - **Volume V (`transforms-complex-analysis` — `10/10` Chapters, `11` Labs):** Added `heroIntro` briefs (`10/10`), `/formulas/complex-analysis`, `Vol5WrittenLessons.tsx` (`5` chapters), `ComplexLimitHarmonicLab` on `5.1.2`, `2` new Module `5.2` chapters (`5.2.1` `ComplexLineIntegralPathLab`, `5.2.3` `TaylorLaurentAnnulusLab`), and upgraded `CauchyContourLab` ($n$-th derivatives) & `ResidueTheoremLab` (Unit-Circle Trig & Jordan's Lemma Fourier) while preserving canonical URLs `5.2.2` (`cauchy-integral-formula`) and `5.2.4` (`poles-residue-theorem`).
 
 ---
 

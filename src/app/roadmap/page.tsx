@@ -19,7 +19,7 @@ import { getAdaptiveAccentInk } from "@/lib/accentInk";
 export const metadata: Metadata = buildPageMetadata({
   title: "6-Volume Syllabus Matrix & Curriculum Roadmap",
   description:
-    "Complete 6-volume, 20-module, 72-chapter curriculum matrix for Wanna Math—covering single-variable calculus, linear algebra, multivariable calculus, differential equations, complex transforms, and numerical methods.",
+    "Complete 6-volume, 20-module, 80-chapter curriculum matrix for Wanna Math—covering single-variable calculus, linear algebra, multivariable calculus, differential equations, complex transforms, and numerical methods.",
   path: "/roadmap",
 });
 
@@ -191,7 +191,7 @@ export default function RoadmapPage() {
                               )}
                               <div className="flex items-center justify-between text-[10px] font-tabular-mono text-[var(--text-muted)]">
                                 <span className="flex items-center gap-1 truncate">
-                                  <Layers className="w-3 h-3 shrink-0" />
+                                  <Layers className="w-3 h-3 shrink-0" aria-hidden="true" />
                                   {ch.labs.map((l) => l.componentKey).join(", ")}
                                 </span>
                                 <span>{ch.estimatedMinutes}m</span>

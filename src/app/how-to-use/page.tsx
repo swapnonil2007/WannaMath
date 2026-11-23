@@ -100,7 +100,8 @@ export default function HowToUsePage() {
       description:
         "Start at the very beginning of single-variable analysis and watch secants melt into tangents and Riemann rectangles.",
       steps: resolveTrackLinks([
-        { id: "1.1.1", label: "1.1.1 ε–δ Limits" },
+        { id: "1.1.1", label: "1.1.1 Limits" },
+        { id: "1.1.2", label: "1.1.2 ε–δ Limits" },
         { id: "1.2.1", label: "1.2.1 Secant–Tangent Homotopy" },
         { id: "1.3.1", label: "1.3.1 1D Riemann Sums" },
       ]),
@@ -177,9 +178,9 @@ export default function HowToUsePage() {
           </h1>
           <p className="font-math-serif text-lg text-[var(--text-secondary)] leading-relaxed">
             <strong>wanna math</strong> combines <strong>6 Core Engineering Mathematics Volumes</strong>{" "}
-            (65 chapters, 82 interactive labs) and a standalone{" "}
+            (80 chapters, 99 interactive labs, 13 formula reference sheets) and a standalone{" "}
             <strong>Interactive Statistics Volume</strong> (18 chapters, 18 labs)—giving you{" "}
-            <strong>83 chapters and 100 live simulations</strong> built so you can poke, stretch,
+            <strong>98 chapters and 117 live simulations</strong> built so you can poke, stretch,
             and verify every theorem visually before memorizing a single symbol.
           </p>
         </div>

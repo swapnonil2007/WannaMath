@@ -25,6 +25,10 @@ const cDiv = (a: Cplx, b: Cplx): Cplx => {
   const d = Math.max(1e-8, b.re * b.re + b.im * b.im);
   return { re: (a.re * b.re + a.im * b.im) / d, im: (a.im * b.re - a.re * b.im) / d };
 };
+const cExp = (z: Cplx): Cplx => {
+  const e = Math.exp(Math.max(-8, Math.min(8, z.re)));
+  return { re: e * Math.cos(z.im), im: e * Math.sin(z.im) };
+};
 
 interface PoleSpec {
   z: Cplx;
@@ -36,12 +40,14 @@ interface PoleSpec {
 interface ResiduePreset {
   id: string;
   label: string;
+  integralTypeBadge?: string;
   formulaLatex: string;
   realIntegralLatex: string;
   poles: PoleSpec[];
   evalFn: (z: Cplx) => Cplx;
   defaultCenter: [number, number];
   defaultRadius: number;
+  defaultUhp?: boolean;
   note: string;
 }
 
@@ -98,6 +104,48 @@ const PRESETS: ResiduePreset[] = [
     defaultRadius: 0.8,
     note: "Contrast an order-2 pole tower (whose residue uses derivative d/dz) against a simple pole.",
   },
+  {
+    id: "trig-unit-circle",
+    label: "Unit Circle: ∫ dθ/(5+4cosθ)",
+    integralTypeBadge: "Type I • Unit Circle |z| = 1",
+    formulaLatex: "\\frac{d\\theta}{5 + 4\\cos\\theta} = \\frac{dz}{i(2z^2 + 5z + 2)} = \\frac{dz}{i(2z+1)(z+2)}",
+    realIntegralLatex: "\\int_0^{2\\pi} \\frac{d\\theta}{5 + 4\\cos\\theta} = 2\\pi i\\,\\operatorname{Res}\\!\\left(f, -\\tfrac{1}{2}\\right) = \\frac{2\\pi}{3}",
+    poles: [
+      { z: { re: -0.5, im: 0 }, order: 1, residue: { re: 0, im: -1 / 3 }, label: "−0.5 (inside |z|=1)" },
+      { z: { re: -2.0, im: 0 }, order: 1, residue: { re: 0, im: 1 / 3 }, label: "−2.0 (outside |z|=1)" },
+    ],
+    evalFn: (z) => {
+      const z2 = cMul(z, z);
+      const poly = cAdd(
+        cAdd(cMul({ re: 2, im: 0 }, z2), cMul({ re: 5, im: 0 }, z)),
+        { re: 2, im: 0 }
+      );
+      return cDiv({ re: 1, im: 0 }, cMul({ re: 0, im: 1 }, poly));
+    },
+    defaultCenter: [0, 0],
+    defaultRadius: 1.0,
+    defaultUhp: false,
+    note: "Type I Unit-Circle Trigonometric Substitution (z = e^{iθ}): |z| = 1 encloses only z₁ = −0.5, evaluating ∫₀^{2π} dθ/(5+4cosθ) = 2π/3.",
+  },
+  {
+    id: "fourier-jordan",
+    label: "Jordan: ∫ cos(x)/(x²+1) dx",
+    integralTypeBadge: "Type III • Jordan's Lemma (UHP)",
+    formulaLatex: "f(z) = \\frac{e^{iz}}{z^2 + 1}, \\qquad \\cos x = \\operatorname{Re}\\!\\left(e^{ix}\\right)",
+    realIntegralLatex: "\\int_{-\\infty}^{\\infty} \\frac{\\cos x}{x^2 + 1}\\,dx = \\operatorname{Re}\\!\\left(2\\pi i\\,\\frac{e^{-1}}{2i}\\right) = \\frac{\\pi}{e}",
+    poles: [
+      { z: { re: 0, im: 1 }, order: 1, residue: { re: 0, im: -Math.exp(-1) / 2 }, label: "+i (UHP)" },
+      { z: { re: 0, im: -1 }, order: 1, residue: { re: 0, im: Math.exp(1) / 2 }, label: "−i (LHP)" },
+    ],
+    evalFn: (z) => {
+      const iz: Cplx = { re: -z.im, im: z.re };
+      return cDiv(cExp(iz), cAdd(cMul(z, z), { re: 1, im: 0 }));
+    },
+    defaultCenter: [0, 1.0],
+    defaultRadius: 0.85,
+    defaultUhp: true,
+    note: "Type III Jordan's Lemma Fourier Integral: e^{iz} decays exponentially in the upper half-plane (Im z > 0), enclosing +i to give π/e.",
+  },
 ];
 
 function fmt(n: number, digits = 3): string {
@@ -106,14 +154,14 @@ function fmt(n: number, digits = 3): string {
 }
 
 /**
- * 3D Complex Modulus Pole Surface |f(z)| & Residue Summation Lab (5.2.2).
+ * 3D Complex Modulus Pole Surface |f(z)| & Residue Summation Lab (5.2.4).
  * Visualizes pole chimneys in 3D alongside a 2D clickable contour summing 2πi Σ Res(f, z_k).
  */
 export function ResidueTheoremLab() {
   const [presetId, setPresetId] = useState<string>(PRESETS[0].id);
   const [center, setCenter] = useState<[number, number]>(PRESETS[0].defaultCenter);
   const [radius, setRadius] = useState<number>(PRESETS[0].defaultRadius);
-  const [uhpMode, setUhpMode] = useState<boolean>(false);
+  const [uhpMode, setUhpMode] = useState<boolean>(Boolean(PRESETS[0].defaultUhp));
 
   const preset = useMemo(
     () => PRESETS.find((p) => p.id === presetId) ?? PRESETS[0],
@@ -141,8 +189,11 @@ export function ResidueTheoremLab() {
     setPresetId(p.id);
     setCenter(p.defaultCenter);
     setRadius(p.defaultRadius);
-    setUhpMode(false);
+    setUhpMode(Boolean(p.defaultUhp));
   };
+
+  const isUnitCircle =
+    !uhpMode && Math.abs(center[0]) < 1e-6 && Math.abs(center[1]) < 1e-6 && Math.abs(radius - 1.0) < 1e-6;
 
   return (
     <div className="space-y-5">
@@ -160,6 +211,7 @@ export function ResidueTheoremLab() {
               <button
                 key={p.id}
                 type="button"
+                aria-pressed={presetId === p.id}
                 onClick={() => applyPreset(p)}
                 className={`rounded-lg border px-3 py-1.5 font-sans text-xs font-medium transition-colors ${
                   presetId === p.id
@@ -176,28 +228,46 @@ export function ResidueTheoremLab() {
         <div className="mt-4 grid gap-3 md:grid-cols-3">
           <div className="rounded-lg border border-[#35383F] bg-[#1E1F22] p-3">
             <span className="font-sans text-xs font-semibold text-[#28B7B8]">Contour Mode</span>
-            <div className="mt-2 grid grid-cols-2 gap-2 font-sans text-xs">
+            <div className="mt-2 grid grid-cols-3 gap-1.5 font-sans text-xs">
               <button
                 type="button"
+                aria-pressed={!uhpMode && !isUnitCircle}
                 onClick={() => setUhpMode(false)}
-                className={`rounded border py-1 ${
-                  !uhpMode
+                className={`rounded border px-1.5 py-1 ${
+                  !uhpMode && !isUnitCircle
                     ? "border-[#029091] bg-[#029091]/20 text-[#F6F0D0]"
                     : "border-[#35383F] bg-[#26282C] text-[#A2AAB8]"
                 }`}
               >
-                Draggable Circle C
+                Circle C
               </button>
               <button
                 type="button"
+                aria-pressed={isUnitCircle}
+                onClick={() => {
+                  setUhpMode(false);
+                  setCenter([0, 0]);
+                  setRadius(1.0);
+                }}
+                className={`rounded border px-1.5 py-1 ${
+                  isUnitCircle
+                    ? "border-[#8D9FCE] bg-[#8D9FCE]/20 text-[#F6F0D0]"
+                    : "border-[#35383F] bg-[#26282C] text-[#A2AAB8]"
+                }`}
+              >
+                Unit |z|=1
+              </button>
+              <button
+                type="button"
+                aria-pressed={uhpMode}
                 onClick={() => setUhpMode(true)}
-                className={`rounded border py-1 ${
+                className={`rounded border px-1.5 py-1 ${
                   uhpMode
                     ? "border-[#D35323] bg-[#D35323]/20 text-[#FBEAA4]"
                     : "border-[#35383F] bg-[#26282C] text-[#A2AAB8]"
                 }`}
               >
-                UHP Semicircle
+                UHP Arc
               </button>
             </div>
           </div>
@@ -220,8 +290,13 @@ export function ResidueTheoremLab() {
           </label>
 
           <div className="rounded-lg border border-[#35383F] bg-[#1E1F22] p-3 font-mono text-xs">
-            <span className="font-sans font-semibold text-[#E37CA0] block">Active Equation</span>
-            <div className="mt-1 text-[#F6F0D0]">
+            <div className="flex items-center justify-between gap-2">
+              <span className="font-sans font-semibold text-[#E37CA0]">Active Equation</span>
+              {preset.integralTypeBadge && (
+                <span className="font-mono text-[10px] text-[#8D9FCE]">{preset.integralTypeBadge}</span>
+              )}
+            </div>
+            <div className="mt-1 overflow-x-auto text-[#F6F0D0]">
               <KaTeXMath math={preset.formulaLatex} />
             </div>
           </div>

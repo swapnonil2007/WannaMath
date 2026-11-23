@@ -16,7 +16,7 @@ import { getAdaptiveAccentInk } from "@/lib/accentInk";
 export const metadata: Metadata = buildPageMetadata({
   title: "Calculus & Engineering Math Formula Reference Sheets",
   description:
-    "Verified reference formula sheets across Single-Variable Calculus (Volume I) and Multivariable & Vector Calculus (Volume III)—covering Limits, Derivatives, Taylor Expansions, Integrals, Multivariable Calculus, ODEs, Jacobians, Convergence, Gamma/Beta, and Vector Calculus.",
+    "Verified reference formula sheets across Single-Variable Calculus (Volume I), Linear Algebra (Volume II), Multivariable & Vector Calculus (Volume III), Complex Analysis (Volume V), and Numerical Analysis (Volume VI).",
   path: "/formulas",
 });
 
@@ -138,7 +138,10 @@ function FormulaSheetGroup({
 export default function FormulasIndexPage() {
   const allSheets = getAllFormulaSheets();
   const vol1Sheets = getFormulaSheetsByVolume("vol-1");
+  const vol2Sheets = getFormulaSheetsByVolume("vol-2");
   const vol3Sheets = getFormulaSheetsByVolume("vol-3");
+  const vol5Sheets = getFormulaSheetsByVolume("vol-5");
+  const vol6Sheets = getFormulaSheetsByVolume("vol-6");
 
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-12">
@@ -183,11 +186,35 @@ export default function FormulasIndexPage() {
         />
 
         <FormulaSheetGroup
+          heading="Volume II: Linear Algebra & Space Geometry"
+          volumeRoute="/linear-algebra"
+          volumeAccentHex="#96B898"
+          subtitle="Vector spaces over ℝ and ℂ, basis & dimension, rank–nullity, matrix representations, Gauss elimination, inner products, Cauchy–Schwarz, Hermitian/Unitary spectra, Cayley–Hamilton, and SVD."
+          sheets={vol2Sheets}
+        />
+
+        <FormulaSheetGroup
           heading="Volume III: Multivariable & Vector Calculus"
           volumeRoute="/multivariable-calculus"
           volumeAccentHex="#029091"
           subtitle="Partial derivatives, Euler's theorem, Hessian extrema, ODE operator methods, multiple integrals, Jacobians, convergence tests, Gamma/Beta functions, Del, and integral theorems."
           sheets={vol3Sheets}
+        />
+
+        <FormulaSheetGroup
+          heading="Volume V: Transforms & Complex Analysis"
+          volumeRoute="/transforms-complex-analysis"
+          volumeAccentHex="#D5658B"
+          subtitle="Complex limits, analyticity, Cartesian and polar Cauchy–Riemann equations, harmonic conjugates & Milne–Thomson, line integrals, Cauchy's Integral Formula & n-th derivatives, singularities, Taylor/Laurent series, and Residue Calculus."
+          sheets={vol5Sheets}
+        />
+
+        <FormulaSheetGroup
+          heading="Volume VI: Probability, Statistics & Numerical Methods"
+          volumeRoute="/probability-numerical-methods"
+          volumeAccentHex="#AAA36D"
+          subtitle="Jacobi and Gauss–Seidel linear iterations, Bisection, Regula Falsi, Fixed-Point and Newton–Raphson root finding, finite differences, Newton/Lagrange interpolation, Trapezoidal, Simpson's 1/3, Gauss–Legendre, and RK4."
+          sheets={vol6Sheets}
         />
       </div>
     </div>

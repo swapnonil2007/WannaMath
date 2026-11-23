@@ -37,6 +37,20 @@ export const VOL5_TRANSFORMS_COMPLEX: VolumeMetadata = {
           prerequisites: ["1.4.2"],
           dimensionBadge: "2D + 3D",
           accentHex: "#D5658B",
+          heroIntro: {
+            questionToAsk:
+              "Why does imaginary exponentiation $e^{i\\theta}$ turn multiplication into pure rotation—and how does a single complex spiral generate sine and cosine waves together?",
+            briefExplanation: [
+              "Writing complex numbers in polar form $z = r e^{i\\theta} = r(\\cos\\theta + i\\sin\\theta)$ via Euler's formula makes complex multiplication effortlessly geometric: radii multiply ($r_1 r_2$) while phase angles add ($\\theta_1 + \\theta_2$).",
+              "Letting amplitude decay or grow through $s = \\sigma + i\\omega$ produces the 3D exponential helix $e^{(\\sigma + i\\omega)t}$, whose real and imaginary projections trace damped oscillations across signals and circuits.",
+            ],
+          },
+          heroActionLinks: [
+            {
+              label: "Complex Analysis Formula Sheet",
+              href: "/formulas/complex-analysis",
+            },
+          ],
           engineeringContext:
             "AC impedance phasor networks, quadrature RF I/Q modulation, quantum probability-amplitude phase evolution, and damping/oscillation envelopes.",
           pedagogicalRhythm: {
@@ -47,7 +61,7 @@ export const VOL5_TRANSFORMS_COMPLEX: VolumeMetadata = {
             symbolicFormalizationLatex:
               "e^{(\\sigma + i\\omega)t} = e^{\\sigma t}(\\color{#8D9FCE}{\\cos\\omega t} + i\\,\\color{#96B898}{\\sin\\omega t}), \\qquad z_1 z_2 = r_1 r_2 e^{i(\\theta_1 + \\theta_2)}",
             edgeCasesAndBridge:
-              "Setting σ = 0 confines the spiral onto a constant cylinder; negative σ decays inward toward stability. Next, letting the full 2D plane transform under w = f(z) introduces Conformal Mappings in Chapter 5.1.2.",
+              "Setting σ = 0 confines the spiral onto a constant cylinder; negative σ decays inward toward stability. Next, letting the full 2D plane transform under w = f(z) introduces Analyticity & Harmonic Conjugates in Chapter 5.1.2.",
           },
           keyEquationsLatex: [
             "e^{i\\theta} = \\cos\\theta + i\\sin\\theta",
@@ -69,25 +83,39 @@ export const VOL5_TRANSFORMS_COMPLEX: VolumeMetadata = {
         {
           id: "5.1.2",
           slug: "cauchy-riemann-conformal",
-          title: "Analyticity, Cauchy-Riemann Equations & Conformal Grids",
+          title: "Complex Limits, Analyticity, Cauchy-Riemann & Harmonic Conjugates",
           subtitle:
-            "Compare general 2D Jacobians against complex-differentiable mappings w = f(z) whose orthogonal grid curves preserve intersection angles.",
+            "Test directional complex limits, verify Cauchy–Riemann equations, build harmonic conjugates via Milne–Thomson, and morph conformal grids.",
           status: "published",
-          estimatedMinutes: 30,
+          estimatedMinutes: 35,
           prerequisites: ["3.2.4", "5.1.1"],
           dimensionBadge: "Dual 2D",
           accentHex: "#D5658B",
+          heroIntro: {
+            questionToAsk:
+              "Why is complex differentiability dramatically stricter than real 2D differentiability—and how do the Cauchy–Riemann equations lock harmonic flows and angles together?",
+            briefExplanation: [
+              "Because $\\Delta z \\to 0$ can approach $z_0$ from all $360^\\circ$ directions in $\\mathbb{C}$, the limit $\\lim_{\\Delta z\\to 0}\\frac{f(z_0+\\Delta z)-f(z_0)}{\\Delta z}$ agrees across every ray only when $u_x = v_y$ and $u_y = -v_x$ (the Cauchy–Riemann equations).",
+              "Being differentiable across an entire open disk makes $f(z)$ analytic: automatically guaranteeing both $u$ and $v$ solve Laplace's equation ($\\nabla^2 u = \\nabla^2 v = 0$), form orthogonal equipotential/streamline families, and preserve $90^\\circ$ grid angles wherever $f'(z) \\neq 0$.",
+            ],
+          },
+          heroActionLinks: [
+            {
+              label: "Complex Analysis Formula Sheet",
+              href: "/formulas/complex-analysis",
+            },
+          ],
           engineeringContext:
             "Joukowski airfoil aerodynamics, electrostatic Laplace boundary-value mapping, 2D incompressible potential flow streamlines, and microwave waveguide design.",
           pedagogicalRhythm: {
             question:
-              "Out of all smooth 2D coordinate maps (u(x,y), v(x,y)), what extraordinary algebraic symmetry guarantees that infinitesimal squares map onto rotated, scaled squares without any shear distortion?",
+              "Out of all smooth 2D coordinate maps (u(x,y), v(x,y)), what extraordinary algebraic symmetry makes a function complex-differentiable, harmonic, and angle-preserving all at once?",
             labInteraction:
-              "Switch across z², e^z, 1/z, Joukowski Airfoil, and the non-analytic contrast 2x + i(y + 0.8x), clicking probes z₀ to verify 90° intersection angles and zero Cauchy–Riemann residual.",
+              "First test directional rays and harmonic conjugate grids in Lab 5.1.2A, then morph conformal maps z², e^z, 1/z, and Joukowski Airfoil in Lab 5.1.2B.",
             symbolicFormalizationLatex:
-              "\\frac{\\partial u}{\\partial x} = \\frac{\\partial v}{\\partial y}, \\qquad \\frac{\\partial u}{\\partial y} = -\\frac{\\partial v}{\\partial x} \\;\\Longrightarrow\\; \\nabla u \\cdot \\nabla v = 0",
+              "\\frac{\\partial u}{\\partial x} = \\frac{\\partial v}{\\partial y}, \\qquad \\frac{\\partial u}{\\partial y} = -\\frac{\\partial v}{\\partial x} \\;\\Longrightarrow\\; \\nabla^2 u = 0,\\; \\nabla u \\cdot \\nabla v = 0",
             edgeCasesAndBridge:
-              "Conformality breaks at critical points where f'(z₀) = 0 (like z = 0 for z², where angles double!) or whenever Cauchy–Riemann fails. Analytic functions then power Contour Integration in Module 5.2.",
+              "Pointwise differentiability at z = 0 alone (like |z|²) is NOT enough for analyticity—differentiability must hold on an open disk! Module 5.2 next builds complex line and contour integration.",
           },
           keyEquationsLatex: [
             "f(x+iy) = u(x,y) + i\\,v(x,y)",
@@ -96,6 +124,16 @@ export const VOL5_TRANSFORMS_COMPLEX: VolumeMetadata = {
           labs: [
             {
               id: "lab-5-1-2a",
+              slug: "complex-limit-harmonic",
+              title: "Directional Complex Limits, Analyticity & Milne–Thomson Lab",
+              componentKey: "ComplexLimitHarmonicLab",
+              summary:
+                "Compare ray-dependent quotients (|z|², z̄, z̄/z) against analytic z² and plot orthogonal harmonic conjugates.",
+              formulaLatex: "\\nabla^2 u = 0, \\quad f'(z) = \\phi_1(z, 0) - i\\phi_2(z, 0)",
+              dimensionBadge: "Dual 2D",
+            },
+            {
+              id: "lab-5-1-2b",
               slug: "conformal-grid-morpher",
               title: "Conformal Mapping Grid Morpher (z², e^z, 1/z, Joukowski)",
               componentKey: "ConformalMappingLab",
@@ -112,63 +150,198 @@ export const VOL5_TRANSFORMS_COMPLEX: VolumeMetadata = {
       id: "mod-5-2",
       slug: "contour-integration",
       numberLabel: "5.2",
-      title: "Contour Integration & The Residue Theorem",
+      title: "Contour Integration, Laurent Series & Residues",
       description:
-        "Complex path integrals ∮_C f(z) dz, homotopy path independence in punctured domains, and residue calculus around poles.",
+        "Complex line integrals ∫_γ f(z) dz & path independence, Cauchy's Integral Theorem & n-th derivatives, Taylor/Laurent annular series, and Residue evaluation of real integrals.",
       accentHex: "#B95869",
       chapters: [
         {
           id: "5.2.1",
-          slug: "cauchy-integral-formula",
-          title: "Complex Line Integrals & Cauchy's Integral Theorem",
+          slug: "complex-line-integrals-path-independence",
+          title: "Complex Line Integrals, Path Independence & ML-Bound",
           subtitle:
-            "Deform closed contours C in the z-plane to see why ∮ f(z) dz = 0 in analytic domains but jumps by 2πi when enclosing a pole.",
+            "Compare open paths γ₁, γ₂, γ₃ from z_A to z_B to see why analytic integrands depend only on endpoints while z̄ depends on route.",
           status: "published",
-          estimatedMinutes: 30,
-          prerequisites: ["3.3.5", "5.1.2"],
+          estimatedMinutes: 25,
+          prerequisites: ["3.3.4", "5.1.2"],
           dimensionBadge: "2D",
-          accentHex: "#B95869",
+          accentHex: "#8D9FCE",
+          heroIntro: {
+            questionToAsk:
+              "When does an integral $\\int_\\gamma f(z)\\,dz$ along a curve in $\\mathbb{C}$ depend ONLY on its endpoints $z_A$ and $z_B$—and how do we bound its maximum possible size?",
+            briefExplanation: [
+              "Parametrizing $\\gamma(t) = x(t) + i y(t)$ turns complex contour integration into paired real work/flux integrals bounded universally by the ML-inequality $|\\int_\\gamma f\\,dz| \\le M \\cdot L(\\gamma)$.",
+              "Whenever $f$ has a complex antiderivative $F'(z)=f(z)$ on domain $D$ (guaranteed if $f$ is analytic on a simply connected domain), $\\int_\\gamma f\\,dz = F(z_B) - F(z_A)$ stays path-independent — collapsing dramatically for non-analytic maps like $\\bar{z}$.",
+            ],
+          },
+          heroActionLinks: [
+            {
+              label: "Complex Analysis Formula Sheet",
+              href: "/formulas/complex-analysis",
+            },
+          ],
           engineeringContext:
-            "Nyquist stability criterion encirclement counts in feedback control, electromagnetic Biot–Savart complex potentials, and acoustic waveguide dispersion branches.",
+            "Electromagnetic complex potential drops, 2D vortex-free aerodynamic circulation, and large-arc decay estimates via the ML-inequality.",
           pedagogicalRhythm: {
             question:
-              "Why can you stretch and wiggle a closed contour C arbitrarily in the complex plane without changing ∮ f(z) dz—unless the loop crosses a singularity?",
+              "Why do three completely different routes from z_A to z_B give identical answers for z², e^z, and cos(z), yet diverge for z̄ and |z|²?",
             labInteraction:
-              "Click anywhere on the z-plane to drag contour C across poles, switch homotopy deformation or winding number (+1, +2, −1), and watch the numerical loop integral jump cleanly in multiples of 2πi f(z₀).",
+              "Reposition endpoints z_A and z_B on the complex plane and inspect live integrals, arc lengths, and ML-bounds across straight, parabolic, and L-corner routes.",
             symbolicFormalizationLatex:
-              "\\oint_{C} f(z)\\,dz = 0 \\;\\text{(analytic inside }C\\text{)}, \\qquad f(z_0) = \\frac{1}{2\\pi i}\\oint_{C} \\frac{f(z)}{z - z_0}\\,dz",
+              "\\int_{z_A}^{z_B} f(z)\\,dz = F(z_B) - F(z_A), \\qquad \\left|\\int_\\gamma f(z)\\,dz\\right| \\le M\\,L",
             edgeCasesAndBridge:
-              "Enclosing two equal-and-opposite poles (±i for 1/(z²+1)) causes their residues to cancel back to zero! Next, Chapter 5.2.2 turns poles into systematic Residue Theorem calculators.",
+              "Closing two distinct paths into a single loop proves path independence is equivalent to ∮_C f(z) dz = 0 — unlocking Cauchy's Integral Theorem & Formula in Chapter 5.2.2.",
           },
           keyEquationsLatex: [
-            "\\oint_{C} f(z)\\,dz = 0, \\qquad f(z_0) = \\frac{1}{2\\pi i}\\oint_{C} \\frac{f(z)}{z - z_0}\\,dz",
+            "\\int_\\gamma f(z)\\,dz = \\int_a^b f(z(t))\\,z'(t)\\,dt",
+            "\\left|\\int_\\gamma f(z)\\,dz\\right| \\le M\\,L",
           ],
           labs: [
             {
               id: "lab-5-2-1a",
-              slug: "cauchy-contour-winding",
-              title: "Interactive Contour Winding & Cauchy Integral Inspector",
-              componentKey: "CauchyContourLab",
+              slug: "complex-line-integrals-path",
+              title: "Complex Line Integrals, Path Independence & ML-Inequality Lab",
+              componentKey: "ComplexLineIntegralPathLab",
               summary:
-                "Drag contour C across singularities and track real/imaginary parts of ∮ f(z) dz.",
-              formulaLatex: "\\oint_C \\frac{dz}{z - z_0} = 2\\pi i \\cdot W(C, z_0)",
+                "Compare straight, parabolic, and polygonal integrals across analytic vs. non-analytic functions.",
+              formulaLatex: "\\int_\\gamma f(z)\\,dz = F(z_B) - F(z_A)",
               dimensionBadge: "2D",
             },
           ],
         },
         {
           id: "5.2.2",
-          slug: "poles-residue-theorem",
-          title: "Poles, Laurent Series & The Residue Theorem",
+          slug: "cauchy-integral-formula",
+          title: "Cauchy's Integral Theorem, Integral Formula & Derivatives",
           subtitle:
-            "Sum local residues at enclosed poles inside a contour to evaluate improper real integrals effortlessly.",
+            "Deform closed contours C in the z-plane to see why ∮ f(z) dz = 0 in analytic domains, recover f(z₀), and compute n-th derivatives from boundary loops.",
           status: "published",
           estimatedMinutes: 30,
-          prerequisites: ["5.2.1"],
+          prerequisites: ["3.3.5", "5.2.1"],
+          dimensionBadge: "2D",
+          accentHex: "#B95869",
+          heroIntro: {
+            questionToAsk:
+              "Why can you stretch a closed contour $C$ freely without changing $\\oint_C f(z)\\,dz$—and how can boundary values alone recover any analytic function's exact interior values and derivatives?",
+            briefExplanation: [
+              "When $f$ is analytic across a simply connected region, the Cauchy–Riemann equations zero out both real and imaginary circulation around every loop, yielding $\\oint_C f(z)\\,dz = 0$ (Cauchy–Goursat Theorem).",
+              "Puncturing a pole at $z_0$ produces a universal topological jump of $2\\pi i\\,f(z_0)$, enabling Cauchy's Integral Formula and its $n$-th derivative integrals $f^{(n)}(z_0) = \\frac{n!}{2\\pi i}\\oint_C \\frac{f(z)}{(z-z_0)^{n+1}}\\,dz$.",
+            ],
+          },
+          heroActionLinks: [
+            {
+              label: "Complex Analysis Formula Sheet",
+              href: "/formulas/complex-analysis",
+            },
+          ],
+          engineeringContext:
+            "Nyquist stability criterion encirclement counts in feedback control, electromagnetic Biot–Savart complex potentials, and Liouville / Fundamental Theorem of Algebra proofs.",
+          pedagogicalRhythm: {
+            question:
+              "Why can you stretch and wiggle a closed contour C arbitrarily in the complex plane without changing ∮ f(z) dz—unless the loop crosses a singularity?",
+            labInteraction:
+              "Drag contour C across poles, test Cauchy derivative orders n = 0, 1, 2, and watch the numerical loop integral jump cleanly in multiples of 2πi f^(n)(z₀)/n!.",
+            symbolicFormalizationLatex:
+              "\\oint_{C} f(z)\\,dz = 0 \\;\\text{(analytic inside }C\\text{)}, \\qquad f^{(n)}(z_0) = \\frac{n!}{2\\pi i}\\oint_{C} \\frac{f(z)}{(z - z_0)^{n+1}}\\,dz",
+            edgeCasesAndBridge:
+              "Because an analytic function is infinitely differentiable inside every pole-free disk, it admits exact Taylor disks and Laurent annular expansions in Chapter 5.2.3.",
+          },
+          keyEquationsLatex: [
+            "\\oint_{C} f(z)\\,dz = 0, \\qquad f^{(n)}(z_0) = \\frac{n!}{2\\pi i}\\oint_{C} \\frac{f(z)}{(z - z_0)^{n+1}}\\,dz",
+          ],
+          labs: [
+            {
+              id: "lab-5-2-2a",
+              slug: "cauchy-contour-winding",
+              title: "Interactive Contour Winding & Cauchy Integral Inspector",
+              componentKey: "CauchyContourLab",
+              summary:
+                "Drag contour C across singularities and verify Cauchy's Integral Formula & n-th derivatives.",
+              formulaLatex: "\\oint_C \\frac{f(z)}{(z - z_0)^{n+1}}\\,dz = \\frac{2\\pi i}{n!}f^{(n)}(z_0)",
+              dimensionBadge: "2D",
+            },
+          ],
+        },
+        {
+          id: "5.2.3",
+          slug: "singularities-taylor-laurent-series",
+          title: "Singularities, Taylor Series & Laurent Annular Expansions",
+          subtitle:
+            "Classify removable, pole, and essential singularities, and expand rational functions across distinct concentric Taylor disks and Laurent annuli.",
+          status: "published",
+          estimatedMinutes: 35,
+          prerequisites: ["1.4.2", "5.2.2"],
+          dimensionBadge: "2D",
+          accentHex: "#029091",
+          heroIntro: {
+            questionToAsk:
+              "Why does the exact same function require different positive- and negative-power expansions in concentric rings around a singularity—and what separates a pole from an essential singularity?",
+            briefExplanation: [
+              "Inside any pole-free disk $|z - z_0| < R$, analytic functions expand in pure positive powers (Taylor series). Across an annulus $r < |z - z_0| < R$ wrapping singularities inside $|z-z_0|\\le r$, a two-sided Laurent series adds negative powers $(z - z_0)^{-n}$ (its principal part).",
+              "Counting nonzero negative-power terms classifies isolated singularities completely: $0$ terms means Removable ($\\sin z/z$), finitely many ($m$) means a Pole of order $m$ ($e^z/z^2$), and infinitely many means an Essential Singularity ($e^{1/z}$).",
+            ],
+          },
+          heroActionLinks: [
+            {
+              label: "Complex Analysis Formula Sheet",
+              href: "/formulas/complex-analysis",
+            },
+          ],
+          engineeringContext:
+            "Digital filter stability shells (Z-transform Laurent ROC), asymptotic multipole potential expansions, and transfer-function partial-fraction synthesis.",
+          pedagogicalRhythm: {
+            question:
+              "Why do 1/((z−1)(z−2)) expansions jump completely across |z|<1, 1<|z|<2, and |z|>2 — and how wild does e^(1/z) get near z = 0?",
+            labInteraction:
+              "Click anywhere on the complex plane to test convergence inside/outside Taylor disks and Laurent annuli, then classify sin(z)/z, e^z/z², and e^(1/z).",
+            symbolicFormalizationLatex:
+              "f(z) = \\sum_{n=0}^{\\infty} a_n(z-z_0)^n + \\sum_{n=1}^{\\infty} \\frac{b_n}{(z-z_0)^n}",
+            edgeCasesAndBridge:
+              "Out of the entire Laurent series, the single coefficient b₁ = a₋₁ multiplies 1/(z − z₀) to survive contour integration — powering Chapter 5.2.4's Residue Theorem.",
+          },
+          keyEquationsLatex: [
+            "f(z) = \\sum_{n=0}^{\\infty} a_n(z-z_0)^n + \\sum_{n=1}^{\\infty} b_n(z-z_0)^{-n}",
+          ],
+          labs: [
+            {
+              id: "lab-5-2-3a",
+              slug: "taylor-laurent-annulus",
+              title: "Taylor Disks, Multi-Region Laurent Annuli & Singularity Classifier",
+              componentKey: "TaylorLaurentAnnulusLab",
+              summary:
+                "Compare concentric series convergence regions and inspect removable, pole, and essential singularities.",
+              formulaLatex: "\\operatorname{Res}(f, z_0) = b_1 = a_{-1}",
+              dimensionBadge: "2D",
+            },
+          ],
+        },
+        {
+          id: "5.2.4",
+          slug: "poles-residue-theorem",
+          title: "Residue Theorem & Evaluation of Real Integrals",
+          subtitle:
+            "Sum local residues at enclosed poles inside a contour to evaluate real trigonometric, rational, and Fourier integrals effortlessly.",
+          status: "published",
+          estimatedMinutes: 30,
+          prerequisites: ["5.2.3"],
           dimensionBadge: "2D + 3D",
           accentHex: "#B95869",
+          heroIntro: {
+            questionToAsk:
+              "Why does only a single $(z - z_0)^{-1}$ Laurent coefficient survive closed-contour integration—and how does closing real lines or unit circles solve tough real integrals algebraically?",
+            briefExplanation: [
+              "Around every isolated singularity inside loop $C$, positive powers and $(z - z_0)^{-m}$ ($m \\ge 2$) possess antiderivatives and integrate to zero, leaving ONLY $2\\pi i \\cdot a_{-1} = 2\\pi i\\operatorname{Res}(f, z_k)$ per enclosed pole.",
+              "Closing a real-axis definite integral with an upper-half-plane semicircle (or converting $\\theta \\in [0, 2\\pi]$ to the unit circle $|z|=1$) turns classical trigonometric and Fourier integrals into quick residue sums.",
+            ],
+          },
+          heroActionLinks: [
+            {
+              label: "Complex Analysis Formula Sheet",
+              href: "/formulas/complex-analysis",
+            },
+          ],
           engineeringContext:
-            "Inverse Laplace Bromwich integration, quantum scattering amplitude poles, improper Fourier transform integrals, and signal-processing filter synthesis.",
+            "Inverse Laplace Bromwich integration, quantum scattering amplitude poles, improper Fourier transform integrals, and trigonometric real definite integrals.",
           pedagogicalRhythm: {
             question:
               "How can a single coefficient a₋₁ in the Laurent expansion around each pole collapse an entire boundary integral ∮ f(z) dz—and even solve real improper integrals ∫_{-∞}^∞ f(x) dx?",
@@ -184,7 +357,7 @@ export const VOL5_TRANSFORMS_COMPLEX: VolumeMetadata = {
           ],
           labs: [
             {
-              id: "lab-5-2-2a",
+              id: "lab-5-2-4a",
               slug: "residue-pole-summation",
               title: "Complex Modulus Pole Surface |f(z)| & Residue Summing Lab",
               componentKey: "ResidueTheoremLab",
@@ -217,6 +390,14 @@ export const VOL5_TRANSFORMS_COMPLEX: VolumeMetadata = {
           prerequisites: ["4.2.1", "5.1.1"],
           dimensionBadge: "2D + 3D",
           accentHex: "#029091",
+          heroIntro: {
+            questionToAsk:
+              "How do pole and zero locations in the complex $s$-plane simultaneously predict exponential stability in time and resonant peaks across frequency?",
+            briefExplanation: [
+              "Replacing $i\\omega$ with complex frequency $s = \\sigma + i\\omega$ adds an adjustable damping veil $e^{-\\sigma t}$ so growing signals still converge inside a vertical half-plane Region of Convergence (ROC).",
+              "Visualizing $|H(s)|$ as a 3D tent anchored by poles ($\\infty$ peaks) and pinned down by zeros ($0$ valleys) reveals Bode frequency response directly as the cross-sectional ridge sliced along $\\sigma = 0$.",
+            ],
+          },
           engineeringContext:
             "PID flight control root-locus tuning, analog/IIR Butterworth and Chebyshev filter synthesis, MEMS accelerometer damping, and RLC impedance analysis.",
           pedagogicalRhythm: {
@@ -256,6 +437,14 @@ export const VOL5_TRANSFORMS_COMPLEX: VolumeMetadata = {
           prerequisites: ["5.3.1"],
           dimensionBadge: "2D",
           accentHex: "#8D9FCE",
+          heroIntro: {
+            questionToAsk:
+              "Why does sliding a time-reversed filter kernel $h(t - \\tau)$ across input $x(\\tau)$ predict every LTI system output—and collapse to simple multiplication $X(s)H(s)$ in Laplace space?",
+            briefExplanation: [
+              "Treating an input signal as a dense train of weighted impulses at times $\\tau$ causes a linear, time-invariant system to sum delayed impulse responses $x(\\tau)\\,h(t - \\tau)\\,d\\tau$ at present time $t$.",
+              "Reversing $h(\\tau) \\mapsto h(t - \\tau)$ aligns fresh inputs with the start of the impulse response; Laplace transforming turns that entire integral into algebraic multiplication $Y(s) = X(s)H(s)$.",
+            ],
+          },
           engineeringContext:
             "Audio room-impulse reverb, camera Gaussian optical blur, matched radar pulse detection, and LTI circuit zero-state transient response.",
           pedagogicalRhythm: {
@@ -306,6 +495,14 @@ export const VOL5_TRANSFORMS_COMPLEX: VolumeMetadata = {
           prerequisites: ["1.3.1", "5.1.1"],
           dimensionBadge: "2D",
           accentHex: "#96B898",
+          heroIntro: {
+            questionToAsk:
+              "How can smooth sine waves stack to build sharp square corners—and why does a stubborn ~9% ringing spike survive near jump edges no matter how many harmonics you add?",
+            briefExplanation: [
+              "Distinct harmonics $\\{\\cos(n\\omega_0 t), \\sin(n\\omega_0 t)\\}$ are mutually orthogonal under definite integration over one period, letting each Fourier coefficient project independently like vector components.",
+              "At any jump discontinuity, partial sums squeeze oscillations inward without losing peak height (~8.95% Gibbs overshoot), whereas smooth continuous waves like triangles converge uniformly with rapid $O(1/n^2)$ decay.",
+            ],
+          },
           engineeringContext:
             "Digital audio harmonic synthesis, JPEG/MP3 spectral compression, JPEG blocking ringing artifacts, and structural harmonic resonance balancing.",
           pedagogicalRhythm: {
@@ -345,6 +542,14 @@ export const VOL5_TRANSFORMS_COMPLEX: VolumeMetadata = {
           prerequisites: ["5.4.1"],
           dimensionBadge: "Dual 2D",
           accentHex: "#96B898",
+          heroIntro: {
+            questionToAsk:
+              "How does wrapping a time waveform $f(t)$ around the complex origin detect pure frequencies—and why does compressing a pulse in time automatically widen its frequency spectrum?",
+            briefExplanation: [
+              "Integrating $f(t)e^{-i\\omega t}$ winds the signal around $0 \\in \\mathbb{C}$ at angular rate $\\omega$: off-resonance tones balance symmetrically near zero, whereas a matching frequency pulls the centroid cleanly outward to expose $\\hat{f}(\\omega)$.",
+              "Compressing a pulse by factor $a$ stretches frequency scale inversely by $1/a$, enforcing the universal time–bandwidth uncertainty principle $\\Delta t \\cdot \\Delta\\omega \\ge \\tfrac{1}{2}$ (uniquely minimized by Gaussians).",
+            ],
+          },
           engineeringContext:
             "5G OFDM spectrum allocation, radar chirp Doppler resolution, MRI k-space image reconstruction, and quantum Heisenberg position-momentum duality.",
           pedagogicalRhythm: {

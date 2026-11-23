@@ -128,6 +128,18 @@ const LAB_COMPONENTS = {
       import(
         "@/components/visualizations/linear-algebra/SVDThreeStageLab"
       ).then((m) => m.SVDThreeStageLab)),
+  GaussEliminationRrefLab: lazyLab(() =>
+      import(
+        "@/components/visualizations/linear-algebra/GaussEliminationRrefLab"
+      ).then((m) => m.GaussEliminationRrefLab)),
+  InnerProductNormCauchySchwarzLab: lazyLab(() =>
+      import(
+        "@/components/visualizations/linear-algebra/InnerProductNormCauchySchwarzLab"
+      ).then((m) => m.InnerProductNormCauchySchwarzLab)),
+  ComplexMatrixSpectrumCayleyLab: lazyLab(() =>
+      import(
+        "@/components/visualizations/linear-algebra/ComplexMatrixSpectrumCayleyLab"
+      ).then((m) => m.ComplexMatrixSpectrumCayleyLab)),
 
   // Volume III — Module 3.1
   SurfaceContourSlicerLab: lazyLab(() =>
@@ -342,14 +354,26 @@ const LAB_COMPONENTS = {
       import(
         "@/components/visualizations/transforms-complex/EulerHelixPhasorLab"
       ).then((m) => m.EulerHelixPhasorLab)),
+  ComplexLimitHarmonicLab: lazyLab(() =>
+      import(
+        "@/components/visualizations/transforms-complex/ComplexLimitHarmonicLab"
+      ).then((m) => m.ComplexLimitHarmonicLab)),
   ConformalMappingLab: lazyLab(() =>
       import(
         "@/components/visualizations/transforms-complex/ConformalMappingLab"
       ).then((m) => m.ConformalMappingLab)),
+  ComplexLineIntegralPathLab: lazyLab(() =>
+      import(
+        "@/components/visualizations/transforms-complex/ComplexLineIntegralPathLab"
+      ).then((m) => m.ComplexLineIntegralPathLab)),
   CauchyContourLab: lazyLab(() =>
       import(
         "@/components/visualizations/transforms-complex/CauchyContourLab"
       ).then((m) => m.CauchyContourLab)),
+  TaylorLaurentAnnulusLab: lazyLab(() =>
+      import(
+        "@/components/visualizations/transforms-complex/TaylorLaurentAnnulusLab"
+      ).then((m) => m.TaylorLaurentAnnulusLab)),
   ResidueTheoremLab: lazyLab(() =>
       import(
         "@/components/visualizations/transforms-complex/ResidueTheoremLab"
@@ -380,6 +404,26 @@ const LAB_COMPONENTS = {
       import(
         "@/components/visualizations/probability-numerical/BivariateGaussianLab"
       ).then((m) => m.BivariateGaussianLab)),
+  JacobiGaussSeidelLab: lazyLab(() =>
+      import(
+        "@/components/visualizations/probability-numerical/JacobiGaussSeidelLab"
+      ).then((m) => m.JacobiGaussSeidelLab)),
+  BracketingRootFindingLab: lazyLab(() =>
+      import(
+        "@/components/visualizations/probability-numerical/BracketingRootFindingLab"
+      ).then((m) => m.BracketingRootFindingLab)),
+  OpenRootFindingLab: lazyLab(() =>
+      import(
+        "@/components/visualizations/probability-numerical/OpenRootFindingLab"
+      ).then((m) => m.OpenRootFindingLab)),
+  FiniteDifferenceNewtonLab: lazyLab(() =>
+      import(
+        "@/components/visualizations/probability-numerical/FiniteDifferenceNewtonLab"
+      ).then((m) => m.FiniteDifferenceNewtonLab)),
+  LagrangeInterpolationLab: lazyLab(() =>
+      import(
+        "@/components/visualizations/probability-numerical/LagrangeInterpolationLab"
+      ).then((m) => m.LagrangeInterpolationLab)),
   NumericalQuadratureLab: lazyLab(() =>
       import(
         "@/components/visualizations/probability-numerical/NumericalQuadratureLab"

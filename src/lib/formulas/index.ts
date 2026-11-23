@@ -1,15 +1,24 @@
-import type { FormulaSheetDefinition, FormulaSheetSlug } from "./types";
+import type {
+  FormulaSheetDefinition,
+  FormulaSheetSlug,
+  FormulaVolumeId,
+} from "./types";
 import { LIMITS_FORMULA_SHEET } from "./limits";
 import { DERIVATIVES_FORMULA_SHEET } from "./derivatives";
 import { TAYLOR_FORMULA_SHEET } from "./taylorExpansions";
 import { INTEGRALS_FORMULA_SHEET } from "./integrals";
+import { LINEAR_ALGEBRA_SPACES_SYSTEMS_SHEET } from "./linearAlgebraSpacesSystems";
+import { LINEAR_ALGEBRA_EIGEN_DECOMPOSITIONS_SHEET } from "./linearAlgebraEigenDecompositions";
 import { MULTIVARIABLE_DERIVATIVES_FORMULA_SHEET } from "./multivariableDerivatives";
 import { ODE_METHODS_FORMULA_SHEET } from "./odeMethods";
 import { MULTIPLE_INTEGRALS_FORMULA_SHEET } from "./multipleIntegralsJacobians";
 import { CONVERGENCE_GAMMA_BETA_FORMULA_SHEET } from "./convergenceGammaBeta";
 import { VECTOR_CALCULUS_FORMULA_SHEET } from "./vectorCalculus";
+import { COMPLEX_ANALYSIS_FORMULA_SHEET } from "./complexAnalysis";
+import { NUMERICAL_ANALYSIS_FORMULA_SHEET } from "./numericalAnalysis";
 
 export type {
+  FormulaVolumeId,
   FormulaSheetSlug,
   FormulaEntry,
   FormulaWorkedExample,
@@ -23,11 +32,15 @@ export const ALL_FORMULA_SHEETS: FormulaSheetDefinition[] = [
   DERIVATIVES_FORMULA_SHEET,
   TAYLOR_FORMULA_SHEET,
   INTEGRALS_FORMULA_SHEET,
+  LINEAR_ALGEBRA_SPACES_SYSTEMS_SHEET,
+  LINEAR_ALGEBRA_EIGEN_DECOMPOSITIONS_SHEET,
   MULTIVARIABLE_DERIVATIVES_FORMULA_SHEET,
   ODE_METHODS_FORMULA_SHEET,
   MULTIPLE_INTEGRALS_FORMULA_SHEET,
   CONVERGENCE_GAMMA_BETA_FORMULA_SHEET,
   VECTOR_CALCULUS_FORMULA_SHEET,
+  COMPLEX_ANALYSIS_FORMULA_SHEET,
+  NUMERICAL_ANALYSIS_FORMULA_SHEET,
 ];
 
 export function getAllFormulaSheets(): FormulaSheetDefinition[] {
@@ -35,7 +48,7 @@ export function getAllFormulaSheets(): FormulaSheetDefinition[] {
 }
 
 export function getFormulaSheetsByVolume(
-  volumeId: "vol-1" | "vol-3"
+  volumeId: FormulaVolumeId
 ): FormulaSheetDefinition[] {
   return ALL_FORMULA_SHEETS.filter((sheet) => sheet.volumeId === volumeId);
 }

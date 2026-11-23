@@ -1,13 +1,19 @@
+export type FormulaVolumeId = "vol-1" | "vol-2" | "vol-3" | "vol-5" | "vol-6";
+
 export type FormulaSheetSlug =
   | "limits"
   | "derivatives"
   | "taylor-expansions"
   | "integrals"
+  | "linear-algebra-spaces-systems"
+  | "linear-algebra-eigen-decompositions"
   | "multivariable-derivatives"
   | "ode-methods"
   | "multiple-integrals-jacobians"
   | "convergence-gamma-beta"
-  | "vector-calculus";
+  | "vector-calculus"
+  | "complex-analysis"
+  | "numerical-analysis";
 
 export interface FormulaEntry {
   label?: string;
@@ -44,7 +50,7 @@ export interface FormulaSection {
 
 export interface FormulaSheetDefinition {
   slug: FormulaSheetSlug;
-  volumeId: "vol-1" | "vol-3";
+  volumeId: FormulaVolumeId;
   volumeLabel: string;
   previewLatex: string;
   title: string;

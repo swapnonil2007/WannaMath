@@ -1,6 +1,6 @@
 # Complete Curriculum Catalog — Volumes I–VI
 
-All **6 Volumes, 20 Modules, 72 Chapters, and 88 Interactive Laboratories** in **wanna math** (`v2.0`) are **`published`** and statically pre-rendered under `/[volume]/[module]/[chapter]` (plus **9 Dedicated Formula Reference Sheets** under `/formulas`).
+All **6 Volumes, 20 Modules, 80 Chapters, and 99 Interactive Laboratories** in **wanna math** (`v2.0`) are **`published`** and statically pre-rendered under `/[volume]/[module]/[chapter]` (plus **13 Dedicated Formula Reference Sheets** under `/formulas`).
 
 ---
 
@@ -9,12 +9,12 @@ All **6 Volumes, 20 Modules, 72 Chapters, and 88 Interactive Laboratories** in *
 | Volume | Route Base | Accent Hex | Modules | Chapters | Interactive Labs | Status |
 | :--- | :--- | :--- | :---: | :---: | :---: | :--- |
 | **Volume I: Single-Variable Calculus** | `/single-variable-calculus` | `#8D9FCE` (Periwinkle) | 4 | 17 | 17 *(+4 Formula Sheets)* | `published` |
-| **Volume II: Linear Algebra & Space Geometry** | `/linear-algebra` | `#96B898` (Sage Green) | 3 | 9 | 9 | `published` |
+| **Volume II: Linear Algebra & Space Geometry** | `/linear-algebra` | `#96B898` (Sage Green) | 3 | 12 | 12 *(+2 Formula Sheets)* | `published` |
 | **Volume III: Multivariable & Vector Calculus** | `/multivariable-calculus` | `#029091` (Deep Teal) | 3 | 26 | 42 *(+5 Formula Sheets)* | `published` |
 | **Volume IV: Differential Equations & Dynamical Systems** | `/differential-equations` | `#D35323` (Persimmon) | 4 | 8 | 8 | `published` |
-| **Volume V: Transforms & Complex Analysis** | `/transforms-complex-analysis` | `#D5658B` (Dusty Rose) | 4 | 8 | 8 | `published` |
-| **Volume VI: Probability, Statistics & Numerical Methods** | `/probability-numerical-methods` | `#AAA36D` (Olive Gold) | 2 | 4 | 4 | `published` |
-| **Total** | **`/[volume]/[module]/[chapter]`** | **6-Volume Textbook** | **20** | **72** | **88** | **100% Live** |
+| **Volume V: Transforms & Complex Analysis** | `/transforms-complex-analysis` | `#D5658B` (Dusty Rose) | 4 | 10 | 11 *(+1 Formula Sheet)* | `published` |
+| **Volume VI: Probability, Statistics & Numerical Methods** | `/probability-numerical-methods` | `#AAA36D` (Olive Gold) | 2 | 7 | 9 *(+1 Formula Sheet)* | `published` |
+| **Total** | **`/[volume]/[module]/[chapter]`** | **6-Volume Textbook** | **20** | **80** | **99** | **100% Live** |
 
 ---
 
@@ -71,27 +71,37 @@ All **6 Volumes, 20 Modules, 72 Chapters, and 88 Interactive Laboratories** in *
 
 - **Registry Source:** [`src/registry/vol2-linear-algebra.ts`](../src/registry/vol2-linear-algebra.ts)
 - **Lab Directory:** `src/components/visualizations/linear-algebra/`
+- **Written Lessons Module:** [`Vol2WrittenLessons.tsx`](../src/components/lessons/Vol2WrittenLessons.tsx)
 
 ### Module 2.1: Vectors, Span & The Fundamental Subspaces (`/linear-algebra/vectors-subspaces`)
 | ID | Route | Chapter Title | Est. | Mode | Interactive Lab (`componentKey`) |
 | :--- | :--- | :--- | :---: | :---: | :--- |
-| `2.1.1` | `/linear-algebra/vectors-subspaces/vectors-linear-combinations` | Vectors, Linear Combinations & Span in 2D/3D | 25 min | `2D + 3D` | `VectorSpanExplorerLab` |
-| `2.1.2` | `/linear-algebra/vectors-subspaces/basis-change-of-basis` | Linear Independence, Basis & Change of Basis | 25 min | `2D` | `ChangeOfBasisLab` |
-| `2.1.3` | `/linear-algebra/vectors-subspaces/four-fundamental-subspaces` | The Four Fundamental Subspaces & Rank-Nullity | 30 min | `2D + 3D` | `FourSubspacesLab` |
+| `2.1.1` | `/linear-algebra/vectors-subspaces/vectors-linear-combinations` | Vectors, Linear Combinations & Span in 2D/3D | 25 min | `2D + 3D` | `VectorSpanExplorerLab` *(Hero Link: `/formulas/linear-algebra-spaces-systems`)* |
+| `2.1.2` | `/linear-algebra/vectors-subspaces/basis-change-of-basis` | Linear Independence, Basis & Change of Basis | 25 min | `2D` | `ChangeOfBasisLab` *(Hero Link: `/formulas/linear-algebra-spaces-systems`)* |
+| `2.1.3` | `/linear-algebra/vectors-subspaces/four-fundamental-subspaces` | The Four Fundamental Subspaces & Rank-Nullity | 30 min | `2D + 3D` | `FourSubspacesLab` *(Hero Link: `/formulas/linear-algebra-spaces-systems`)* |
+| `2.1.4` | `/linear-algebra/vectors-subspaces/linear-systems-gauss-elimination` | Linear Systems, Rank Consistency & Gauss Elimination | 30 min | `2D` | `GaussEliminationRrefLab` *(Hero Link: `/formulas/linear-algebra-spaces-systems`)* |
 
 ### Module 2.2: Matrices as Linear Transformations & Determinants (`/linear-algebra/linear-transformations`)
 | ID | Route | Chapter Title | Est. | Mode | Interactive Lab (`componentKey`) |
 | :--- | :--- | :--- | :---: | :---: | :--- |
-| `2.2.1` | `/linear-algebra/linear-transformations/matrix-transformations-2d-3d` | Matrix Multiplication as Composition of Transformations | 25 min | `2D + 3D` | `MatrixTransformationLab` (`2D`) |
-| `2.2.2` | `/linear-algebra/linear-transformations/determinants-volume-scaling` | Determinants as Oriented Area & Parallelepiped Volume Scaling | 25 min | `2D + 3D` | `DeterminantVolumeLab` |
-| `2.2.3` | `/linear-algebra/linear-transformations/orthogonality-least-squares` | Orthogonality, Projections & Least-Squares Fitting | 30 min | `2D + 3D` | `LeastSquaresProjectionLab` |
+| `2.2.1` | `/linear-algebra/linear-transformations/matrix-transformations-2d-3d` | Matrix Multiplication as Composition of Transformations | 25 min | `2D` | `MatrixTransformationLab` *(Hero Link: `/formulas/linear-algebra-spaces-systems`)* |
+| `2.2.2` | `/linear-algebra/linear-transformations/determinants-volume-scaling` | Determinants as Oriented Area & Parallelepiped Volume Scaling | 25 min | `2D + 3D` | `DeterminantVolumeLab` *(Hero Link: `/formulas/linear-algebra-eigen-decompositions`)* |
+| `2.2.3` | `/linear-algebra/linear-transformations/orthogonality-least-squares` | Orthogonality, Projections & Least-Squares Fitting | 30 min | `2D + 3D` | `LeastSquaresProjectionLab` *(Hero Link: `/formulas/linear-algebra-spaces-systems`)* |
+| `2.2.4` | `/linear-algebra/linear-transformations/inner-products-norms-cauchy-schwarz` | Inner Products, Norms, Orthogonality & Cauchy–Schwarz | 30 min | `2D` | `InnerProductNormCauchySchwarzLab` *(Hero Link: `/formulas/linear-algebra-spaces-systems`)* |
 
 ### Module 2.3: Eigen-Systems, Diagonalization & SVD (`/linear-algebra/eigen-systems-svd`)
 | ID | Route | Chapter Title | Est. | Mode | Interactive Lab (`componentKey`) |
 | :--- | :--- | :--- | :---: | :---: | :--- |
-| `2.3.1` | `/linear-algebra/eigen-systems-svd/eigenvalues-eigenvectors` | Eigenvalues, Eigenvectors & Invariant Directions | 30 min | `2D` | `EigenvectorCompassLab` |
-| `2.3.2` | `/linear-algebra/eigen-systems-svd/quadratic-forms-spectral` | Spectral Theorem, Quadratic Forms & Principal Axes | 25 min | `2D + 3D` | `QuadraticFormLab` |
-| `2.3.3` | `/linear-algebra/eigen-systems-svd/singular-value-decomposition` | Singular Value Decomposition (SVD) Geometry | 30 min | `2D + 3D` | `SVDThreeStageLab` (`2D`) |
+| `2.3.1` | `/linear-algebra/eigen-systems-svd/eigenvalues-eigenvectors` | Eigenvalues, Eigenvectors & Invariant Directions | 30 min | `2D` | `EigenvectorCompassLab` *(Hero Link: `/formulas/linear-algebra-eigen-decompositions`)* |
+| `2.3.2` | `/linear-algebra/eigen-systems-svd/quadratic-forms-spectral` | Spectral Theorem, Quadratic Forms & Principal Axes | 25 min | `2D + 3D` | `QuadraticFormLab` *(Hero Link: `/formulas/linear-algebra-eigen-decompositions`)* |
+| `2.3.3` | `/linear-algebra/eigen-systems-svd/singular-value-decomposition` | Singular Value Decomposition (SVD) Geometry | 30 min | `2D` | `SVDThreeStageLab` *(Hero Link: `/formulas/linear-algebra-eigen-decompositions`)* |
+| `2.3.4` | `/linear-algebra/eigen-systems-svd/hermitian-unitary-cayley-hamilton` | Hermitian, Skew-Hermitian, Unitary Matrices & Cayley–Hamilton | 30 min | `2D` | `ComplexMatrixSpectrumCayleyLab` *(Hero Link: `/formulas/linear-algebra-eigen-decompositions`)* |
+
+### Volume II Formula Reference Sheets (`/formulas`)
+| Sheet Slug | Canonical Route | Linked Volume II Chapters | Scope & Special Verifications |
+| :--- | :--- | :--- | :--- |
+| `linear-algebra-spaces-systems` | `/formulas/linear-algebra-spaces-systems` | `2.1.1`–`2.2.1`, `2.2.3`–`2.2.4` | $\mathbb{R}$ vs. $\mathbb{C}$ vector spaces, subspace test, REF/RREF & Rouché–Capelli rank consistency, basis/dimension, rank–nullity, change of basis, inner products ($\langle \mathbf{u}, \mathbf{v} \rangle = \mathbf{u}^H\mathbf{v}$), induced norms, Gram–Schmidt & Cauchy–Schwarz |
+| `linear-algebra-eigen-decompositions` | `/formulas/linear-algebra-eigen-decompositions` | `2.2.2`, `2.3.1`–`2.3.4` | Determinants & row-operation signs, Hermitian/Skew-Hermitian/Unitary eigenvalue localization, diagonalization ($AM=GM$ caveat), Cayley–Hamilton, Sylvester quadratic signatures & SVD |
 
 ---
 
@@ -184,18 +194,21 @@ All **6 Volumes, 20 Modules, 72 Chapters, and 88 Interactive Laboratories** in *
 
 - **Registry Source:** [`src/registry/vol5-transforms-complex.ts`](../src/registry/vol5-transforms-complex.ts)
 - **Lab Directory:** `src/components/visualizations/transforms-complex/`
+- **Written Lessons Module:** [`Vol5WrittenLessons.tsx`](../src/components/lessons/Vol5WrittenLessons.tsx)
 
 ### Module 5.1: Complex Numbers & Conformal Mappings (`/transforms-complex-analysis/complex-functions-conformal`)
 | ID | Route | Chapter Title | Est. | Mode | Interactive Lab (`componentKey`) |
 | :--- | :--- | :--- | :---: | :---: | :--- |
-| `5.1.1` | `/transforms-complex-analysis/complex-functions-conformal/euler-formula-complex-plane` | Complex Plane, Euler's Formula & Phasor Geometry | 25 min | `2D + 3D` | `EulerHelixPhasorLab` |
-| `5.1.2` | `/transforms-complex-analysis/complex-functions-conformal/cauchy-riemann-conformal` | Analyticity, Cauchy-Riemann Equations & Conformal Grids | 30 min | `Dual 2D` | `ConformalMappingLab` |
+| `5.1.1` | `/transforms-complex-analysis/complex-functions-conformal/euler-formula-complex-plane` | Complex Plane, Euler's Formula & Phasor Geometry | 25 min | `2D + 3D` | `EulerHelixPhasorLab` *(Hero Link: `/formulas/complex-analysis`)* |
+| `5.1.2` | `/transforms-complex-analysis/complex-functions-conformal/cauchy-riemann-conformal` | Complex Limits, Analyticity, Cauchy-Riemann & Harmonic Conjugates | 35 min | `Dual 2D` | `ComplexLimitHarmonicLab`, `ConformalMappingLab` *(Hero Link: `/formulas/complex-analysis`)* |
 
-### Module 5.2: Contour Integration & The Residue Theorem (`/transforms-complex-analysis/contour-integration`)
+### Module 5.2: Contour Integration, Laurent Series & Residues (`/transforms-complex-analysis/contour-integration`)
 | ID | Route | Chapter Title | Est. | Mode | Interactive Lab (`componentKey`) |
 | :--- | :--- | :--- | :---: | :---: | :--- |
-| `5.2.1` | `/transforms-complex-analysis/contour-integration/cauchy-integral-formula` | Complex Line Integrals & Cauchy's Integral Theorem | 30 min | `2D` | `CauchyContourLab` |
-| `5.2.2` | `/transforms-complex-analysis/contour-integration/poles-residue-theorem` | Poles, Laurent Series & The Residue Theorem | 30 min | `2D + 3D` | `ResidueTheoremLab` |
+| `5.2.1` | `/transforms-complex-analysis/contour-integration/complex-line-integrals-path-independence` | Complex Line Integrals, Path Independence & ML-Bound | 25 min | `2D` | `ComplexLineIntegralPathLab` *(Hero Link: `/formulas/complex-analysis`)* |
+| `5.2.2` | `/transforms-complex-analysis/contour-integration/cauchy-integral-formula` | Cauchy's Integral Theorem, Integral Formula & Derivatives | 30 min | `2D` | `CauchyContourLab` *(Hero Link: `/formulas/complex-analysis`)* |
+| `5.2.3` | `/transforms-complex-analysis/contour-integration/singularities-taylor-laurent-series` | Singularities, Taylor Series & Laurent Annular Expansions | 35 min | `2D` | `TaylorLaurentAnnulusLab` *(Hero Link: `/formulas/complex-analysis`)* |
+| `5.2.4` | `/transforms-complex-analysis/contour-integration/poles-residue-theorem` | Residue Theorem & Evaluation of Real Integrals | 30 min | `2D + 3D` | `ResidueTheoremLab` *(Hero Link: `/formulas/complex-analysis`)* |
 
 ### Module 5.3: Laplace Transforms & s-Plane Poles/Zeros (`/transforms-complex-analysis/laplace-transforms`)
 | ID | Route | Chapter Title | Est. | Mode | Interactive Lab (`componentKey`) |
@@ -209,12 +222,18 @@ All **6 Volumes, 20 Modules, 72 Chapters, and 88 Interactive Laboratories** in *
 | `5.4.1` | `/transforms-complex-analysis/fourier-analysis/fourier-series-gibbs` | Orthogonal Harmonics, Epicycles & Gibbs Phenomenon | 30 min | `2D` | `FourierSeriesGibbsLab` |
 | `5.4.2` | `/transforms-complex-analysis/fourier-analysis/fourier-transform-spectra` | Continuous Fourier Transform & Time-Frequency Uncertainty | 30 min | `Dual 2D` | `FourierTransformWindingLab` |
 
+### Volume V Formula Reference Sheet (`/formulas`)
+| Sheet Slug | Canonical Route | Linked Volume V Chapters | Scope & Special Verifications |
+| :--- | :--- | :--- | :--- |
+| `complex-analysis` | `/formulas/complex-analysis` | `5.1.1`–`5.2.4` | Complex limits, $|z|^2$ analyticity trap, Cartesian/polar Cauchy–Riemann & $C^1$ sufficiency, harmonic conjugates & Milne–Thomson, line integrals & ML-bound, Cauchy–Goursat, CIF & $n$-th derivatives, Taylor/Laurent annular expansions, and Type I–III residue recipes |
+
 ---
 
 ## Volume VI: Probability, Statistics & Numerical Methods (`/probability-numerical-methods`)
 
 - **Registry Source:** [`src/registry/vol6-probability-numerical.ts`](../src/registry/vol6-probability-numerical.ts)
 - **Lab Directory:** `src/components/visualizations/probability-numerical/`
+- **Written Lessons Module:** [`Vol6WrittenLessons.tsx`](../src/components/lessons/Vol6WrittenLessons.tsx)
 
 ### Module 6.1: Engineering Probability & Joint Distributions (`/probability-numerical-methods/probability-distributions`)
 | ID | Route | Chapter Title | Est. | Mode | Interactive Lab (`componentKey`) |
@@ -222,8 +241,16 @@ All **6 Volumes, 20 Modules, 72 Chapters, and 88 Interactive Laboratories** in *
 | `6.1.1` | `/probability-numerical-methods/probability-distributions/continuous-pdfs-cdfs` | Continuous PDFs, CDFs & Expectation Integrals | 25 min | `2D` | `PDFCDFMomentLab` |
 | `6.1.2` | `/probability-numerical-methods/probability-distributions/joint-bivariate-distributions` | Joint Bivariate Distributions, Marginalization & Covariance | 30 min | `2D + 3D` | `BivariateGaussianLab` |
 
-### Module 6.2: Numerical Quadrature, Root-Finding & ODE Solvers (`/probability-numerical-methods/numerical-methods`)
+### Module 6.2: Numerical Linear Solvers, Root-Finding, Interpolation & Quadrature (`/probability-numerical-methods/numerical-methods`)
 | ID | Route | Chapter Title | Est. | Mode | Interactive Lab (`componentKey`) |
 | :--- | :--- | :--- | :---: | :---: | :--- |
-| `6.2.1` | `/probability-numerical-methods/numerical-methods/numerical-quadrature-error` | Trapezoidal, Simpson's & Gauss-Legendre Quadrature | 30 min | `2D` | `NumericalQuadratureLab` |
-| `6.2.2` | `/probability-numerical-methods/numerical-methods/runge-kutta-ode-solvers` | Euler, Heun & Runge-Kutta (RK4) Trajectory Stepping | 30 min | `2D` | `RungeKuttaSlopeLab` |
+| `6.2.1` | `/probability-numerical-methods/numerical-methods/iterative-linear-solvers` | Iterative Linear Solvers: Jacobi & Gauss–Seidel | 25 min | `2D` | `JacobiGaussSeidelLab` *(Hero Link: `/formulas/numerical-analysis`)* |
+| `6.2.2` | `/probability-numerical-methods/numerical-methods/transcendental-root-finding` | Transcendental Equations: Bisection, Regula Falsi, Fixed-Point & Newton–Raphson | 35 min | `2D` | `BracketingRootFindingLab`, `OpenRootFindingLab` *(Hero Link: `/formulas/numerical-analysis`)* |
+| `6.2.3` | `/probability-numerical-methods/numerical-methods/finite-differences-interpolation` | Finite Differences, Newton & Lagrange Interpolation | 35 min | `2D` | `FiniteDifferenceNewtonLab`, `LagrangeInterpolationLab` *(Hero Link: `/formulas/numerical-analysis`)* |
+| `6.2.4` | `/probability-numerical-methods/numerical-methods/numerical-quadrature-error` | Trapezoidal, Simpson's & Gauss-Legendre Quadrature | 30 min | `2D` | `NumericalQuadratureLab` *(Hero Link: `/formulas/numerical-analysis`)* |
+| `6.2.5` | `/probability-numerical-methods/numerical-methods/runge-kutta-ode-solvers` | Euler, Heun & Runge-Kutta (RK4) Trajectory Stepping | 30 min | `2D` | `RungeKuttaSlopeLab` *(Hero Link: `/formulas/numerical-analysis`)* |
+
+### Volume VI Formula Reference Sheet (`/formulas`)
+| Sheet Slug | Canonical Route | Linked Volume VI Chapters | Scope & Special Verifications |
+| :--- | :--- | :--- | :--- |
+| `numerical-analysis` | `/formulas/numerical-analysis` | `6.2.1`–`6.2.5` | Jacobi & Gauss–Seidel ($A=D+L+U$, strict diagonal dominance caveat), Bisection/Regula Falsi/Fixed-Point ($|g'|<1$)/Newton–Raphson ($f'\neq 0$ caveat), finite difference operators, Newton forward/backward, Lagrange basis & Cauchy error remainder, Trapezoidal ($O(h^2)$), Simpson's 1/3 ($O(h^4)$, even-$n$ caveat), Gauss–Legendre ($2n-1$), and Euler/Heun/RK4 |
