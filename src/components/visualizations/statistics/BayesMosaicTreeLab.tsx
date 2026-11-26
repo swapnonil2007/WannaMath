@@ -198,6 +198,7 @@ export function BayesMosaicTreeLab() {
             <button
               key={p.id}
               type="button"
+              aria-pressed={presetId === p.id}
               onClick={() => selectPreset(p.id)}
               className={`px-2.5 py-1.5 border text-xs font-tabular-mono cursor-pointer transition-colors ${
                 presetId === p.id
@@ -291,6 +292,7 @@ export function BayesMosaicTreeLab() {
         <div className="flex flex-wrap items-center gap-2">
           <button
             type="button"
+            aria-pressed={zoomConditioned}
             onClick={() => setZoomConditioned((v) => !v)}
             className={`px-3 py-1.5 border text-xs font-tabular-mono font-semibold cursor-pointer transition-colors ${
               zoomConditioned
@@ -305,6 +307,7 @@ export function BayesMosaicTreeLab() {
 
           <button
             type="button"
+            aria-pressed={applySecondTest}
             onClick={() => setApplySecondTest((v) => !v)}
             className={`px-3 py-1.5 border text-xs font-tabular-mono cursor-pointer transition-colors ${
               applySecondTest
@@ -321,6 +324,7 @@ export function BayesMosaicTreeLab() {
         <div className="flex items-center gap-1">
           <button
             type="button"
+            aria-pressed={viewMode === "grid1000"}
             onClick={() => setViewMode("grid1000")}
             className={`px-2.5 py-1 border text-xs font-tabular-mono cursor-pointer ${
               viewMode === "grid1000"
@@ -332,6 +336,7 @@ export function BayesMosaicTreeLab() {
           </button>
           <button
             type="button"
+            aria-pressed={viewMode === "mosaic"}
             onClick={() => setViewMode("mosaic")}
             className={`px-2.5 py-1 border text-xs font-tabular-mono cursor-pointer ${
               viewMode === "mosaic"

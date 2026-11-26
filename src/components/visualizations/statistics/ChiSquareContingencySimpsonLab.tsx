@@ -128,6 +128,7 @@ export function ChiSquareContingencySimpsonLab() {
             <button
               key={item.id}
               type="button"
+              aria-pressed={tab === item.id}
               onClick={() => setTab(item.id)}
               className={`px-3 py-1.5 border text-xs font-tabular-mono cursor-pointer transition-colors ${
                 tab === item.id

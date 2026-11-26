@@ -332,6 +332,7 @@ export function MultipleRegression3DRegularizationLab() {
             <button
               key={m}
               type="button"
+              aria-pressed={penalty === m}
               onClick={() => setPenalty(m)}
               className={`px-3 py-1.5 text-xs font-tabular-mono transition-colors ${
                 penalty === m

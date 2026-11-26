@@ -222,6 +222,7 @@ export function HarmonicOscillatorLab() {
             <button
               key={p.id}
               type="button"
+              aria-pressed={selected}
               onClick={() => handleSelectPreset(p)}
               className={`p-3 border text-left transition-colors ${
                 selected
@@ -376,7 +377,7 @@ export function HarmonicOscillatorLab() {
         <div className="lg:col-span-4 space-y-2">
           <div className="flex items-center justify-between text-xs font-tabular-mono text-[var(--text-muted)]">
             <span className="flex items-center gap-1.5 text-[var(--math-ink-sweep)]">
-              <Compass className="w-3.5 h-3.5" />
+              <Compass className="w-3.5 h-3.5" aria-hidden="true" />
               <span>Complex s-Plane Roots</span>
             </span>
             <span>|s| = ω_n = {sim.wn.toFixed(2)}</span>
@@ -466,7 +467,7 @@ export function HarmonicOscillatorLab() {
         <div className="lg:col-span-5 space-y-2">
           <div className="flex items-center justify-between text-xs font-tabular-mono text-[var(--text-muted)]">
             <span className="flex items-center gap-1.5 text-[var(--math-ink-y)]">
-              <Waves className="w-3.5 h-3.5" />
+              <Waves className="w-3.5 h-3.5" aria-hidden="true" />
               <span>Displacement x(t) &amp; Decay Envelope</span>
             </span>
             <span>x(t*) = {sim.probeState.x.toFixed(3)}</span>
@@ -573,7 +574,7 @@ export function HarmonicOscillatorLab() {
         <div className="lg:col-span-3 space-y-2">
           <div className="flex items-center justify-between text-xs font-tabular-mono text-[var(--text-muted)]">
             <span className="flex items-center gap-1.5 text-[var(--math-ink-diff)]">
-              <Activity className="w-3.5 h-3.5" />
+              <Activity className="w-3.5 h-3.5" aria-hidden="true" />
               <span>(x, v) Phase Orbit</span>
             </span>
           </div>

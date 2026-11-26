@@ -38,8 +38,8 @@ const BUTTERFLY_SWATCHES = [
 const STATS = [
   { label: "6 Volumes", color: "#8D9FCE" },
   { label: "20 Modules", color: "#96B898" },
-  { label: "80 Chapters", color: "#029091" },
-  { label: "99 Interactive Labs", color: "#D35323" },
+  { label: "85 Chapters", color: "#029091" },
+  { label: "104 Interactive Labs", color: "#D35323" },
 ];
 
 export default function OpenGraphImage() {

@@ -1,4 +1,11 @@
-export type FormulaVolumeId = "vol-1" | "vol-2" | "vol-3" | "vol-5" | "vol-6";
+export type FormulaVolumeId =
+  | "vol-1"
+  | "vol-2"
+  | "vol-3"
+  | "vol-4"
+  | "vol-5"
+  | "vol-6"
+  | "vol-s";
 
 export type FormulaSheetSlug =
   | "limits"
@@ -12,10 +19,15 @@ export type FormulaSheetSlug =
   | "multiple-integrals-jacobians"
   | "convergence-gamma-beta"
   | "vector-calculus"
+  | "differential-equations-odes"
+  | "dynamical-systems-pdes"
   | "complex-analysis"
   | "laplace-fourier-transforms"
   | "probability-distributions"
-  | "numerical-analysis";
+  | "numerical-analysis"
+  | "statistics-descriptive-probability"
+  | "statistics-inference-anova"
+  | "statistics-regression-bayesian";
 
 export interface FormulaEntry {
   label?: string;

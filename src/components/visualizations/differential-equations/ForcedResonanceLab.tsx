@@ -207,6 +207,7 @@ export function ForcedResonanceLab() {
             <button
               key={p.id}
               type="button"
+              aria-pressed={selected}
               onClick={() => handleSelectPreset(p)}
               className={`p-3 border text-left transition-colors ${
                 selected
@@ -336,7 +337,7 @@ export function ForcedResonanceLab() {
         <div className="lg:col-span-6 space-y-2.5">
           <div className="flex items-center justify-between text-xs font-tabular-mono text-[var(--text-muted)]">
             <span className="flex items-center gap-1.5 text-[var(--math-ink-x)]">
-              <Waves className="w-3.5 h-3.5" />
+              <Waves className="w-3.5 h-3.5" aria-hidden="true" />
               <span>Total Response x(t) vs. Steady-State x_p(t)</span>
             </span>
             <span>x(0)=0, v(0)=0</span>
@@ -402,7 +403,7 @@ export function ForcedResonanceLab() {
           <div className="space-y-1.5">
             <div className="flex items-center justify-between text-xs font-tabular-mono text-[var(--text-muted)]">
               <span className="flex items-center gap-1.5 text-[var(--math-ink-sweep)]">
-                <Gauge className="w-3.5 h-3.5" />
+                <Gauge className="w-3.5 h-3.5" aria-hidden="true" />
                 <span>Normalized Gain |H(iω)| / H(0) vs. r = ω/ω_n (Click to tune)</span>
               </span>
               <span>Gain = {sim.magCurrent.toFixed(2)}×</span>
@@ -461,7 +462,7 @@ export function ForcedResonanceLab() {
           <div className="space-y-1.5">
             <div className="flex items-center justify-between text-xs font-tabular-mono text-[var(--text-muted)]">
               <span className="flex items-center gap-1.5 text-[var(--math-ink-z)]">
-                <Radio className="w-3.5 h-3.5" />
+                <Radio className="w-3.5 h-3.5" aria-hidden="true" />
                 <span>Phase Lag φ(ω) (Crosses 90° at ω = ω_n)</span>
               </span>
               <span>φ = {sim.phaseCurrentDeg.toFixed(1)}°</span>

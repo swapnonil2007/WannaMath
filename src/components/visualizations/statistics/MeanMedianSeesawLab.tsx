@@ -179,6 +179,7 @@ export function MeanMedianSeesawLab() {
             <button
               key={p.id}
               type="button"
+              aria-pressed={presetId === p.id}
               onClick={() => applyPreset(p.id)}
               className={`px-3 py-1.5 text-xs font-tabular-mono border transition-colors cursor-pointer ${
                 presetId === p.id
@@ -202,6 +203,7 @@ export function MeanMedianSeesawLab() {
             </label>
             <button
               type="button"
+              aria-pressed={outlierEnabled}
               onClick={() => setOutlierEnabled((v) => !v)}
               className={`px-2 py-0.5 text-[11px] border cursor-pointer ${
                 outlierEnabled

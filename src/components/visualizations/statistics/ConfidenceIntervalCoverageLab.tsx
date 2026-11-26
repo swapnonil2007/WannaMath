@@ -151,6 +151,7 @@ export function ConfidenceIntervalCoverageLab() {
             <button
               key={lvl}
               type="button"
+              aria-pressed={confLevel === lvl}
               onClick={() => setConfLevel(lvl)}
               className={`px-2.5 py-1.5 border text-xs font-tabular-mono cursor-pointer ${
                 confLevel === lvl
@@ -213,6 +214,7 @@ export function ConfidenceIntervalCoverageLab() {
               <button
                 key={m.id}
                 type="button"
+                aria-pressed={method === m.id}
                 onClick={() => setMethod(m.id)}
                 className={`px-2.5 py-1 border text-[11px] font-tabular-mono cursor-pointer ${
                   method === m.id

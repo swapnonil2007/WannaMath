@@ -208,6 +208,7 @@ export function AnovaBetweenWithinLab() {
               <button
                 key={k}
                 type="button"
+                aria-pressed={numGroups === k}
                 onClick={() => setNumGroups(k)}
                 className={`px-3 py-1.5 text-xs font-tabular-mono transition-colors ${
                   numGroups === k
@@ -639,6 +640,7 @@ export function AnovaBetweenWithinLab() {
               <button
                 key={a}
                 type="button"
+                aria-pressed={alphaLevel === a}
                 onClick={() => setAlphaLevel(a)}
                 className={`px-2.5 py-1 text-xs font-tabular-mono ${
                   alphaLevel === a

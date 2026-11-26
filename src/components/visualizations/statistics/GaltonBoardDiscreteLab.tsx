@@ -354,6 +354,7 @@ export function GaltonBoardDiscreteLab() {
             <button
               key={tab.id}
               type="button"
+              aria-pressed={dist === tab.id}
               onClick={() => handleSelectDist(tab.id)}
               className={`px-3 py-1.5 border text-xs font-tabular-mono cursor-pointer transition-colors ${
                 dist === tab.id
@@ -489,6 +490,7 @@ export function GaltonBoardDiscreteLab() {
             {dist === "binomial" && (
               <button
                 type="button"
+                aria-pressed={overlayPoisson}
                 onClick={() => setOverlayPoisson((v) => !v)}
                 className={`px-2 py-0.5 border cursor-pointer ${
                   overlayPoisson
@@ -728,6 +730,7 @@ export function GaltonBoardDiscreteLab() {
             <div className="flex items-center gap-1">
               <button
                 type="button"
+                aria-pressed={chartMode === "pmf"}
                 onClick={() => setChartMode("pmf")}
                 className={`px-2 py-0.5 border cursor-pointer ${
                   chartMode === "pmf"
@@ -739,6 +742,7 @@ export function GaltonBoardDiscreteLab() {
               </button>
               <button
                 type="button"
+                aria-pressed={chartMode === "cdf"}
                 onClick={() => setChartMode("cdf")}
                 className={`px-2 py-0.5 border cursor-pointer ${
                   chartMode === "cdf"

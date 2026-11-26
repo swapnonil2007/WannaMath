@@ -229,6 +229,7 @@ export function HistogramBinningShapeLab() {
               <button
                 key={p.id}
                 type="button"
+                aria-pressed={active}
                 onClick={() => handleSelectPreset(p.id)}
                 className={`px-3 py-1.5 text-xs font-tabular-mono border transition-colors cursor-pointer ${
                   active
@@ -296,6 +297,7 @@ export function HistogramBinningShapeLab() {
           <div className="flex items-center justify-between gap-2 pt-0.5">
             <button
               type="button"
+              aria-pressed={showKde}
               onClick={() => setShowKde((v) => !v)}
               className={`px-2 py-0.5 text-[11px] font-tabular-mono border cursor-pointer ${
                 showKde
@@ -307,6 +309,7 @@ export function HistogramBinningShapeLab() {
             </button>
             <button
               type="button"
+              aria-pressed={showRug}
               onClick={() => setShowRug((v) => !v)}
               className={`px-2 py-0.5 text-[11px] font-tabular-mono border cursor-pointer ${
                 showRug
@@ -327,6 +330,7 @@ export function HistogramBinningShapeLab() {
           <div className="grid grid-cols-2 gap-1.5">
             <button
               type="button"
+              aria-pressed={yScaleMode === "density"}
               onClick={() => setYScaleMode("density")}
               className={`px-2.5 py-1.5 text-xs font-tabular-mono border cursor-pointer ${
                 yScaleMode === "density"
@@ -338,6 +342,7 @@ export function HistogramBinningShapeLab() {
             </button>
             <button
               type="button"
+              aria-pressed={yScaleMode === "count"}
               onClick={() => setYScaleMode("count")}
               className={`px-2.5 py-1.5 text-xs font-tabular-mono border cursor-pointer ${
                 yScaleMode === "count"

@@ -288,6 +288,7 @@ export function WaveEquationModesLab() {
         <div className="flex border border-[var(--border-strong)] bg-[var(--bg-canvas)]">
           <button
             type="button"
+            aria-pressed={tab === "1d-string"}
             onClick={() => setTab("1d-string")}
             className={`px-3 py-1.5 text-xs font-tabular-mono transition-colors ${
               tab === "1d-string"
@@ -299,6 +300,7 @@ export function WaveEquationModesLab() {
           </button>
           <button
             type="button"
+            aria-pressed={tab === "2d-membrane"}
             onClick={() => setTab("2d-membrane")}
             className={`px-3 py-1.5 text-xs font-tabular-mono border-l border-[var(--border-subtle)] transition-colors ${
               tab === "2d-membrane"
@@ -323,6 +325,7 @@ export function WaveEquationModesLab() {
                     <button
                       key={p.id}
                       type="button"
+                      aria-pressed={!isCustom && strPresetId === p.id}
                       onClick={() => {
                         setStrPresetId(p.id);
                         setIsCustom(false);
@@ -340,6 +343,7 @@ export function WaveEquationModesLab() {
                 })}
                 <button
                   type="button"
+                  aria-pressed={isCustom}
                   onClick={() => {
                     setIsCustom(true);
                     setTimeT(0);
@@ -361,6 +365,7 @@ export function WaveEquationModesLab() {
                   <button
                     key={p.id}
                     type="button"
+                    aria-pressed={active}
                     onClick={() => selectMembranePreset(p)}
                     className={`px-2.5 py-1 text-xs font-tabular-mono border transition-colors ${
                       active
@@ -389,6 +394,7 @@ export function WaveEquationModesLab() {
             )}
             <button
               type="button"
+              aria-pressed={isPlaying}
               onClick={() => setIsPlaying((p) => !p)}
               className="px-3 py-1 text-xs font-tabular-mono border border-[var(--math-ink-z)] bg-[#029091]/15 text-[var(--math-ink-z)] font-semibold flex items-center gap-1.5"
             >

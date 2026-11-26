@@ -291,6 +291,7 @@ export function AutonomousPhaseLineLab() {
             <button
               key={p.id}
               type="button"
+              aria-pressed={selected}
               onClick={() => handleSelectPreset(p)}
               className={`p-3 border text-left transition-colors ${
                 selected
@@ -326,7 +327,7 @@ export function AutonomousPhaseLineLab() {
         <div className="lg:col-span-6 p-3.5 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] space-y-2.5">
           <div className="flex justify-between text-xs font-tabular-mono">
             <span className="text-[var(--math-ink-diff)] font-semibold flex items-center gap-1.5">
-              <Sliders className="w-3.5 h-3.5" />
+              <Sliders className="w-3.5 h-3.5" aria-hidden="true" />
               <span>Bifurcation Parameter r</span>
             </span>
             <span className="text-[var(--text-primary)] font-semibold">
@@ -355,7 +356,7 @@ export function AutonomousPhaseLineLab() {
         <div className="lg:col-span-6 space-y-2.5">
           <div className="flex items-center justify-between text-xs font-tabular-mono text-[var(--text-muted)]">
             <span className="flex items-center gap-1.5 text-[var(--math-ink-x)]">
-              <GitCommitHorizontal className="w-3.5 h-3.5" />
+              <GitCommitHorizontal className="w-3.5 h-3.5" aria-hidden="true" />
               <span>Phase Derivative f(y) &amp; 1D Phase Line (y-axis flow)</span>
             </span>
             <span>{analysis.equilibria.length} Equilibria</span>
@@ -490,7 +491,7 @@ export function AutonomousPhaseLineLab() {
         <div className="lg:col-span-6 space-y-2.5">
           <div className="flex items-center justify-between text-xs font-tabular-mono text-[var(--text-muted)]">
             <span className="flex items-center gap-1.5 text-[var(--math-ink-sweep)]">
-              <Activity className="w-3.5 h-3.5" />
+              <Activity className="w-3.5 h-3.5" aria-hidden="true" />
               <span>Time Trajectories y(t) (Click/drag slider to set y₀ = {seedY0.toFixed(2)})</span>
             </span>
             <span>dy/dt|_y₀ = {analysis.rateAtSeed.toFixed(2)}</span>

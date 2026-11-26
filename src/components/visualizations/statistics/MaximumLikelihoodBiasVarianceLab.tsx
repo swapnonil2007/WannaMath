@@ -210,6 +210,7 @@ export function MaximumLikelihoodBiasVarianceLab() {
         <div className="flex flex-wrap gap-1.5">
           <button
             type="button"
+            aria-pressed={family === "normal"}
             onClick={() => setFamily("normal")}
             className={`px-3 py-1.5 border text-xs font-tabular-mono cursor-pointer ${
               family === "normal"
@@ -221,6 +222,7 @@ export function MaximumLikelihoodBiasVarianceLab() {
           </button>
           <button
             type="button"
+            aria-pressed={family === "bernoulli"}
             onClick={() => setFamily("bernoulli")}
             className={`px-3 py-1.5 border text-xs font-tabular-mono cursor-pointer ${
               family === "bernoulli"

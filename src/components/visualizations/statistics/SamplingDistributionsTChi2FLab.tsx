@@ -239,6 +239,7 @@ export function SamplingDistributionsTChi2FLab() {
             <button
               key={item.id}
               type="button"
+              aria-pressed={tab === item.id}
               onClick={() => {
                 setTab(item.id);
                 clearSamples();

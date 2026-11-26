@@ -297,6 +297,7 @@ export function OLSRegressionAnscombeLab() {
         <div className="flex flex-wrap gap-1.5">
           <button
             type="button"
+            aria-pressed={preset === "sandbox"}
             onClick={() => selectPreset("sandbox")}
             className={`px-2.5 py-1 text-xs font-tabular-mono border ${
               preset === "sandbox"
@@ -312,6 +313,7 @@ export function OLSRegressionAnscombeLab() {
             <button
               key={key}
               type="button"
+              aria-pressed={preset === key}
               onClick={() => selectPreset(key)}
               className={`px-2.5 py-1 text-xs font-tabular-mono border ${
                 preset === key

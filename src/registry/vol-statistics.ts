@@ -37,6 +37,20 @@ export const VOL_STATISTICS: VolumeMetadata = {
           prerequisites: [],
           dimensionBadge: "2D",
           accentHex: "#8D9FCE",
+          heroIntro: {
+            questionToAsk:
+              "When you collect $n$ raw measurements, how do histogram bin width $\\Delta x$ and kernel smoothing reveal true clusters without inventing noisy spikes?",
+            briefExplanation: [
+              "Dividing each bin count $n_j$ by $n\\,\\Delta x$ converts histograms from arbitrary tallies into unit-area Probability Density Estimates ($\\sum \\text{Density}_j\\,\\Delta x = 1$), enabling honest comparison across unequal bin widths.",
+              "Kernel Density Estimation (KDE) replaces hard bin edges with smooth Gaussian bumps of bandwidth $h$, letting you spot skewness, outliers, and multimodal regimes before choosing any parametric model.",
+            ],
+          },
+          heroActionLinks: [
+            {
+              label: "Open Descriptive, Probability & CLT Formulas",
+              href: "/formulas/statistics-descriptive-probability",
+            },
+          ],
           engineeringContext:
             "Manufacturing tolerance histograms, web-latency distribution profiling, and identifying multimodal regimes before fitting any model.",
           pedagogicalRhythm: {
@@ -77,6 +91,20 @@ export const VOL_STATISTICS: VolumeMetadata = {
           prerequisites: ["S.1.1"],
           dimensionBadge: "2D",
           accentHex: "#029091",
+          heroIntro: {
+            questionToAsk:
+              "Why does a single extreme outlier drag the arithmetic mean $\\bar{x}$ sharply down a tail while leaving the sample median completely unmoved?",
+            briefExplanation: [
+              "The mean balances linear torque $\\sum (x_i - \\bar{x}) = 0$ by minimizing squared $L_2$ error $\\sum (x_i - c)^2$, giving faraway outliers quadratic leverage over every point near the middle.",
+              "By contrast, the median minimizes absolute $L_1$ distance $\\sum |x_i - c|$: its subgradient counts only how many observations sit left vs. right, giving it a $50\\%$ breakdown resistance.",
+            ],
+          },
+          heroActionLinks: [
+            {
+              label: "Open Descriptive, Probability & CLT Formulas",
+              href: "/formulas/statistics-descriptive-probability",
+            },
+          ],
           engineeringContext:
             "Why household income, housing prices, and server latency SLAs rely on medians and trimmed means instead of raw arithmetic averages.",
           pedagogicalRhythm: {
@@ -117,6 +145,20 @@ export const VOL_STATISTICS: VolumeMetadata = {
           prerequisites: ["S.1.1", "S.1.2"],
           dimensionBadge: "2D",
           accentHex: "#D35323",
+          heroIntro: {
+            questionToAsk:
+              "Why do signed deviations $\\sum (x_i - \\bar{x})$ always sum to zero—and why must sample variance divide by $n - 1$ instead of $n$ to avoid underestimating $\\sigma^2$?",
+            briefExplanation: [
+              "Because $\\bar{x}$ minimizes $\\sum (x_i - c)^2$ inside its own sample, deviations around $\\bar{x}$ are systematically smaller than around the true population mean $\\mu$ by $\\operatorname{Var}(\\bar{X}) = \\sigma^2/n$.",
+              "Dividing by $n - 1$ degrees of freedom restores $\\mathbb{E}[s^2] = \\sigma^2$ without bias, while quartiles $Q_1, Q_3$ and $1.5\\,\\text{IQR}$ fences provide robust spread diagnostics.",
+            ],
+          },
+          heroActionLinks: [
+            {
+              label: "Open Descriptive, Probability & CLT Formulas",
+              href: "/formulas/statistics-descriptive-probability",
+            },
+          ],
           engineeringContext:
             "Six-Sigma process capability, sensor noise standard deviation, financial return volatility, and automated IQR outlier flagging.",
           pedagogicalRhythm: {
@@ -168,6 +210,20 @@ export const VOL_STATISTICS: VolumeMetadata = {
           prerequisites: ["S.1.1"],
           dimensionBadge: "2D",
           accentHex: "#96B898",
+          heroIntro: {
+            questionToAsk:
+              "How do three simple Kolmogorov axioms enforce every probability law—and why can two nonzero events never be simultaneously disjoint and independent?",
+            briefExplanation: [
+              "Treating the sample space $\\Omega$ as a unit-area canvas with $P(\\Omega) = 1$, $P(A) \\ge 0$, and countable additivity forces Inclusion–Exclusion $P(A\\cup B) = P(A)+P(B)-P(A\\cap B)$ automatically.",
+              "If $P(A) > 0$ and $P(B) > 0$ are disjoint ($P(A\\cap B) = 0$), learning $A$ occurred guarantees $B$ failed—violating independence $P(A\\cap B) = P(A)P(B) > 0$.",
+            ],
+          },
+          heroActionLinks: [
+            {
+              label: "Open Descriptive, Probability & CLT Formulas",
+              href: "/formulas/statistics-descriptive-probability",
+            },
+          ],
           engineeringContext:
             "Fault-tree reliability for redundant aircraft sensors and parallel vs. series system failure probabilities.",
           pedagogicalRhythm: {
@@ -208,6 +264,20 @@ export const VOL_STATISTICS: VolumeMetadata = {
           prerequisites: ["S.2.1"],
           dimensionBadge: "2D",
           accentHex: "#D5658B",
+          heroIntro: {
+            questionToAsk:
+              "How does observing evidence $E$ shrink the sample universe to $P(E)$—and why does base-rate neglect deceive intuition on rare events?",
+            briefExplanation: [
+              "Conditioning $P(H\\mid E) = P(H\\cap E)/P(E)$ discards every world where $E$ failed and re-normalizes remaining outcomes so true-positive probability divides by all positives (true plus false).",
+              "When prior prevalence $P(H)$ is small, even a tiny false-positive rate $P(E\\mid H^c)$ multiplied across the large healthy majority $P(H^c)$ can swamp true positives inside Bayes' denominator.",
+            ],
+          },
+          heroActionLinks: [
+            {
+              label: "Open Descriptive, Probability & CLT Formulas",
+              href: "/formulas/statistics-descriptive-probability",
+            },
+          ],
           engineeringContext:
             "Medical diagnostics, email spam classification, sensor anomaly filtering, and forensic evidence evaluation.",
           pedagogicalRhythm: {
@@ -247,6 +317,20 @@ export const VOL_STATISTICS: VolumeMetadata = {
           prerequisites: ["S.2.1", "S.2.2"],
           dimensionBadge: "2D",
           accentHex: "#029091",
+          heroIntro: {
+            questionToAsk:
+              "How do repeated yes/no Bernoulli trials build Binomial counts and Geometric waiting times—and why does $\\text{Binomial}(n,p)$ morph smoothly into $\\text{Poisson}(\\lambda)$?",
+            briefExplanation: [
+              "Summing $n$ independent Bernoulli($p$) flips creates $\\binom{n}{k}p^k(1-p)^{n-k}$ paths down a Galton pegboard, while waiting for the first success shifts the index to memoryless Geometric steps.",
+              "In the rare-event limit $n\\to\\infty, p\\to 0$ with fixed rate $np = \\lambda$, the Binomial mass function simplifies directly into the Poisson arrival law $\\lambda^k e^{-\\lambda}/k!$.",
+            ],
+          },
+          heroActionLinks: [
+            {
+              label: "Open Descriptive, Probability & CLT Formulas",
+              href: "/formulas/statistics-descriptive-probability",
+            },
+          ],
           engineeringContext:
             "Packet loss bursts, manufacturing defect counts, radioactive decay arrivals, and A/B conversion counts.",
           pedagogicalRhythm: {
@@ -297,6 +381,20 @@ export const VOL_STATISTICS: VolumeMetadata = {
           prerequisites: ["S.1.3", "S.2.3"],
           dimensionBadge: "2D",
           accentHex: "#8D9FCE",
+          heroIntro: {
+            questionToAsk:
+              "How does standardizing $Z = (X - \\mu)/\\sigma$ map every Gaussian curve onto $\\mathcal{N}(0,1)$—and how do Q-Q plots catch skewness or heavy tails that histograms disguise?",
+            briefExplanation: [
+              "Shifting by location $\\mu$ and scaling by spread $\\sigma$ aligns any Normal random variable to universal 68.3%, 95.4%, and 99.7% probability bands around zero.",
+              "Plotting empirical sample quantiles against theoretical standard-normal quantiles collapses truly Gaussian data onto the $y=x$ diagonal, while curves and S-bends flag skew or heavy tails immediately.",
+            ],
+          },
+          heroActionLinks: [
+            {
+              label: "Open Descriptive, Probability & CLT Formulas",
+              href: "/formulas/statistics-descriptive-probability",
+            },
+          ],
           engineeringContext:
             "Standardized grading, sensor calibration tolerances, process capability indices, and normality residual diagnostics.",
           pedagogicalRhythm: {
@@ -336,6 +434,20 @@ export const VOL_STATISTICS: VolumeMetadata = {
           prerequisites: ["S.1.2", "S.3.1"],
           dimensionBadge: "2D",
           accentHex: "#029091",
+          heroIntro: {
+            questionToAsk:
+              "Why do sample averages $\\bar{X}_n$ from strongly skewed or U-shaped populations converge to a symmetric Normal bell whose width shrinks like $\\sigma/\\sqrt{n}$?",
+            briefExplanation: [
+              "While the Law of Large Numbers guarantees the running mean $\\bar{X}_n$ locks onto true mean $\\mu$, the Central Limit Theorem reveals the exact shape of fluctuations around $\\mu$: rescaled averages approach $\\mathcal{N}(0,1)$.",
+              "Because $\\operatorname{Var}(\\bar{X}_n) = \\sigma^2/n$, standard error shrinks as $1/\\sqrt{n}$—meaning cutting sampling error in half requires four times as many observations.",
+            ],
+          },
+          heroActionLinks: [
+            {
+              label: "Open Descriptive, Probability & CLT Formulas",
+              href: "/formulas/statistics-descriptive-probability",
+            },
+          ],
           engineeringContext:
             "Why Monte Carlo estimates converge, why election polling margins shrink with √n, and why sum-of-errors noise looks Gaussian.",
           pedagogicalRhythm: {
@@ -375,6 +487,20 @@ export const VOL_STATISTICS: VolumeMetadata = {
           prerequisites: ["S.1.3", "S.3.2"],
           dimensionBadge: "2D",
           accentHex: "#D35323",
+          heroIntro: {
+            questionToAsk:
+              "How do simple sums and ratios of squared standard normals $Z_i \\sim \\mathcal{N}(0,1)$ generate the exact $\\chi^2$, Student's $t$, and Fisher's $F$ curves used in inference?",
+            briefExplanation: [
+              "Summing $k$ independent squared standard normals yields $\\chi^2_k$, which governs sample variance $(n-1)s^2/\\sigma^2$; dividing one $Z$ by $\\sqrt{\\chi^2_\\nu/\\nu}$ widens the tails into Student's $t_\\nu$ to reflect estimating $\\sigma$.",
+              "Taking the ratio of two normalized chi-square variances produces Fisher's $F_{d_1,d_2}$, the exact yardstick behind ANOVA signal-to-noise tests and regression model comparisons.",
+            ],
+          },
+          heroActionLinks: [
+            {
+              label: "Open Descriptive, Probability & CLT Formulas",
+              href: "/formulas/statistics-descriptive-probability",
+            },
+          ],
           engineeringContext:
             "Small-sample calibration tests (t), goodness-of-fit & variance intervals (χ²), and ANOVA/regression F-ratios.",
           pedagogicalRhythm: {
@@ -425,6 +551,20 @@ export const VOL_STATISTICS: VolumeMetadata = {
           prerequisites: ["S.3.2"],
           dimensionBadge: "2D",
           accentHex: "#8D9FCE",
+          heroIntro: {
+            questionToAsk:
+              "When sample points $x_1, \\dots, x_n$ are already fixed on the table, how does maximizing log-likelihood $\\ell(\\theta)$ pick parameters—and why can slight bias lower total MSE?",
+            briefExplanation: [
+              "Probability holds parameters $\\theta$ fixed and predicts random data $x$, whereas Maximum Likelihood Estimation (MLE) holds observed data fixed and climbs $L(\\theta) = \\prod f(x_i \\mid \\theta)$ (or its logarithm $\\ell(\\theta)$) to find the parameter making the sample most plausible.",
+              "Because $\\operatorname{MSE}(\\hat{\\theta}) = \\operatorname{Bias}(\\hat{\\theta})^2 + \\operatorname{Var}(\\hat{\\theta})$, shrinking a noisy estimator slightly toward zero can slash Variance far more than the small squared Bias it introduces.",
+            ],
+          },
+          heroActionLinks: [
+            {
+              label: "Open Inference, Testing & ANOVA Formulas",
+              href: "/formulas/statistics-inference-anova",
+            },
+          ],
           engineeringContext:
             "Parameter fitting in reliability life testing, logistic/neural cross-entropy loss, and Kalman estimation.",
           pedagogicalRhythm: {
@@ -464,6 +604,20 @@ export const VOL_STATISTICS: VolumeMetadata = {
           prerequisites: ["S.3.3", "S.4.1"],
           dimensionBadge: "2D",
           accentHex: "#FBEAA4",
+          heroIntro: {
+            questionToAsk:
+              "In repeated sampling, why is the true parameter $\\mu$ stationary while random Confidence Intervals $\\bar{x} \\pm t_{\\alpha/2, n-1} s/\\sqrt{n}$ jump around—and how do we widen them when $\\sigma$ is unknown?",
+            briefExplanation: [
+              "A $95\\%$ confidence procedure guarantees that $95\\%$ of independently constructed random intervals trap the fixed population mean $\\mu$ over repeated experiments—a property of the sampling ruler, not a post-hoc probability that fixed $\\mu$ moves.",
+              "Replacing known $\\sigma$ with sample spread $s$ swaps the standard normal quantile $z_{\\alpha/2}$ for the wider Student's $t_{\\alpha/2,\\,n-1}$ multiplier to protect coverage in finite samples.",
+            ],
+          },
+          heroActionLinks: [
+            {
+              label: "Open Inference, Testing & ANOVA Formulas",
+              href: "/formulas/statistics-inference-anova",
+            },
+          ],
           engineeringContext:
             "Polling error bars (±3%), manufacturing tolerance bounds, and A/B uplift uncertainty intervals.",
           pedagogicalRhythm: {
@@ -503,6 +657,20 @@ export const VOL_STATISTICS: VolumeMetadata = {
           prerequisites: ["S.4.2"],
           dimensionBadge: "2D",
           accentHex: "#B95869",
+          heroIntro: {
+            questionToAsk:
+              "What does a $p$-value actually measure under the null world $H_0$—and how do effect size $\\delta$, sample size $n$, and threshold $\\alpha$ trade off false alarms against Statistical Power $(1 - \\beta)$?",
+            briefExplanation: [
+              "A $p$-value is $P(\\text{data at least this extreme} \\mid H_0)$ assuming the null model holds—never $P(H_0 \\mid \\text{data})$, which requires a Bayesian prior odds ratio.",
+              "Tightening false-alarm threshold $\\alpha$ lowers Type I errors at the direct cost of shifting rejection cutoffs outward, shrinking Statistical Power $1 - \\beta$ under $H_1$ unless $n$ grows.",
+            ],
+          },
+          heroActionLinks: [
+            {
+              label: "Open Inference, Testing & ANOVA Formulas",
+              href: "/formulas/statistics-inference-anova",
+            },
+          ],
           engineeringContext:
             "Clinical trial sample-size calculation, quality defect alarms, and digital experiment stopping rules.",
           pedagogicalRhythm: {
@@ -553,6 +721,20 @@ export const VOL_STATISTICS: VolumeMetadata = {
           prerequisites: ["S.4.3"],
           dimensionBadge: "2D",
           accentHex: "#8D9FCE",
+          heroIntro: {
+            questionToAsk:
+              "How does taking paired within-subject differences $d_i = y_i - x_i$ isolate tiny treatment shifts—and when groups are independent, why is Welch's unpooled $t$-test safer than Student's equal-variance test?",
+            briefExplanation: [
+              "Paired designs match measurements on the same unit so shared baseline variability cancels out inside $\\operatorname{Var}(Y - X) = \\sigma_X^2 + \\sigma_Y^2 - 2\\operatorname{Cov}(X,Y)$, shrinking standard error dramatically whenever baseline correlation is positive.",
+              "For unrelated groups, Welch's $t$-statistic avoids fragile equal-variance assumptions via Satterthwaite degrees of freedom, while Cohen's $d$ separates standardized effect magnitude from sample size.",
+            ],
+          },
+          heroActionLinks: [
+            {
+              label: "Open Inference, Testing & ANOVA Formulas",
+              href: "/formulas/statistics-inference-anova",
+            },
+          ],
           engineeringContext:
             "A/B web conversion experiments, before/after medical treatments, and fuel-additive engine comparisons.",
           pedagogicalRhythm: {
@@ -592,6 +774,20 @@ export const VOL_STATISTICS: VolumeMetadata = {
           prerequisites: ["S.2.2", "S.4.3"],
           dimensionBadge: "2D",
           accentHex: "#D5658B",
+          heroIntro: {
+            questionToAsk:
+              "How does Pearson's $\\chi^2 = \\sum (O - E)^2/E$ quantify deviation from categorical independence—and how can pooling subgroups flip every comparison upside down in Simpson's Paradox?",
+            briefExplanation: [
+              "Under independence inside an $r\\times c$ contingency table, expected cell counts obey $E_{ij} = R_i C_j / N$, and normalized squared residuals follow $\\chi^2$ with $(r-1)(c-1)$ degrees of freedom.",
+              "Yet even a statistically clear aggregate table can invert true subgroup proportions whenever an unmodeled confounding variable shifts weights unevenly across categories—requiring stratified analysis.",
+            ],
+          },
+          heroActionLinks: [
+            {
+              label: "Open Inference, Testing & ANOVA Formulas",
+              href: "/formulas/statistics-inference-anova",
+            },
+          ],
           engineeringContext:
             "Loaded die / Benford fraud checks, A/B categorical conversions, and confounding bias in observational studies.",
           pedagogicalRhythm: {
@@ -631,6 +827,20 @@ export const VOL_STATISTICS: VolumeMetadata = {
           prerequisites: ["S.3.3", "S.5.1"],
           dimensionBadge: "2D",
           accentHex: "#96B898",
+          heroIntro: {
+            questionToAsk:
+              "Why does running many separate $t$-tests inflate false alarms $1 - (1-\\alpha)^m$—and how does ANOVA test equality of $k$ group means in a single $F = \\text{MSB}/\\text{MSW}$ ratio?",
+            briefExplanation: [
+              "Pythagorean orthogonality splits Total Sum of Squares cleanly into Between-Group signal and Within-Group noise: $\\text{SST} = \\text{SSB} + \\text{SSW}$.",
+              "Dividing each sum by its degrees of freedom creates Mean Squares whose ratio $F = \\text{MSB}/\\text{MSW}$ stays near $1$ under equal means and spikes cleanly when at least one treatment differs.",
+            ],
+          },
+          heroActionLinks: [
+            {
+              label: "Open Inference, Testing & ANOVA Formulas",
+              href: "/formulas/statistics-inference-anova",
+            },
+          ],
           engineeringContext:
             "Multi-variant design optimization, agricultural yield trials, and material alloy strength comparisons.",
           pedagogicalRhythm: {
@@ -681,6 +891,20 @@ export const VOL_STATISTICS: VolumeMetadata = {
           prerequisites: ["S.1.3", "S.5.3"],
           dimensionBadge: "2D",
           accentHex: "#029091",
+          heroIntro: {
+            questionToAsk:
+              "How do correlation $r$ and Ordinary Least Squares slope $b_1 = r(s_y/s_x)$ capture linear trends—and why can four radically different scatterplots share identical $r$, $R^2$, and fitted lines?",
+            briefExplanation: [
+              "Minimizing vertical squared residuals $\\sum (y_i - b_0 - b_1 x_i)^2$ projects $\\mathbf{y}$ orthogonally onto $\\operatorname{span}(\\mathbf{1}, \\mathbf{x})$, yielding $R^2 = r^2 = 1 - \\text{SSE}/\\text{SST}$ as explained variance fraction.",
+              "Anscombe's Quartet proves that $r$ and $R^2$ compress curves, leverage outliers, and clusters into the same numbers—making residual plots mandatory before trusting any fit.",
+            ],
+          },
+          heroActionLinks: [
+            {
+              label: "Open Regression, Regularization & Bayes Formulas",
+              href: "/formulas/statistics-regression-bayesian",
+            },
+          ],
           engineeringContext:
             "Sensor calibration curves, trend forecasting, and diagnosing nonlinear patterns or high-leverage anomalies in residuals.",
           pedagogicalRhythm: {
@@ -720,6 +944,20 @@ export const VOL_STATISTICS: VolumeMetadata = {
           prerequisites: ["2.2.3", "S.6.1"],
           dimensionBadge: "2D + 3D",
           accentHex: "#D35323",
+          heroIntro: {
+            questionToAsk:
+              "Why do collinear features destabilize normal equations $(X^T X)^{-1}X^T\\mathbf{y}$—and why do Lasso's $L_1$ diamond corners set coefficients cleanly to zero while Ridge's $L_2$ sphere shrinks them together?",
+            briefExplanation: [
+              "When columns of $X$ correlate tightly, $X^T X$ becomes nearly singular and stretches elliptical RSS contours diagonally—sending unregularized OLS weights swinging wildly across samples.",
+              "Adding a penalty $\\lambda\\|\\boldsymbol{\\beta}\\|_2^2$ (Ridge) stabilizes inversion with circular symmetry, whereas Lasso's sharp $L_1$ constraint $|\\beta_1|+|\\beta_2| \\le t$ meets expanding loss ellipses cleanly on coordinate axes.",
+            ],
+          },
+          heroActionLinks: [
+            {
+              label: "Open Regression, Regularization & Bayes Formulas",
+              href: "/formulas/statistics-regression-bayesian",
+            },
+          ],
           engineeringContext:
             "Multivariable predictive modeling, multicollinearity prevention, feature selection, and preventing overfitting via cross-validation.",
           pedagogicalRhythm: {
@@ -759,6 +997,20 @@ export const VOL_STATISTICS: VolumeMetadata = {
           prerequisites: ["S.2.2", "S.4.2", "S.6.1"],
           dimensionBadge: "2D",
           accentHex: "#96B898",
+          heroIntro: {
+            questionToAsk:
+              "How does conjugate Bayes turn prior counts plus observed successes directly into a posterior distribution—and how does Bootstrap resampling estimate uncertainty when exact formulas fail?",
+            briefExplanation: [
+              "Pairing a $\\operatorname{Beta}(\\alpha_0, \\beta_0)$ prior with $k$ successes in $n$ Binomial trials multiplies matching polynomial powers $p^{\\alpha_0+k-1}(1-p)^{\\beta_0+n-k-1}$, making prior hyperparameters act like pseudo-observations.",
+              "When statistics like medians or skewed ratios lack closed-form standard errors, Efron's Bootstrap treats the empirical sample as a proxy population and resamples with replacement to map out credible spread.",
+            ],
+          },
+          heroActionLinks: [
+            {
+              label: "Open Regression, Regularization & Bayes Formulas",
+              href: "/formulas/statistics-regression-bayesian",
+            },
+          ],
           engineeringContext:
             "Bayesian A/B testing, adaptive robotics belief filtering, and nonparametric confidence bounds on non-Gaussian telemetry.",
           pedagogicalRhythm: {

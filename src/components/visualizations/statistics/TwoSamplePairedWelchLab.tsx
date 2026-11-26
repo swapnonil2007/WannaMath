@@ -162,6 +162,7 @@ export function TwoSamplePairedWelchLab() {
         <div className="flex flex-wrap items-center gap-1.5">
           <button
             type="button"
+            aria-pressed={mode === "paired"}
             onClick={() => setMode("paired")}
             className={`px-3 py-1.5 border text-xs font-tabular-mono cursor-pointer ${
               mode === "paired"
@@ -173,6 +174,7 @@ export function TwoSamplePairedWelchLab() {
           </button>
           <button
             type="button"
+            aria-pressed={mode === "welch"}
             onClick={() => setMode("welch")}
             className={`px-3 py-1.5 border text-xs font-tabular-mono cursor-pointer ${
               mode === "welch"

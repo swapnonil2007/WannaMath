@@ -324,6 +324,7 @@ export function NonlinearPhasePortraitLab() {
 
         <button
           type="button"
+          aria-pressed={showNullclines}
           onClick={() => setShowNullclines((v) => !v)}
           className={`px-3 py-1.5 text-xs font-tabular-mono border transition-colors flex items-center gap-1.5 shrink-0 ${
             showNullclines
@@ -331,7 +332,7 @@ export function NonlinearPhasePortraitLab() {
               : "border-[var(--border-subtle)] bg-[var(--bg-canvas)] text-[var(--text-muted)]"
           }`}
         >
-          <Eye className="w-3.5 h-3.5" />
+          <Eye className="w-3.5 h-3.5" aria-hidden="true" />
           <span>{showNullclines ? "Nullclines: VISIBLE" : "Nullclines: HIDDEN"}</span>
         </button>
       </div>
@@ -344,6 +345,7 @@ export function NonlinearPhasePortraitLab() {
             <button
               key={p.id}
               type="button"
+              aria-pressed={selected}
               onClick={() => handleSelectPreset(p)}
               className={`p-3 border text-left transition-colors ${
                 selected
@@ -392,7 +394,7 @@ export function NonlinearPhasePortraitLab() {
         <div className="lg:col-span-6 space-y-3">
           <div className="flex items-center justify-between text-xs font-tabular-mono text-[var(--text-muted)]">
             <span className="flex items-center gap-1.5 text-[var(--math-ink-sweep)]">
-              <Crosshair className="w-3.5 h-3.5" />
+              <Crosshair className="w-3.5 h-3.5" aria-hidden="true" />
               <span>
                 Click plane to seed ({seed[0].toFixed(2)}, {seed[1].toFixed(2)})
               </span>
@@ -548,7 +550,7 @@ export function NonlinearPhasePortraitLab() {
           <div className="space-y-1.5">
             <div className="flex items-center justify-between text-xs font-tabular-mono text-[var(--text-muted)]">
               <span className="flex items-center gap-1.5 text-[var(--math-ink-x)]">
-                <Activity className="w-3.5 h-3.5" />
+                <Activity className="w-3.5 h-3.5" aria-hidden="true" />
                 <span>Coupled Time Waveforms x(t) &amp; y(t) from Active Seed</span>
               </span>
               <span>t ∈ [0, 13.6]</span>
@@ -646,7 +648,7 @@ export function NonlinearPhasePortraitLab() {
 
             {analysis.nonHyperbolic && (
               <div className="p-2.5 border border-[var(--math-ink-diff)] bg-[#FBEAA4]/10 text-xs font-math-serif text-[var(--math-ink-diff)] flex items-start gap-2">
-                <ShieldAlert className="w-4 h-4 shrink-0 mt-0.5" />
+                <ShieldAlert className="w-4 h-4 shrink-0 mt-0.5" aria-hidden="true" />
                 <span>
                   Non-hyperbolic warning: Re(λ) = 0 means Hartman–Grobman does not guarantee closed
                   orbits unless a conserved quantity (like energy) prevents weak nonlinear spiral drift.

@@ -16,7 +16,7 @@ import { getAdaptiveAccentInk } from "@/lib/accentInk";
 export const metadata: Metadata = buildPageMetadata({
   title: "Calculus & Engineering Math Formula Reference Sheets",
   description:
-    "Verified reference formula sheets across Single-Variable Calculus (Volume I), Linear Algebra (Volume II), Multivariable & Vector Calculus (Volume III), Complex Analysis (Volume V), and Numerical Analysis (Volume VI).",
+    "Verified reference formula sheets across Single-Variable Calculus (Volume I), Linear Algebra (Volume II), Multivariable & Vector Calculus (Volume III), Differential Equations & PDEs (Volume IV), Complex & Transform Analysis (Volume V), Probability & Numerical Analysis (Volume VI), and Interactive Statistics (Volume S).",
   path: "/formulas",
 });
 
@@ -140,8 +140,10 @@ export default function FormulasIndexPage() {
   const vol1Sheets = getFormulaSheetsByVolume("vol-1");
   const vol2Sheets = getFormulaSheetsByVolume("vol-2");
   const vol3Sheets = getFormulaSheetsByVolume("vol-3");
+  const vol4Sheets = getFormulaSheetsByVolume("vol-4");
   const vol5Sheets = getFormulaSheetsByVolume("vol-5");
   const vol6Sheets = getFormulaSheetsByVolume("vol-6");
+  const volSSheets = getFormulaSheetsByVolume("vol-s");
 
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-12">
@@ -202,6 +204,14 @@ export default function FormulasIndexPage() {
         />
 
         <FormulaSheetGroup
+          heading="Volume IV: Differential Equations & Dynamical Systems"
+          volumeRoute="/differential-equations"
+          volumeAccentHex="#D35323"
+          subtitle="First-order exact ODEs & integrating factors, general constant-coefficient linear ODEs, Variation of Parameters, Cauchy–Euler equations, Power Series & Frobenius solutions, damped/forced resonance, Poincaré trace–determinant portraits, and Heat/Wave PDEs."
+          sheets={vol4Sheets}
+        />
+
+        <FormulaSheetGroup
           heading="Volume V: Transforms & Complex Analysis"
           volumeRoute="/transforms-complex-analysis"
           volumeAccentHex="#D5658B"
@@ -215,6 +225,14 @@ export default function FormulasIndexPage() {
           volumeAccentHex="#AAA36D"
           subtitle="Continuous PDFs, CDFs, moments, hazard rates, bivariate joint marginalization & Gaussian covariance slices, plus Jacobi/Gauss–Seidel iterations, Bisection/Regula Falsi/Fixed-Point/Newton roots, Newton & Lagrange interpolation, and numerical quadrature/RK4."
           sheets={vol6Sheets}
+        />
+
+        <FormulaSheetGroup
+          heading="Volume S: Interactive Statistics"
+          volumeRoute="/statistics"
+          volumeAccentHex="#8D9FCE"
+          subtitle="Descriptive EDA, Bessel's variance, probability axioms, Bayes' theorem, discrete laws, Central Limit Theorem, exact t/χ²/F sampling, inference, ANOVA, regression, regularization, and Bayesian updating."
+          sheets={volSSheets}
         />
       </div>
     </div>

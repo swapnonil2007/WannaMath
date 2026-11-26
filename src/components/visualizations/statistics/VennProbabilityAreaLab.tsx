@@ -430,6 +430,7 @@ export function VennProbabilityAreaLab() {
               <button
                 key={expr}
                 type="button"
+                aria-pressed={active}
                 onClick={() => setSelectedExpr(expr)}
                 className={`px-2.5 py-1 border text-xs font-tabular-mono cursor-pointer transition-colors ${
                   active

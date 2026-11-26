@@ -249,6 +249,7 @@ export function CentralLimitTheoremAnimatorLab() {
             <button
               key={id}
               type="button"
+              aria-pressed={popId === id}
               onClick={() => {
                 setPopId(id);
                 clearSamples();
@@ -326,6 +327,7 @@ export function CentralLimitTheoremAnimatorLab() {
           <div className="flex items-center gap-1.5">
             <button
               type="button"
+              aria-pressed={showTheoryBell}
               onClick={() => setShowTheoryBell((v) => !v)}
               className={`px-2 py-1 border text-[11px] font-tabular-mono cursor-pointer ${
                 showTheoryBell

@@ -166,7 +166,7 @@ export function buildRoadmapJsonLd(volumes: VolumeMetadata[]) {
         url: roadmapUrl,
         name: "6-Volume Engineering Mathematics Master Syllabus",
         description:
-          "Complete 6-volume, 20-module, 80-chapter curriculum architecture covering single-variable calculus through multivariable calculus, linear algebra, ODEs, PDEs, complex transforms, and numerical methods.",
+          "Complete 6-volume, 20-module, 85-chapter curriculum architecture covering single-variable calculus through multivariable calculus, linear algebra, ODEs, PDEs, complex transforms, and numerical methods.",
         isPartOf: { "@id": WEBSITE_ID },
         inLanguage: "en-US",
         mainEntity: {

@@ -53,6 +53,41 @@ import {
   FourierSeriesGibbsLesson,
   FourierTransformUncertaintyLesson,
 } from "@/components/lessons/Vol5WrittenLessons";
+import {
+  DirectionFieldsPicardLesson,
+  SeparableAutonomousBifurcationLesson,
+  ExactDifferentialEquationsLesson,
+  DampedHarmonicOscillatorLesson,
+  ForcedResonanceBeatsLesson,
+  GeneralLinearConstantCoeffLesson,
+  VariationOfParametersLesson,
+  CauchyEulerEquationsLesson,
+  PowerSeriesFrobeniusLesson,
+  LinearPhasePortraitsLesson,
+  NonlinearNullclinesCyclesLesson,
+  HeatEquationDiffusionLesson,
+  WaveEquationModesLesson,
+} from "@/components/lessons/Vol4WrittenLessons";
+import {
+  HistogramsDensityKdeLesson,
+  MeanMedianLossOptimalityLesson,
+  VarianceBesselBoxplotLesson,
+  KolmogorovVennIndependenceLesson,
+  ConditionalBayesBaseRateLesson,
+  DiscreteBinomialPoissonLesson,
+  NormalZScoreQqPlotLesson,
+  LlnCentralLimitTheoremLesson,
+  ExactSamplingTChi2FLesson,
+  MleBiasVarianceLesson,
+  ConfidenceIntervalCoverageLesson,
+  HypothesisTestingPowerLesson,
+  PairedWelchTwoSampleLesson,
+  ChiSquareSimpsonsParadoxLesson,
+  OneWayAnovaDecompositionLesson,
+  CorrelationOlsAnscombeLesson,
+  MultipleRegressionRidgeLassoLesson,
+  BayesianConjugateBootstrapLesson,
+} from "@/components/lessons/VolSWrittenLessons";
 import { buildChapterJsonLd } from "@/lib/seo/structuredData";
 import { buildPageMetadata } from "@/lib/seo/siteConfig";
 import { getAdaptiveAccentInk } from "@/lib/accentInk";
@@ -2373,6 +2408,7 @@ export default async function ChapterPage({
               </div>
             </div>
           </section>
+          <DirectionFieldsPicardLesson />
         </div>
       )}
 
@@ -2443,6 +2479,71 @@ export default async function ChapterPage({
               </div>
             </div>
           </section>
+          <SeparableAutonomousBifurcationLesson />
+        </div>
+      )}
+
+      {chapter.slug === "exact-differential-equations" && (
+        <div className="space-y-10">
+          <DynamicLabRenderer name="ExactOdePotentialLab" />
+
+          <section className="border border-[var(--border-subtle)] bg-[var(--bg-panel)] p-6 space-y-4">
+            <h2 className="text-xl font-math-serif font-semibold text-[var(--text-primary)]">
+              Conservative 1-Forms, Curl Exactness &amp; Integrating Factors
+            </h2>
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+              <div className="p-4 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] space-y-2">
+                <span className="text-xs font-tabular-mono font-semibold text-[var(--math-ink-z)] block">
+                  1. SCHWARZ SYMMETRY EXACTNESS TEST
+                </span>
+                <div className="p-2.5 border border-[var(--border-subtle)] bg-[var(--bg-panel)] text-xs overflow-x-auto">
+                  <KaTeXMath
+                    math="M\,dx + N\,dy = dF \iff \frac{\partial M}{\partial y} = \frac{\partial N}{\partial x}"
+                    block
+                  />
+                </div>
+                <p className="text-xs text-[var(--text-secondary)] font-math-serif">
+                  When mixed partials match on a simply connected domain, solutions trace level
+                  curves <KaTeXMath math="F(x,y)=C" /> orthogonal to <KaTeXMath math="\nabla F = \langle M, N \rangle" />.
+                </p>
+              </div>
+
+              <div className="p-4 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] space-y-2">
+                <span className="text-xs font-tabular-mono font-semibold text-[var(--math-ink-x)] block">
+                  2. POTENTIAL RECOVERY PROTOCOL
+                </span>
+                <div className="p-2.5 border border-[var(--border-subtle)] bg-[var(--bg-panel)] text-xs overflow-x-auto">
+                  <KaTeXMath
+                    math="F(x,y) = \int M\,dx + h(y), \quad h'(y) = N - \frac{\partial}{\partial y}\!\int M\,dx"
+                    block
+                  />
+                </div>
+                <p className="text-xs text-[var(--text-secondary)] font-math-serif">
+                  The missing pure-<KaTeXMath math="y" /> function <KaTeXMath math="h(y)" /> drops out
+                  automatically because exactness cancels all <KaTeXMath math="x" />-dependence in{" "}
+                  <KaTeXMath math="h'(y)" />.
+                </p>
+              </div>
+
+              <div className="p-4 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] space-y-2">
+                <span className="text-xs font-tabular-mono font-semibold text-[var(--math-ink-y)] block">
+                  3. INTEGRATING FACTOR RESCUE μ(x) OR μ(y)
+                </span>
+                <div className="p-2.5 border border-[var(--border-subtle)] bg-[var(--bg-panel)] text-xs overflow-x-auto">
+                  <KaTeXMath
+                    math="\mu(x) = e^{\int \frac{M_y - N_x}{N}\,dx}, \qquad \mu(y) = e^{\int \frac{N_x - M_y}{M}\,dy}"
+                    block
+                  />
+                </div>
+                <p className="text-xs text-[var(--text-secondary)] font-math-serif">
+                  Whenever either ratio collapses to a single variable, multiplying by{" "}
+                  <KaTeXMath math="\mu" /> restores <KaTeXMath math="(\mu M)_y = (\mu N)_x" /> while
+                  preserving the tangent field.
+                </p>
+              </div>
+            </div>
+          </section>
+          <ExactDifferentialEquationsLesson />
         </div>
       )}
 
@@ -2508,6 +2609,7 @@ export default async function ChapterPage({
               </div>
             </div>
           </section>
+          <DampedHarmonicOscillatorLesson />
         </div>
       )}
 
@@ -2572,6 +2674,267 @@ export default async function ChapterPage({
               </div>
             </div>
           </section>
+          <ForcedResonanceBeatsLesson />
+        </div>
+      )}
+
+      {chapter.slug === "general-linear-constant-coefficients" && (
+        <div className="space-y-10">
+          <DynamicLabRenderer name="ConstantCoeffHigherOrderLab" />
+
+          <section className="border border-[var(--border-subtle)] bg-[var(--bg-panel)] p-6 space-y-4">
+            <h2 className="text-xl font-math-serif font-semibold text-[var(--text-primary)]">
+              Characteristic Root Multiplicities, Wronskians &amp; Undetermined Coefficients
+            </h2>
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+              <div className="p-4 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] space-y-2">
+                <span className="text-xs font-tabular-mono font-semibold text-[var(--math-ink-cage)] block">
+                  1. FACTORED OPERATOR KERNEL P(D)y = 0
+                </span>
+                <div className="p-2.5 border border-[var(--border-subtle)] bg-[var(--bg-panel)] text-xs overflow-x-auto">
+                  <KaTeXMath
+                    math="(r - r_0)^m \implies \{e^{r_0 t},\, t e^{r_0 t},\, \dots,\, t^{m-1}e^{r_0 t}\}"
+                    block
+                  />
+                </div>
+                <p className="text-xs text-[var(--text-secondary)] font-math-serif">
+                  Complex conjugate roots <KaTeXMath math="\alpha \pm i\beta" /> of multiplicity{" "}
+                  <KaTeXMath math="m" /> convert via Euler&apos;s formula into{" "}
+                  <KaTeXMath math="t^k e^{\alpha t}\cos\beta t" /> and{" "}
+                  <KaTeXMath math="t^k e^{\alpha t}\sin\beta t" />.
+                </p>
+              </div>
+
+              <div className="p-4 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] space-y-2">
+                <span className="text-xs font-tabular-mono font-semibold text-[var(--math-ink-x)] block">
+                  2. WRONSKIAN &amp; ABEL–LIOUVILLE IDENTITY
+                </span>
+                <div className="p-2.5 border border-[var(--border-subtle)] bg-[var(--bg-panel)] text-xs overflow-x-auto">
+                  <KaTeXMath
+                    math="W(t) = W(t_0)\exp\!\left(-\int_{t_0}^t \frac{a_{n-1}}{a_n}\,du\right)"
+                    block
+                  />
+                </div>
+                <p className="text-xs text-[var(--text-secondary)] font-math-serif">
+                  If the <KaTeXMath math="n\times n" /> Wronskian determinant is nonzero at a single
+                  point <KaTeXMath math="t_0" />, Abel&apos;s formula keeps it nonzero everywhere.
+                </p>
+              </div>
+
+              <div className="p-4 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] space-y-2">
+                <span className="text-xs font-tabular-mono font-semibold text-[var(--math-ink-sweep)] block">
+                  3. RESONANCE SHIFT RULE tˢ
+                </span>
+                <div className="p-2.5 border border-[var(--border-subtle)] bg-[var(--bg-panel)] text-xs overflow-x-auto">
+                  <KaTeXMath
+                    math="y_p(t) = t^s\bigl(P_d(t)\cos\beta t + Q_d(t)\sin\beta t\bigr)e^{\alpha t}"
+                    block
+                  />
+                </div>
+                <p className="text-xs text-[var(--text-secondary)] font-math-serif">
+                  Whenever <KaTeXMath math="\lambda = \alpha + i\beta" /> is a root of{" "}
+                  <KaTeXMath math="P(r)" /> of multiplicity <KaTeXMath math="s" />, multiplying the
+                  ansatz by <KaTeXMath math="t^s" /> escapes kernel annihilation.
+                </p>
+              </div>
+            </div>
+          </section>
+          <GeneralLinearConstantCoeffLesson />
+        </div>
+      )}
+
+      {chapter.slug === "variation-of-parameters" && (
+        <div className="space-y-10">
+          <DynamicLabRenderer name="VariationOfParametersLab" />
+
+          <section className="border border-[var(--border-subtle)] bg-[var(--bg-panel)] p-6 space-y-4">
+            <h2 className="text-xl font-math-serif font-semibold text-[var(--text-primary)]">
+              Variation of Parameters: Monic Normalization, Lagrange Constraint &amp; Wronskian Formula
+            </h2>
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+              <div className="p-4 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] space-y-2">
+                <span className="text-xs font-tabular-mono font-semibold text-[var(--math-ink-lower)] block">
+                  1. LAGRANGE&apos;S AUXILIARY ZERO CONDITION
+                </span>
+                <div className="p-2.5 border border-[var(--border-subtle)] bg-[var(--bg-panel)] text-xs overflow-x-auto">
+                  <KaTeXMath
+                    math="u_1'(x)y_1(x) + u_2'(x)y_2(x) = 0"
+                    block
+                  />
+                </div>
+                <p className="text-xs text-[var(--text-secondary)] font-math-serif">
+                  Imposing one auxiliary relation suppresses second derivatives{" "}
+                  <KaTeXMath math="u_1'', u_2''" />, leaving a simple algebraic{" "}
+                  <KaTeXMath math="2\times 2" /> linear system for{" "}
+                  <KaTeXMath math="(u_1', u_2')" />.
+                </p>
+              </div>
+
+              <div className="p-4 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] space-y-2">
+                <span className="text-xs font-tabular-mono font-semibold text-[var(--math-ink-x)] block">
+                  2. MONIC WRONSKIAN QUADRATURE
+                </span>
+                <div className="p-2.5 border border-[var(--border-subtle)] bg-[var(--bg-panel)] text-xs overflow-x-auto">
+                  <KaTeXMath
+                    math="u_1' = -\frac{y_2 g}{W},\qquad u_2' = \frac{y_1 g}{W}"
+                    block
+                  />
+                </div>
+                <p className="text-xs text-[var(--text-secondary)] font-math-serif">
+                  Always divide by <KaTeXMath math="a_2(x)" /> first so{" "}
+                  <KaTeXMath math="y'' + py' + qy = g(x)" /> has unit leading coefficient before
+                  integrating with Wronskian <KaTeXMath math="W = y_1 y_2' - y_2 y_1'" />.
+                </p>
+              </div>
+
+              <div className="p-4 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] space-y-2">
+                <span className="text-xs font-tabular-mono font-semibold text-[var(--math-ink-sweep)] block">
+                  3. BEYOND UNDETERMINED COEFFICIENTS
+                </span>
+                <div className="p-2.5 border border-[var(--border-subtle)] bg-[var(--bg-panel)] text-xs overflow-x-auto">
+                  <KaTeXMath
+                    math="y_p(x) = -y_1\!\int\frac{y_2 g}{W}\,dx + y_2\!\int\frac{y_1 g}{W}\,dx"
+                    block
+                  />
+                </div>
+                <p className="text-xs text-[var(--text-secondary)] font-math-serif">
+                  Works uniformly for non-annihilable forcings (<KaTeXMath math="\sec x, \tan x, \ln x, e^x/x" />)
+                  and variable-coefficient equations once <KaTeXMath math="\{y_1, y_2\}" /> is known.
+                </p>
+              </div>
+            </div>
+          </section>
+          <VariationOfParametersLesson />
+        </div>
+      )}
+
+      {chapter.slug === "cauchy-euler-equations" && (
+        <div className="space-y-10">
+          <DynamicLabRenderer name="CauchyEulerEquidimensionalLab" />
+
+          <section className="border border-[var(--border-subtle)] bg-[var(--bg-panel)] p-6 space-y-4">
+            <h2 className="text-xl font-math-serif font-semibold text-[var(--text-primary)]">
+              Equidimensional Scaling, Indicial Roots &amp; The <KaTeXMath math="t = \ln x" /> Bridge
+            </h2>
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+              <div className="p-4 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] space-y-2">
+                <span className="text-xs font-tabular-mono font-semibold text-[var(--math-ink-z)] block">
+                  1. EQUIDIMENSIONAL TRIAL ANSATZ
+                </span>
+                <div className="p-2.5 border border-[var(--border-subtle)] bg-[var(--bg-panel)] text-xs overflow-x-auto">
+                  <KaTeXMath
+                    math="a x^2 y'' + b x y' + c y = 0 \xrightarrow{y = x^m} a m(m-1) + bm + c = 0"
+                    block
+                  />
+                </div>
+                <p className="text-xs text-[var(--text-secondary)] font-math-serif">
+                  Because each <KaTeXMath math="x^k y^{(k)}" /> leaves power{" "}
+                  <KaTeXMath math="x^m" /> invariant, substituting <KaTeXMath math="y = x^m" />{" "}
+                  reduces the variable-coefficient ODE to an algebraic indicial quadratic.
+                </p>
+              </div>
+
+              <div className="p-4 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] space-y-2">
+                <span className="text-xs font-tabular-mono font-semibold text-[var(--math-ink-x)] block">
+                  2. LOG-TIME STRAIGHTENING x = eᵗ
+                </span>
+                <div className="p-2.5 border border-[var(--border-subtle)] bg-[var(--bg-panel)] text-xs overflow-x-auto">
+                  <KaTeXMath
+                    math="x\frac{d}{dx} = \frac{d}{dt} \implies a Y'' + (b - a)Y' + c Y = 0"
+                    block
+                  />
+                </div>
+                <p className="text-xs text-[var(--text-secondary)] font-math-serif">
+                  Notice the shift <KaTeXMath math="b \mapsto b - a" />: changing variable{" "}
+                  <KaTeXMath math="t = \ln x" /> turns every Cauchy–Euler equation into a
+                  constant-coefficient ODE!
+                </p>
+              </div>
+
+              <div className="p-4 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] space-y-2">
+                <span className="text-xs font-tabular-mono font-semibold text-[var(--math-ink-y)] block">
+                  3. REPEATED &amp; COMPLEX REGIMES
+                </span>
+                <div className="p-2.5 border border-[var(--border-subtle)] bg-[var(--bg-panel)] text-xs overflow-x-auto">
+                  <KaTeXMath
+                    math="\Delta = 0 \implies x^m \ln x; \qquad \alpha \pm i\beta \implies x^\alpha \cos(\beta\ln x)"
+                    block
+                  />
+                </div>
+                <p className="text-xs text-[var(--text-secondary)] font-math-serif">
+                  Every repeated factor <KaTeXMath math="t e^{mt}" /> becomes{" "}
+                  <KaTeXMath math="x^m \ln x" />, and imaginary roots create log-periodic waves
+                  oscillating endlessly toward <KaTeXMath math="x \to 0^+" />.
+                </p>
+              </div>
+            </div>
+          </section>
+          <CauchyEulerEquationsLesson />
+        </div>
+      )}
+
+      {chapter.slug === "power-series-solutions-odes" && (
+        <div className="space-y-10">
+          <DynamicLabRenderer name="PowerSeriesOdeLab" />
+
+          <section className="border border-[var(--border-subtle)] bg-[var(--bg-panel)] p-6 space-y-4">
+            <h2 className="text-xl font-math-serif font-semibold text-[var(--text-primary)]">
+              Ordinary Points, Complex-Plane Convergence Walls &amp; Frobenius Indicial Method
+            </h2>
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+              <div className="p-4 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] space-y-2">
+                <span className="text-xs font-tabular-mono font-semibold text-[var(--math-ink-sweep)] block">
+                  1. ORDINARY POINTS &amp; COMPLEX RADIUS WALL
+                </span>
+                <div className="p-2.5 border border-[var(--border-subtle)] bg-[var(--bg-panel)] text-xs overflow-x-auto">
+                  <KaTeXMath
+                    math="R \ge \operatorname{dist}_{\mathbb{C}}\bigl(x_0,\; \text{sing}(P, Q)\bigr)"
+                    block
+                  />
+                </div>
+                <p className="text-xs text-[var(--text-secondary)] font-math-serif">
+                  When <KaTeXMath math="P(x), Q(x)" /> are analytic at <KaTeXMath math="x_0" />,
+                  Taylor series <KaTeXMath math="\sum a_n(x-x_0)^n" /> converge at least up to the
+                  nearest real OR complex singularity (such as <KaTeXMath math="x = \pm i" />).
+                </p>
+              </div>
+
+              <div className="p-4 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] space-y-2">
+                <span className="text-xs font-tabular-mono font-semibold text-[var(--math-ink-z)] block">
+                  2. REGULAR SINGULAR INDICIAL EQUATION
+                </span>
+                <div className="p-2.5 border border-[var(--border-subtle)] bg-[var(--bg-panel)] text-xs overflow-x-auto">
+                  <KaTeXMath
+                    math="I(r) = r(r-1) + p_0 r + q_0 = 0, \quad y = x^r\sum_{n=0}^{\infty} a_n x^n"
+                    block
+                  />
+                </div>
+                <p className="text-xs text-[var(--text-secondary)] font-math-serif">
+                  Even if <KaTeXMath math="P, Q" /> blow up, analyticity of{" "}
+                  <KaTeXMath math="xP(x)" /> and <KaTeXMath math="x^2 Q(x)" /> guarantees at least
+                  one Frobenius series for the larger root <KaTeXMath math="r_1 \ge r_2" />.
+                </p>
+              </div>
+
+              <div className="p-4 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] space-y-2">
+                <span className="text-xs font-tabular-mono font-semibold text-[var(--math-ink-upper)] block">
+                  3. THREE FROBENIUS BRANCH CASES
+                </span>
+                <div className="p-2.5 border border-[var(--border-subtle)] bg-[var(--bg-panel)] text-xs overflow-x-auto">
+                  <KaTeXMath
+                    math="r_1 - r_2 \notin \mathbb{Z}_{\ge 0} \implies \text{both analytic};\quad r_1 = r_2 \implies y_1\ln x"
+                    block
+                  />
+                </div>
+                <p className="text-xs text-[var(--text-secondary)] font-math-serif">
+                  When <KaTeXMath math="r_1 - r_2 = N \in \mathbb{Z}^+" />, the second branch may
+                  also require a <KaTeXMath math="C\,y_1\ln x" /> logarithmic term (as in Bessel
+                  functions of integer order).
+                </p>
+              </div>
+            </div>
+          </section>
+          <PowerSeriesFrobeniusLesson />
         </div>
       )}
 
@@ -2635,6 +2998,7 @@ export default async function ChapterPage({
               </div>
             </div>
           </section>
+          <LinearPhasePortraitsLesson />
         </div>
       )}
 
@@ -2699,6 +3063,7 @@ export default async function ChapterPage({
               </div>
             </div>
           </section>
+          <NonlinearNullclinesCyclesLesson />
         </div>
       )}
 
@@ -2762,6 +3127,7 @@ export default async function ChapterPage({
               </div>
             </div>
           </section>
+          <HeatEquationDiffusionLesson />
         </div>
       )}
 
@@ -2829,6 +3195,7 @@ export default async function ChapterPage({
               </div>
             </div>
           </section>
+          <WaveEquationModesLesson />
         </div>
       )}
 
@@ -3758,6 +4125,7 @@ export default async function ChapterPage({
               </div>
             </div>
           </section>
+          <HistogramsDensityKdeLesson />
         </div>
       )}
 
@@ -3865,6 +4233,7 @@ export default async function ChapterPage({
               </div>
             </div>
           </section>
+          <MeanMedianLossOptimalityLesson />
         </div>
       )}
 
@@ -3971,6 +4340,7 @@ export default async function ChapterPage({
               </div>
             </div>
           </section>
+          <VarianceBesselBoxplotLesson />
         </div>
       )}
 
@@ -4125,6 +4495,7 @@ export default async function ChapterPage({
               </div>
             </div>
           </section>
+          <KolmogorovVennIndependenceLesson />
         </div>
       )}
 
@@ -4241,6 +4612,7 @@ export default async function ChapterPage({
               </div>
             </div>
           </section>
+          <ConditionalBayesBaseRateLesson />
         </div>
       )}
 
@@ -4386,6 +4758,7 @@ export default async function ChapterPage({
               </div>
             </div>
           </section>
+          <DiscreteBinomialPoissonLesson />
         </div>
       )}
 
@@ -4499,6 +4872,7 @@ export default async function ChapterPage({
               </div>
             </div>
           </section>
+          <NormalZScoreQqPlotLesson />
         </div>
       )}
 
@@ -4638,6 +5012,7 @@ export default async function ChapterPage({
               </div>
             </div>
           </section>
+          <LlnCentralLimitTheoremLesson />
         </div>
       )}
 
@@ -4751,6 +5126,7 @@ export default async function ChapterPage({
               </div>
             </div>
           </section>
+          <ExactSamplingTChi2FLesson />
         </div>
       )}
 
@@ -4861,6 +5237,7 @@ export default async function ChapterPage({
               </div>
             </div>
           </section>
+          <MleBiasVarianceLesson />
         </div>
       )}
 
@@ -4969,6 +5346,7 @@ export default async function ChapterPage({
               </div>
             </div>
           </section>
+          <ConfidenceIntervalCoverageLesson />
         </div>
       )}
 
@@ -5082,6 +5460,7 @@ export default async function ChapterPage({
               </div>
             </div>
           </section>
+          <HypothesisTestingPowerLesson />
         </div>
       )}
 
@@ -5194,6 +5573,7 @@ export default async function ChapterPage({
               </div>
             </div>
           </section>
+          <PairedWelchTwoSampleLesson />
         </div>
       )}
 
@@ -5305,6 +5685,7 @@ export default async function ChapterPage({
               </div>
             </div>
           </section>
+          <ChiSquareSimpsonsParadoxLesson />
         </div>
       )}
 
@@ -5418,6 +5799,7 @@ export default async function ChapterPage({
               </div>
             </div>
           </section>
+          <OneWayAnovaDecompositionLesson />
         </div>
       )}
 
@@ -5529,6 +5911,7 @@ export default async function ChapterPage({
               </div>
             </div>
           </section>
+          <CorrelationOlsAnscombeLesson />
         </div>
       )}
 
@@ -5642,6 +6025,7 @@ export default async function ChapterPage({
               </div>
             </div>
           </section>
+          <MultipleRegressionRidgeLassoLesson />
         </div>
       )}
 
@@ -5753,6 +6137,7 @@ export default async function ChapterPage({
               </div>
             </div>
           </section>
+          <BayesianConjugateBootstrapLesson />
         </div>
       )}
 

@@ -215,6 +215,7 @@ export function SpreadBoxplotBesselLab() {
             <button
               key={p.id}
               type="button"
+              aria-pressed={presetId === p.id}
               onClick={() => selectPreset(p.id)}
               className={`px-3 py-1.5 text-xs font-tabular-mono border transition-colors cursor-pointer ${
                 presetId === p.id
@@ -244,6 +245,7 @@ export function SpreadBoxplotBesselLab() {
             <div className="flex border border-[var(--border-subtle)] bg-[var(--bg-panel)]">
               <button
                 type="button"
+                aria-pressed={divisorMode === "n-1"}
                 onClick={() => setDivisorMode("n-1")}
                 className={`px-2.5 py-1 text-xs font-tabular-mono cursor-pointer ${
                   divisorMode === "n-1"
@@ -255,6 +257,7 @@ export function SpreadBoxplotBesselLab() {
               </button>
               <button
                 type="button"
+                aria-pressed={divisorMode === "n"}
                 onClick={() => setDivisorMode("n")}
                 className={`px-2.5 py-1 text-xs font-tabular-mono cursor-pointer ${
                   divisorMode === "n"

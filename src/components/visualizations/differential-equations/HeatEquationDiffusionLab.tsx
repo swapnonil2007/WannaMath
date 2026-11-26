@@ -224,6 +224,7 @@ export function HeatEquationDiffusionLab() {
         <div className="flex border border-[var(--border-strong)] bg-[var(--bg-canvas)]">
           <button
             type="button"
+            aria-pressed={boundary === "dirichlet"}
             onClick={() => setBoundary("dirichlet")}
             className={`px-3 py-1.5 text-xs font-tabular-mono transition-colors ${
               boundary === "dirichlet"
@@ -235,6 +236,7 @@ export function HeatEquationDiffusionLab() {
           </button>
           <button
             type="button"
+            aria-pressed={boundary === "neumann"}
             onClick={() => setBoundary("neumann")}
             className={`px-3 py-1.5 text-xs font-tabular-mono border-l border-[var(--border-subtle)] transition-colors ${
               boundary === "neumann"
@@ -257,6 +259,7 @@ export function HeatEquationDiffusionLab() {
                 <button
                   key={p.id}
                   type="button"
+                  aria-pressed={!isCustom && presetId === p.id}
                   onClick={() => {
                     setPresetId(p.id);
                     setIsCustom(false);
@@ -275,6 +278,7 @@ export function HeatEquationDiffusionLab() {
             })}
             <button
               type="button"
+              aria-pressed={isCustom}
               onClick={() => {
                 setIsCustom(true);
                 setTimeT(0);
@@ -293,6 +297,7 @@ export function HeatEquationDiffusionLab() {
           <div className="flex items-center gap-2">
             <button
               type="button"
+              aria-pressed={isPlaying}
               onClick={() => {
                 if (timeT >= 1.18) setTimeT(0);
                 setIsPlaying((p) => !p);

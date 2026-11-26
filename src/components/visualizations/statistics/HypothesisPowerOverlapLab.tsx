@@ -171,6 +171,7 @@ export function HypothesisPowerOverlapLab() {
               <button
                 key={a}
                 type="button"
+                aria-pressed={alpha === a}
                 onClick={() => setAlpha(a)}
                 className={`px-2.5 py-1 border text-xs font-tabular-mono cursor-pointer ${
                   alpha === a
@@ -186,6 +187,7 @@ export function HypothesisPowerOverlapLab() {
           <div className="flex gap-1">
             <button
               type="button"
+              aria-pressed={tailMode === "two_tailed"}
               onClick={() => setTailMode("two_tailed")}
               className={`px-2.5 py-1 border text-xs font-tabular-mono cursor-pointer ${
                 tailMode === "two_tailed"
@@ -197,6 +199,7 @@ export function HypothesisPowerOverlapLab() {
             </button>
             <button
               type="button"
+              aria-pressed={tailMode === "right_tailed"}
               onClick={() => setTailMode("right_tailed")}
               className={`px-2.5 py-1 border text-xs font-tabular-mono cursor-pointer ${
                 tailMode === "right_tailed"

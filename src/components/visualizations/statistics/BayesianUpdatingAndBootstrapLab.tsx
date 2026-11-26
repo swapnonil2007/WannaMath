@@ -244,6 +244,7 @@ export function BayesianUpdatingAndBootstrapLab() {
         <div className="inline-flex border border-[var(--border-subtle)] bg-[var(--bg-canvas)]">
           <button
             type="button"
+            aria-pressed={mode === "bayesian"}
             onClick={() => setMode("bayesian")}
             className={`px-3 py-1.5 text-xs font-tabular-mono ${
               mode === "bayesian"
@@ -255,6 +256,7 @@ export function BayesianUpdatingAndBootstrapLab() {
           </button>
           <button
             type="button"
+            aria-pressed={mode === "bootstrap"}
             onClick={() => setMode("bootstrap")}
             className={`px-3 py-1.5 text-xs font-tabular-mono ${
               mode === "bootstrap"
@@ -551,6 +553,7 @@ export function BayesianUpdatingAndBootstrapLab() {
                   <button
                     key={key}
                     type="button"
+                    aria-pressed={bootPreset === key}
                     onClick={() => {
                       setBootPreset(key);
                       setReplicates([]);
@@ -573,6 +576,7 @@ export function BayesianUpdatingAndBootstrapLab() {
                 <button
                   key={s}
                   type="button"
+                  aria-pressed={bootStat === s}
                   onClick={() => {
                     setBootStat(s);
                     setReplicates([]);

@@ -324,6 +324,10 @@ const LAB_COMPONENTS = {
       import(
         "@/components/visualizations/differential-equations/AutonomousPhaseLineLab"
       ).then((m) => m.AutonomousPhaseLineLab)),
+  ExactOdePotentialLab: lazyLab(() =>
+      import(
+        "@/components/visualizations/differential-equations/ExactOdePotentialLab"
+      ).then((m) => m.ExactOdePotentialLab)),
   HarmonicOscillatorLab: lazyLab(() =>
       import(
         "@/components/visualizations/differential-equations/HarmonicOscillatorLab"
@@ -332,6 +336,22 @@ const LAB_COMPONENTS = {
       import(
         "@/components/visualizations/differential-equations/ForcedResonanceLab"
       ).then((m) => m.ForcedResonanceLab)),
+  ConstantCoeffHigherOrderLab: lazyLab(() =>
+      import(
+        "@/components/visualizations/differential-equations/ConstantCoeffHigherOrderLab"
+      ).then((m) => m.ConstantCoeffHigherOrderLab)),
+  VariationOfParametersLab: lazyLab(() =>
+      import(
+        "@/components/visualizations/differential-equations/VariationOfParametersLab"
+      ).then((m) => m.VariationOfParametersLab)),
+  CauchyEulerEquidimensionalLab: lazyLab(() =>
+      import(
+        "@/components/visualizations/differential-equations/CauchyEulerEquidimensionalLab"
+      ).then((m) => m.CauchyEulerEquidimensionalLab)),
+  PowerSeriesOdeLab: lazyLab(() =>
+      import(
+        "@/components/visualizations/differential-equations/PowerSeriesOdeLab"
+      ).then((m) => m.PowerSeriesOdeLab)),
   TraceDeterminantPhaseLab: lazyLab(() =>
       import(
         "@/components/visualizations/differential-equations/TraceDeterminantPhaseLab"

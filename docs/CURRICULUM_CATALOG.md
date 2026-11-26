@@ -1,6 +1,6 @@
 # Complete Curriculum Catalog — Volumes I–VI
 
-All **6 Volumes, 20 Modules, 80 Chapters, and 99 Interactive Laboratories** in **wanna math** (`v2.0`) are **`published`** and statically pre-rendered under `/[volume]/[module]/[chapter]` (plus **15 Dedicated Formula Reference Sheets** under `/formulas`).
+All **6 Core Volumes, 20 Modules, 85 Chapters, and 104 Interactive Laboratories** in **wanna math** (`v2.0`) are **`published`** and statically pre-rendered under `/[volume]/[module]/[chapter]` (alongside the **18-Chapter Statistics Volume (`Volume S`, `/statistics`)** for **103 Chapters and 122 Labs** textbook-wide, plus **20 Dedicated Formula Reference Sheets** under `/formulas`).
 
 ---
 
@@ -11,10 +11,11 @@ All **6 Volumes, 20 Modules, 80 Chapters, and 99 Interactive Laboratories** in *
 | **Volume I: Single-Variable Calculus** | `/single-variable-calculus` | `#8D9FCE` (Periwinkle) | 4 | 17 | 17 *(+4 Formula Sheets)* | `published` |
 | **Volume II: Linear Algebra & Space Geometry** | `/linear-algebra` | `#96B898` (Sage Green) | 3 | 12 | 12 *(+2 Formula Sheets)* | `published` |
 | **Volume III: Multivariable & Vector Calculus** | `/multivariable-calculus` | `#029091` (Deep Teal) | 3 | 26 | 42 *(+5 Formula Sheets)* | `published` |
-| **Volume IV: Differential Equations & Dynamical Systems** | `/differential-equations` | `#D35323` (Persimmon) | 4 | 8 | 8 | `published` |
+| **Volume IV: Differential Equations & Dynamical Systems** | `/differential-equations` | `#D35323` (Persimmon) | 4 | 13 | 13 *(+2 Formula Sheets)* | `published` |
 | **Volume V: Transforms & Complex Analysis** | `/transforms-complex-analysis` | `#D5658B` (Dusty Rose) | 4 | 10 | 11 *(+2 Formula Sheets)* | `published` |
 | **Volume VI: Probability, Statistics & Numerical Methods** | `/probability-numerical-methods` | `#AAA36D` (Olive Gold) | 2 | 7 | 9 *(+2 Formula Sheets)* | `published` |
-| **Total** | **`/[volume]/[module]/[chapter]`** | **6-Volume Textbook** | **20** | **80** | **99** | **100% Live** |
+| **Core 6-Volume Total** | **`/[volume]/[module]/[chapter]`** | **6-Volume Textbook** | **20** | **85** | **104** *(+17 Core Sheets)* | **100% Live** |
+| **Volume S: Interactive Statistics** | `/statistics` | `#8D9FCE` (Periwinkle) | 6 | 18 | 18 *(+3 Formula Sheets)* | **100% Live** |
 
 ---
 
@@ -163,30 +164,42 @@ All **6 Volumes, 20 Modules, 80 Chapters, and 99 Interactive Laboratories** in *
 
 - **Registry Source:** [`src/registry/vol4-differential-equations.ts`](../src/registry/vol4-differential-equations.ts)
 - **Lab Directory:** `src/components/visualizations/differential-equations/`
+- **Written Lessons Module:** [`Vol4WrittenLessons.tsx`](../src/components/lessons/Vol4WrittenLessons.tsx)
 
-### Module 4.1: First-Order ODEs & Slope Fields (`/differential-equations/first-order-odes`)
+### Module 4.1: First-Order ODEs, Exactness & Slope Fields (`/differential-equations/first-order-odes`)
 | ID | Route | Chapter Title | Est. | Mode | Interactive Lab (`componentKey`) |
 | :--- | :--- | :--- | :---: | :---: | :--- |
-| `4.1.1` | `/differential-equations/first-order-odes/direction-fields-integral-curves` | Direction Fields, Integral Curves & Picard Existence | 30 min | `2D` | `SlopeFieldTracerLab` |
-| `4.1.2` | `/differential-equations/first-order-odes/separable-linear-odes` | Separable, Linear & Autonomous Phase-Line Models | 30 min | `2D` | `AutonomousPhaseLineLab` |
+| `4.1.1` | `/differential-equations/first-order-odes/direction-fields-integral-curves` | Direction Fields, Integral Curves & Picard Existence | 30 min | `2D` | `SlopeFieldTracerLab` *(Hero Link: `/formulas/differential-equations-odes`)* |
+| `4.1.2` | `/differential-equations/first-order-odes/separable-linear-odes` | Separable, Linear & Autonomous Phase-Line Models | 30 min | `2D` | `AutonomousPhaseLineLab` *(Hero Link: `/formulas/differential-equations-odes`)* |
+| `4.1.3` | `/differential-equations/first-order-odes/exact-differential-equations` | First-Order Exact Differential Equations & Integrating Factors | 35 min | `2D` | `ExactOdePotentialLab` *(Hero Link: `/formulas/differential-equations-odes`)* |
 
-### Module 4.2: Second-Order Linear ODEs & Oscillations (`/differential-equations/second-order-oscillations`)
+### Module 4.2: Linear Differential Equations, Oscillations & Series Solutions (`/differential-equations/second-order-oscillations`)
 | ID | Route | Chapter Title | Est. | Mode | Interactive Lab (`componentKey`) |
 | :--- | :--- | :--- | :---: | :---: | :--- |
-| `4.2.1` | `/differential-equations/second-order-oscillations/damped-harmonic-oscillators` | Harmonic Oscillators: Undamped, Underdamped & Overdamped | 35 min | `2D` | `HarmonicOscillatorLab` |
-| `4.2.2` | `/differential-equations/second-order-oscillations/forced-oscillations-resonance` | Forced Oscillations, Beats & Resonance Frequency Response | 35 min | `2D` | `ForcedResonanceLab` |
+| `4.2.1` | `/differential-equations/second-order-oscillations/damped-harmonic-oscillators` | Harmonic Oscillators: Undamped, Underdamped & Overdamped | 35 min | `2D` | `HarmonicOscillatorLab` *(Hero Link: `/formulas/dynamical-systems-pdes`)* |
+| `4.2.2` | `/differential-equations/second-order-oscillations/forced-oscillations-resonance` | Forced Oscillations, Beats & Resonance Frequency Response | 35 min | `2D` | `ForcedResonanceLab` *(Hero Link: `/formulas/dynamical-systems-pdes`)* |
+| `4.2.3` | `/differential-equations/second-order-oscillations/general-linear-constant-coefficients` | General Linear ODEs with Constant Coefficients | 35 min | `2D` | `ConstantCoeffHigherOrderLab` *(Hero Link: `/formulas/differential-equations-odes`)* |
+| `4.2.4` | `/differential-equations/second-order-oscillations/variation-of-parameters` | Method of Variation of Parameters | 35 min | `2D` | `VariationOfParametersLab` *(Hero Link: `/formulas/differential-equations-odes`)* |
+| `4.2.5` | `/differential-equations/second-order-oscillations/cauchy-euler-equations` | Cauchy–Euler (Equidimensional) Equations | 35 min | `Dual 2D` | `CauchyEulerEquidimensionalLab` *(Hero Link: `/formulas/differential-equations-odes`)* |
+| `4.2.6` | `/differential-equations/second-order-oscillations/power-series-solutions-odes` | Power Series Solutions of ODEs & Frobenius Method | 40 min | `2D` | `PowerSeriesOdeLab` *(Hero Link: `/formulas/differential-equations-odes`)* |
 
 ### Module 4.3: Systems of ODEs & Phase Plane Portraits (`/differential-equations/phase-plane-systems`)
 | ID | Route | Chapter Title | Est. | Mode | Interactive Lab (`componentKey`) |
 | :--- | :--- | :--- | :---: | :---: | :--- |
-| `4.3.1` | `/differential-equations/phase-plane-systems/linear-phase-portraits` | 2D Linear Phase Portraits: Nodes, Saddles, Spirals & Centers | 35 min | `Dual 2D` | `TraceDeterminantPhaseLab` |
-| `4.3.2` | `/differential-equations/phase-plane-systems/nonlinear-nullclines-limit-cycles` | Nonlinear Stability, Nullclines & Limit Cycles | 35 min | `2D` | `NonlinearPhasePortraitLab` |
+| `4.3.1` | `/differential-equations/phase-plane-systems/linear-phase-portraits` | 2D Linear Phase Portraits: Nodes, Saddles, Spirals & Centers | 35 min | `Dual 2D` | `TraceDeterminantPhaseLab` *(Hero Link: `/formulas/dynamical-systems-pdes`)* |
+| `4.3.2` | `/differential-equations/phase-plane-systems/nonlinear-nullclines-limit-cycles` | Nonlinear Stability, Nullclines & Limit Cycles | 35 min | `2D` | `NonlinearPhasePortraitLab` *(Hero Link: `/formulas/dynamical-systems-pdes`)* |
 
 ### Module 4.4: Partial Differential Equations (`/differential-equations/partial-differential-equations`)
 | ID | Route | Chapter Title | Est. | Mode | Interactive Lab (`componentKey`) |
 | :--- | :--- | :--- | :---: | :---: | :--- |
-| `4.4.1` | `/differential-equations/partial-differential-equations/heat-equation-diffusion` | The 1D/2D Heat Equation & Diffusive Smoothing | 35 min | `2D + 3D` | `HeatEquationDiffusionLab` |
-| `4.4.2` | `/differential-equations/partial-differential-equations/wave-equation-normal-modes` | The Wave Equation, Normal Modes & D'Alembert's Solution | 35 min | `2D + 3D` | `WaveEquationModesLab` |
+| `4.4.1` | `/differential-equations/partial-differential-equations/heat-equation-diffusion` | The 1D/2D Heat Equation & Diffusive Smoothing | 35 min | `2D + 3D` | `HeatEquationDiffusionLab` *(Hero Link: `/formulas/dynamical-systems-pdes`)* |
+| `4.4.2` | `/differential-equations/partial-differential-equations/wave-equation-normal-modes` | The Wave Equation, Normal Modes & D'Alembert's Solution | 35 min | `2D + 3D` | `WaveEquationModesLab` *(Hero Link: `/formulas/dynamical-systems-pdes`)* |
+
+### Volume IV Formula Reference Sheets (`/formulas`)
+| Sheet Slug | Canonical Route | Linked Volume IV Chapters | Scope & Special Verifications |
+| :--- | :--- | :--- | :--- |
+| `differential-equations-odes` | `/formulas/differential-equations-odes` | `4.1.1`–`4.1.3`, `4.2.3`–`4.2.6` | Picard–Lindelöf, Exact ODEs & simply connected caveat, integrating factors $\mu(x),\mu(y)$, $n$th-order constant-coefficient characteristic roots & $t^s$ resonance shift, monic Variation of Parameters, Cauchy–Euler ($x>0$), and Power Series / 3-case Frobenius table |
+| `dynamical-systems-pdes` | `/formulas/dynamical-systems-pdes` | `4.2.1`–`4.2.2`, `4.3.1`–`4.4.2` | Damping ratio $\zeta$, complex $s$-plane root locus, resonance cutoff ($\zeta \ge 1/\sqrt{2}$), Poincaré $(\tau,\Delta)$ table, Hartman–Grobman/limit cycles, Heat Neumann energy conservation & Wave d'Alembert/Chladni modes |
 
 ---
 

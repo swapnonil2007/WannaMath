@@ -14,10 +14,15 @@ import { ODE_METHODS_FORMULA_SHEET } from "./odeMethods";
 import { MULTIPLE_INTEGRALS_FORMULA_SHEET } from "./multipleIntegralsJacobians";
 import { CONVERGENCE_GAMMA_BETA_FORMULA_SHEET } from "./convergenceGammaBeta";
 import { VECTOR_CALCULUS_FORMULA_SHEET } from "./vectorCalculus";
+import { DIFFERENTIAL_EQUATIONS_ODES_SHEET } from "./differentialEquationsOdes";
+import { DYNAMICAL_SYSTEMS_PDES_SHEET } from "./dynamicalSystemsPdes";
 import { COMPLEX_ANALYSIS_FORMULA_SHEET } from "./complexAnalysis";
 import { LAPLACE_FOURIER_FORMULA_SHEET } from "./laplaceFourierTransforms";
 import { PROBABILITY_DISTRIBUTIONS_FORMULA_SHEET } from "./probabilityDistributions";
 import { NUMERICAL_ANALYSIS_FORMULA_SHEET } from "./numericalAnalysis";
+import { STATISTICS_DESCRIPTIVE_PROBABILITY_SHEET } from "./statisticsDescriptiveProbability";
+import { STATISTICS_INFERENCE_ANOVA_SHEET } from "./statisticsInferenceAnova";
+import { STATISTICS_REGRESSION_BAYESIAN_SHEET } from "./statisticsRegressionBayesian";
 
 export type {
   FormulaVolumeId,
@@ -41,10 +46,15 @@ export const ALL_FORMULA_SHEETS: FormulaSheetDefinition[] = [
   MULTIPLE_INTEGRALS_FORMULA_SHEET,
   CONVERGENCE_GAMMA_BETA_FORMULA_SHEET,
   VECTOR_CALCULUS_FORMULA_SHEET,
+  DIFFERENTIAL_EQUATIONS_ODES_SHEET,
+  DYNAMICAL_SYSTEMS_PDES_SHEET,
   COMPLEX_ANALYSIS_FORMULA_SHEET,
   LAPLACE_FOURIER_FORMULA_SHEET,
   PROBABILITY_DISTRIBUTIONS_FORMULA_SHEET,
   NUMERICAL_ANALYSIS_FORMULA_SHEET,
+  STATISTICS_DESCRIPTIVE_PROBABILITY_SHEET,
+  STATISTICS_INFERENCE_ANOVA_SHEET,
+  STATISTICS_REGRESSION_BAYESIAN_SHEET,
 ];
 
 export function getAllFormulaSheets(): FormulaSheetDefinition[] {

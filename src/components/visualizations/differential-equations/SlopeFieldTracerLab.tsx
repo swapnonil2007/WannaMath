@@ -282,6 +282,7 @@ export function SlopeFieldTracerLab() {
         <div className="flex flex-wrap gap-2 shrink-0">
           <button
             type="button"
+            aria-pressed={keepMultiple}
             onClick={() => setKeepMultiple((v) => !v)}
             className={`px-3 py-1.5 text-xs font-tabular-mono border transition-colors ${
               keepMultiple
@@ -296,7 +297,7 @@ export function SlopeFieldTracerLab() {
             onClick={() => setSeeds((prev) => [prev[0] ?? [0, 0]])}
             className="px-3 py-1.5 text-xs font-tabular-mono border border-[var(--border-subtle)] bg-[var(--bg-canvas)] text-[var(--text-secondary)] hover:border-[var(--border-strong)] flex items-center gap-1"
           >
-            <Trash2 className="w-3.5 h-3.5" />
+            <Trash2 className="w-3.5 h-3.5" aria-hidden="true" />
             <span>Clear Extras</span>
           </button>
         </div>
@@ -310,6 +311,7 @@ export function SlopeFieldTracerLab() {
             <button
               key={p.id}
               type="button"
+              aria-pressed={selected}
               onClick={() => handleSelectPreset(p)}
               className={`p-3 border text-left transition-colors ${
                 selected
@@ -361,7 +363,7 @@ export function SlopeFieldTracerLab() {
         <div className="lg:col-span-7 space-y-3">
           <div className="flex items-center justify-between text-xs font-tabular-mono text-[var(--text-muted)]">
             <span className="flex items-center gap-1.5">
-              <Crosshair className="w-3.5 h-3.5 text-[var(--math-ink-sweep)]" />
+              <Crosshair className="w-3.5 h-3.5 text-[var(--math-ink-sweep)]" aria-hidden="true" />
               <span>
                 Click plane to place (t₀, y₀) = ({labData.primarySeed[0].toFixed(2)},{" "}
                 {labData.primarySeed[1].toFixed(2)})
@@ -511,11 +513,12 @@ export function SlopeFieldTracerLab() {
           <div className="p-4 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] space-y-3">
             <div className="flex items-center justify-between">
               <span className="text-xs font-tabular-mono font-semibold text-[var(--math-ink-diff)] flex items-center gap-1.5">
-                <Eye className="w-3.5 h-3.5" />
+                <Eye className="w-3.5 h-3.5" aria-hidden="true" />
                 <span>ISOCLINE INSPECTOR: f(t, y) = c</span>
               </span>
               <button
                 type="button"
+                aria-pressed={showIsoclines}
                 onClick={() => setShowIsoclines((v) => !v)}
                 className={`px-2 py-0.5 text-[11px] font-tabular-mono border ${
                   showIsoclines
@@ -552,11 +555,12 @@ export function SlopeFieldTracerLab() {
           <div className="p-4 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] space-y-3">
             <div className="flex items-center justify-between">
               <span className="text-xs font-tabular-mono font-semibold text-[var(--math-ink-lower)] flex items-center gap-1.5">
-                <GitBranch className="w-3.5 h-3.5" />
+                <GitBranch className="w-3.5 h-3.5" aria-hidden="true" />
                 <span>EULER STEP-SIZE DRIFT VS. RK4</span>
               </span>
               <button
                 type="button"
+                aria-pressed={showEulerCompare}
                 onClick={() => setShowEulerCompare((v) => !v)}
                 className={`px-2 py-0.5 text-[11px] font-tabular-mono border ${
                   showEulerCompare

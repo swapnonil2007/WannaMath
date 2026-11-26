@@ -286,6 +286,7 @@ export function TraceDeterminantPhaseLab() {
             <button
               key={p.id}
               type="button"
+              aria-pressed={selected}
               onClick={() => handleSelectPreset(p)}
               className={`p-3 border text-left transition-colors ${
                 selected
@@ -359,7 +360,7 @@ export function TraceDeterminantPhaseLab() {
         <div className="lg:col-span-6 space-y-2.5">
           <div className="flex items-center justify-between text-xs font-tabular-mono text-[var(--text-muted)]">
             <span className="flex items-center gap-1.5 text-[var(--math-ink-diff)]">
-              <Compass className="w-3.5 h-3.5" />
+              <Compass className="w-3.5 h-3.5" aria-hidden="true" />
               <span>Poincaré (τ, Δ) Diagram (Click to set τ and Δ)</span>
             </span>
             <span>Δ - τ²/4 = {(analysis.delta - 0.25 * analysis.tau * analysis.tau).toFixed(2)}</span>
@@ -462,7 +463,7 @@ export function TraceDeterminantPhaseLab() {
         <div className="lg:col-span-6 space-y-2.5">
           <div className="flex items-center justify-between text-xs font-tabular-mono text-[var(--text-muted)]">
             <span className="flex items-center gap-1.5 text-[var(--math-ink-sweep)]">
-              <Crosshair className="w-3.5 h-3.5" />
+              <Crosshair className="w-3.5 h-3.5" aria-hidden="true" />
               <span>(x, y) Phase Portrait (Click to seed trajectory)</span>
             </span>
             <span>λ₁ = {analysis.eig1Str}, λ₂ = {analysis.eig2Str}</span>
@@ -586,7 +587,7 @@ export function TraceDeterminantPhaseLab() {
           {/* Real Eigenvector Badges */}
           <div className="flex flex-wrap items-center gap-3 text-[11px] font-tabular-mono text-[var(--text-secondary)]">
             <span className="flex items-center gap-1.5">
-              <GitCommitHorizontal className="w-3.5 h-3.5 text-[var(--math-ink-x)]" />
+              <GitCommitHorizontal className="w-3.5 h-3.5 text-[var(--math-ink-x)]" aria-hidden="true" />
               <span>
                 {analysis.realVecs.length > 0
                   ? `Real Eigenvectors (${analysis.realVecs.length}): Dashed Straight-Line Manifolds`

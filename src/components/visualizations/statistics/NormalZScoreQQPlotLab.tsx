@@ -276,6 +276,7 @@ export function NormalZScoreQQPlotLab() {
             <button
               key={id}
               type="button"
+              aria-pressed={curvePreset === id}
               onClick={() => handleSelectCurvePreset(id)}
               className={`px-2.5 py-1.5 border text-xs font-tabular-mono cursor-pointer transition-colors ${
                 curvePreset === id
@@ -545,6 +546,7 @@ export function NormalZScoreQQPlotLab() {
                 <button
                   key={shape}
                   type="button"
+                  aria-pressed={qqShape === shape}
                   onClick={() => setQqShape(shape)}
                   className={`px-2 py-1 border text-[11px] font-tabular-mono cursor-pointer ${
                     qqShape === shape
