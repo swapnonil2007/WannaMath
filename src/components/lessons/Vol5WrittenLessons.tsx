@@ -461,3 +461,285 @@ export function ResidueRealIntegralsLesson() {
     </section>
   );
 }
+
+export function LaplaceSPlaneRocLesson() {
+  return (
+    <section className="border border-[var(--border-subtle)] bg-[var(--bg-panel)] p-6 space-y-5">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-[var(--border-subtle)] pb-3">
+        <div>
+          <span className="text-xs font-tabular-mono uppercase tracking-wider text-[var(--math-ink-z)] block">
+            Complex Frequency &amp; Stability • Ch. 5.3.1
+          </span>
+          <h2 className="text-xl font-math-serif font-semibold text-[var(--text-primary)]">
+            s-Plane Geometry, Causal ROC Stability, Bode Slices &amp; Final Value Traps
+          </h2>
+        </div>
+        <Link
+          href="/formulas/laplace-fourier-transforms#laplace-definitions-roc"
+          className="px-3 py-1.5 border border-[var(--border-subtle)] hover:border-[var(--math-ink-z)] bg-[var(--bg-canvas)] text-xs font-tabular-mono text-[var(--math-ink-z)] transition-colors shrink-0"
+        >
+          Open Laplace &amp; ROC Formulas →
+        </Link>
+      </div>
+
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-3.5 text-xs font-math-serif text-[var(--text-secondary)] leading-relaxed">
+        <div className="p-4 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] space-y-2">
+          <span className="font-tabular-mono font-semibold text-[var(--math-ink-z)] block">
+            1. EXPONENTIAL DAMPING VEIL
+          </span>
+          <div className="p-2 border border-[var(--border-subtle)] bg-[var(--bg-panel)] overflow-x-auto">
+            <KaTeXMath math="F(s) = \int_{0^-}^{\infty} f(t)e^{-\sigma t}e^{-i\omega t}\,dt" block />
+          </div>
+          <p>
+            Writing <KaTeXMath math="s = \sigma + i\omega" /> multiplies <KaTeXMath math="f(t)" /> by{" "}
+            <KaTeXMath math="e^{-\sigma t}" /> before winding at frequency <KaTeXMath math="\omega" />—letting even
+            growing signals converge wherever <KaTeXMath math="\sigma" /> beats exponential growth.
+          </p>
+        </div>
+
+        <div className="p-4 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] space-y-2">
+          <span className="font-tabular-mono font-semibold text-[var(--math-ink-y)] block">
+            2. CAUSAL ROC &amp; BIBO STABILITY
+          </span>
+          <div className="p-2 border border-[var(--border-subtle)] bg-[var(--bg-panel)] overflow-x-auto">
+            <KaTeXMath math="\operatorname{Re}(s) > \max_k \operatorname{Re}(p_k)" block />
+          </div>
+          <p>
+            A causal LTI system is BIBO stable if and only if every pole sits strictly in the open left half-plane{" "}
+            <KaTeXMath math="\operatorname{Re}(p_k) < 0" />, putting the imaginary axis <KaTeXMath math="\sigma = 0" />{" "}
+            inside the Region of Convergence.
+          </p>
+        </div>
+
+        <div className="p-4 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] space-y-2">
+          <span className="font-tabular-mono font-semibold text-[var(--math-ink-x)] block">
+            3. GEOMETRIC BODE SLICE
+          </span>
+          <div className="p-2 border border-[var(--border-subtle)] bg-[var(--bg-panel)] overflow-x-auto">
+            <KaTeXMath math="|H(i\omega)| = |K|\frac{\prod |i\omega - z_i|}{\prod |i\omega - p_j|}" block />
+          </div>
+          <p>
+            Slicing the 3D surface <KaTeXMath math="|H(s)|" /> along <KaTeXMath math="s = i\omega" /> equals dividing
+            vector lengths from <KaTeXMath math="i\omega" /> to zeros by vector lengths to poles: poles near the axis
+            sculpt sharp resonant ridges!
+          </p>
+        </div>
+
+        <div className="p-4 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] space-y-2">
+          <span className="font-tabular-mono font-semibold text-[var(--math-ink-sweep)] block">
+            4. FINAL VALUE THEOREM GUARD
+          </span>
+          <div className="p-2 border border-[var(--border-subtle)] bg-[var(--bg-panel)] overflow-x-auto">
+            <KaTeXMath math="\lim_{t\to\infty} f(t) = \lim_{s\to 0} sF(s)" block />
+          </div>
+          <p>
+            <strong>Trap:</strong> FVT holds <em>only</em> if all poles of <KaTeXMath math="sF(s)" /> satisfy{" "}
+            <KaTeXMath math="\operatorname{Re}(s) < 0" />. Applying it to <KaTeXMath math="\sin(\omega t)" /> (poles at{" "}
+            <KaTeXMath math="\pm i\omega" />) falsely returns <KaTeXMath math="0" /> even though the wave oscillates forever.
+          </p>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+export function ConvolutionTheoremLesson() {
+  return (
+    <section className="border border-[var(--border-subtle)] bg-[var(--bg-panel)] p-6 space-y-5">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-[var(--border-subtle)] pb-3">
+        <div>
+          <span className="text-xs font-tabular-mono uppercase tracking-wider text-[var(--math-ink-x)] block">
+            LTI Time–Frequency Duality • Ch. 5.3.2
+          </span>
+          <h2 className="text-xl font-math-serif font-semibold text-[var(--text-primary)]">
+            LTI Impulse Superposition, Time-Reversal Geometry &amp; The Convolution Theorem
+          </h2>
+        </div>
+        <Link
+          href="/formulas/laplace-fourier-transforms#laplace-pairs-properties"
+          className="px-3 py-1.5 border border-[var(--border-subtle)] hover:border-[var(--math-ink-x)] bg-[var(--bg-canvas)] text-xs font-tabular-mono text-[var(--math-ink-x)] transition-colors shrink-0"
+        >
+          Open Convolution &amp; Pairs →
+        </Link>
+      </div>
+
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs font-math-serif text-[var(--text-secondary)] leading-relaxed">
+        <div className="p-4 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] space-y-2">
+          <span className="font-tabular-mono font-semibold text-[var(--math-ink-x)] block">
+            1. IMPULSE-TRAIN SUPERPOSITION
+          </span>
+          <div className="p-2 border border-[var(--border-subtle)] bg-[var(--bg-panel)] overflow-x-auto">
+            <KaTeXMath math="y(t) = (x * h)(t) = \int_{0}^{t} x(\tau)\,h(t - \tau)\,d\tau" block />
+          </div>
+          <p>
+            Slicing input <KaTeXMath math="x(\tau)" /> into narrow impulses <KaTeXMath math="x(\tau)\,d\tau\,\delta(t-\tau)" />{" "}
+            causes a linear, time-invariant system to add shifted impulse echoes across <KaTeXMath math="0 \le \tau \le t" />.
+          </p>
+        </div>
+
+        <div className="p-4 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] space-y-2">
+          <span className="font-tabular-mono font-semibold text-[var(--math-ink-sweep)] block">
+            2. WHY THE KERNEL FLIPS BACKWARD
+          </span>
+          <div className="p-2 border border-[var(--border-subtle)] bg-[var(--bg-panel)] overflow-x-auto">
+            <KaTeXMath math="\text{Elapsed impulse age} = t - \tau" block />
+          </div>
+          <p>
+            An impulse emitted at <KaTeXMath math="\tau" /> has aged by <KaTeXMath math="t - \tau" /> seconds by
+            present time <KaTeXMath math="t" />. Reversing <KaTeXMath math="h(\tau) \mapsto h(t-\tau)" /> aligns recent
+            inputs (<KaTeXMath math="\tau \approx t" />) with the fresh start of <KaTeXMath math="h(0^+)" /> and older
+            inputs with decayed tails.
+          </p>
+        </div>
+
+        <div className="p-4 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] space-y-2">
+          <span className="font-tabular-mono font-semibold text-[var(--math-ink-z)] block">
+            3. ALGEBRAIC s-DOMAIN PRODUCT (WORKED RC CHECK)
+          </span>
+          <div className="p-2 border border-[var(--border-subtle)] bg-[var(--bg-panel)] overflow-x-auto">
+            <KaTeXMath math="\mathcal{L}\{(x * h)(t)\} = X(s)\,H(s)" block />
+          </div>
+          <p>
+            Feeding step <KaTeXMath math="x(t)=u(t)" /> into causal RC filter <KaTeXMath math="h(t)=ae^{-at}u(t)" />{" "}
+            gives <KaTeXMath math="Y(s) = \frac{1}{s}\cdot\frac{a}{s+a} = \frac{1}{s} - \frac{1}{s+a}" />, inverting
+            immediately to <KaTeXMath math="y(t) = (1 - e^{-at})u(t)" /> without computing integrals!
+          </p>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+export function FourierSeriesGibbsLesson() {
+  return (
+    <section className="border border-[var(--border-subtle)] bg-[var(--bg-panel)] p-6 space-y-5">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-[var(--border-subtle)] pb-3">
+        <div>
+          <span className="text-xs font-tabular-mono uppercase tracking-wider text-[var(--math-ink-y)] block">
+            Orthogonal Harmonics &amp; Energy • Ch. 5.4.1
+          </span>
+          <h2 className="text-xl font-math-serif font-semibold text-[var(--text-primary)]">
+            Orthogonal Harmonics, Smoothness Decay Rates, Parseval Energy &amp; Gibbs Overshoot
+          </h2>
+        </div>
+        <Link
+          href="/formulas/laplace-fourier-transforms#fourier-series-gibbs"
+          className="px-3 py-1.5 border border-[var(--border-subtle)] hover:border-[var(--math-ink-y)] bg-[var(--bg-canvas)] text-xs font-tabular-mono text-[var(--math-ink-y)] transition-colors shrink-0"
+        >
+          Open Fourier Series Formulas →
+        </Link>
+      </div>
+
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs font-math-serif text-[var(--text-secondary)] leading-relaxed">
+        <div className="p-4 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] space-y-2">
+          <span className="font-tabular-mono font-semibold text-[var(--math-ink-y)] block">
+            1. INNER-PRODUCT PROJECTION &amp; SMOOTHNESS DECAY
+          </span>
+          <div className="p-2 border border-[var(--border-subtle)] bg-[var(--bg-panel)] overflow-x-auto">
+            <KaTeXMath math="\int_{-\pi}^{\pi} \sin(nt)\sin(mt)\,dt = \pi\,\delta_{nm}" block />
+          </div>
+          <p>
+            Distinct harmonics are mutually orthogonal, isolating each <KaTeXMath math="a_n, b_n" /> independently. Jump
+            discontinuities (Square wave) force slow <KaTeXMath math="O(1/n)" /> tails, whereas continuous piecewise-smooth
+            corners (Triangle wave) decay rapidly at <KaTeXMath math="O(1/n^2)" /> and converge uniformly.
+          </p>
+        </div>
+
+        <div className="p-4 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] space-y-2">
+          <span className="font-tabular-mono font-semibold text-[var(--math-ink-z)] block">
+            2. PARSEVAL POWER CONSERVATION
+          </span>
+          <div className="p-2 border border-[var(--border-subtle)] bg-[var(--bg-panel)] overflow-x-auto">
+            <KaTeXMath math="\frac{1}{\pi}\int_{-\pi}^{\pi} |f(t)|^2\,dt = \frac{a_0^2}{2} + \sum_{n=1}^{\infty} (a_n^2 + b_n^2)" block />
+          </div>
+          <p>
+            Total signal power in time equals the sum of squared harmonic amplitudes in frequency, giving exact{" "}
+            <KaTeXMath math="L^2" /> truncation error control whenever a spectrum is truncated at mode{" "}
+            <KaTeXMath math="N" />.
+          </p>
+        </div>
+
+        <div className="p-4 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] space-y-2">
+          <span className="font-tabular-mono font-semibold text-[var(--math-ink-sweep)] block">
+            3. DIRICHLET MIDPOINT &amp; WILBRAHAM–GIBBS RINGING
+          </span>
+          <div className="p-2 border border-[var(--border-subtle)] bg-[var(--bg-panel)] overflow-x-auto">
+            <KaTeXMath math="\frac{1}{\pi}\int_0^{\pi} \frac{\sin u}{u}\,du - \frac{1}{2} \approx 8.95\%" block />
+          </div>
+          <p>
+            By Dirichlet&apos;s theorem, partial sums at any jump <KaTeXMath math="t_0" /> converge to the midpoint{" "}
+            <KaTeXMath math="\tfrac{1}{2}[f(t_0^+)+f(t_0^-)]" />, while ringing horns squeeze inward without shrinking
+            below <KaTeXMath math="\approx 8.95\%" /> of the step height.
+          </p>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+export function FourierTransformUncertaintyLesson() {
+  return (
+    <section className="border border-[var(--border-subtle)] bg-[var(--bg-panel)] p-6 space-y-5">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-[var(--border-subtle)] pb-3">
+        <div>
+          <span className="text-xs font-tabular-mono uppercase tracking-wider text-[var(--math-ink-lower)] block">
+            Continuous Spectra &amp; Uncertainty • Ch. 5.4.2
+          </span>
+          <h2 className="text-xl font-math-serif font-semibold text-[var(--text-primary)]">
+            Continuous Fourier Integral, Scaling Duality, Plancherel Energy &amp; Uncertainty
+          </h2>
+        </div>
+        <Link
+          href="/formulas/laplace-fourier-transforms#fourier-transform-duality"
+          className="px-3 py-1.5 border border-[var(--border-subtle)] hover:border-[var(--math-ink-lower)] bg-[var(--bg-canvas)] text-xs font-tabular-mono text-[var(--math-ink-lower)] transition-colors shrink-0"
+        >
+          Open Fourier Transform Table →
+        </Link>
+      </div>
+
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs font-math-serif text-[var(--text-secondary)] leading-relaxed">
+        <div className="p-4 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] space-y-2">
+          <span className="font-tabular-mono font-semibold text-[var(--math-ink-x)] block">
+            1. T → ∞ WINDING SPECTRUM
+          </span>
+          <div className="p-2 border border-[var(--border-subtle)] bg-[var(--bg-panel)] overflow-x-auto">
+            <KaTeXMath math="\hat{f}(\omega) = \int_{-\infty}^{\infty} f(t)e^{-i\omega t}\,dt" block />
+          </div>
+          <p>
+            Opening period <KaTeXMath math="T \to \infty" /> merges discrete harmonic lines into a continuous spectral
+            density. Geometrically, <KaTeXMath math="e^{-i\omega t}" /> winds <KaTeXMath math="f(t)" /> around{" "}
+            <KaTeXMath math="0 \in \mathbb{C}" /> so matching carrier tones snap the center of mass outward.
+          </p>
+        </div>
+
+        <div className="p-4 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] space-y-2">
+          <span className="font-tabular-mono font-semibold text-[var(--math-ink-y)] block">
+            2. SCALING &amp; PLANCHEREL ENERGY
+          </span>
+          <div className="p-2 border border-[var(--border-subtle)] bg-[var(--bg-panel)] overflow-x-auto space-y-1">
+            <KaTeXMath math="\mathcal{F}\{f(at)\} = \frac{1}{|a|}\hat{f}\!\left(\frac{\omega}{a}\right)" block />
+            <KaTeXMath math="\int_{-\infty}^{\infty} |f(t)|^2\,dt = \frac{1}{2\pi}\int_{-\infty}^{\infty} |\hat{f}(\omega)|^2\,d\omega" block />
+          </div>
+          <p>
+            Squeezing a pulse in time (<KaTeXMath math="|a| > 1" />) stretches its spectrum wider across frequency, while
+            Plancherel&apos;s identity preserves total <KaTeXMath math="L^2" /> signal energy between domains.
+          </p>
+        </div>
+
+        <div className="p-4 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] space-y-2">
+          <span className="font-tabular-mono font-semibold text-[var(--math-ink-diff)] block">
+            3. HEISENBERG–GABOR UNCERTAINTY
+          </span>
+          <div className="p-2 border border-[var(--border-subtle)] bg-[var(--bg-panel)] overflow-x-auto">
+            <KaTeXMath math="\Delta t \cdot \Delta\omega \ge \frac{1}{2}" block />
+          </div>
+          <p>
+            No nonzero signal can be arbitrarily sharp in both time and frequency simultaneously. Gaussian wavepackets{" "}
+            <KaTeXMath math="e^{-at^2}" /> transform into Gaussians in <KaTeXMath math="\omega" /> and uniquely achieve
+            exact minimum uncertainty equality <KaTeXMath math="\Delta t \cdot \Delta\omega = \tfrac{1}{2}" />.
+          </p>
+        </div>
+      </div>
+    </section>
+  );
+}

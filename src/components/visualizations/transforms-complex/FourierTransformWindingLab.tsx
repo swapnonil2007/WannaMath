@@ -195,6 +195,7 @@ export function FourierTransformWindingLab() {
               <button
                 key={p.id}
                 type="button"
+                aria-pressed={presetId === p.id}
                 onClick={() => applyPreset(p)}
                 className={`rounded-lg border px-3 py-1.5 font-sans text-xs font-medium transition-colors ${
                   presetId === p.id
@@ -214,6 +215,7 @@ export function FourierTransformWindingLab() {
               <span>Winding Freq ω = {fmt(omega, 2)} rad/s</span>
               <button
                 type="button"
+                aria-pressed={isSweeping}
                 onClick={() => setIsSweeping((s) => !s)}
                 className="rounded border border-[#D35323] bg-[#D35323]/20 px-2 py-0.5 font-sans text-[11px] font-semibold text-[#FBEAA4]"
               >

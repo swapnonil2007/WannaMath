@@ -9,7 +9,7 @@ export const VOL6_PROBABILITY_NUMERICAL: VolumeMetadata = {
   accentToken: "--math-grid-accent",
   accentHex: "#AAA36D",
   description:
-    "Stochastic modeling and computational engineering mathematics: continuous probability densities, bivariate joint distributions, covariance ellipses, Gauss-Legendre numerical quadrature, and Runge-Kutta ODE solvers.",
+    "Stochastic modeling and computational engineering mathematics: continuous probability densities, bivariate joint distributions, covariance ellipses, Jacobi/Gauss–Seidel linear solvers, transcendental root finding, finite-difference/Lagrange interpolation, Gauss–Legendre quadrature, and Runge–Kutta ODE solvers.",
   engineeringApplications: [
     "Reliability Engineering, Sensor Noise & Kalman Filtering",
     "Monte Carlo Simulation & Uncertainty Quantification",
@@ -45,6 +45,12 @@ export const VOL6_PROBABILITY_NUMERICAL: VolumeMetadata = {
               "The Cumulative Distribution Function $F_X(x) = \\int_{-\\infty}^x f_X(t)\\,dt$ converts integration into simple subtraction $F_X(b) - F_X(a)$ while linking density directly back to slope via the Fundamental Theorem of Calculus ($F'_X = f_X$).",
             ],
           },
+          heroActionLinks: [
+            {
+              label: "Open Probability & Joint Law Formulas",
+              href: "/formulas/probability-distributions",
+            },
+          ],
           engineeringContext:
             "Component MTBF reliability lifetimes (Weibull/Exponential), Gaussian thermal sensor noise bounds, and Bayesian Beta prior updating.",
           pedagogicalRhythm: {
@@ -93,6 +99,12 @@ export const VOL6_PROBABILITY_NUMERICAL: VolumeMetadata = {
               "Freezing $X = x_0$ slices the 3D density bell vertically: correlation $\\rho \\neq 0$ tilts the conditional mean toward $\\rho(\\sigma_y/\\sigma_x)x_0$ while shrinking conditional variance cleanly to $\\sigma_y^2(1 - \\rho^2)$.",
             ],
           },
+          heroActionLinks: [
+            {
+              label: "Open Probability & Joint Law Formulas",
+              href: "/formulas/probability-distributions",
+            },
+          ],
           engineeringContext:
             "Kalman filter covariance prediction ellipsoids, radar (range, azimuth) correlated measurement fusion, and Gaussian Mixture anomaly detection.",
           pedagogicalRhythm: {

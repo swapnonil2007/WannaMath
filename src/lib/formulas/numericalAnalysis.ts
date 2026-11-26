@@ -16,6 +16,7 @@ export const NUMERICAL_ANALYSIS_FORMULA_SHEET: FormulaSheetDefinition = {
     "/probability-numerical-methods/numerical-methods/iterative-linear-solvers",
   backChapterLabel: "Back to Ch. 6.2.1: Jacobi & Gauss–Seidel Linear Solvers",
   relatedSlugs: [
+    "probability-distributions",
     "linear-algebra-spaces-systems",
     "taylor-expansions",
     "integrals",

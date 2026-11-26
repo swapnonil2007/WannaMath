@@ -178,7 +178,7 @@ export default function HowToUsePage() {
           </h1>
           <p className="font-math-serif text-lg text-[var(--text-secondary)] leading-relaxed">
             <strong>wanna math</strong> combines <strong>6 Core Engineering Mathematics Volumes</strong>{" "}
-            (80 chapters, 99 interactive labs, 13 formula reference sheets) and a standalone{" "}
+            (80 chapters, 99 interactive labs, 15 formula reference sheets) and a standalone{" "}
             <strong>Interactive Statistics Volume</strong> (18 chapters, 18 labs)—giving you{" "}
             <strong>98 chapters and 117 live simulations</strong> built so you can poke, stretch,
             and verify every theorem visually before memorizing a single symbol.

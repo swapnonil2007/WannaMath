@@ -150,6 +150,7 @@ export function LaplaceSPlane3DLab() {
               <button
                 key={p.id}
                 type="button"
+                aria-pressed={activePresetId === p.id}
                 onClick={() => applyPreset(p)}
                 className={`rounded-lg border px-3 py-1.5 font-sans text-xs font-medium transition-colors ${
                   activePresetId === p.id
@@ -207,6 +208,7 @@ export function LaplaceSPlane3DLab() {
               <span className="font-sans text-xs font-semibold text-[#8D9FCE]">Real Zero z₀</span>
               <button
                 type="button"
+                aria-pressed={hasZero}
                 onClick={() => {
                   setActivePresetId("custom");
                   setHasZero((z) => !z);

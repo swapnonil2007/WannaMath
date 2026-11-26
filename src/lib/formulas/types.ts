@@ -13,6 +13,8 @@ export type FormulaSheetSlug =
   | "convergence-gamma-beta"
   | "vector-calculus"
   | "complex-analysis"
+  | "laplace-fourier-transforms"
+  | "probability-distributions"
   | "numerical-analysis";
 
 export interface FormulaEntry {

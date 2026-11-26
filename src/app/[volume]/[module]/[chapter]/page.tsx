@@ -39,6 +39,8 @@ import {
   FiniteDifferencesInterpolationLesson,
   QuadratureRulesLesson,
   RungeKuttaLesson,
+  ContinuousPdfCdfLesson,
+  JointBivariateCovarianceLesson,
 } from "@/components/lessons/Vol6WrittenLessons";
 import {
   ComplexAnalyticityHarmonicLesson,
@@ -46,6 +48,10 @@ import {
   CauchyIntegralDerivativesLesson,
   SingularitiesLaurentLesson,
   ResidueRealIntegralsLesson,
+  LaplaceSPlaneRocLesson,
+  ConvolutionTheoremLesson,
+  FourierSeriesGibbsLesson,
+  FourierTransformUncertaintyLesson,
 } from "@/components/lessons/Vol5WrittenLessons";
 import { buildChapterJsonLd } from "@/lib/seo/structuredData";
 import { buildPageMetadata } from "@/lib/seo/siteConfig";
@@ -3443,313 +3449,44 @@ export default async function ChapterPage({
       )}
 
       {chapter.slug === "s-plane-poles-zeros" && (
-        <div className="space-y-8">
+        <div className="space-y-10">
           <DynamicLabRenderer name="LaplaceSPlane3DLab" />
-
-          <section className="border border-[var(--border-subtle)] bg-[var(--bg-panel)] p-6 space-y-4">
-            <h2 className="font-math-serif text-lg font-semibold text-[var(--text-primary)]">
-              s-Plane Geometry: Poles, Zeros, ROC & The jω Bode Ridge
-            </h2>
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-              <div className="p-4 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] space-y-2">
-                <span className="text-xs font-tabular-mono font-semibold text-[var(--math-ink-z)] block">
-                  1. COMPLEX FREQUENCY FACTOR
-                </span>
-                <div className="p-2 border border-[var(--border-subtle)] bg-[var(--bg-panel)] text-xs overflow-x-auto">
-                  <KaTeXMath math="F(s) = \int_{0}^{\infty} f(t)e^{-\sigma t}e^{-i\omega t}\,dt,\quad s = \sigma + i\omega" block />
-                </div>
-                <p className="text-xs text-[var(--text-secondary)] font-math-serif">
-                  Multiplying by <KaTeXMath math="e^{-\sigma t}" /> acts as an adjustable exponential damper that
-                  forces even growing time signals to converge inside the ROC.
-                </p>
-              </div>
-
-              <div className="p-4 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] space-y-2">
-                <span className="text-xs font-tabular-mono font-semibold text-[var(--math-ink-y)] block">
-                  2. REGION OF CONVERGENCE & STABILITY
-                </span>
-                <div className="p-2 border border-[var(--border-subtle)] bg-[var(--bg-panel)] text-xs overflow-x-auto">
-                  <KaTeXMath math="\text{Causal ROC: }\operatorname{Re}(s) > \max_k \operatorname{Re}(p_k)" block />
-                </div>
-                <p className="text-xs text-[var(--text-secondary)] font-math-serif">
-                  A causal LTI system is BIBO stable if and only if all poles lie strictly in the left half-plane so
-                  the imaginary axis <KaTeXMath math="\sigma = 0" /> sits inside the ROC.
-                </p>
-              </div>
-
-              <div className="p-4 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] space-y-2">
-                <span className="text-xs font-tabular-mono font-semibold text-[var(--math-ink-diff)] block">
-                  3. BODE FREQUENCY SLICE
-                </span>
-                <div className="p-2 border border-[var(--border-subtle)] bg-[var(--bg-panel)] text-xs overflow-x-auto">
-                  <KaTeXMath math="|H(i\omega)| = |K|\frac{\prod |i\omega - z_i|}{\prod |i\omega - p_j|}" block />
-                </div>
-                <p className="text-xs text-[var(--text-secondary)] font-math-serif">
-                  Evaluating the 3D surface along <KaTeXMath math="s = i\omega" /> equals dividing geometric vector
-                  distances from zeros by vector distances from poles!
-                </p>
-              </div>
-            </div>
-          </section>
+          <LaplaceSPlaneRocLesson />
         </div>
       )}
 
       {chapter.slug === "impulse-response-convolution" && (
-        <div className="space-y-8">
+        <div className="space-y-10">
           <DynamicLabRenderer name="ConvolutionFlipSlideLab" />
-
-          <section className="border border-[var(--border-subtle)] bg-[var(--bg-panel)] p-6 space-y-4">
-            <h2 className="font-math-serif text-lg font-semibold text-[var(--text-primary)]">
-              Impulse Response Superposition & The Convolution Theorem
-            </h2>
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-              <div className="p-4 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] space-y-2">
-                <span className="text-xs font-tabular-mono font-semibold text-[var(--math-ink-x)] block">
-                  1. LTI SUPERPOSITION SUM
-                </span>
-                <div className="p-2 border border-[var(--border-subtle)] bg-[var(--bg-panel)] text-xs overflow-x-auto">
-                  <KaTeXMath math="y(t) = (x * h)(t) = \int_{0}^{t} x(\tau)\,h(t - \tau)\,d\tau" block />
-                </div>
-                <p className="text-xs text-[var(--text-secondary)] font-math-serif">
-                  Every input value <KaTeXMath math="x(\tau)\,d\tau" /> triggers a scaled, delayed impulse echo{" "}
-                  <KaTeXMath math="h(t-\tau)" /> that adds linearly at observation time <KaTeXMath math="t" />.
-                </p>
-              </div>
-
-              <div className="p-4 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] space-y-2">
-                <span className="text-xs font-tabular-mono font-semibold text-[var(--math-ink-sweep)] block">
-                  2. WHY KERNELS FLIP BACKWARD
-                </span>
-                <div className="p-2 border border-[var(--border-subtle)] bg-[var(--bg-panel)] text-xs overflow-x-auto">
-                  <KaTeXMath math="\text{Age of impulse emitted at }\tau\text{ equals }t - \tau" block />
-                </div>
-                <p className="text-xs text-[var(--text-secondary)] font-math-serif">
-                  Reversing <KaTeXMath math="h(\tau) \mapsto h(t-\tau)" /> lines up recent inputs with fresh impulse
-                  peaks and older inputs with decayed kernel tails.
-                </p>
-              </div>
-
-              <div className="p-4 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] space-y-2">
-                <span className="text-xs font-tabular-mono font-semibold text-[var(--math-ink-z)] block">
-                  3. ALGEBRAIC s-DOMAIN PRODUCT
-                </span>
-                <div className="p-2 border border-[var(--border-subtle)] bg-[var(--bg-panel)] text-xs overflow-x-auto">
-                  <KaTeXMath math="\mathcal{L}\{(x * h)(t)\} = X(s)\,H(s)" block />
-                </div>
-                <p className="text-xs text-[var(--text-secondary)] font-math-serif">
-                  Transforming to <KaTeXMath math="s" />-space replaces the sliding integral completely with simple
-                  pointwise transfer-function multiplication.
-                </p>
-              </div>
-            </div>
-          </section>
+          <ConvolutionTheoremLesson />
         </div>
       )}
 
       {chapter.slug === "fourier-series-gibbs" && (
-        <div className="space-y-8">
+        <div className="space-y-10">
           <DynamicLabRenderer name="FourierSeriesGibbsLab" />
-
-          <section className="border border-[var(--border-subtle)] bg-[var(--bg-panel)] p-6 space-y-4">
-            <h2 className="font-math-serif text-lg font-semibold text-[var(--text-primary)]">
-              Orthogonal Function Spaces, Parseval Energy & Wilbraham–Gibbs Overshoot
-            </h2>
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-              <div className="p-4 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] space-y-2">
-                <span className="text-xs font-tabular-mono font-semibold text-[var(--math-ink-y)] block">
-                  1. INNER-PRODUCT PROJECTION
-                </span>
-                <div className="p-2 border border-[var(--border-subtle)] bg-[var(--bg-panel)] text-xs overflow-x-auto">
-                  <KaTeXMath math="\int_{-\pi}^{\pi} \sin(nt)\sin(mt)\,dt = \pi\,\delta_{nm}" block />
-                </div>
-                <p className="text-xs text-[var(--text-secondary)] font-math-serif">
-                  Harmonic sinusoids act like infinite-dimensional orthogonal unit vectors, isolating each{" "}
-                  <KaTeXMath math="a_n, b_n" /> independently via projection.
-                </p>
-              </div>
-
-              <div className="p-4 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] space-y-2">
-                <span className="text-xs font-tabular-mono font-semibold text-[var(--math-ink-z)] block">
-                  2. PARSEVAL ENERGY CONSERVATION
-                </span>
-                <div className="p-2 border border-[var(--border-subtle)] bg-[var(--bg-panel)] text-xs overflow-x-auto">
-                  <KaTeXMath math="\frac{1}{\pi}\int_{-\pi}^{\pi} |f(t)|^2\,dt = \frac{a_0^2}{2} + \sum_{n=1}^{\infty} (a_n^2 + b_n^2)" block />
-                </div>
-                <p className="text-xs text-[var(--text-secondary)] font-math-serif">
-                  Total waveform power equals the sum of squared harmonic amplitudes cleanly across time and frequency.
-                </p>
-              </div>
-
-              <div className="p-4 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] space-y-2">
-                <span className="text-xs font-tabular-mono font-semibold text-[var(--math-ink-sweep)] block">
-                  3. INVARIANT GIBBS OVERSHOOT
-                </span>
-                <div className="p-2 border border-[var(--border-subtle)] bg-[var(--bg-panel)] text-xs overflow-x-auto">
-                  <KaTeXMath math="\frac{1}{\pi}\int_0^{\pi} \frac{\sin u}{u}\,du - \frac{1}{2} \approx 8.95\%" block />
-                </div>
-                <p className="text-xs text-[var(--text-secondary)] font-math-serif">
-                  Jump discontinuities compress ringing closer to the edge as <KaTeXMath math="N \to \infty" />, yet
-                  the spike height never drops below ~8.95% of the jump size.
-                </p>
-              </div>
-            </div>
-          </section>
+          <FourierSeriesGibbsLesson />
         </div>
       )}
 
       {chapter.slug === "fourier-transform-spectra" && (
-        <div className="space-y-8">
+        <div className="space-y-10">
           <DynamicLabRenderer name="FourierTransformWindingLab" />
-
-          <section className="border border-[var(--border-subtle)] bg-[var(--bg-panel)] p-6 space-y-4">
-            <h2 className="font-math-serif text-lg font-semibold text-[var(--text-primary)]">
-              Continuous Fourier Integral, Scaling Duality & Heisenberg–Gabor Uncertainty
-            </h2>
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-              <div className="p-4 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] space-y-2">
-                <span className="text-xs font-tabular-mono font-semibold text-[var(--math-ink-x)] block">
-                  1. COMPLEX WINDING CENTROID
-                </span>
-                <div className="p-2 border border-[var(--border-subtle)] bg-[var(--bg-panel)] text-xs overflow-x-auto">
-                  <KaTeXMath math="\hat{f}(\omega) = \int_{-\infty}^{\infty} f(t)e^{-i\omega t}\,dt" block />
-                </div>
-                <p className="text-xs text-[var(--text-secondary)] font-math-serif">
-                  Wrapping <KaTeXMath math="f(t)" /> around the origin at rate <KaTeXMath math="\omega" /> cancels
-                  off-resonance cycles symmetrically while snapping outward whenever <KaTeXMath math="\omega" />{" "}
-                  matches a carrier tone.
-                </p>
-              </div>
-
-              <div className="p-4 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] space-y-2">
-                <span className="text-xs font-tabular-mono font-semibold text-[var(--math-ink-y)] block">
-                  2. RECIPROCAL TIME–FREQUENCY SCALING
-                </span>
-                <div className="p-2 border border-[var(--border-subtle)] bg-[var(--bg-panel)] text-xs overflow-x-auto">
-                  <KaTeXMath math="\mathcal{F}\{f(at)\} = \frac{1}{|a|}\hat{f}\!\left(\frac{\omega}{a}\right)" block />
-                </div>
-                <p className="text-xs text-[var(--text-secondary)] font-math-serif">
-                  Compressing a waveform in time (<KaTeXMath math="a &gt; 1" />) stretches its Fourier spectrum
-                  proportionally wider across frequency.
-                </p>
-              </div>
-
-              <div className="p-4 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] space-y-2">
-                <span className="text-xs font-tabular-mono font-semibold text-[var(--math-ink-diff)] block">
-                  3. UNCERTAINTY PRINCIPLE
-                </span>
-                <div className="p-2 border border-[var(--border-subtle)] bg-[var(--bg-panel)] text-xs overflow-x-auto">
-                  <KaTeXMath math="\Delta t \cdot \Delta\omega \ge \frac{1}{2}" block />
-                </div>
-                <p className="text-xs text-[var(--text-secondary)] font-math-serif">
-                  No signal can be simultaneously ultra-narrow in time and ultra-narrow in frequency; Gaussian pulses
-                  uniquely achieve equality at <KaTeXMath math="1/2" />.
-                </p>
-              </div>
-            </div>
-          </section>
+          <FourierTransformUncertaintyLesson />
         </div>
       )}
 
       {chapter.slug === "continuous-pdfs-cdfs" && (
-        <div className="space-y-8">
+        <div className="space-y-10">
           <DynamicLabRenderer name="PDFCDFMomentLab" />
-
-          <section className="border border-[var(--border-subtle)] bg-[var(--bg-panel)] p-6 space-y-4">
-            <h2 className="font-math-serif text-lg font-semibold text-[var(--text-primary)]">
-              Probability Density, Cumulative Integrals & Mechanical Moments
-            </h2>
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-              <div className="p-4 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] space-y-2">
-                <span className="text-xs font-tabular-mono font-semibold text-[var(--math-ink-grid)] block">
-                  1. INTERVAL PROBABILITY MASS
-                </span>
-                <div className="p-2 border border-[var(--border-subtle)] bg-[var(--bg-panel)] text-xs overflow-x-auto">
-                  <KaTeXMath math="P(a \le X \le b) = \int_a^b f_X(x)\,dx = F_X(b) - F_X(a)" block />
-                </div>
-                <p className="text-xs text-[var(--text-secondary)] font-math-serif">
-                  Density <KaTeXMath math="f_X(x)" /> can exceed <KaTeXMath math="1" /> over narrow intervals so long
-                  as its total integral across <KaTeXMath math="\mathbb{R}" /> normalizes to unity.
-                </p>
-              </div>
-
-              <div className="p-4 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] space-y-2">
-                <span className="text-xs font-tabular-mono font-semibold text-[var(--math-ink-y)] block">
-                  2. DERIVATIVE DUALITY
-                </span>
-                <div className="p-2 border border-[var(--border-subtle)] bg-[var(--bg-panel)] text-xs overflow-x-auto">
-                  <KaTeXMath math="F_X(x) = \int_{-\infty}^x f_X(t)\,dt \iff F'_X(x) = f_X(x)" block />
-                </div>
-                <p className="text-xs text-[var(--text-secondary)] font-math-serif">
-                  Every peak in the PDF creates the steepest upward slope in the monotonically non-decreasing CDF.
-                </p>
-              </div>
-
-              <div className="p-4 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] space-y-2">
-                <span className="text-xs font-tabular-mono font-semibold text-[var(--math-ink-x)] block">
-                  3. BALANCE FULCRUM & INERTIA
-                </span>
-                <div className="p-2 border border-[var(--border-subtle)] bg-[var(--bg-panel)] text-xs overflow-x-auto">
-                  <KaTeXMath math="\mu = \int x f_X(x)\,dx,\qquad \sigma^2 = \int (x-\mu)^2 f_X(x)\,dx" block />
-                </div>
-                <p className="text-xs text-[var(--text-secondary)] font-math-serif">
-                  Expectation acts as the horizontal center-of-mass pivot while variance equals the rotational moment
-                  of inertia around <KaTeXMath math="\mu" />.
-                </p>
-              </div>
-            </div>
-          </section>
+          <ContinuousPdfCdfLesson />
         </div>
       )}
 
       {chapter.slug === "joint-bivariate-distributions" && (
-        <div className="space-y-8">
+        <div className="space-y-10">
           <DynamicLabRenderer name="BivariateGaussianLab" />
-
-          <section className="border border-[var(--border-subtle)] bg-[var(--bg-panel)] p-6 space-y-4">
-            <h2 className="font-math-serif text-lg font-semibold text-[var(--text-primary)]">
-              Marginalization, Conditional Slicing & Covariance Ellipses
-            </h2>
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-              <div className="p-4 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] space-y-2">
-                <span className="text-xs font-tabular-mono font-semibold text-[var(--math-ink-x)] block">
-                  1. MARGINAL PROJECTION
-                </span>
-                <div className="p-2 border border-[var(--border-subtle)] bg-[var(--bg-panel)] text-xs overflow-x-auto">
-                  <KaTeXMath math="f_X(x) = \int_{-\infty}^{\infty} f_{X,Y}(x,y)\,dy" block />
-                </div>
-                <p className="text-xs text-[var(--text-secondary)] font-math-serif">
-                  Crushing all probability mass perpendicularly onto a coordinate wall integrates out the unwanted
-                  nuisance variable.
-                </p>
-              </div>
-
-              <div className="p-4 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] space-y-2">
-                <span className="text-xs font-tabular-mono font-semibold text-[var(--math-ink-sweep)] block">
-                  2. CONDITIONAL SLICE & SHRINKAGE
-                </span>
-                <div className="p-2 border border-[var(--border-subtle)] bg-[var(--bg-panel)] text-xs overflow-x-auto">
-                  <KaTeXMath math="Y \mid (X=x_0) \sim \mathcal{N}\!\left(\rho\frac{\sigma_y}{\sigma_x}x_0,\; \sigma_y^2(1-\rho^2)\right)" block />
-                </div>
-                <p className="text-xs text-[var(--text-secondary)] font-math-serif">
-                  Observing correlated <KaTeXMath math="X=x_0" /> narrows the conditional bell width by factor{" "}
-                  <KaTeXMath math="\sqrt{1-\rho^2}" /> along the regression mean.
-                </p>
-              </div>
-
-              <div className="p-4 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] space-y-2">
-                <span className="text-xs font-tabular-mono font-semibold text-[var(--math-ink-diff)] block">
-                  3. MAHALANOBIS CONFIDENCE ELLIPSE
-                </span>
-                <div className="p-2 border border-[var(--border-subtle)] bg-[var(--bg-panel)] text-xs overflow-x-auto">
-                  <KaTeXMath math="\mathbf{x}^T \Sigma^{-1} \mathbf{x} = k^2 \quad (k = 1, 2)" block />
-                </div>
-                <p className="text-xs text-[var(--text-secondary)] font-math-serif">
-                  Spectral eigenvectors of <KaTeXMath math="\Sigma" /> orient the uncertainty ellipses dynamically as{" "}
-                  <KaTeXMath math="\rho" /> varies.
-                </p>
-              </div>
-            </div>
-          </section>
+          <JointBivariateCovarianceLesson />
         </div>
       )}
 

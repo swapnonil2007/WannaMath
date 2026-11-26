@@ -15,6 +15,8 @@ import { MULTIPLE_INTEGRALS_FORMULA_SHEET } from "./multipleIntegralsJacobians";
 import { CONVERGENCE_GAMMA_BETA_FORMULA_SHEET } from "./convergenceGammaBeta";
 import { VECTOR_CALCULUS_FORMULA_SHEET } from "./vectorCalculus";
 import { COMPLEX_ANALYSIS_FORMULA_SHEET } from "./complexAnalysis";
+import { LAPLACE_FOURIER_FORMULA_SHEET } from "./laplaceFourierTransforms";
+import { PROBABILITY_DISTRIBUTIONS_FORMULA_SHEET } from "./probabilityDistributions";
 import { NUMERICAL_ANALYSIS_FORMULA_SHEET } from "./numericalAnalysis";
 
 export type {
@@ -40,6 +42,8 @@ export const ALL_FORMULA_SHEETS: FormulaSheetDefinition[] = [
   CONVERGENCE_GAMMA_BETA_FORMULA_SHEET,
   VECTOR_CALCULUS_FORMULA_SHEET,
   COMPLEX_ANALYSIS_FORMULA_SHEET,
+  LAPLACE_FOURIER_FORMULA_SHEET,
+  PROBABILITY_DISTRIBUTIONS_FORMULA_SHEET,
   NUMERICAL_ANALYSIS_FORMULA_SHEET,
 ];
 

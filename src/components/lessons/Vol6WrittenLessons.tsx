@@ -320,3 +320,146 @@ export function RungeKuttaLesson() {
     </section>
   );
 }
+
+export function ContinuousPdfCdfLesson() {
+  return (
+    <section className="border border-[var(--border-subtle)] bg-[var(--bg-panel)] p-6 space-y-5">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-[var(--border-subtle)] pb-3">
+        <div>
+          <span className="text-xs font-tabular-mono uppercase tracking-wider text-[var(--math-ink-grid)] block">
+            Probability Density &amp; Moments • Ch. 6.1.1
+          </span>
+          <h2 className="text-xl font-math-serif font-semibold text-[var(--text-primary)]">
+            Probability Density, Cumulative Integrals, Moments &amp; Reliability Hazard Regimes
+          </h2>
+        </div>
+        <Link
+          href="/formulas/probability-distributions#pdf-cdf-axioms"
+          className="px-3 py-1.5 border border-[var(--border-subtle)] hover:border-[var(--math-ink-grid)] bg-[var(--bg-canvas)] text-xs font-tabular-mono text-[var(--math-ink-grid)] transition-colors shrink-0"
+        >
+          Open PDF &amp; CDF Formulas →
+        </Link>
+      </div>
+
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs font-math-serif text-[var(--text-secondary)] leading-relaxed">
+        <div className="p-4 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] space-y-2">
+          <span className="font-tabular-mono font-semibold text-[var(--math-ink-grid)] block">
+            1. INTERVAL MASS &amp; DENSITY &gt; 1 RULE
+          </span>
+          <div className="p-2 border border-[var(--border-subtle)] bg-[var(--bg-panel)] overflow-x-auto">
+            <KaTeXMath math="P(a \le X \le b) = \int_a^b f_X(x)\,dx = F_X(b) - F_X(a)" block />
+          </div>
+          <p>
+            Unlike discrete probabilities, <KaTeXMath math="f_X(x)" /> is probability <em>per unit length</em> and can
+            exceed <KaTeXMath math="1" /> over narrow intervals so long as total integral area across{" "}
+            <KaTeXMath math="\mathbb{R}" /> equals <KaTeXMath math="1" />. Because every single point has{" "}
+            <KaTeXMath math="P(X=x)=0" />, <KaTeXMath math="F'_X(x) = f_X(x)" /> turns peak density straight into
+            steepest CDF slope.
+          </p>
+        </div>
+
+        <div className="p-4 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] space-y-2">
+          <span className="font-tabular-mono font-semibold text-[var(--math-ink-x)] block">
+            2. MOMENTS &amp; TRANSFORM JACOBIAN
+          </span>
+          <div className="p-2 border border-[var(--border-subtle)] bg-[var(--bg-panel)] overflow-x-auto space-y-1">
+            <KaTeXMath math="\mu = \int x f_X(x)\,dx, \qquad \sigma^2 = \int (x-\mu)^2 f_X(x)\,dx" block />
+            <KaTeXMath math="f_Y(y) = f_X\bigl(g^{-1}(y)\bigr)\left|\frac{d}{dy}g^{-1}(y)\right|" block />
+          </div>
+          <p>
+            Expectation <KaTeXMath math="\mu" /> acts as the horizontal center-of-mass pivot while variance{" "}
+            <KaTeXMath math="\sigma^2" /> measures rotational inertia around <KaTeXMath math="\mu" />. Under any
+            strictly monotone map <KaTeXMath math="Y=g(X)" />, the Jacobian stretch factor preserves probability area.
+          </p>
+        </div>
+
+        <div className="p-4 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] space-y-2">
+          <span className="font-tabular-mono font-semibold text-[var(--math-ink-y)] block">
+            3. MEMORYLESS &amp; WEIBULL HAZARD REGIMES
+          </span>
+          <div className="p-2 border border-[var(--border-subtle)] bg-[var(--bg-panel)] overflow-x-auto">
+            <KaTeXMath math="h(x) = \frac{f_X(x)}{1 - F_X(x)} = -\frac{d}{dx}\ln S(x)" block />
+          </div>
+          <p>
+            Exponential lifetimes lock hazard rate constant (<KaTeXMath math="h(x)=\lambda" />, pure memorylessness).
+            Weibull shape <KaTeXMath math="k" /> spans all three reliability phases: infant mortality (
+            <KaTeXMath math="k < 1" /> decreasing hazard), constant random shocks (<KaTeXMath math="k = 1" />), and
+            mechanical wear-out (<KaTeXMath math="k > 1" /> rising hazard).
+          </p>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+export function JointBivariateCovarianceLesson() {
+  return (
+    <section className="border border-[var(--border-subtle)] bg-[var(--bg-panel)] p-6 space-y-5">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-[var(--border-subtle)] pb-3">
+        <div>
+          <span className="text-xs font-tabular-mono uppercase tracking-wider text-[var(--math-ink-y)] block">
+            Joint Densities &amp; Covariance • Ch. 6.1.2
+          </span>
+          <h2 className="text-xl font-math-serif font-semibold text-[var(--text-primary)]">
+            Marginal Projections, Conditional Variance Shrinkage, Uncorrelated Traps &amp; Ellipses
+          </h2>
+        </div>
+        <Link
+          href="/formulas/probability-distributions#joint-marginal-conditional"
+          className="px-3 py-1.5 border border-[var(--border-subtle)] hover:border-[var(--math-ink-y)] bg-[var(--bg-canvas)] text-xs font-tabular-mono text-[var(--math-ink-y)] transition-colors shrink-0"
+        >
+          Open Joint &amp; Covariance Formulas →
+        </Link>
+      </div>
+
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs font-math-serif text-[var(--text-secondary)] leading-relaxed">
+        <div className="p-4 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] space-y-2">
+          <span className="font-tabular-mono font-semibold text-[var(--math-ink-x)] block">
+            1. SHADOW MARGINALIZATION VS. SLICING
+          </span>
+          <div className="p-2 border border-[var(--border-subtle)] bg-[var(--bg-panel)] overflow-x-auto space-y-1">
+            <KaTeXMath math="f_X(x) = \int_{-\infty}^{\infty} f_{X,Y}(x,y)\,dy" block />
+            <KaTeXMath math="f_{Y|X}(y \mid x_0) = \frac{f_{X,Y}(x_0,y)}{f_X(x_0)}" block />
+          </div>
+          <p>
+            Marginalizing crushes all 3D density volume perpendicularly onto one coordinate wall, whereas conditioning at{" "}
+            <KaTeXMath math="X = x_0" /> (<KaTeXMath math="f_X(x_0) > 0" />) slices vertically and renormalizes that
+            1D cross-section to area <KaTeXMath math="1" />.
+          </p>
+        </div>
+
+        <div className="p-4 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] space-y-2">
+          <span className="font-tabular-mono font-semibold text-[var(--math-ink-sweep)] block">
+            2. GAUSSIAN SLICE &amp; UNCORRELATED TRAP
+          </span>
+          <div className="p-2 border border-[var(--border-subtle)] bg-[var(--bg-panel)] overflow-x-auto">
+            <KaTeXMath
+              math="Y \mid (X=x_0) \sim \mathcal{N}\!\left(\rho\frac{\sigma_y}{\sigma_x}x_0,\; \sigma_y^2(1-\rho^2)\right)"
+              block
+            />
+          </div>
+          <p>
+            Observing correlated <KaTeXMath math="X=x_0" /> tilts the regression mean while shrinking spread cleanly by{" "}
+            <KaTeXMath math="\sqrt{1-\rho^2}" />. <strong>Trap:</strong> <KaTeXMath math="\operatorname{Cov}=0" />{" "}
+            proves independence <em>only</em> for jointly Gaussian pairs—e.g. <KaTeXMath math="Y=X^2" /> around
+            symmetric <KaTeXMath math="X\sim\mathcal{N}(0,1)" /> has <KaTeXMath math="\rho=0" /> yet total dependence!
+          </p>
+        </div>
+
+        <div className="p-4 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] space-y-2">
+          <span className="font-tabular-mono font-semibold text-[var(--math-ink-diff)] block">
+            3. MAHALANOBIS CONFIDENCE ELLIPSES
+          </span>
+          <div className="p-2 border border-[var(--border-subtle)] bg-[var(--bg-panel)] overflow-x-auto">
+            <KaTeXMath math="\mathbf{x}^T \Sigma^{-1} \mathbf{x} = k^2 \quad (k = 1, 2)" block />
+          </div>
+          <p>
+            Level contours of a bivariate Gaussian align along the orthogonal eigenvectors of covariance matrix{" "}
+            <KaTeXMath math="\Sigma" /> with radii set by <KaTeXMath math="\sqrt{\lambda_i}" />, remaining strictly
+            positive-definite while <KaTeXMath math="|\rho| < 1" />.
+          </p>
+        </div>
+      </div>
+    </section>
+  );
+}

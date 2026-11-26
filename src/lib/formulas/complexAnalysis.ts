@@ -16,7 +16,7 @@ export const COMPLEX_ANALYSIS_FORMULA_SHEET: FormulaSheetDefinition = {
     "/transforms-complex-analysis/complex-functions-conformal/cauchy-riemann-conformal",
   backChapterLabel:
     "Back to Ch. 5.1.2: Complex Limits, Analyticity, Cauchy–Riemann & Harmonic Conjugates",
-  relatedSlugs: ["vector-calculus", "taylor-expansions", "integrals"],
+  relatedSlugs: ["laplace-fourier-transforms", "vector-calculus", "taylor-expansions"],
   accuracyNotes: [
     "Point Differentiability vs. Analyticity Caveat: A function $f(z)$ is analytic (holomorphic) at $z_0$ only if $f'(z)$ exists at $z_0$ AND throughout some open neighborhood disk $|z - z_0| < \\varepsilon$. Counterexample: $f(z) = |z|^2 = x^2 + y^2$ satisfies the Cauchy–Riemann equations at $(0,0)$ yet is differentiable ONLY at the origin — it is nowhere analytic!",
     "Cauchy–Riemann Continuity Hypothesis: Satisfaction of $u_x = v_y$ and $u_y = -v_x$ at $(x_0, y_0)$ is necessary for differentiability, and becomes sufficient once all four first partials $u_x, u_y, v_x, v_y$ are continuous in a neighborhood of $(x_0, y_0)$.",

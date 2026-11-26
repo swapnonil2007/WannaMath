@@ -45,7 +45,7 @@ function FormulaSheetGroup({
             className="text-xs font-tabular-mono uppercase tracking-wider font-semibold block"
             style={{ color: volumeInk }}
           >
-            {sheets.length} Verified Sheets
+            {sheets.length === 1 ? "1 Verified Sheet" : `${sheets.length} Verified Sheets`}
           </span>
           <h2 className="font-math-serif text-2xl sm:text-3xl font-semibold text-[var(--text-primary)] mt-0.5">
             {heading}
@@ -205,7 +205,7 @@ export default function FormulasIndexPage() {
           heading="Volume V: Transforms & Complex Analysis"
           volumeRoute="/transforms-complex-analysis"
           volumeAccentHex="#D5658B"
-          subtitle="Complex limits, analyticity, Cartesian and polar Cauchy–Riemann equations, harmonic conjugates & Milne–Thomson, line integrals, Cauchy's Integral Formula & n-th derivatives, singularities, Taylor/Laurent series, and Residue Calculus."
+          subtitle="Complex limits, Cauchy–Riemann equations, harmonic conjugates, line integrals, Cauchy's Integral Formulas, Laurent series, Residue Calculus, Laplace s-plane ROC/convolution, and Fourier series/transform uncertainty."
           sheets={vol5Sheets}
         />
 
@@ -213,7 +213,7 @@ export default function FormulasIndexPage() {
           heading="Volume VI: Probability, Statistics & Numerical Methods"
           volumeRoute="/probability-numerical-methods"
           volumeAccentHex="#AAA36D"
-          subtitle="Jacobi and Gauss–Seidel linear iterations, Bisection, Regula Falsi, Fixed-Point and Newton–Raphson root finding, finite differences, Newton/Lagrange interpolation, Trapezoidal, Simpson's 1/3, Gauss–Legendre, and RK4."
+          subtitle="Continuous PDFs, CDFs, moments, hazard rates, bivariate joint marginalization & Gaussian covariance slices, plus Jacobi/Gauss–Seidel iterations, Bisection/Regula Falsi/Fixed-Point/Newton roots, Newton & Lagrange interpolation, and numerical quadrature/RK4."
           sheets={vol6Sheets}
         />
       </div>

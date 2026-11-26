@@ -121,6 +121,7 @@ export function BivariateGaussianLab() {
               <button
                 key={p.lbl}
                 type="button"
+                aria-pressed={Math.abs(rho - p.r) < 0.04}
                 onClick={() => setRho(p.r)}
                 className={`rounded-lg border px-3 py-1.5 font-sans text-xs font-medium ${
                   Math.abs(rho - p.r) < 0.04

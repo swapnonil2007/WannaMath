@@ -208,6 +208,7 @@ export function FourierSeriesGibbsLab() {
               <button
                 key={p.id}
                 type="button"
+                aria-pressed={presetId === p.id}
                 onClick={() => setPresetId(p.id)}
                 className={`rounded-lg border px-3 py-1.5 font-sans text-xs font-medium transition-colors ${
                   presetId === p.id
@@ -243,6 +244,7 @@ export function FourierSeriesGibbsLab() {
               <span>Epicycle Phase t = {fmt(wrapPi(phaseT), 2)}</span>
               <button
                 type="button"
+                aria-pressed={isPlaying}
                 onClick={() => setIsPlaying((p) => !p)}
                 className="rounded border border-[#D35323] bg-[#D35323]/20 px-2.5 py-0.5 font-sans text-[11px] font-semibold text-[#FBEAA4]"
               >

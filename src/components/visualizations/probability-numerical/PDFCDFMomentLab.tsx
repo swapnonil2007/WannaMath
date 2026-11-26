@@ -204,6 +204,7 @@ export function PDFCDFMomentLab() {
               <button
                 key={d.id}
                 type="button"
+                aria-pressed={distId === d.id}
                 onClick={() => selectDist(d.id)}
                 className={`rounded-lg border px-3 py-1.5 font-sans text-xs font-medium transition-colors ${
                   distId === d.id

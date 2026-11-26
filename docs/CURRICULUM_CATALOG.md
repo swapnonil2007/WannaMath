@@ -1,6 +1,6 @@
 # Complete Curriculum Catalog — Volumes I–VI
 
-All **6 Volumes, 20 Modules, 80 Chapters, and 99 Interactive Laboratories** in **wanna math** (`v2.0`) are **`published`** and statically pre-rendered under `/[volume]/[module]/[chapter]` (plus **13 Dedicated Formula Reference Sheets** under `/formulas`).
+All **6 Volumes, 20 Modules, 80 Chapters, and 99 Interactive Laboratories** in **wanna math** (`v2.0`) are **`published`** and statically pre-rendered under `/[volume]/[module]/[chapter]` (plus **15 Dedicated Formula Reference Sheets** under `/formulas`).
 
 ---
 
@@ -12,8 +12,8 @@ All **6 Volumes, 20 Modules, 80 Chapters, and 99 Interactive Laboratories** in *
 | **Volume II: Linear Algebra & Space Geometry** | `/linear-algebra` | `#96B898` (Sage Green) | 3 | 12 | 12 *(+2 Formula Sheets)* | `published` |
 | **Volume III: Multivariable & Vector Calculus** | `/multivariable-calculus` | `#029091` (Deep Teal) | 3 | 26 | 42 *(+5 Formula Sheets)* | `published` |
 | **Volume IV: Differential Equations & Dynamical Systems** | `/differential-equations` | `#D35323` (Persimmon) | 4 | 8 | 8 | `published` |
-| **Volume V: Transforms & Complex Analysis** | `/transforms-complex-analysis` | `#D5658B` (Dusty Rose) | 4 | 10 | 11 *(+1 Formula Sheet)* | `published` |
-| **Volume VI: Probability, Statistics & Numerical Methods** | `/probability-numerical-methods` | `#AAA36D` (Olive Gold) | 2 | 7 | 9 *(+1 Formula Sheet)* | `published` |
+| **Volume V: Transforms & Complex Analysis** | `/transforms-complex-analysis` | `#D5658B` (Dusty Rose) | 4 | 10 | 11 *(+2 Formula Sheets)* | `published` |
+| **Volume VI: Probability, Statistics & Numerical Methods** | `/probability-numerical-methods` | `#AAA36D` (Olive Gold) | 2 | 7 | 9 *(+2 Formula Sheets)* | `published` |
 | **Total** | **`/[volume]/[module]/[chapter]`** | **6-Volume Textbook** | **20** | **80** | **99** | **100% Live** |
 
 ---
@@ -213,19 +213,20 @@ All **6 Volumes, 20 Modules, 80 Chapters, and 99 Interactive Laboratories** in *
 ### Module 5.3: Laplace Transforms & s-Plane Poles/Zeros (`/transforms-complex-analysis/laplace-transforms`)
 | ID | Route | Chapter Title | Est. | Mode | Interactive Lab (`componentKey`) |
 | :--- | :--- | :--- | :---: | :---: | :--- |
-| `5.3.1` | `/transforms-complex-analysis/laplace-transforms/s-plane-poles-zeros` | The s-Plane Surface, Poles/Zeros & Region of Convergence | 35 min | `2D + 3D` | `LaplaceSPlane3DLab` |
-| `5.3.2` | `/transforms-complex-analysis/laplace-transforms/impulse-response-convolution` | Impulse Response, Step Response & Convolution Integral | 30 min | `2D` | `ConvolutionFlipSlideLab` |
+| `5.3.1` | `/transforms-complex-analysis/laplace-transforms/s-plane-poles-zeros` | The s-Plane Surface, Poles/Zeros & Region of Convergence | 35 min | `2D + 3D` | `LaplaceSPlane3DLab` *(Hero Link: `/formulas/laplace-fourier-transforms`)* |
+| `5.3.2` | `/transforms-complex-analysis/laplace-transforms/impulse-response-convolution` | Impulse Response, Step Response & Convolution Integral | 30 min | `2D` | `ConvolutionFlipSlideLab` *(Hero Link: `/formulas/laplace-fourier-transforms`)* |
 
 ### Module 5.4: Fourier Series & Fourier Transforms (`/transforms-complex-analysis/fourier-analysis`)
 | ID | Route | Chapter Title | Est. | Mode | Interactive Lab (`componentKey`) |
 | :--- | :--- | :--- | :---: | :---: | :--- |
-| `5.4.1` | `/transforms-complex-analysis/fourier-analysis/fourier-series-gibbs` | Orthogonal Harmonics, Epicycles & Gibbs Phenomenon | 30 min | `2D` | `FourierSeriesGibbsLab` |
-| `5.4.2` | `/transforms-complex-analysis/fourier-analysis/fourier-transform-spectra` | Continuous Fourier Transform & Time-Frequency Uncertainty | 30 min | `Dual 2D` | `FourierTransformWindingLab` |
+| `5.4.1` | `/transforms-complex-analysis/fourier-analysis/fourier-series-gibbs` | Orthogonal Harmonics, Epicycles & Gibbs Phenomenon | 30 min | `2D` | `FourierSeriesGibbsLab` *(Hero Link: `/formulas/laplace-fourier-transforms`)* |
+| `5.4.2` | `/transforms-complex-analysis/fourier-analysis/fourier-transform-spectra` | Continuous Fourier Transform & Time-Frequency Uncertainty | 30 min | `Dual 2D` | `FourierTransformWindingLab` *(Hero Link: `/formulas/laplace-fourier-transforms`)* |
 
-### Volume V Formula Reference Sheet (`/formulas`)
+### Volume V Formula Reference Sheets (`/formulas`)
 | Sheet Slug | Canonical Route | Linked Volume V Chapters | Scope & Special Verifications |
 | :--- | :--- | :--- | :--- |
 | `complex-analysis` | `/formulas/complex-analysis` | `5.1.1`–`5.2.4` | Complex limits, $|z|^2$ analyticity trap, Cartesian/polar Cauchy–Riemann & $C^1$ sufficiency, harmonic conjugates & Milne–Thomson, line integrals & ML-bound, Cauchy–Goursat, CIF & $n$-th derivatives, Taylor/Laurent annular expansions, and Type I–III residue recipes |
+| `laplace-fourier-transforms` | `/formulas/laplace-fourier-transforms` | `5.3.1`–`5.4.2` | Unilateral/bilateral Laplace integrals, causal ROC & BIBO stability, FVT instability caveat, $8$ standard Laplace pairs + worked IVP, orthogonal Fourier series, Parseval energy, Gibbs overshoot ($\approx 8.95\%$), $6$ continuous Fourier pairs, Plancherel identity & Heisenberg–Gabor Uncertainty |
 
 ---
 
@@ -238,8 +239,8 @@ All **6 Volumes, 20 Modules, 80 Chapters, and 99 Interactive Laboratories** in *
 ### Module 6.1: Engineering Probability & Joint Distributions (`/probability-numerical-methods/probability-distributions`)
 | ID | Route | Chapter Title | Est. | Mode | Interactive Lab (`componentKey`) |
 | :--- | :--- | :--- | :---: | :---: | :--- |
-| `6.1.1` | `/probability-numerical-methods/probability-distributions/continuous-pdfs-cdfs` | Continuous PDFs, CDFs & Expectation Integrals | 25 min | `2D` | `PDFCDFMomentLab` |
-| `6.1.2` | `/probability-numerical-methods/probability-distributions/joint-bivariate-distributions` | Joint Bivariate Distributions, Marginalization & Covariance | 30 min | `2D + 3D` | `BivariateGaussianLab` |
+| `6.1.1` | `/probability-numerical-methods/probability-distributions/continuous-pdfs-cdfs` | Continuous PDFs, CDFs & Expectation Integrals | 25 min | `2D` | `PDFCDFMomentLab` *(Hero Link: `/formulas/probability-distributions`)* |
+| `6.1.2` | `/probability-numerical-methods/probability-distributions/joint-bivariate-distributions` | Joint Bivariate Distributions, Marginalization & Covariance | 30 min | `2D + 3D` | `BivariateGaussianLab` *(Hero Link: `/formulas/probability-distributions`)* |
 
 ### Module 6.2: Numerical Linear Solvers, Root-Finding, Interpolation & Quadrature (`/probability-numerical-methods/numerical-methods`)
 | ID | Route | Chapter Title | Est. | Mode | Interactive Lab (`componentKey`) |
@@ -250,7 +251,8 @@ All **6 Volumes, 20 Modules, 80 Chapters, and 99 Interactive Laboratories** in *
 | `6.2.4` | `/probability-numerical-methods/numerical-methods/numerical-quadrature-error` | Trapezoidal, Simpson's & Gauss-Legendre Quadrature | 30 min | `2D` | `NumericalQuadratureLab` *(Hero Link: `/formulas/numerical-analysis`)* |
 | `6.2.5` | `/probability-numerical-methods/numerical-methods/runge-kutta-ode-solvers` | Euler, Heun & Runge-Kutta (RK4) Trajectory Stepping | 30 min | `2D` | `RungeKuttaSlopeLab` *(Hero Link: `/formulas/numerical-analysis`)* |
 
-### Volume VI Formula Reference Sheet (`/formulas`)
+### Volume VI Formula Reference Sheets (`/formulas`)
 | Sheet Slug | Canonical Route | Linked Volume VI Chapters | Scope & Special Verifications |
 | :--- | :--- | :--- | :--- |
+| `probability-distributions` | `/formulas/probability-distributions` | `6.1.1`, `6.1.2` | Continuous PDFs/CDFs, survival & hazard rates, monotone transformation Jacobian, LOTUS/MGF/Chebyshev bounds, $6$ canonical distributions, marginalization, $\operatorname{Cov}=0 \not\Rightarrow$ independence trap, exact conditional Gaussian slice & Mahalanobis ellipses |
 | `numerical-analysis` | `/formulas/numerical-analysis` | `6.2.1`–`6.2.5` | Jacobi & Gauss–Seidel ($A=D+L+U$, strict diagonal dominance caveat), Bisection/Regula Falsi/Fixed-Point ($|g'|<1$)/Newton–Raphson ($f'\neq 0$ caveat), finite difference operators, Newton forward/backward, Lagrange basis & Cauchy error remainder, Trapezoidal ($O(h^2)$), Simpson's 1/3 ($O(h^4)$, even-$n$ caveat), Gauss–Legendre ($2n-1$), and Euler/Heun/RK4 |

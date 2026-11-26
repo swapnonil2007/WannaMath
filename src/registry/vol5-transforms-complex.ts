@@ -398,6 +398,12 @@ export const VOL5_TRANSFORMS_COMPLEX: VolumeMetadata = {
               "Visualizing $|H(s)|$ as a 3D tent anchored by poles ($\\infty$ peaks) and pinned down by zeros ($0$ valleys) reveals Bode frequency response directly as the cross-sectional ridge sliced along $\\sigma = 0$.",
             ],
           },
+          heroActionLinks: [
+            {
+              label: "Open Laplace & Fourier Formulas",
+              href: "/formulas/laplace-fourier-transforms",
+            },
+          ],
           engineeringContext:
             "PID flight control root-locus tuning, analog/IIR Butterworth and Chebyshev filter synthesis, MEMS accelerometer damping, and RLC impedance analysis.",
           pedagogicalRhythm: {
@@ -445,6 +451,12 @@ export const VOL5_TRANSFORMS_COMPLEX: VolumeMetadata = {
               "Reversing $h(\\tau) \\mapsto h(t - \\tau)$ aligns fresh inputs with the start of the impulse response; Laplace transforming turns that entire integral into algebraic multiplication $Y(s) = X(s)H(s)$.",
             ],
           },
+          heroActionLinks: [
+            {
+              label: "Open Laplace & Fourier Formulas",
+              href: "/formulas/laplace-fourier-transforms",
+            },
+          ],
           engineeringContext:
             "Audio room-impulse reverb, camera Gaussian optical blur, matched radar pulse detection, and LTI circuit zero-state transient response.",
           pedagogicalRhythm: {
@@ -503,6 +515,12 @@ export const VOL5_TRANSFORMS_COMPLEX: VolumeMetadata = {
               "At any jump discontinuity, partial sums squeeze oscillations inward without losing peak height (~8.95% Gibbs overshoot), whereas smooth continuous waves like triangles converge uniformly with rapid $O(1/n^2)$ decay.",
             ],
           },
+          heroActionLinks: [
+            {
+              label: "Open Laplace & Fourier Formulas",
+              href: "/formulas/laplace-fourier-transforms",
+            },
+          ],
           engineeringContext:
             "Digital audio harmonic synthesis, JPEG/MP3 spectral compression, JPEG blocking ringing artifacts, and structural harmonic resonance balancing.",
           pedagogicalRhythm: {
@@ -550,6 +568,12 @@ export const VOL5_TRANSFORMS_COMPLEX: VolumeMetadata = {
               "Compressing a pulse by factor $a$ stretches frequency scale inversely by $1/a$, enforcing the universal time–bandwidth uncertainty principle $\\Delta t \\cdot \\Delta\\omega \\ge \\tfrac{1}{2}$ (uniquely minimized by Gaussians).",
             ],
           },
+          heroActionLinks: [
+            {
+              label: "Open Laplace & Fourier Formulas",
+              href: "/formulas/laplace-fourier-transforms",
+            },
+          ],
           engineeringContext:
             "5G OFDM spectrum allocation, radar chirp Doppler resolution, MRI k-space image reconstruction, and quantum Heisenberg position-momentum duality.",
           pedagogicalRhythm: {

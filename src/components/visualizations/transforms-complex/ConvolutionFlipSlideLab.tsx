@@ -153,6 +153,7 @@ export function ConvolutionFlipSlideLab() {
               <button
                 key={p.id}
                 type="button"
+                aria-pressed={presetId === p.id}
                 onClick={() => {
                   setIsPlaying(false);
                   setPresetId(p.id);
@@ -178,6 +179,7 @@ export function ConvolutionFlipSlideLab() {
               </span>
               <button
                 type="button"
+                aria-pressed={isPlaying}
                 onClick={() => setIsPlaying((p) => !p)}
                 className="rounded border border-[#D35323] bg-[#D35323]/20 px-3 py-0.5 font-sans text-xs font-semibold text-[#FBEAA4]"
               >
