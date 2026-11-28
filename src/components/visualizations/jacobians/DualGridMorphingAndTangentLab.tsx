@@ -661,6 +661,7 @@ export function DualGridMorphingAndTangentLab() {
         <div className="flex items-center gap-3 flex-1 max-w-md">
           <button
             type="button"
+            aria-pressed={isPlayingMorph}
             onClick={() => {
               if (morphT >= 0.99) setMorphT(0);
               setIsPlayingMorph((prev) => !prev);
@@ -669,12 +670,12 @@ export function DualGridMorphingAndTangentLab() {
           >
             {isPlayingMorph ? (
               <>
-                <Pause className="w-3.5 h-3.5" />
+                <Pause className="w-3.5 h-3.5" aria-hidden="true" />
                 <span>Pause</span>
               </>
             ) : (
               <>
-                <Play className="w-3.5 h-3.5" />
+                <Play className="w-3.5 h-3.5" aria-hidden="true" />
                 <span>Animate Morph</span>
               </>
             )}
@@ -961,7 +962,7 @@ export function DualGridMorphingAndTangentLab() {
           >
             <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border-subtle)] pb-2">
               <div className="flex items-center gap-2">
-                <Maximize2 className="w-4 h-4 text-[var(--math-ink-diff)]" />
+                <Maximize2 className="w-4 h-4 text-[var(--math-ink-diff)]" aria-hidden="true" />
                 <span className="text-xs font-tabular-mono uppercase tracking-wider text-[var(--math-ink-diff)]">
                   Local Linearization Magnifier: Tangent Vectors r_u Δu &amp; r_v Δv
                 </span>
@@ -1041,7 +1042,7 @@ export function DualGridMorphingAndTangentLab() {
                 onClick={() => handleSelectPreset(activePreset)}
                 className="text-xs font-tabular-mono text-[var(--text-muted)] hover:text-[var(--text-primary)] flex items-center gap-1"
               >
-                <RotateCcw className="w-3 h-3" />
+                <RotateCcw className="w-3 h-3" aria-hidden="true" />
                 Reset
               </button>
             </div>

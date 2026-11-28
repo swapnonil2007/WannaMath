@@ -222,7 +222,7 @@ export function GammaFunctionLab() {
           onClick={resetDefaults}
           className="px-3 py-1.5 text-xs font-sans border border-[var(--border-subtle)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:border-[var(--border-strong)] bg-[var(--bg-canvas)] inline-flex items-center gap-1.5"
         >
-          <RotateCcw className="w-3.5 h-3.5" />
+          <RotateCcw className="w-3.5 h-3.5" aria-hidden="true" />
           Reset z = 2.5
         </button>
       </div>
@@ -236,6 +236,7 @@ export function GammaFunctionLab() {
               <button
                 key={preset.id}
                 type="button"
+                aria-pressed={selected}
                 onClick={() => selectPreset(preset)}
                 className={`px-3 py-1.5 text-xs font-sans border transition-colors ${
                   selected
@@ -589,7 +590,7 @@ export function GammaFunctionLab() {
           <div className="p-3 border border-[var(--border-subtle)] bg-[var(--bg-canvas)]">
             <div className="text-[11px] font-sans uppercase tracking-wider text-[var(--text-muted)] flex items-center gap-1">
               <span>Recurrence</span>
-              <ArrowRight className="w-3 h-3 text-[var(--math-ink-diff)]" />
+              <ArrowRight className="w-3 h-3 text-[var(--math-ink-diff)]" aria-hidden="true" />
               <span>Γ(z + 1) = z·Γ(z)</span>
             </div>
             <div className="mt-1 text-sm font-tabular-mono text-[var(--math-ink-diff)]">
@@ -604,7 +605,7 @@ export function GammaFunctionLab() {
           <div className="p-3 border border-[var(--math-ink-diff)]/40 bg-[var(--bg-canvas)] flex flex-col sm:flex-row sm:items-center justify-between gap-2">
             <div className="space-y-1">
               <div className="text-xs font-sans font-semibold text-[var(--math-ink-diff)] inline-flex items-center gap-1.5">
-                <Sparkles className="w-3.5 h-3.5" />
+                <Sparkles className="w-3.5 h-3.5" aria-hidden="true" />
                 {activePreset.label}
               </div>
               <p className="text-xs font-serif text-[var(--text-secondary)]">

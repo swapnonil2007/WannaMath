@@ -495,6 +495,7 @@ export function DirectionalDerivativeCalculatorLab() {
         <div className="flex border border-[var(--border-strong)] bg-[var(--bg-canvas)]">
           <button
             type="button"
+            aria-pressed={dimMode === "2d"}
             onClick={() => setDimMode("2d")}
             className={`px-3 py-1.5 text-xs font-tabular-mono transition-colors ${
               dimMode === "2d"
@@ -506,6 +507,7 @@ export function DirectionalDerivativeCalculatorLab() {
           </button>
           <button
             type="button"
+            aria-pressed={dimMode === "3d"}
             onClick={() => setDimMode("3d")}
             className={`px-3 py-1.5 text-xs font-tabular-mono border-l border-[var(--border-subtle)] transition-colors ${
               dimMode === "3d"
@@ -529,6 +531,7 @@ export function DirectionalDerivativeCalculatorLab() {
                     <button
                       key={p.id}
                       type="button"
+                      aria-pressed={active}
                       onClick={() => selectPreset2d(p)}
                       className={`px-2.5 py-1 text-xs font-tabular-mono border transition-colors ${
                         active
@@ -546,6 +549,7 @@ export function DirectionalDerivativeCalculatorLab() {
                     <button
                       key={p.id}
                       type="button"
+                      aria-pressed={active}
                       onClick={() => selectPreset3d(p)}
                       className={`px-2.5 py-1 text-xs font-tabular-mono border transition-colors ${
                         active
@@ -1023,6 +1027,7 @@ export function DirectionalDerivativeCalculatorLab() {
                 <div className="flex border border-[var(--border-subtle)] bg-[var(--bg-canvas)] text-[11px] font-tabular-mono">
                   <button
                     type="button"
+                    aria-pressed={plot2dTab === "contours"}
                     onClick={() => setPlot2dTab("contours")}
                     className={`px-2 py-0.5 ${
                       plot2dTab === "contours"
@@ -1034,6 +1039,7 @@ export function DirectionalDerivativeCalculatorLab() {
                   </button>
                   <button
                     type="button"
+                    aria-pressed={plot2dTab === "slice"}
                     onClick={() => setPlot2dTab("slice")}
                     className={`px-2 py-0.5 border-l border-[var(--border-subtle)] ${
                       plot2dTab === "slice"

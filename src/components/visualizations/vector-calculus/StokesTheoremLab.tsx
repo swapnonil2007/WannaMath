@@ -308,6 +308,7 @@ export function StokesTheoremLab() {
               <button
                 key={preset.id}
                 type="button"
+                aria-pressed={active}
                 onClick={() => handleApplyPreset(preset)}
                 className={`px-2.5 py-1.5 text-xs font-tabular-mono border transition-colors cursor-pointer ${
                   active
@@ -371,6 +372,7 @@ export function StokesTheoremLab() {
             <button
               key={opt.id}
               type="button"
+              aria-pressed={capShape === opt.id}
               onClick={() => setCapShape(opt.id)}
               className={`px-3 py-1 text-xs font-tabular-mono border transition-colors cursor-pointer ${
                 capShape === opt.id

@@ -559,6 +559,7 @@ export function GradientAscentAndLevelSurfaceLab() {
         <div className="flex items-center gap-2 shrink-0">
           <button
             type="button"
+            aria-pressed={mode === "2d-flow"}
             onClick={() => setMode("2d-flow")}
             className={`px-3 py-2 text-xs font-tabular-mono border transition-colors flex items-center gap-1.5 ${
               mode === "2d-flow"
@@ -566,11 +567,12 @@ export function GradientAscentAndLevelSurfaceLab() {
                 : "border-[var(--border-subtle)] bg-[var(--bg-canvas)] text-[var(--text-muted)] hover:text-[var(--text-primary)]"
             }`}
           >
-            <TrendingUp className="w-3.5 h-3.5 text-[var(--math-ink-sweep)]" />
+            <TrendingUp className="w-3.5 h-3.5 text-[var(--math-ink-sweep)]" aria-hidden="true" />
             <span>2D Gradient Flow &amp; Slope Rose</span>
           </button>
           <button
             type="button"
+            aria-pressed={mode === "3d-normal"}
             onClick={() => setMode("3d-normal")}
             className={`px-3 py-2 text-xs font-tabular-mono border transition-colors flex items-center gap-1.5 ${
               mode === "3d-normal"
@@ -578,7 +580,7 @@ export function GradientAscentAndLevelSurfaceLab() {
                 : "border-[var(--border-subtle)] bg-[var(--bg-canvas)] text-[var(--text-muted)] hover:text-[var(--text-primary)]"
             }`}
           >
-            <Layers className="w-3.5 h-3.5 text-[var(--math-ink-z)]" />
+            <Layers className="w-3.5 h-3.5 text-[var(--math-ink-z)]" aria-hidden="true" />
             <span>3D Level Surface Normal ∇F</span>
           </button>
         </div>
@@ -594,6 +596,7 @@ export function GradientAscentAndLevelSurfaceLab() {
                 <button
                   key={p.id}
                   type="button"
+                  aria-pressed={selected}
                   onClick={() => handleSelect2dPreset(p)}
                   className={`p-3 border text-left transition-colors ${
                     selected
@@ -654,7 +657,7 @@ export function GradientAscentAndLevelSurfaceLab() {
             <div className="lg:col-span-7 space-y-3">
               <div className="flex items-center justify-between text-xs font-tabular-mono text-[var(--text-muted)]">
                 <span className="flex items-center gap-1.5">
-                  <Crosshair className="w-3.5 h-3.5 text-[var(--math-ink-sweep)]" />
+                  <Crosshair className="w-3.5 h-3.5 text-[var(--math-ink-sweep)]" aria-hidden="true" />
                   <span>
                     Click map to place seed (x₀, y₀) = ({safeX0.toFixed(2)},{" "}
                     {safeY0.toFixed(2)})
@@ -993,6 +996,7 @@ export function GradientAscentAndLevelSurfaceLab() {
                 <div className="grid grid-cols-2 gap-2">
                   <button
                     type="button"
+                    aria-pressed={flowSign === "ascent"}
                     onClick={() => setFlowSign("ascent")}
                     className={`py-1.5 px-2 text-xs font-tabular-mono border ${
                       flowSign === "ascent"
@@ -1004,6 +1008,7 @@ export function GradientAscentAndLevelSurfaceLab() {
                   </button>
                   <button
                     type="button"
+                    aria-pressed={flowSign === "descent"}
                     onClick={() => setFlowSign("descent")}
                     className={`py-1.5 px-2 text-xs font-tabular-mono border ${
                       flowSign === "descent"
@@ -1098,6 +1103,7 @@ export function GradientAscentAndLevelSurfaceLab() {
                 <button
                   key={p.id}
                   type="button"
+                  aria-pressed={selected}
                   onClick={() => handleSelect3dPreset(p)}
                   className={`p-3 border text-left transition-colors ${
                     selected
@@ -1240,7 +1246,7 @@ export function GradientAscentAndLevelSurfaceLab() {
                   }}
                   className="w-full py-1.5 px-3 border border-[var(--math-ink-sweep)] text-[var(--math-ink-sweep)] bg-[var(--bg-panel)] hover:bg-[#D35323]/15 text-xs font-tabular-mono flex items-center justify-center gap-1.5"
                 >
-                  <Compass className="w-3.5 h-3.5" />
+                  <Compass className="w-3.5 h-3.5" aria-hidden="true" />
                   <span>Snap 3D Heading u to Normal ∇F (Max D_u F)</span>
                 </button>
               </div>

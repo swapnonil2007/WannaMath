@@ -350,6 +350,7 @@ export function PolarCoordinateAreaLab() {
               <button
                 key={p.id}
                 type="button"
+                aria-pressed={active}
                 onClick={() => handleSelectPreset(p)}
                 className={`p-3 border text-left transition-colors cursor-pointer flex flex-col justify-between gap-1 ${
                   active
@@ -764,7 +765,7 @@ export function PolarCoordinateAreaLab() {
                 }}
                 className="text-[var(--text-muted)] hover:text-[var(--text-primary)] inline-flex items-center gap-1 cursor-pointer"
               >
-                <RotateCcw className="w-3 h-3" />
+                <RotateCcw className="w-3 h-3" aria-hidden="true" />
                 <span>Reset</span>
               </button>
             </div>

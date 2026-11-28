@@ -325,11 +325,11 @@ export function ImproperIntegralConvergenceLab() {
             >
               {analysis.likelyConverges ? (
                 <>
-                  <ShieldCheck className="w-3 h-3" /> Convergent
+                  <ShieldCheck className="w-3 h-3" aria-hidden="true" /> Convergent
                 </>
               ) : (
                 <>
-                  <AlertTriangle className="w-3 h-3" /> Divergent (Unbounded)
+                  <AlertTriangle className="w-3 h-3" aria-hidden="true" /> Divergent (Unbounded)
                 </>
               )}
             </span>
@@ -354,6 +354,7 @@ export function ImproperIntegralConvergenceLab() {
               <button
                 key={p.id}
                 type="button"
+                aria-pressed={active}
                 onClick={() => handleSelectPreset(p)}
                 className={`px-2.5 py-1 text-xs font-tabular-mono border transition-colors ${
                   active
@@ -401,6 +402,7 @@ export function ImproperIntegralConvergenceLab() {
           <div className="flex flex-wrap items-center gap-2">
             <button
               type="button"
+              aria-pressed={usePFamily && kind === "type-1"}
               onClick={() => {
                 setKind("type-1");
                 setUsePFamily(true);
@@ -415,6 +417,7 @@ export function ImproperIntegralConvergenceLab() {
             </button>
             <button
               type="button"
+              aria-pressed={usePFamily && kind === "type-2"}
               onClick={() => {
                 setKind("type-2");
                 setUsePFamily(true);
@@ -430,6 +433,7 @@ export function ImproperIntegralConvergenceLab() {
 
             <button
               type="button"
+              aria-pressed={showComparison}
               onClick={() => setShowComparison((v) => !v)}
               className={`px-3 py-1 text-xs font-tabular-mono border ${
                 showComparison
@@ -475,7 +479,7 @@ export function ImproperIntegralConvergenceLab() {
         <div className="lg:col-span-7 border-b lg:border-b-0 lg:border-r border-[var(--border-subtle)] p-5 space-y-4 bg-[var(--bg-canvas)]">
           <div className="flex items-center justify-between text-xs font-tabular-mono">
             <span className="text-[var(--math-ink-x)] flex items-center gap-1.5">
-              <InfinityIcon className="w-3.5 h-3.5" />
+              <InfinityIcon className="w-3.5 h-3.5" aria-hidden="true" />
               Shaded Partial Integral I = {analysis.partialArea.toFixed(4)}
             </span>
             <span className="text-[var(--math-ink-sweep)]">
@@ -613,7 +617,7 @@ export function ImproperIntegralConvergenceLab() {
         <div className="lg:col-span-5 p-5 space-y-4 bg-[var(--bg-panel)]">
           <div className="flex items-center justify-between text-xs font-tabular-mono">
             <span className="text-[var(--math-ink-y)] flex items-center gap-1.5">
-              <TrendingUp className="w-3.5 h-3.5" />
+              <TrendingUp className="w-3.5 h-3.5" aria-hidden="true" />
               {kind === "type-1"
                 ? "Partial Integral Trajectory I(T)"
                 : "Partial Integral I(ε) vs. ε"}

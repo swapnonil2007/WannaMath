@@ -718,7 +718,7 @@ export function JacobianIntegralPullbackLab() {
         <div className="lg:col-span-5 space-y-3">
           <div className="border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-4 space-y-3">
             <div className="flex items-center gap-2">
-              <Calculator className="w-4 h-4 text-[var(--math-ink-y)]" />
+              <Calculator className="w-4 h-4 text-[var(--math-ink-y)]" aria-hidden="true" />
               <span className="text-xs font-tabular-mono uppercase tracking-wider text-[var(--math-ink-y)]">
                 Transformed Double Integral Evaluation
               </span>
@@ -769,7 +769,7 @@ export function JacobianIntegralPullbackLab() {
       <div className="border-t border-[var(--border-subtle)] pt-5 space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="flex items-center gap-2">
-            <Layers className="w-4 h-4 text-[var(--math-ink-z)]" />
+            <Layers className="w-4 h-4 text-[var(--math-ink-z)]" aria-hidden="true" />
             <h3 className="font-math-serif text-lg font-semibold text-[var(--text-primary)]">
               3D Change of Variables &amp; <KaTeXMath math="3 \times 3" /> Jacobian Determinant Explorer
             </h3>

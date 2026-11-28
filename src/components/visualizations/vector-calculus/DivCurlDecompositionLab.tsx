@@ -385,6 +385,7 @@ export function DivCurlDecompositionLab() {
             <button
               key={p.id}
               type="button"
+              aria-pressed={selected}
               onClick={() => handleSelectPreset(p)}
               className={`p-3 border text-left transition-colors ${
                 selected
@@ -524,7 +525,7 @@ export function DivCurlDecompositionLab() {
             <div className="space-y-1 pt-2 border-t border-[var(--border-subtle)]">
               <div className="flex justify-between text-xs font-tabular-mono text-[var(--math-ink-grid)]">
                 <span className="flex items-center gap-1.5">
-                  <Box className="w-3.5 h-3.5" />
+                  <Box className="w-3.5 h-3.5" aria-hidden="true" />
                   <span>Control Cube Half-Width h (ΔV = (2h)³)</span>
                 </span>
                 <span>h = {cubeHalfWidth.toFixed(2)}</span>
@@ -563,7 +564,7 @@ export function DivCurlDecompositionLab() {
           <div className="p-4 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] space-y-3">
             <div className="flex items-center justify-between border-b border-[var(--border-subtle)] pb-2">
               <span className="text-xs font-tabular-mono font-semibold text-[var(--math-ink-sweep)] flex items-center gap-1.5">
-                <Wind className="w-3.5 h-3.5" />
+                <Wind className="w-3.5 h-3.5" aria-hidden="true" />
                 <span>DIVERGENCE BUDGET: ∇·F = ∂P/∂x + ∂Q/∂y + ∂R/∂z</span>
               </span>
               <span className="text-xs font-tabular-mono font-semibold text-[var(--text-primary)]">
@@ -609,7 +610,7 @@ export function DivCurlDecompositionLab() {
           <div className="p-4 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] space-y-3">
             <div className="flex items-center justify-between border-b border-[var(--border-subtle)] pb-2">
               <span className="text-xs font-tabular-mono font-semibold text-[var(--math-ink-diff)] flex items-center gap-1.5">
-                <RotateCw className="w-3.5 h-3.5" />
+                <RotateCw className="w-3.5 h-3.5" aria-hidden="true" />
                 <span>3D CURL VECTOR: ∇×F = ⟨ωₓ, ω_y, ω_z⟩</span>
               </span>
               <span className="text-xs font-tabular-mono font-semibold text-[var(--text-primary)]">
@@ -657,7 +658,7 @@ export function DivCurlDecompositionLab() {
           {/* 3. Live 2nd-Order Del Identity Verifier */}
           <div className="p-3.5 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] flex flex-wrap items-center justify-between gap-2 text-xs font-tabular-mono">
             <span className="flex items-center gap-1.5 text-[var(--math-ink-y)]">
-              <ShieldCheck className="w-4 h-4" />
+              <ShieldCheck className="w-4 h-4" aria-hidden="true" />
               <span>Exact Identity Check: ∇·(∇×F) at probe</span>
             </span>
             <span className="px-2 py-0.5 border border-[var(--border-subtle)] bg-[var(--bg-panel)] text-[var(--text-primary)] font-semibold">

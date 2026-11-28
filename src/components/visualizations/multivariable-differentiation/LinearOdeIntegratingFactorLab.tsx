@@ -279,7 +279,7 @@ export function LinearOdeIntegratingFactorLab() {
           onClick={resetDefaults}
           className="px-3 py-1.5 text-xs font-sans border border-[var(--border-subtle)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] bg-[var(--bg-canvas)] inline-flex items-center gap-1.5"
         >
-          <RotateCcw className="w-3.5 h-3.5" />
+          <RotateCcw className="w-3.5 h-3.5" aria-hidden="true" />
           Reset
         </button>
       </div>
@@ -291,6 +291,7 @@ export function LinearOdeIntegratingFactorLab() {
             <button
               key={p.id}
               type="button"
+              aria-pressed={p.id === presetId}
               onClick={() => selectPreset(p)}
               className={`px-3 py-1.5 text-xs font-sans border transition-colors ${
                 p.id === presetId
@@ -373,7 +374,7 @@ export function LinearOdeIntegratingFactorLab() {
 
           <div className="p-3 border border-[var(--border-subtle)] bg-[var(--bg-panel)] flex items-center justify-between">
             <span className="text-xs font-sans text-[var(--text-secondary)] flex items-center gap-1.5">
-              <Compass className="w-3.5 h-3.5 text-[var(--math-ink-z)]" />
+              <Compass className="w-3.5 h-3.5 text-[var(--math-ink-z)]" aria-hidden="true" />
               Show Family Curves (varying C)
             </span>
             <input
@@ -529,7 +530,7 @@ export function LinearOdeIntegratingFactorLab() {
           <div className="p-3 border border-[var(--math-ink-sweep)]/40 bg-[var(--bg-canvas)] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div className="space-y-1">
               <div className="text-xs font-sans font-semibold text-[var(--math-ink-sweep)] inline-flex items-center gap-1.5">
-                <Sparkles className="w-3.5 h-3.5" />
+                <Sparkles className="w-3.5 h-3.5" aria-hidden="true" />
                 <KaTeXMath math={preset.muLatex} />
               </div>
               <p className="text-xs font-serif text-[var(--text-secondary)]">

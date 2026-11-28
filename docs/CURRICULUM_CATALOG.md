@@ -113,6 +113,7 @@ All **6 Core Volumes, 20 Modules, 85 Chapters, and 104 Interactive Laboratories*
 
 - **Registry Source:** [`src/registry/vol3-multivariable.ts`](../src/registry/vol3-multivariable.ts)
 - **Lab Directories:** `multivariable-differentiation/`, `integral-calculus/`, `double-integrals/`, `triple-integrals/`, `coordinate-systems/`, `jacobians/`, `vector-calculus/`
+- **Written Lessons Modules:** [`Vol3WrittenLessons.tsx`](../src/components/lessons/Vol3WrittenLessons.tsx) (`23` chapters) & [`VectorIntegralTheoremsLessons.tsx`](../src/components/lessons/VectorIntegralTheoremsLessons.tsx) (`3` chapters — `26/26` coverage)
 
 ### Module 3.1: Differential Calculus (`/multivariable-calculus/differential-calculus`)
 | ID | Route | Chapter Title | Est. | Mode | Interactive Labs (`componentKey`) |
@@ -155,7 +156,7 @@ All **6 Core Volumes, 20 Modules, 85 Chapters, and 104 Interactive Laboratories*
 ### Volume III Formula Reference Sheets (`/formulas`)
 | Sheet Slug | Canonical Route | Linked Volume III Chapters | Scope & Special Verifications |
 | :--- | :--- | :--- | :--- |
-| `multivariable-derivatives` | `/formulas/multivariable-derivatives` | `3.1.2`–`3.1.8` | Partials, Clairaut/Peano caveat, Chain Rule, Euler homogeneous identities, Hessian $D=0$ caveat, Lagrange regularity ($\nabla g \neq \mathbf{0}$) |
+| `multivariable-derivatives` | `/formulas/multivariable-derivatives` | `3.1.1`–`3.1.8` | Partials, Clairaut/Peano caveat, Chain Rule, Euler homogeneous identities, Hessian $D=0$ caveat, Lagrange regularity ($\nabla g \neq \mathbf{0}$) |
 | `ode-methods` | `/formulas/ode-methods` | `3.1.9`–`3.1.11` | Integrating factors, Bernoulli ($y\equiv 0$ equilibrium caveat), Wronskian/Abel, $1/f(D)$ shortcuts & resonance, monic Variation of Parameters, Cauchy-Euler ($x>0$) |
 | `multiple-integrals-jacobians` | `/formulas/multiple-integrals-jacobians` | `3.2.1`–`3.2.4` | Type I/II slicing, Fubini order-reversal rescue, 6-order shadow walls, Polar/Cylindrical/Spherical scale factors, 2D/3D Jacobians, mass & moments |
 | `convergence-gamma-beta` | `/formulas/convergence-gamma-beta` | `3.2.5`, `3.2.6` | Flipped improper $p$-tests, 9-row infinite series convergence table, $\Gamma(z)$ reflection/duplication/poles, $\mathrm{B}(p,q)$ trig/Gamma unification, Wallis integrals |

@@ -616,6 +616,7 @@ export function TripleVoxelDensityLab() {
                   <button
                     key={s.id}
                     type="button"
+                    aria-pressed={solidId === s.id}
                     onClick={() => {
                       setSolidId(s.id);
                       setXMinExpr(s.xMinExpr);
@@ -646,6 +647,7 @@ export function TripleVoxelDensityLab() {
                   <button
                     key={d.id}
                     type="button"
+                    aria-pressed={densityId === d.id}
                     onClick={() => {
                       setDensityId(d.id);
                       setDensityExpr(d.expr);
@@ -677,7 +679,7 @@ export function TripleVoxelDensityLab() {
                 }}
                 className="text-[var(--text-muted)] hover:text-[var(--text-primary)] inline-flex items-center gap-1 cursor-pointer"
               >
-                <RotateCcw className="w-3 h-3" />
+                <RotateCcw className="w-3 h-3" aria-hidden="true" />
                 <span>Reset</span>
               </button>
             </div>

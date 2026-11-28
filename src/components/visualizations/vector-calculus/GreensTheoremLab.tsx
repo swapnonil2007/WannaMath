@@ -210,6 +210,7 @@ export function GreensTheoremLab() {
               <button
                 key={p.id}
                 type="button"
+                aria-pressed={active}
                 onClick={() => handleSelectPreset(p)}
                 className={`px-2.5 py-1 text-xs font-tabular-mono border transition-colors ${
                   active
@@ -256,7 +257,7 @@ export function GreensTheoremLab() {
         <div className="lg:col-span-7 border-b lg:border-b-0 lg:border-r border-[var(--border-subtle)] p-5 space-y-4 bg-[var(--bg-canvas)]">
           <div className="flex items-center justify-between text-xs font-tabular-mono">
             <span className="text-[var(--math-ink-y)] flex items-center gap-1.5">
-              <Grid className="w-3.5 h-3.5" />
+              <Grid className="w-3.5 h-3.5" aria-hidden="true" />
               {subN} × {subN} Microscopic Circulation Loops (Interior Edges Cancel!)
             </span>
             <span className="text-[var(--math-ink-sweep)] font-semibold">
@@ -393,7 +394,7 @@ export function GreensTheoremLab() {
           {/* 4-Edge Boundary Line Integral Breakdown */}
           <div className="p-4 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] space-y-2.5">
             <div className="flex items-center gap-1.5 text-xs font-tabular-mono text-[var(--math-ink-sweep)]">
-              <Repeat className="w-3.5 h-3.5" />
+              <Repeat className="w-3.5 h-3.5" aria-hidden="true" />
               <span>BOUNDARY EDGE-BY-EDGE CONTRIBUTION (CCW)</span>
             </div>
             <div className="grid grid-cols-2 gap-2 text-xs font-tabular-mono">

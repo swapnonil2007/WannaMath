@@ -218,6 +218,7 @@ export function SurfaceFluxLab() {
               <button
                 key={p.id}
                 type="button"
+                aria-pressed={active}
                 onClick={() => handleSelectPreset(p)}
                 className={`px-2.5 py-1 text-xs font-tabular-mono border transition-colors ${
                   active
@@ -407,11 +408,12 @@ export function SurfaceFluxLab() {
           <div className="p-4 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] space-y-4">
             <div className="flex items-center justify-between">
               <span className="text-xs font-tabular-mono uppercase tracking-wider text-[var(--text-secondary)] flex items-center gap-1.5">
-                <Compass className="w-3.5 h-3.5 text-[var(--math-ink-diff)]" />
+                <Compass className="w-3.5 h-3.5 text-[var(--math-ink-diff)]" aria-hidden="true" />
                 Surface Orientation
               </span>
               <button
                 type="button"
+                aria-pressed={flipNormal}
                 onClick={() => setFlipNormal((v) => !v)}
                 className={`px-3 py-1.5 text-xs font-tabular-mono border transition-colors ${
                   flipNormal
@@ -479,7 +481,7 @@ export function SurfaceFluxLab() {
           {/* Local Probe Readouts */}
           <div className="p-4 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] space-y-2.5">
             <div className="flex items-center gap-1.5 text-xs font-tabular-mono text-[var(--math-ink-z)]">
-              <Layers className="w-3.5 h-3.5" />
+              <Layers className="w-3.5 h-3.5" aria-hidden="true" />
               <span>LOCAL PATCH INSPECTION AT ({safeProbeX.toFixed(2)}, {safeProbeY.toFixed(2)})</span>
             </div>
             <div className="space-y-2 text-xs font-tabular-mono">

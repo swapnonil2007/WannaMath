@@ -444,6 +444,7 @@ export function VectorGradientCalculatorLab() {
         <div className="flex border border-[var(--border-strong)] bg-[var(--bg-canvas)]">
           <button
             type="button"
+            aria-pressed={dimMode === "2d"}
             onClick={() => setDimMode("2d")}
             className={`px-3 py-1.5 text-xs font-tabular-mono transition-colors ${
               dimMode === "2d"
@@ -455,6 +456,7 @@ export function VectorGradientCalculatorLab() {
           </button>
           <button
             type="button"
+            aria-pressed={dimMode === "3d"}
             onClick={() => setDimMode("3d")}
             className={`px-3 py-1.5 text-xs font-tabular-mono border-l border-[var(--border-subtle)] transition-colors ${
               dimMode === "3d"
@@ -478,6 +480,7 @@ export function VectorGradientCalculatorLab() {
                     <button
                       key={p.id}
                       type="button"
+                      aria-pressed={active}
                       onClick={() => selectPreset2d(p)}
                       className={`px-2.5 py-1 text-xs font-tabular-mono border transition-colors ${
                         active
@@ -495,6 +498,7 @@ export function VectorGradientCalculatorLab() {
                     <button
                       key={p.id}
                       type="button"
+                      aria-pressed={active}
                       onClick={() => selectPreset3d(p)}
                       className={`px-2.5 py-1 text-xs font-tabular-mono border transition-colors ${
                         active

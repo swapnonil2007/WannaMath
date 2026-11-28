@@ -242,6 +242,7 @@ export function PartialDerivativeTangentPlaneLab() {
               <button
                 key={p.id}
                 type="button"
+                aria-pressed={active}
                 onClick={() => handleSelectPreset(p)}
                 className={`px-2.5 py-1 text-xs font-tabular-mono border transition-colors ${
                   active
@@ -695,7 +696,7 @@ export function PartialDerivativeTangentPlaneLab() {
 
             <div className="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-[var(--border-subtle)]">
               <div className="flex items-center gap-2 text-xs font-tabular-mono text-[var(--math-ink-diff)]">
-                <Sliders className="w-3.5 h-3.5" />
+                <Sliders className="w-3.5 h-3.5" aria-hidden="true" />
                 <span>Patch Radius: {patchRadius.toFixed(2)}</span>
                 <input
                   type="range"
@@ -711,10 +712,11 @@ export function PartialDerivativeTangentPlaneLab() {
 
               <button
                 type="button"
+                aria-pressed={showNormal}
                 onClick={() => setShowNormal((v) => !v)}
                 className="inline-flex items-center gap-1.5 px-2.5 py-1 text-xs font-tabular-mono border border-[var(--math-ink-sweep)] text-[var(--math-ink-sweep)] bg-[var(--bg-panel)]"
               >
-                <Compass className="w-3.5 h-3.5" />
+                <Compass className="w-3.5 h-3.5" aria-hidden="true" />
                 {showNormal ? "Normal n Visible" : "Show Normal n"}
               </button>
             </div>

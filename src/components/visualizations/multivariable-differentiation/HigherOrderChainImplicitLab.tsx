@@ -217,6 +217,7 @@ export function HigherOrderChainImplicitLab() {
               <button
                 key={tab.id}
                 type="button"
+                aria-pressed={active}
                 onClick={() => setMode(tab.id as LabMode)}
                 className={`px-3 py-1.5 text-xs font-sans border inline-flex items-center gap-1.5 ${
                   active
@@ -224,7 +225,7 @@ export function HigherOrderChainImplicitLab() {
                     : "border-[var(--border-subtle)] bg-[var(--bg-canvas)] text-[var(--text-secondary)]"
                 }`}
               >
-                <Icon className="w-3.5 h-3.5" />
+                <Icon className="w-3.5 h-3.5" aria-hidden="true" />
                 {tab.label}
               </button>
             );
@@ -256,6 +257,7 @@ export function HigherOrderChainImplicitLab() {
             <div className="flex gap-2">
               <button
                 type="button"
+                aria-pressed={!useCounterexample}
                 onClick={() => setUseCounterexample(false)}
                 className={`px-3 py-1.5 text-xs font-sans border ${
                   !useCounterexample
@@ -267,6 +269,7 @@ export function HigherOrderChainImplicitLab() {
               </button>
               <button
                 type="button"
+                aria-pressed={useCounterexample}
                 onClick={() => {
                   setUseCounterexample(true);
                   setPx(0);
@@ -367,6 +370,7 @@ export function HigherOrderChainImplicitLab() {
               <div className="flex gap-1.5">
                 <button
                   type="button"
+                  aria-pressed={chainPreset === "circle"}
                   onClick={() => setChainPreset("circle")}
                   className={`px-2.5 py-1 text-xs font-sans border ${
                     chainPreset === "circle"
@@ -378,6 +382,7 @@ export function HigherOrderChainImplicitLab() {
                 </button>
                 <button
                   type="button"
+                  aria-pressed={chainPreset === "spiral"}
                   onClick={() => setChainPreset("spiral")}
                   className={`px-2.5 py-1 text-xs font-sans border ${
                     chainPreset === "spiral"
@@ -572,6 +577,7 @@ export function HigherOrderChainImplicitLab() {
 
               <button
                 type="button"
+                aria-pressed={impUpperHemisphere}
                 onClick={() => setImpUpperHemisphere((v) => !v)}
                 className="w-full py-2 text-xs font-sans border border-[var(--border-subtle)] bg-[var(--bg-canvas)] text-[var(--text-primary)]"
               >

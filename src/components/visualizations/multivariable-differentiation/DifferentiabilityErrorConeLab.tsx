@@ -254,9 +254,9 @@ export function DifferentiabilityErrorConeLab() {
               }`}
             >
               {preset.differentiable ? (
-                <ShieldCheck className="w-3 h-3" />
+                <ShieldCheck className="w-3 h-3" aria-hidden="true" />
               ) : (
-                <AlertOctagon className="w-3 h-3" />
+                <AlertOctagon className="w-3 h-3" aria-hidden="true" />
               )}
               {preset.verdictBadge}
             </span>
@@ -275,7 +275,7 @@ export function DifferentiabilityErrorConeLab() {
           }}
           className="px-3 py-1.5 text-xs font-sans border border-[var(--border-subtle)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] bg-[var(--bg-canvas)] inline-flex items-center gap-1.5"
         >
-          <RotateCcw className="w-3.5 h-3.5" />
+          <RotateCcw className="w-3.5 h-3.5" aria-hidden="true" />
           Reset
         </button>
       </div>
@@ -287,6 +287,7 @@ export function DifferentiabilityErrorConeLab() {
             <button
               key={p.id}
               type="button"
+              aria-pressed={p.id === presetId}
               onClick={() => setPresetId(p.id)}
               className={`px-3 py-1.5 text-xs font-sans border transition-colors ${
                 p.id === presetId

@@ -260,11 +260,11 @@ export function LineIntegralWorkLab() {
             >
               {workAnalysis.isNumericallyConservative ? (
                 <>
-                  <ShieldCheck className="w-3 h-3" /> Conservative (Path-Independent)
+                  <ShieldCheck className="w-3 h-3" aria-hidden="true" /> Conservative (Path-Independent)
                 </>
               ) : (
                 <>
-                  <AlertTriangle className="w-3 h-3" /> Non-Conservative (Path-Dependent)
+                  <AlertTriangle className="w-3 h-3" aria-hidden="true" /> Non-Conservative (Path-Dependent)
                 </>
               )}
             </span>
@@ -281,6 +281,7 @@ export function LineIntegralWorkLab() {
               <button
                 key={p.id}
                 type="button"
+                aria-pressed={active}
                 onClick={() => handleSelectPreset(p)}
                 className={`px-2.5 py-1 text-xs font-tabular-mono border transition-colors ${
                   active
@@ -472,7 +473,7 @@ export function LineIntegralWorkLab() {
           <div className="space-y-2">
             <div className="flex items-center justify-between">
               <span className="text-xs font-tabular-mono uppercase tracking-wider text-[var(--text-secondary)] flex items-center gap-1.5">
-                <Route className="w-3.5 h-3.5 text-[var(--math-ink-sweep)]" />
+                <Route className="w-3.5 h-3.5 text-[var(--math-ink-sweep)]" aria-hidden="true" />
                 2D Path Deformation C₁ vs. Straight C₀
               </span>
               <span className="text-xs font-tabular-mono text-[var(--math-ink-y)]">

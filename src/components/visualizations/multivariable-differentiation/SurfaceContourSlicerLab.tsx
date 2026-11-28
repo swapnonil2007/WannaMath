@@ -251,6 +251,7 @@ export function SurfaceContourSlicerLab() {
               <button
                 key={p.id}
                 type="button"
+                aria-pressed={active}
                 onClick={() => handleSelectPreset(p)}
                 className={`px-2.5 py-1 text-xs font-tabular-mono border transition-colors ${
                   active
@@ -547,7 +548,7 @@ export function SurfaceContourSlicerLab() {
           <div className="space-y-2">
             <div className="flex items-center justify-between">
               <span className="text-xs font-tabular-mono uppercase tracking-wider text-[var(--text-secondary)] flex items-center gap-1.5">
-                <Layers className="w-3.5 h-3.5 text-[var(--math-ink-sweep)]" />
+                <Layers className="w-3.5 h-3.5 text-[var(--math-ink-sweep)]" aria-hidden="true" />
                 2D Topographic Contour Map (Click to Probe)
               </span>
               <span className="text-xs font-tabular-mono text-[var(--math-ink-sweep)]">
@@ -701,10 +702,11 @@ export function SurfaceContourSlicerLab() {
             <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-[var(--border-subtle)]">
               <button
                 type="button"
+                aria-pressed={showVerticalTrace}
                 onClick={() => setShowVerticalTrace((v) => !v)}
                 className="inline-flex items-center gap-1.5 px-2.5 py-1 text-xs font-tabular-mono border border-[var(--border-subtle)] bg-[var(--bg-panel)] text-[var(--text-primary)]"
               >
-                <Eye className="w-3.5 h-3.5 text-[var(--math-ink-x)]" />
+                <Eye className="w-3.5 h-3.5 text-[var(--math-ink-x)]" aria-hidden="true" />
                 {showVerticalTrace ? "Hide Vertical Trace" : "Show Vertical Trace"}
               </button>
 
@@ -712,6 +714,7 @@ export function SurfaceContourSlicerLab() {
                 <div className="flex items-center gap-1.5">
                   <button
                     type="button"
+                    aria-pressed={traceAxis === "x"}
                     onClick={() => setTraceAxis("x")}
                     className={`px-2 py-1 text-xs font-tabular-mono border ${
                       traceAxis === "x"
@@ -723,6 +726,7 @@ export function SurfaceContourSlicerLab() {
                   </button>
                   <button
                     type="button"
+                    aria-pressed={traceAxis === "y"}
                     onClick={() => setTraceAxis("y")}
                     className={`px-2 py-1 text-xs font-tabular-mono border ${
                       traceAxis === "y"

@@ -185,7 +185,7 @@ export function GeneralMethodDegenerateExtremaLab() {
               LAB 3.1.8B • GENERAL METHOD WHEN D = rt − s² = 0
             </span>
             <span className="px-2 py-0.5 text-[11px] font-tabular-mono border border-[var(--math-ink-sweep)] text-[var(--math-ink-sweep)] bg-[#D35323]/10 inline-flex items-center gap-1">
-              <AlertTriangle className="w-3 h-3" />
+              <AlertTriangle className="w-3 h-3" aria-hidden="true" />
               True Nature: {preset.trueNature}
             </span>
           </div>
@@ -199,7 +199,7 @@ export function GeneralMethodDegenerateExtremaLab() {
           onClick={() => selectPreset(DEGENERATE_PRESETS[0])}
           className="px-3 py-1.5 text-xs font-sans border border-[var(--border-subtle)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] bg-[var(--bg-canvas)] inline-flex items-center gap-1.5"
         >
-          <RotateCcw className="w-3.5 h-3.5" />
+          <RotateCcw className="w-3.5 h-3.5" aria-hidden="true" />
           Reset
         </button>
       </div>
@@ -211,6 +211,7 @@ export function GeneralMethodDegenerateExtremaLab() {
             <button
               key={p.id}
               type="button"
+              aria-pressed={p.id === presetId}
               onClick={() => selectPreset(p)}
               className={`px-3 py-1.5 text-xs font-sans border transition-colors ${
                 p.id === presetId

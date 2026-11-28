@@ -327,7 +327,7 @@ export function BetaFunctionLab() {
             onClick={swapPQ}
             className="px-3 py-1.5 text-xs font-sans border border-[var(--math-ink-x)] text-[var(--math-ink-x)] hover:bg-[#8D9FCE]/15 bg-[var(--bg-canvas)] inline-flex items-center gap-1.5"
           >
-            <ArrowLeftRight className="w-3.5 h-3.5" />
+            <ArrowLeftRight className="w-3.5 h-3.5" aria-hidden="true" />
             Swap p ↔ q
           </button>
           <button
@@ -335,7 +335,7 @@ export function BetaFunctionLab() {
             onClick={resetDefaults}
             className="px-3 py-1.5 text-xs font-sans border border-[var(--border-subtle)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] bg-[var(--bg-canvas)] inline-flex items-center gap-1.5"
           >
-            <RotateCcw className="w-3.5 h-3.5" />
+            <RotateCcw className="w-3.5 h-3.5" aria-hidden="true" />
             Reset
           </button>
         </div>
@@ -350,6 +350,7 @@ export function BetaFunctionLab() {
               <button
                 key={preset.id}
                 type="button"
+                aria-pressed={selected}
                 onClick={() => applyPreset(preset)}
                 className={`px-3 py-1.5 text-xs font-sans border transition-colors ${
                   selected
@@ -662,7 +663,7 @@ export function BetaFunctionLab() {
           <div className="p-3 border border-[var(--math-ink-x)]/40 bg-[var(--bg-canvas)] flex flex-col sm:flex-row sm:items-center justify-between gap-2">
             <div className="space-y-1">
               <div className="text-xs font-sans font-semibold text-[var(--math-ink-x)] inline-flex items-center gap-1.5">
-                <Sparkles className="w-3.5 h-3.5" />
+                <Sparkles className="w-3.5 h-3.5" aria-hidden="true" />
                 {activePreset.label}
               </div>
               <p className="text-xs font-serif text-[var(--text-secondary)]">

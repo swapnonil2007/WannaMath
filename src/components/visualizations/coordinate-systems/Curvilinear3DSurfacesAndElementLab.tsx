@@ -1100,6 +1100,7 @@ export function Curvilinear3DSurfacesAndElementLab() {
               <button
                 key={sys.id}
                 type="button"
+                aria-pressed={active}
                 onClick={() => handleSelectSystem(sys.id)}
                 className={`px-3.5 py-2 border text-left transition-colors cursor-pointer ${
                   active
@@ -1177,6 +1178,7 @@ export function Curvilinear3DSurfacesAndElementLab() {
             <span>3D Intersecting Surfaces, Basis Triad &amp; dV Wedge</span>
             <button
               type="button"
+              aria-pressed={zoomToWedge}
               onClick={() => setZoomToWedge((z) => !z)}
               className={`px-2.5 py-1 border text-[11px] flex items-center gap-1.5 cursor-pointer ${
                 zoomToWedge
@@ -1285,7 +1287,7 @@ export function Curvilinear3DSurfacesAndElementLab() {
                 }}
                 className="text-[var(--text-muted)] hover:text-[var(--text-primary)] inline-flex items-center gap-1 cursor-pointer"
               >
-                <RotateCcw className="w-3 h-3" />
+                <RotateCcw className="w-3 h-3" aria-hidden="true" />
                 <span>Reset P</span>
               </button>
             </div>
@@ -1687,6 +1689,7 @@ export function Curvilinear3DSurfacesAndElementLab() {
               <button
                 key={p.id}
                 type="button"
+                aria-pressed={active}
                 onClick={() => handleSelectPreset(p)}
                 className={`p-2.5 border text-left transition-colors cursor-pointer flex flex-col justify-between gap-1 ${
                   active

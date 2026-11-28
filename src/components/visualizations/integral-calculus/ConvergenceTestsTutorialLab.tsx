@@ -298,9 +298,9 @@ export function ConvergenceTestsTutorialLab() {
             }`}
           >
             {seriesData.verdict === "converges" ? (
-              <CheckCircle2 className="w-3.5 h-3.5" />
+              <CheckCircle2 className="w-3.5 h-3.5" aria-hidden="true" />
             ) : (
-              <AlertTriangle className="w-3.5 h-3.5" />
+              <AlertTriangle className="w-3.5 h-3.5" aria-hidden="true" />
             )}
             Verdict: {seriesData.verdict.toUpperCase()}
           </span>
@@ -313,6 +313,7 @@ export function ConvergenceTestsTutorialLab() {
               <button
                 key={spec.id}
                 type="button"
+                aria-pressed={active}
                 onClick={() => handleSelectTest(spec)}
                 className={`px-3 py-1.5 text-xs font-tabular-mono border transition-colors ${
                   active
@@ -341,7 +342,7 @@ export function ConvergenceTestsTutorialLab() {
               className="flex items-center gap-2 text-xs font-tabular-mono"
               style={{ color: getAdaptiveAccentInk(activeSpec.accentHex) }}
             >
-              <BookOpen className="w-3.5 h-3.5" />
+              <BookOpen className="w-3.5 h-3.5" aria-hidden="true" />
               <span>STEP-BY-STEP TEST TUTORIAL</span>
             </div>
             <h3 className="font-math-serif text-xl font-semibold text-[var(--text-primary)]">
@@ -388,7 +389,7 @@ export function ConvergenceTestsTutorialLab() {
 
           {/* Pitfall / Common Mistake Callout */}
           <div className="p-3.5 border border-[var(--math-ink-sweep)]/60 bg-[#D35323]/10 flex items-start gap-2.5">
-            <HelpCircle className="w-4 h-4 text-[var(--math-ink-sweep)] shrink-0 mt-0.5" />
+            <HelpCircle className="w-4 h-4 text-[var(--math-ink-sweep)] shrink-0 mt-0.5" aria-hidden="true" />
             <p className="font-math-serif text-xs text-[var(--text-primary)] leading-relaxed">
               {activeSpec.pitfallWarning}
             </p>

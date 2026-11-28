@@ -363,7 +363,7 @@ export function OperatorMethodTutorialLab() {
           onClick={() => handleSelectPreset(preset)}
           className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-sans border border-[var(--border-subtle)] bg-[var(--bg-canvas)] text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
         >
-          <RotateCcw className="w-3.5 h-3.5" /> Reset Rule Preset
+          <RotateCcw className="w-3.5 h-3.5" aria-hidden="true" /> Reset Rule Preset
         </button>
       </div>
 
@@ -375,6 +375,7 @@ export function OperatorMethodTutorialLab() {
             <button
               key={p.id}
               type="button"
+              aria-pressed={active}
               onClick={() => handleSelectPreset(p)}
               className={`px-3 py-1.5 text-xs font-sans border transition-colors ${
                 active
@@ -487,7 +488,7 @@ export function OperatorMethodTutorialLab() {
             }`}
           >
             {computed.sampleMeta.resonant && (
-              <AlertTriangle className="w-3.5 h-3.5" />
+              <AlertTriangle className="w-3.5 h-3.5" aria-hidden="true" />
             )}
             {computed.sampleMeta.denomDesc}
           </span>
@@ -551,7 +552,7 @@ export function OperatorMethodTutorialLab() {
               <KaTeXMath math="g(x)" />
             </span>
             <span className="inline-flex items-center gap-1 font-tabular-mono text-xs text-[var(--math-ink-y)]">
-              <CheckCircle2 className="w-3.5 h-3.5" /> max|err| ={" "}
+              <CheckCircle2 className="w-3.5 h-3.5" aria-hidden="true" /> max|err| ={" "}
               {computed.maxError.toExponential(2)}
             </span>
           </div>

@@ -377,6 +377,7 @@ export function DivergenceTheoremLab() {
               <button
                 key={preset.id}
                 type="button"
+                aria-pressed={active}
                 onClick={() => handleApplyPreset(preset)}
                 className={`px-2.5 py-1.5 text-xs font-tabular-mono border transition-colors cursor-pointer ${
                   active
@@ -440,6 +441,7 @@ export function DivergenceTheoremLab() {
             <button
               key={opt.id}
               type="button"
+              aria-pressed={solidShape === opt.id}
               onClick={() => setSolidShape(opt.id)}
               className={`px-3 py-1 text-xs font-tabular-mono border transition-colors cursor-pointer ${
                 solidShape === opt.id

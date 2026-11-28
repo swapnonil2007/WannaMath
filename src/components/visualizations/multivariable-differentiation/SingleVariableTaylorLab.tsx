@@ -259,7 +259,7 @@ export function SingleVariableTaylorLab() {
           onClick={resetDefaults}
           className="px-3 py-1.5 text-xs font-sans border border-[var(--border-subtle)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] bg-[var(--bg-canvas)] inline-flex items-center gap-1.5"
         >
-          <RotateCcw className="w-3.5 h-3.5" />
+          <RotateCcw className="w-3.5 h-3.5" aria-hidden="true" />
           Reset
         </button>
       </div>
@@ -271,6 +271,7 @@ export function SingleVariableTaylorLab() {
             <button
               key={p.id}
               type="button"
+              aria-pressed={presetId === p.id}
               onClick={() => selectPreset(p)}
               className={`px-3 py-1.5 text-xs font-sans border transition-colors ${
                 presetId === p.id
@@ -299,7 +300,7 @@ export function SingleVariableTaylorLab() {
           <div className="p-3 border border-[var(--border-subtle)] bg-[var(--bg-panel)] space-y-1.5">
             <div className="flex items-center justify-between text-xs font-sans">
               <span className="text-[var(--text-secondary)] flex items-center gap-1">
-                <Layers className="w-3.5 h-3.5 text-[var(--math-ink-sweep)]" />
+                <Layers className="w-3.5 h-3.5 text-[var(--math-ink-sweep)]" aria-hidden="true" />
                 Polynomial Degree n
               </span>
               <span className="font-tabular-mono text-[var(--math-ink-sweep)]">
@@ -559,7 +560,7 @@ export function SingleVariableTaylorLab() {
           <div className="p-3 border border-[var(--math-ink-diff)]/40 bg-[var(--bg-canvas)] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div className="space-y-1">
               <div className="text-xs font-sans font-semibold text-[var(--math-ink-diff)] inline-flex items-center gap-1.5">
-                <Sparkles className="w-3.5 h-3.5" />
+                <Sparkles className="w-3.5 h-3.5" aria-hidden="true" />
                 {preset.label}
               </div>
               <p className="text-xs font-serif text-[var(--text-secondary)]">

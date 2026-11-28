@@ -453,17 +453,18 @@ export function HeroIntegralPreview() {
 
           <button
             type="button"
+            aria-pressed={isPlaying}
             onClick={() => setIsPlaying((p) => !p)}
             className="px-3 py-1.5 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] hover:border-[var(--border-strong)] text-xs font-tabular-mono text-[var(--text-primary)] flex items-center gap-1.5 cursor-pointer"
           >
             {isPlaying ? (
               <>
-                <Pause className="w-3.5 h-3.5 text-[var(--math-ink-diff)]" />
+                <Pause className="w-3.5 h-3.5 text-[var(--math-ink-diff)]" aria-hidden="true" />
                 <span>Pause Sweep</span>
               </>
             ) : (
               <>
-                <Play className="w-3.5 h-3.5 text-[var(--math-ink-y)]" />
+                <Play className="w-3.5 h-3.5 text-[var(--math-ink-y)]" aria-hidden="true" />
                 <span>Sweep Slice</span>
               </>
             )}
@@ -820,7 +821,7 @@ export function HeroIntegralPreview() {
                 className="text-[var(--text-muted)] hover:text-[var(--text-primary)] inline-flex items-center gap-1 cursor-pointer"
                 title="Reset slider"
               >
-                <RotateCcw className="w-3 h-3" />
+                <RotateCcw className="w-3 h-3" aria-hidden="true" />
                 <span>Reset</span>
               </button>
             </div>

@@ -424,6 +424,7 @@ export function VectorFieldStreamlineExplorerLab() {
         <div className="flex flex-wrap gap-2">
           <button
             type="button"
+            aria-pressed={unitArrows}
             onClick={() => setUnitArrows((v) => !v)}
             className={`px-3 py-1.5 text-xs font-tabular-mono border transition-colors flex items-center gap-1.5 ${
               unitArrows
@@ -431,11 +432,12 @@ export function VectorFieldStreamlineExplorerLab() {
                 : "border-[var(--border-subtle)] bg-[var(--bg-canvas)] text-[var(--text-muted)]"
             }`}
           >
-            <SlidersHorizontal className="w-3.5 h-3.5" />
+            <SlidersHorizontal className="w-3.5 h-3.5" aria-hidden="true" />
             <span>{unitArrows ? "Direction-Only (Unit)" : "Scaled Magnitude"}</span>
           </button>
           <button
             type="button"
+            aria-pressed={showContours}
             onClick={() => setShowContours((v) => !v)}
             className={`px-3 py-1.5 text-xs font-tabular-mono border transition-colors flex items-center gap-1.5 ${
               showContours
@@ -443,7 +445,7 @@ export function VectorFieldStreamlineExplorerLab() {
                 : "border-[var(--border-subtle)] bg-[var(--bg-canvas)] text-[var(--text-muted)]"
             }`}
           >
-            <Eye className="w-3.5 h-3.5" />
+            <Eye className="w-3.5 h-3.5" aria-hidden="true" />
             <span>Potential Contours φ = c</span>
           </button>
         </div>
@@ -457,6 +459,7 @@ export function VectorFieldStreamlineExplorerLab() {
             <button
               key={p.id}
               type="button"
+              aria-pressed={selected}
               onClick={() => handleSelectPreset(p)}
               className={`p-3 border text-left transition-colors ${
                 selected
@@ -515,7 +518,7 @@ export function VectorFieldStreamlineExplorerLab() {
         <div className="lg:col-span-6 space-y-3">
           <div className="flex items-center justify-between text-xs font-tabular-mono text-[var(--text-muted)]">
             <span className="flex items-center gap-1.5">
-              <Sparkles className="w-3.5 h-3.5 text-[var(--math-ink-sweep)]" />
+              <Sparkles className="w-3.5 h-3.5 text-[var(--math-ink-sweep)]" aria-hidden="true" />
               <span>Click to relocate tracer seed ({activeProbe[0].toFixed(2)}, {activeProbe[1].toFixed(2)})</span>
             </span>
             <span>z-slice = {zSlice.toFixed(1)}</span>
@@ -667,7 +670,7 @@ export function VectorFieldStreamlineExplorerLab() {
           <div className="p-4 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] space-y-3">
             <div className="flex items-center justify-between border-b border-[var(--border-subtle)] pb-2">
               <span className="text-xs font-tabular-mono font-semibold text-[var(--math-ink-diff)] flex items-center gap-1.5">
-                <Compass className="w-3.5 h-3.5" />
+                <Compass className="w-3.5 h-3.5" aria-hidden="true" />
                 <span>VELOCITY-GRADIENT TENSOR DF(p) AT SEED</span>
               </span>
               <span className="text-xs font-tabular-mono text-[var(--text-muted)]">

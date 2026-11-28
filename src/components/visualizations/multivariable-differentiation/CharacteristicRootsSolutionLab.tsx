@@ -334,7 +334,7 @@ export function CharacteristicRootsSolutionLab() {
           onClick={() => applyPreset(ROOT_PRESETS[2])}
           className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-sans border border-[var(--border-subtle)] bg-[var(--bg-canvas)] text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
         >
-          <RotateCcw className="w-3.5 h-3.5" /> Reset Underdamped
+          <RotateCcw className="w-3.5 h-3.5" aria-hidden="true" /> Reset Underdamped
         </button>
       </div>
 
@@ -787,7 +787,7 @@ export function CharacteristicRootsSolutionLab() {
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
         <div className="p-4 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] space-y-2">
           <div className="flex items-center gap-1.5 text-xs font-tabular-mono uppercase text-[var(--math-ink-x)]">
-            <Sliders className="w-3.5 h-3.5" /> Active Complementary Solution
+            <Sliders className="w-3.5 h-3.5" aria-hidden="true" /> Active Complementary Solution
           </div>
           <div className="p-2.5 border border-[var(--border-subtle)] bg-[var(--bg-panel)] text-xs overflow-x-auto">
             <KaTeXMath math={formulaLatex} block />

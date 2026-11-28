@@ -262,6 +262,7 @@ export function GradientDirectionalDerivativeLab() {
               <button
                 key={p.id}
                 type="button"
+                aria-pressed={active}
                 onClick={() => handleSelectPreset(p)}
                 className={`px-2.5 py-1 text-xs font-tabular-mono border transition-colors ${
                   active
@@ -529,7 +530,7 @@ export function GradientDirectionalDerivativeLab() {
           <div className="space-y-2">
             <div className="flex items-center justify-between">
               <span className="text-xs font-tabular-mono uppercase tracking-wider text-[var(--text-secondary)] flex items-center gap-1.5">
-                <Compass className="w-3.5 h-3.5 text-[var(--math-ink-sweep)]" />
+                <Compass className="w-3.5 h-3.5 text-[var(--math-ink-sweep)]" aria-hidden="true" />
                 2D Contour &amp; Gradient Compass (Click to Move Point)
               </span>
               <span className="text-xs font-tabular-mono text-[var(--math-ink-sweep)]">
@@ -678,7 +679,7 @@ export function GradientDirectionalDerivativeLab() {
                 }
                 className="flex items-center justify-center gap-1 px-2 py-1.5 text-[11px] font-tabular-mono border border-[var(--math-ink-sweep)] text-[var(--math-ink-sweep)] bg-[var(--bg-panel)] hover:bg-[#D35323]/15"
               >
-                <ArrowUpRight className="w-3.5 h-3.5" />
+                <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
                 Steepest +‖∇f‖
               </button>
               <button
@@ -690,7 +691,7 @@ export function GradientDirectionalDerivativeLab() {
                 }
                 className="flex items-center justify-center gap-1 px-2 py-1.5 text-[11px] font-tabular-mono border border-[var(--math-ink-diff)] text-[var(--math-ink-diff)] bg-[var(--bg-panel)] hover:bg-[#FBEAA4]/15"
               >
-                <Minus className="w-3.5 h-3.5" />
+                <Minus className="w-3.5 h-3.5" aria-hidden="true" />
                 Contour (D_u=0)
               </button>
               <button
@@ -702,7 +703,7 @@ export function GradientDirectionalDerivativeLab() {
                 }
                 className="flex items-center justify-center gap-1 px-2 py-1.5 text-[11px] font-tabular-mono border border-[var(--math-ink-y)] text-[var(--math-ink-y)] bg-[var(--bg-panel)] hover:bg-[#96B898]/15"
               >
-                <ArrowDownRight className="w-3.5 h-3.5" />
+                <ArrowDownRight className="w-3.5 h-3.5" aria-hidden="true" />
                 Descent -‖∇f‖
               </button>
             </div>

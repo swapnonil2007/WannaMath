@@ -296,6 +296,7 @@ export function LagrangeMultipliersLab() {
               <button
                 key={p.id}
                 type="button"
+                aria-pressed={active}
                 onClick={() => handleSelectPreset(p)}
                 className={`px-2.5 py-1 text-xs font-tabular-mono border transition-colors ${
                   active
@@ -534,7 +535,7 @@ export function LagrangeMultipliersLab() {
           <div className="space-y-2">
             <div className="flex items-center justify-between">
               <span className="text-xs font-tabular-mono uppercase tracking-wider text-[var(--text-secondary)] flex items-center gap-1.5">
-                <Target className="w-3.5 h-3.5 text-[var(--math-ink-upper)]" />
+                <Target className="w-3.5 h-3.5 text-[var(--math-ink-upper)]" aria-hidden="true" />
                 2D Contour Tangency &amp; Gradient Alignment
               </span>
               <span className="text-xs font-tabular-mono text-[var(--math-ink-diff)]">
@@ -703,7 +704,7 @@ export function LagrangeMultipliersLab() {
                 onClick={() => setParamT(constraintAnalysis.bestMaxT)}
                 className="flex items-center justify-center gap-1.5 px-2.5 py-2 text-xs font-tabular-mono border border-[var(--math-ink-diff)] text-[var(--math-ink-diff)] bg-[var(--bg-panel)] hover:bg-[#FBEAA4]/15"
               >
-                <Sparkles className="w-3.5 h-3.5" />
+                <Sparkles className="w-3.5 h-3.5" aria-hidden="true" />
                 Snap to Max (f = {constraintAnalysis.bestMaxVal.toFixed(2)})
               </button>
               <button
@@ -711,7 +712,7 @@ export function LagrangeMultipliersLab() {
                 onClick={() => setParamT(constraintAnalysis.bestMinT)}
                 className="flex items-center justify-center gap-1.5 px-2.5 py-2 text-xs font-tabular-mono border border-[var(--math-ink-x)] text-[var(--math-ink-x)] bg-[var(--bg-panel)] hover:bg-[#8D9FCE]/15"
               >
-                <Target className="w-3.5 h-3.5" />
+                <Target className="w-3.5 h-3.5" aria-hidden="true" />
                 Snap to Min (f = {constraintAnalysis.bestMinVal.toFixed(2)})
               </button>
             </div>

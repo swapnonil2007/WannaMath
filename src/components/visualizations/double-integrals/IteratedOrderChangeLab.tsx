@@ -902,6 +902,7 @@ export function IteratedOrderChangeLab() {
         <div className="flex flex-wrap items-center gap-2">
           <button
             type="button"
+            aria-pressed={order === "dxdy"}
             onClick={() =>
               setOrder((prev) => (prev === "dydx" ? "dxdy" : "dydx"))
             }
@@ -928,6 +929,7 @@ export function IteratedOrderChangeLab() {
               <button
                 key={item.id}
                 type="button"
+                aria-pressed={active}
                 onClick={() => handleSelectPreset(item)}
                 className={`p-3 border text-left transition-colors cursor-pointer flex flex-col justify-between gap-1.5 ${
                   active
@@ -1261,17 +1263,18 @@ export function IteratedOrderChangeLab() {
               <div className="flex items-center gap-2">
                 <button
                   type="button"
+                  aria-pressed={isPlaying}
                   onClick={() => setIsPlaying((p) => !p)}
                   className="px-2 py-0.5 border border-[var(--border-subtle)] bg-[var(--bg-panel)] text-[var(--text-primary)] inline-flex items-center gap-1 cursor-pointer"
                 >
                   {isPlaying ? (
                     <>
-                      <Pause className="w-3 h-3 text-[var(--math-ink-diff)]" />
+                      <Pause className="w-3 h-3 text-[var(--math-ink-diff)]" aria-hidden="true" />
                       <span>Pause</span>
                     </>
                   ) : (
                     <>
-                      <Play className="w-3 h-3 text-[var(--math-ink-y)]" />
+                      <Play className="w-3 h-3 text-[var(--math-ink-y)]" aria-hidden="true" />
                       <span>Sweep</span>
                     </>
                   )}

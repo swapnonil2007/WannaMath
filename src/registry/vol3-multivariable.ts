@@ -43,6 +43,13 @@ export const VOL3_MULTIVARIABLE: VolumeMetadata = {
           ],
           engineeringContext:
             "Topographic terrain modeling, isobaric weather charts, and equipotential electrostatic surfaces.",
+          heroActionLinks: [
+            {
+              label: "See Multivariable Derivative Formulas",
+              href: "/formulas/multivariable-derivatives#partials-tangent-plane",
+              description: "Level curves, partial derivatives, tangent planes & quadric surfaces",
+            },
+          ],
           heroIntro: {
             questionToAsk:
               "How can we read the height, slope, and shape of a 3D surface $z = f(x, y)$ from flat 2D horizontal slices $f(x, y) = k$?",

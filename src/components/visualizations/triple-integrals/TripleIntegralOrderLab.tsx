@@ -1052,6 +1052,7 @@ export function TripleIntegralOrderLab() {
               <button
                 key={s.id}
                 type="button"
+                aria-pressed={solidId === s.id}
                 onClick={() => {
                   setSolidId(s.id);
                   setOuterNorm(0.38);
@@ -1090,6 +1091,7 @@ export function TripleIntegralOrderLab() {
                 <button
                   key={item.id}
                   type="button"
+                  aria-pressed={active}
                   onClick={() => setOrder(item.id)}
                   className={`p-2.5 border transition-colors cursor-pointer flex flex-col items-center justify-center gap-1 ${
                     active
@@ -1332,17 +1334,18 @@ export function TripleIntegralOrderLab() {
               <div className="flex items-center gap-2">
                 <button
                   type="button"
+                  aria-pressed={isPlaying}
                   onClick={() => setIsPlaying((p) => !p)}
                   className="px-2.5 py-1 border border-[var(--border-strong)] bg-[var(--bg-panel)] text-[var(--text-primary)] inline-flex items-center gap-1 cursor-pointer"
                 >
                   {isPlaying ? (
                     <>
-                      <Pause className="w-3 h-3 text-[var(--math-ink-diff)]" />
+                      <Pause className="w-3 h-3 text-[var(--math-ink-diff)]" aria-hidden="true" />
                       <span>Pause</span>
                     </>
                   ) : (
                     <>
-                      <Play className="w-3 h-3 text-[var(--math-ink-y)]" />
+                      <Play className="w-3 h-3 text-[var(--math-ink-y)]" aria-hidden="true" />
                       <span>Auto-Sweep</span>
                     </>
                   )}

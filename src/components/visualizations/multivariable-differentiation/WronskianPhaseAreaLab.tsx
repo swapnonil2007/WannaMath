@@ -279,16 +279,17 @@ export function WronskianPhaseAreaLab() {
         <div className="flex items-center gap-2">
           <button
             type="button"
+            aria-pressed={isPlaying}
             onClick={() => setIsPlaying((p) => !p)}
             className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-sans border border-[var(--border-strong)] bg-[var(--bg-canvas)] text-[var(--text-primary)] hover:border-[var(--math-ink-y)]"
           >
             {isPlaying ? (
               <>
-                <Pause className="w-3.5 h-3.5 text-[var(--math-ink-sweep)]" /> Pause Sweep
+                <Pause className="w-3.5 h-3.5 text-[var(--math-ink-sweep)]" aria-hidden="true" /> Pause Sweep
               </>
             ) : (
               <>
-                <Play className="w-3.5 h-3.5 text-[var(--math-ink-y)]" /> Animate x₀
+                <Play className="w-3.5 h-3.5 text-[var(--math-ink-y)]" aria-hidden="true" /> Animate x₀
               </>
             )}
           </button>
@@ -297,7 +298,7 @@ export function WronskianPhaseAreaLab() {
             onClick={() => handleSelectPreset(preset)}
             className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-sans border border-[var(--border-subtle)] bg-[var(--bg-canvas)] text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
           >
-            <RotateCcw className="w-3.5 h-3.5" /> Reset
+            <RotateCcw className="w-3.5 h-3.5" aria-hidden="true" /> Reset
           </button>
         </div>
       </div>
@@ -310,6 +311,7 @@ export function WronskianPhaseAreaLab() {
             <button
               key={p.id}
               type="button"
+              aria-pressed={active}
               onClick={() => handleSelectPreset(p)}
               className={`px-3 py-1.5 text-xs font-sans border transition-colors ${
                 active
@@ -700,7 +702,7 @@ export function WronskianPhaseAreaLab() {
       <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
         <div className="p-4 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] space-y-2">
           <div className="flex items-center gap-1.5 text-xs font-tabular-mono uppercase text-[var(--math-ink-x)]">
-            <Sparkles className="w-3.5 h-3.5" /> Live Determinant Matrix
+            <Sparkles className="w-3.5 h-3.5" aria-hidden="true" /> Live Determinant Matrix
           </div>
           <div className="p-2 border border-[var(--border-subtle)] bg-[var(--bg-panel)] text-xs overflow-x-auto">
             <KaTeXMath

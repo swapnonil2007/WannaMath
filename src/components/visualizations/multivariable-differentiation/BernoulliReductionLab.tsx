@@ -218,7 +218,7 @@ export function BernoulliReductionLab() {
               LAB 3.1.9B • BERNOULLI&apos;S EQUATION &amp; v = y^(1−n) LINEARIZATION
             </span>
             <span className="px-2 py-0.5 text-[11px] font-tabular-mono border border-[var(--math-ink-y)] text-[var(--math-ink-y)] bg-[#96B898]/10 inline-flex items-center gap-1">
-              <ArrowRightLeft className="w-3 h-3" />
+              <ArrowRightLeft className="w-3 h-3" aria-hidden="true" />
               v₀ = y₀^({sim.oneMinusN.toFixed(1)}) = {sim.v0.toFixed(3)}
             </span>
           </div>
@@ -232,7 +232,7 @@ export function BernoulliReductionLab() {
           onClick={() => selectPreset(BERNOULLI_PRESETS[0])}
           className="px-3 py-1.5 text-xs font-sans border border-[var(--border-subtle)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] bg-[var(--bg-canvas)] inline-flex items-center gap-1.5"
         >
-          <RotateCcw className="w-3.5 h-3.5" />
+          <RotateCcw className="w-3.5 h-3.5" aria-hidden="true" />
           Reset
         </button>
       </div>
@@ -244,6 +244,7 @@ export function BernoulliReductionLab() {
             <button
               key={p.id}
               type="button"
+              aria-pressed={p.id === presetId}
               onClick={() => selectPreset(p)}
               className={`px-3 py-1.5 text-xs font-sans border transition-colors ${
                 p.id === presetId

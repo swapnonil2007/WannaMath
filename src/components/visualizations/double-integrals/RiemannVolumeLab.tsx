@@ -649,6 +649,7 @@ export function RiemannVolumeLab() {
               <button
                 key={preset.id}
                 type="button"
+                aria-pressed={surfaceId === preset.id}
                 onClick={() => {
                   setSurfaceId(preset.id);
                   setSurfaceExpr(preset.expr);
@@ -675,6 +676,7 @@ export function RiemannVolumeLab() {
               <button
                 key={d.id}
                 type="button"
+                aria-pressed={domainShape === d.id}
                 onClick={() => {
                   setDomainShape(d.id);
                   setXMinExpr(d.xMinExpr);
@@ -714,6 +716,7 @@ export function RiemannVolumeLab() {
                 <button
                   key={r.id}
                   type="button"
+                  aria-pressed={sampleRule === r.id}
                   onClick={() => setSampleRule(r.id)}
                   className={`px-2 py-1.5 text-xs font-medium border transition-colors cursor-pointer ${
                     sampleRule === r.id
@@ -729,6 +732,7 @@ export function RiemannVolumeLab() {
 
           <button
             type="button"
+            aria-pressed={showSmoothSurface}
             onClick={() => setShowSmoothSurface((v) => !v)}
             className="w-full px-3 py-1.5 border border-[var(--border-strong)] bg-[var(--bg-panel)] hover:bg-[var(--bg-panel-elevated)] text-xs font-tabular-mono text-[var(--text-primary)] flex items-center justify-center gap-2 cursor-pointer"
           >

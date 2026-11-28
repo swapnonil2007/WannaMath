@@ -254,6 +254,7 @@ export function DivCurlProbeLab() {
               <button
                 key={p.id}
                 type="button"
+                aria-pressed={active}
                 onClick={() => handleSelectPreset(p)}
                 className={`px-2.5 py-1 text-xs font-tabular-mono border transition-colors ${
                   active
@@ -438,7 +439,7 @@ export function DivCurlProbeLab() {
           <div className="space-y-2">
             <div className="flex items-center justify-between">
               <span className="text-xs font-tabular-mono uppercase tracking-wider text-[var(--text-secondary)] flex items-center gap-1.5">
-                <Compass className="w-3.5 h-3.5 text-[var(--math-ink-z)]" />
+                <Compass className="w-3.5 h-3.5 text-[var(--math-ink-z)]" aria-hidden="true" />
                 2D Slice z = {safeZ.toFixed(2)} (Click to Place Probe)
               </span>
               <span className="text-xs font-tabular-mono text-[var(--math-ink-diff)]">
@@ -606,7 +607,7 @@ export function DivCurlProbeLab() {
           <div className="grid grid-cols-2 gap-3 text-xs font-tabular-mono">
             <div className="p-3 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] space-y-1">
               <div className="flex items-center gap-1.5 text-[var(--math-ink-sweep)]">
-                <Wind className="w-3.5 h-3.5" />
+                <Wind className="w-3.5 h-3.5" aria-hidden="true" />
                 <span>DIVERGENCE ∇·F</span>
               </div>
               <div className="text-lg font-semibold text-[var(--text-primary)]">
@@ -623,7 +624,7 @@ export function DivCurlProbeLab() {
 
             <div className="p-3 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] space-y-1">
               <div className="flex items-center gap-1.5 text-[var(--math-ink-diff)]">
-                <RotateCw className="w-3.5 h-3.5" />
+                <RotateCw className="w-3.5 h-3.5" aria-hidden="true" />
                 <span>Z-CURL (∇×F)_z</span>
               </div>
               <div className="text-lg font-semibold text-[var(--text-primary)]">

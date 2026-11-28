@@ -199,6 +199,7 @@ export function EulersTheoremSecondOrderLab() {
         <div className="flex gap-2">
           <button
             type="button"
+            aria-pressed={mode === "direct-second-order"}
             onClick={() => {
               setMode("direct-second-order");
               setPx(0.8);
@@ -214,6 +215,7 @@ export function EulersTheoremSecondOrderLab() {
           </button>
           <button
             type="button"
+            aria-pressed={mode === "composite-deduction"}
             onClick={() => {
               setMode("composite-deduction");
               setPx(compCase.defaultPt[0]);
@@ -339,6 +341,7 @@ export function EulersTheoremSecondOrderLab() {
               <button
                 key={c.id}
                 type="button"
+                aria-pressed={compId === c.id}
                 onClick={() => {
                   setCompId(c.id);
                   setPx(c.defaultPt[0]);
@@ -415,7 +418,7 @@ export function EulersTheoremSecondOrderLab() {
             <div className="lg:col-span-6 space-y-3">
               <div className="p-4 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] space-y-2">
                 <div className="text-xs font-sans font-semibold text-[var(--math-ink-y)] flex items-center gap-1.5">
-                  <ShieldCheck className="w-3.5 h-3.5" />
+                  <ShieldCheck className="w-3.5 h-3.5" aria-hidden="true" />
                   Live 1st-Order Verification
                 </div>
                 <KaTeXMath math={compCase.firstOrderLatex} block />
@@ -431,7 +434,7 @@ export function EulersTheoremSecondOrderLab() {
 
               <div className="p-4 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] space-y-2">
                 <div className="text-xs font-sans font-semibold text-[var(--math-ink-sweep)] flex items-center gap-1.5">
-                  <ArrowRight className="w-3.5 h-3.5" />
+                  <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
                   Live 2nd-Order Verification
                 </div>
                 <KaTeXMath math={compCase.secondOrderLatex} block />

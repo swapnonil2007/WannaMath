@@ -327,12 +327,12 @@ export function MultivariableLimitsPathsLab() {
             >
               {telemetry.pathsAgree ? (
                 <>
-                  <CheckCircle2 className="w-3 h-3" />
+                  <CheckCircle2 className="w-3 h-3" aria-hidden="true" />
                   Canonical Paths Agree (Δ = {telemetry.spread.toFixed(3)})
                 </>
               ) : (
                 <>
-                  <AlertTriangle className="w-3 h-3" />
+                  <AlertTriangle className="w-3 h-3" aria-hidden="true" />
                   Path Split Detected (Spread Δ ={" "}
                   {Number.isFinite(telemetry.spread)
                     ? telemetry.spread.toFixed(3)
@@ -352,7 +352,7 @@ export function MultivariableLimitsPathsLab() {
           onClick={resetDefaults}
           className="px-3 py-1.5 text-xs font-sans border border-[var(--border-subtle)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] bg-[var(--bg-canvas)] inline-flex items-center gap-1.5"
         >
-          <RotateCcw className="w-3.5 h-3.5" />
+          <RotateCcw className="w-3.5 h-3.5" aria-hidden="true" />
           Reset
         </button>
       </div>
@@ -366,6 +366,7 @@ export function MultivariableLimitsPathsLab() {
               <button
                 key={preset.id}
                 type="button"
+                aria-pressed={selected}
                 onClick={() => applyPreset(preset)}
                 className={`px-3 py-1.5 text-xs font-sans border transition-colors ${
                   selected
@@ -395,7 +396,7 @@ export function MultivariableLimitsPathsLab() {
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
           <div className="p-3 border border-[var(--border-subtle)] bg-[var(--bg-panel)] space-y-2">
             <span className="text-xs font-sans text-[var(--text-secondary)] flex items-center gap-1.5">
-              <Compass className="w-3.5 h-3.5 text-[var(--math-ink-sweep)]" />
+              <Compass className="w-3.5 h-3.5 text-[var(--math-ink-sweep)]" aria-hidden="true" />
               Approach Curve Family
             </span>
             <div className="grid grid-cols-3 gap-1.5">
@@ -409,6 +410,7 @@ export function MultivariableLimitsPathsLab() {
                 <button
                   key={fam.id}
                   type="button"
+                  aria-pressed={pathFamily === fam.id}
                   onClick={() => setPathFamily(fam.id)}
                   className={`py-1.5 px-2 text-xs font-tabular-mono border ${
                     pathFamily === fam.id

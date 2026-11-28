@@ -10,11 +10,27 @@ import { DynamicLabRenderer } from "@/components/visualizations/DynamicLabRender
 import {
   SurfacesLevelCurvesLesson,
   PartialDerivativesTangentPlanesLesson,
+  GradientDirectionalDerivativesLesson,
   LagrangeMultipliersLesson,
+  LimitsDifferentiabilityLesson,
+  MultivariableTaylorLesson,
   HomogeneousEulerLesson,
   MaximaMinimaExtremaLesson,
+  FirstOrderLdeBernoulliLesson,
+  LinearOdesWronskianRootsLesson,
+  OperatorVariationCauchyEulerLesson,
   DoubleIntegralsLesson,
   TripleIntegralsLesson,
+  CurvilinearCoordinatesLesson,
+  JacobianPullbackLesson,
+  ImproperIntegralsSeriesLesson,
+  GammaBetaFunctionsLesson,
+  GradientScalarFieldsLesson,
+  DirectionalDerivativesVectorLesson,
+  VectorFieldsDivCurlLesson,
+  LineIntegralsWorkLesson,
+  GreensTheoremLesson,
+  SurfaceIntegralsFluxLesson,
 } from "@/components/lessons/Vol3WrittenLessons";
 import {
   VectorTheoremsFamilyNav,
@@ -1273,6 +1289,8 @@ export default async function ChapterPage({
               </div>
             </div>
           </section>
+
+          <GradientDirectionalDerivativesLesson />
         </div>
       )}
 
@@ -1342,6 +1360,8 @@ export default async function ChapterPage({
               </div>
             </div>
           </section>
+
+          <LimitsDifferentiabilityLesson />
         </div>
       )}
 
@@ -1405,6 +1425,8 @@ export default async function ChapterPage({
               </div>
             </div>
           </section>
+
+          <MultivariableTaylorLesson />
         </div>
       )}
 
@@ -1471,6 +1493,8 @@ export default async function ChapterPage({
               </div>
             </div>
           </section>
+
+          <FirstOrderLdeBernoulliLesson />
         </div>
       )}
 
@@ -1534,6 +1558,8 @@ export default async function ChapterPage({
               </div>
             </div>
           </section>
+
+          <LinearOdesWronskianRootsLesson />
         </div>
       )}
 
@@ -1598,6 +1624,8 @@ export default async function ChapterPage({
               </div>
             </div>
           </section>
+
+          <OperatorVariationCauchyEulerLesson />
         </div>
       )}
 
@@ -1686,6 +1714,8 @@ export default async function ChapterPage({
               </div>
             </div>
           </section>
+
+          <CurvilinearCoordinatesLesson />
         </div>
       )}
 
@@ -1744,6 +1774,8 @@ export default async function ChapterPage({
               </div>
             </div>
           </section>
+
+          <JacobianPullbackLesson />
         </div>
       )}
 
@@ -1815,6 +1847,8 @@ export default async function ChapterPage({
               </div>
             </div>
           </section>
+
+          <ImproperIntegralsSeriesLesson />
         </div>
       )}
 
@@ -1866,6 +1900,8 @@ export default async function ChapterPage({
               </div>
             </div>
           </section>
+
+          <GammaBetaFunctionsLesson />
         </div>
       )}
 
@@ -1945,6 +1981,8 @@ export default async function ChapterPage({
               </div>
             </div>
           </section>
+
+          <GradientScalarFieldsLesson />
         </div>
       )}
 
@@ -2024,6 +2062,8 @@ export default async function ChapterPage({
               </div>
             </div>
           </section>
+
+          <DirectionalDerivativesVectorLesson />
         </div>
       )}
 
@@ -2182,6 +2222,8 @@ export default async function ChapterPage({
               </div>
             </div>
           </section>
+
+          <VectorFieldsDivCurlLesson />
         </div>
       )}
 
@@ -2244,6 +2286,8 @@ export default async function ChapterPage({
               </div>
             </div>
           </section>
+
+          <LineIntegralsWorkLesson />
         </div>
       )}
 
@@ -2290,6 +2334,8 @@ export default async function ChapterPage({
               </div>
             </div>
           </section>
+
+          <GreensTheoremLesson />
         </div>
       )}
 
@@ -2352,6 +2398,8 @@ export default async function ChapterPage({
               </div>
             </div>
           </section>
+
+          <SurfaceIntegralsFluxLesson />
         </div>
       )}
 

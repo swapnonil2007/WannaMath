@@ -296,6 +296,7 @@ export function VariationOfParametersCauchyEulerLab() {
         <div className="inline-flex border border-[var(--border-strong)] bg-[var(--bg-canvas)]">
           <button
             type="button"
+            aria-pressed={mode === "variation"}
             onClick={() => setMode("variation")}
             className={`px-3 py-1.5 text-xs font-sans transition-colors ${
               mode === "variation"
@@ -307,6 +308,7 @@ export function VariationOfParametersCauchyEulerLab() {
           </button>
           <button
             type="button"
+            aria-pressed={mode === "cauchy-euler"}
             onClick={() => setMode("cauchy-euler")}
             className={`px-3 py-1.5 text-xs font-sans transition-colors ${
               mode === "cauchy-euler"
@@ -327,6 +329,7 @@ export function VariationOfParametersCauchyEulerLab() {
                 <button
                   key={p.id}
                   type="button"
+                  aria-pressed={p.id === vPreset.id}
                   onClick={() => selectVariationPreset(p)}
                   className={`px-3 py-1.5 text-xs font-sans border transition-colors ${
                     p.id === vPreset.id
@@ -343,7 +346,7 @@ export function VariationOfParametersCauchyEulerLab() {
               onClick={() => selectVariationPreset(vPreset)}
               className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-sans border border-[var(--border-subtle)] bg-[var(--bg-canvas)] text-[var(--text-secondary)]"
             >
-              <RotateCcw className="w-3.5 h-3.5" /> Reset g(x)
+              <RotateCcw className="w-3.5 h-3.5" aria-hidden="true" /> Reset g(x)
             </button>
           </div>
 
@@ -613,7 +616,7 @@ export function VariationOfParametersCauchyEulerLab() {
               />
             </div>
             <span className="inline-flex items-center gap-1.5 text-xs font-tabular-mono text-[var(--math-ink-z)]">
-              <ArrowRightLeft className="w-3.5 h-3.5" /> Log Pullback t = ln(x)
+              <ArrowRightLeft className="w-3.5 h-3.5" aria-hidden="true" /> Log Pullback t = ln(x)
             </span>
           </div>
 
