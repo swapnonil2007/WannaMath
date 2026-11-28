@@ -262,7 +262,7 @@ export function IVTBisectionLab() {
             disabled={!bisection.hasSignFlip || bisectionSteps >= 12}
             className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-sans border border-[var(--math-ink-z)] bg-[var(--bg-canvas)] text-[var(--math-ink-z)] disabled:opacity-40"
           >
-            <StepForward className="w-3.5 h-3.5" /> Step (+1)
+            <StepForward className="w-3.5 h-3.5" aria-hidden="true" /> Step (+1)
           </button>
           <button
             type="button"
@@ -270,14 +270,14 @@ export function IVTBisectionLab() {
             disabled={!bisection.hasSignFlip}
             className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-sans border border-[var(--border-strong)] bg-[var(--bg-canvas)] text-[var(--text-primary)] disabled:opacity-40"
           >
-            <FastForward className="w-3.5 h-3.5 text-[var(--math-ink-sweep)]" /> Run 9 Steps
+            <FastForward className="w-3.5 h-3.5 text-[var(--math-ink-sweep)]" aria-hidden="true" /> Run 9 Steps
           </button>
           <button
             type="button"
             onClick={() => handleSelectPreset(preset)}
             className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-sans border border-[var(--border-subtle)] bg-[var(--bg-canvas)] text-[var(--text-secondary)]"
           >
-            <RotateCcw className="w-3.5 h-3.5" /> Reset
+            <RotateCcw className="w-3.5 h-3.5" aria-hidden="true" /> Reset
           </button>
         </div>
       </div>
@@ -290,6 +290,7 @@ export function IVTBisectionLab() {
             <button
               key={p.id}
               type="button"
+              aria-pressed={active}
               onClick={() => handleSelectPreset(p)}
               className={`px-3 py-1.5 text-xs font-sans border transition-colors ${
                 active
@@ -397,11 +398,11 @@ export function IVTBisectionLab() {
       >
         <div className="flex items-center gap-2 text-xs font-sans">
           {!bisection.hasSignFlip ? (
-            <AlertTriangle className="w-4 h-4 text-[var(--math-ink-grid)]" />
+            <AlertTriangle className="w-4 h-4 text-[var(--math-ink-grid)]" aria-hidden="true" />
           ) : !isCustom && !preset.isContinuous ? (
-            <AlertTriangle className="w-4 h-4 text-[var(--math-ink-upper)]" />
+            <AlertTriangle className="w-4 h-4 text-[var(--math-ink-upper)]" aria-hidden="true" />
           ) : (
-            <CheckCircle2 className="w-4 h-4 text-[var(--math-ink-z)]" />
+            <CheckCircle2 className="w-4 h-4 text-[var(--math-ink-z)]" aria-hidden="true" />
           )}
           <span className="font-semibold text-[var(--text-primary)]">
             {!bisection.hasSignFlip

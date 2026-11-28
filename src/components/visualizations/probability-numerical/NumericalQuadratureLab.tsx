@@ -258,6 +258,7 @@ export function NumericalQuadratureLab() {
               <button
                 key={item.id}
                 type="button"
+                aria-pressed={active}
                 onClick={() => setIntegrandId(item.id)}
                 className={`px-2.5 py-1 text-xs font-tabular-mono border transition-colors ${
                   active
@@ -281,6 +282,7 @@ export function NumericalQuadratureLab() {
               <button
                 key={rule.id}
                 type="button"
+                aria-pressed={active}
                 onClick={() => setRuleId(rule.id)}
                 className="px-2.5 py-1.5 text-xs font-tabular-mono border transition-colors"
                 style={{

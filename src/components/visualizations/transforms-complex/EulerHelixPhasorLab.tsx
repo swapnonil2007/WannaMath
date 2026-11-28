@@ -130,6 +130,7 @@ export function EulerHelixPhasorLab() {
               <button
                 key={p.id}
                 type="button"
+                aria-pressed={activePresetId === p.id}
                 onClick={() => applyPreset(p)}
                 className={`rounded-lg border px-3 py-1.5 font-sans text-xs font-medium transition-colors ${
                   activePresetId === p.id
@@ -152,6 +153,7 @@ export function EulerHelixPhasorLab() {
             <div className="mt-2 flex items-center gap-2">
               <button
                 type="button"
+                aria-pressed={isPlaying}
                 onClick={() => setIsPlaying((p) => !p)}
                 className="rounded border border-[#D35323] bg-[#D35323]/20 px-2 py-0.5 font-sans text-[11px] font-semibold text-[#FBEAA4]"
               >
@@ -361,6 +363,7 @@ export function EulerHelixPhasorLab() {
             <div className="flex rounded-lg border border-[#35383F] bg-[#1E1F22] p-0.5 font-sans text-xs">
               <button
                 type="button"
+                aria-pressed={planeMode === "phasor"}
                 onClick={() => setPlaneMode("phasor")}
                 className={`rounded-md px-2.5 py-1 ${
                   planeMode === "phasor" ? "bg-[#D5658B]/20 text-[#F6F0D0]" : "text-[#A2AAB8]"
@@ -370,6 +373,7 @@ export function EulerHelixPhasorLab() {
               </button>
               <button
                 type="button"
+                aria-pressed={planeMode === "multiply"}
                 onClick={() => setPlaneMode("multiply")}
                 className={`rounded-md px-2.5 py-1 ${
                   planeMode === "multiply" ? "bg-[#029091]/20 text-[#F6F0D0]" : "text-[#A2AAB8]"

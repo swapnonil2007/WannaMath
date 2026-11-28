@@ -245,6 +245,7 @@ export function VectorSpanExplorerLab() {
         <div className="flex border border-[var(--border-strong)] bg-[var(--bg-canvas)]">
           <button
             type="button"
+            aria-pressed={dimMode === "2d"}
             onClick={() => setDimMode("2d")}
             className={`px-3 py-1.5 text-xs font-tabular-mono transition-colors ${
               dimMode === "2d"
@@ -256,6 +257,7 @@ export function VectorSpanExplorerLab() {
           </button>
           <button
             type="button"
+            aria-pressed={dimMode === "3d"}
             onClick={() => setDimMode("3d")}
             className={`px-3 py-1.5 text-xs font-tabular-mono border-l border-[var(--border-subtle)] transition-colors ${
               dimMode === "3d"
@@ -275,6 +277,7 @@ export function VectorSpanExplorerLab() {
               <button
                 key={p.id}
                 type="button"
+                aria-pressed={preset2dId === p.id}
                 onClick={() => {
                   setPreset2dId(p.id);
                   setV1_2d(p.v1);
@@ -296,6 +299,7 @@ export function VectorSpanExplorerLab() {
               <button
                 key={p.id}
                 type="button"
+                aria-pressed={preset3dId === p.id}
                 onClick={() => {
                   setPreset3dId(p.id);
                   setV1_3d(p.v1);

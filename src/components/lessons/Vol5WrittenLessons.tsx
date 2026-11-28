@@ -743,3 +743,74 @@ export function FourierTransformUncertaintyLesson() {
     </section>
   );
 }
+
+export function EulerFormulaComplexPlaneLesson() {
+  return (
+    <section className="border border-[var(--border-subtle)] bg-[var(--bg-panel)] p-6 space-y-5">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-[var(--border-subtle)] pb-3">
+        <div>
+          <span className="text-xs font-tabular-mono uppercase tracking-wider text-[var(--math-ink-lower)] block">
+            Polar Algebra, Roots &amp; Branches • Ch. 5.1.1
+          </span>
+          <h2 className="text-xl font-math-serif font-semibold text-[var(--text-primary)]">
+            Polar Form, De Moivre&apos;s Theorem, nth Roots of Unity &amp; Complex Branches
+          </h2>
+        </div>
+        <Link
+          href="/formulas/complex-analysis#complex-limits-cr-harmonic"
+          className="px-3 py-1.5 border border-[var(--border-subtle)] hover:border-[var(--math-ink-lower)] bg-[var(--bg-canvas)] text-xs font-tabular-mono text-[var(--math-ink-lower)] transition-colors shrink-0"
+        >
+          Open Complex Analysis Formulas →
+        </Link>
+      </div>
+
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs font-math-serif text-[var(--text-secondary)] leading-relaxed">
+        <div className="p-4 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] space-y-2">
+          <span className="font-tabular-mono font-semibold text-[var(--math-ink-lower)] block">
+            1. POLAR FORM &amp; TRIANGLE BOUNDS
+          </span>
+          <div className="p-2 border border-[var(--border-subtle)] bg-[var(--bg-panel)] overflow-x-auto">
+            <KaTeXMath math="z = x + iy = r e^{i\theta},\quad z\bar{z} = |z|^2,\quad \bigl||z_1| - |z_2|\bigr| \le |z_1 + z_2| \le |z_1| + |z_2|" block />
+          </div>
+          <p>
+            Every nonzero complex number carries radius <KaTeXMath math="r = |z| = \sqrt{x^2+y^2}" /> and principal
+            argument <KaTeXMath math="\operatorname{Arg}(z) \in (-\pi, \pi]" />. Multiplying by conjugate{" "}
+            <KaTeXMath math="\bar{z}" /> rationalizes quotients cleanly, while the forward and reverse triangle
+            inequalities bound contour integrals across <KaTeXMath math="\mathbb{C}" />.
+          </p>
+        </div>
+
+        <div className="p-4 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] space-y-2">
+          <span className="font-tabular-mono font-semibold text-[var(--math-ink-x)] block">
+            2. DE MOIVRE &amp; nTH ROOTS
+          </span>
+          <div className="p-2 border border-[var(--border-subtle)] bg-[var(--bg-panel)] overflow-x-auto">
+            <KaTeXMath math="(\cos\theta + i\sin\theta)^n = \cos(n\theta) + i\sin(n\theta),\qquad z_k = r^{1/n} e^{i(\theta + 2\pi k)/n}" block />
+          </div>
+          <p>
+            Raising <KaTeXMath math="e^{i\theta}" /> to power <KaTeXMath math="n" /> scales argument by{" "}
+            <KaTeXMath math="n" /> via De Moivre&apos;s theorem. Conversely, solving <KaTeXMath math="z^n = w" /> yields{" "}
+            <KaTeXMath math="n" /> distinct roots (<KaTeXMath math="k = 0, \dots, n-1" />) spaced evenly by{" "}
+            <KaTeXMath math="2\pi/n" /> on the circle of radius <KaTeXMath math="r^{1/n}" />.
+          </p>
+        </div>
+
+        <div className="p-4 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] space-y-2">
+          <span className="font-tabular-mono font-semibold text-[var(--math-ink-y)] block">
+            3. COMPLEX TRIG &amp; LOG BRANCH CUT
+          </span>
+          <div className="p-2 border border-[var(--border-subtle)] bg-[var(--bg-panel)] overflow-x-auto">
+            <KaTeXMath math="\cos z = \frac{e^{iz}+e^{-iz}}{2},\quad \sin z = \frac{e^{iz}-e^{-iz}}{2i},\quad \log z = \ln|z| + i(\operatorname{Arg} z + 2\pi k)" block />
+          </div>
+          <p>
+            Euler&apos;s identities extend <KaTeXMath math="\cos z" /> and <KaTeXMath math="\sin z" /> to unbounded
+            entire functions of <KaTeXMath math="z = x + iy" /> via hyperbolic growth along <KaTeXMath math="y" />.
+            Because adding <KaTeXMath math="2\pi" /> to angle winds around <KaTeXMath math="0" />, cutting the plane
+            along the negative real axis <KaTeXMath math="(-\infty, 0]" /> isolates the principal single-valued
+            logarithm branch.
+          </p>
+        </div>
+      </div>
+    </section>
+  );
+}

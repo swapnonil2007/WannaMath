@@ -155,16 +155,17 @@ export function FTCAccumulationLab() {
         <div className="flex items-center gap-2">
           <button
             type="button"
+            aria-pressed={isPlaying}
             onClick={() => setIsPlaying((p) => !p)}
             className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-sans border border-[var(--math-ink-z)] bg-[var(--bg-canvas)] text-[var(--math-ink-z)]"
           >
             {isPlaying ? (
               <>
-                <Pause className="w-3.5 h-3.5" /> Pause Sweep
+                <Pause className="w-3.5 h-3.5" aria-hidden="true" /> Pause Sweep
               </>
             ) : (
               <>
-                <Play className="w-3.5 h-3.5" /> Animate Sweep x
+                <Play className="w-3.5 h-3.5" aria-hidden="true" /> Animate Sweep x
               </>
             )}
           </button>
@@ -173,7 +174,7 @@ export function FTCAccumulationLab() {
             onClick={() => handleSelectPreset(preset)}
             className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-sans border border-[var(--border-subtle)] bg-[var(--bg-canvas)] text-[var(--text-secondary)]"
           >
-            <RotateCcw className="w-3.5 h-3.5" /> Reset
+            <RotateCcw className="w-3.5 h-3.5" aria-hidden="true" /> Reset
           </button>
         </div>
       </div>
@@ -184,6 +185,7 @@ export function FTCAccumulationLab() {
           <button
             key={p.id}
             type="button"
+            aria-pressed={p.id === preset.id}
             onClick={() => handleSelectPreset(p)}
             className={`px-3 py-1.5 text-xs font-sans border transition-colors ${
               p.id === preset.id

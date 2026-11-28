@@ -163,6 +163,7 @@ export function MatrixTransformationLab() {
         <div className="flex border border-[var(--border-strong)] bg-[var(--bg-canvas)]">
           <button
             type="button"
+            aria-pressed={mode === "homotopy"}
             onClick={() => setMode("homotopy")}
             className={`px-3 py-1.5 text-xs font-tabular-mono transition-colors ${
               mode === "homotopy"
@@ -174,6 +175,7 @@ export function MatrixTransformationLab() {
           </button>
           <button
             type="button"
+            aria-pressed={mode === "composition"}
             onClick={() => setMode("composition")}
             className={`px-3 py-1.5 text-xs font-tabular-mono border-l border-[var(--border-subtle)] transition-colors ${
               mode === "composition"
@@ -194,6 +196,7 @@ export function MatrixTransformationLab() {
               <button
                 key={p.id}
                 type="button"
+                aria-pressed={presetId === p.id}
                 onClick={() => {
                   setPresetId(p.id);
                   setMatA(p.m);
@@ -215,6 +218,7 @@ export function MatrixTransformationLab() {
             <div className="flex items-center gap-2">
               <button
                 type="button"
+                aria-pressed={isPlaying}
                 onClick={() => {
                   if (homotopyT >= 0.99) setHomotopyT(0);
                   setIsPlaying((p) => !p);

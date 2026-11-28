@@ -222,6 +222,7 @@ export function DeterminantVolumeLab() {
         <div className="flex border border-[var(--border-strong)] bg-[var(--bg-canvas)]">
           <button
             type="button"
+            aria-pressed={dimMode === "2d"}
             onClick={() => setDimMode("2d")}
             className={`px-3 py-1.5 text-xs font-tabular-mono transition-colors ${
               dimMode === "2d"
@@ -233,6 +234,7 @@ export function DeterminantVolumeLab() {
           </button>
           <button
             type="button"
+            aria-pressed={dimMode === "3d"}
             onClick={() => setDimMode("3d")}
             className={`px-3 py-1.5 text-xs font-tabular-mono border-l border-[var(--border-subtle)] transition-colors ${
               dimMode === "3d"
@@ -252,6 +254,7 @@ export function DeterminantVolumeLab() {
               <button
                 key={p.id}
                 type="button"
+                aria-pressed={p2Id === p.id}
                 onClick={() => {
                   setP2Id(p.id);
                   setA1_2d(p.a1);
@@ -270,6 +273,7 @@ export function DeterminantVolumeLab() {
               <button
                 key={p.id}
                 type="button"
+                aria-pressed={p3Id === p.id}
                 onClick={() => {
                   setP3Id(p.id);
                   setA1_3d(p.a1);

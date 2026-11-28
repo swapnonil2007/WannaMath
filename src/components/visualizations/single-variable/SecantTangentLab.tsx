@@ -212,6 +212,7 @@ export function SecantTangentLab() {
         <div className="flex items-center gap-2">
           <button
             type="button"
+            aria-pressed={isAnimating}
             onClick={() => {
               if (Math.abs(stepH) < 0.03) setStepH(0.9);
               setIsAnimating((p) => !p);
@@ -220,11 +221,11 @@ export function SecantTangentLab() {
           >
             {isAnimating ? (
               <>
-                <Pause className="w-3.5 h-3.5" /> Pause h → 0
+                <Pause className="w-3.5 h-3.5" aria-hidden="true" /> Pause h → 0
               </>
             ) : (
               <>
-                <Play className="w-3.5 h-3.5" /> Animate h → 0
+                <Play className="w-3.5 h-3.5" aria-hidden="true" /> Animate h → 0
               </>
             )}
           </button>
@@ -233,7 +234,7 @@ export function SecantTangentLab() {
             onClick={() => handleSelectPreset(preset)}
             className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-sans border border-[var(--border-subtle)] bg-[var(--bg-canvas)] text-[var(--text-secondary)]"
           >
-            <RotateCcw className="w-3.5 h-3.5" /> Reset
+            <RotateCcw className="w-3.5 h-3.5" aria-hidden="true" /> Reset
           </button>
         </div>
       </div>
@@ -246,6 +247,7 @@ export function SecantTangentLab() {
             <button
               key={p.id}
               type="button"
+              aria-pressed={active}
               onClick={() => handleSelectPreset(p)}
               className={`px-3 py-1.5 text-xs font-sans border transition-colors ${
                 active

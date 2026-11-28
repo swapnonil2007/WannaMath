@@ -458,6 +458,7 @@ export function GaussEliminationRrefLab() {
               <button
                 key={p.id}
                 type="button"
+                aria-pressed={active}
                 onClick={() => handleSelectPreset(p)}
                 className={`px-3 py-1.5 text-xs font-tabular-mono border transition-colors ${
                   active

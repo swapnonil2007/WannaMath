@@ -419,14 +419,14 @@ export function EpsilonDeltaCorridorLab() {
             onClick={autoSolveDelta}
             className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-sans border border-[var(--math-ink-z)] bg-[var(--bg-canvas)] text-[var(--math-ink-z)] hover:bg-[#029091]/10"
           >
-            <Sparkles className="w-3.5 h-3.5" /> Auto-Find Valid δ
+            <Sparkles className="w-3.5 h-3.5" aria-hidden="true" /> Auto-Find Valid δ
           </button>
           <button
             type="button"
             onClick={() => handleSelectPreset(preset)}
             className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-sans border border-[var(--border-subtle)] bg-[var(--bg-canvas)] text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
           >
-            <RotateCcw className="w-3.5 h-3.5" /> Reset
+            <RotateCcw className="w-3.5 h-3.5" aria-hidden="true" /> Reset
           </button>
         </div>
       </div>
@@ -439,6 +439,7 @@ export function EpsilonDeltaCorridorLab() {
             <button
               key={p.id}
               type="button"
+              aria-pressed={active}
               onClick={() => handleSelectPreset(p)}
               className={`px-3 py-1.5 text-xs font-sans border transition-colors ${
                 active
@@ -562,9 +563,9 @@ export function EpsilonDeltaCorridorLab() {
       >
         <div className="flex items-center gap-2 text-xs font-sans">
           {analysis.passed ? (
-            <CheckCircle2 className="w-4 h-4 text-[var(--math-ink-z)]" />
+            <CheckCircle2 className="w-4 h-4 text-[var(--math-ink-z)]" aria-hidden="true" />
           ) : (
-            <XCircle className="w-4 h-4 text-[var(--math-ink-sweep)]" />
+            <XCircle className="w-4 h-4 text-[var(--math-ink-sweep)]" aria-hidden="true" />
           )}
           <span className="font-semibold text-[var(--text-primary)]">
             {analysis.passed

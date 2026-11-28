@@ -266,6 +266,7 @@ export function SubstitutionIBPLab() {
         <div className="inline-flex border border-[var(--border-strong)] bg-[var(--bg-canvas)]">
           <button
             type="button"
+            aria-pressed={mode === "ibp"}
             onClick={() => setMode("ibp")}
             className={`px-3 py-1.5 text-xs font-sans transition-colors ${
               mode === "ibp"
@@ -277,6 +278,7 @@ export function SubstitutionIBPLab() {
           </button>
           <button
             type="button"
+            aria-pressed={mode === "usub"}
             onClick={() => setMode("usub")}
             className={`px-3 py-1.5 text-xs font-sans transition-colors ${
               mode === "usub"
@@ -297,6 +299,7 @@ export function SubstitutionIBPLab() {
                 <button
                   key={p.id}
                   type="button"
+                  aria-pressed={p.id === ibpPreset.id}
                   onClick={() => selectIbpPreset(p)}
                   className={`px-3 py-1.5 text-xs font-sans border transition-colors ${
                     p.id === ibpPreset.id
@@ -313,7 +316,7 @@ export function SubstitutionIBPLab() {
               onClick={() => selectIbpPreset(ibpPreset)}
               className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-sans border border-[var(--border-subtle)] bg-[var(--bg-canvas)] text-[var(--text-secondary)]"
             >
-              <RotateCcw className="w-3.5 h-3.5" /> Reset
+              <RotateCcw className="w-3.5 h-3.5" aria-hidden="true" /> Reset
             </button>
           </div>
 
@@ -453,6 +456,7 @@ export function SubstitutionIBPLab() {
               <button
                 key={p.id}
                 type="button"
+                aria-pressed={p.id === uSubPreset.id}
                 onClick={() => selectUSubPreset(p)}
                 className={`px-3 py-1.5 text-xs font-sans border transition-colors ${
                   p.id === uSubPreset.id

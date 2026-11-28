@@ -425,6 +425,7 @@ export function RollesTheoremLab() {
         <div className="flex flex-wrap items-center gap-2">
           <button
             type="button"
+            aria-pressed={isAnimating}
             onClick={() => {
               if (!isAnimating && probeX0 >= boundB - 0.02) {
                 setProbeX0(boundA);
@@ -475,6 +476,7 @@ export function RollesTheoremLab() {
             <button
               key={p.id}
               type="button"
+              aria-pressed={active}
               onClick={() => handleSelectPreset(p)}
               className={`px-3 py-1.5 text-xs font-sans border transition-colors cursor-pointer ${
                 active

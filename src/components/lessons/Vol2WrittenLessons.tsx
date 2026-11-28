@@ -543,3 +543,212 @@ export function HermitianUnitaryCayleyLesson() {
     </section>
   );
 }
+
+export function DeterminantVolumeScalingLesson() {
+  return (
+    <section className="border border-[var(--border-subtle)] bg-[var(--bg-panel)] p-6 space-y-5">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-[var(--border-subtle)] pb-3">
+        <div>
+          <span className="text-xs font-tabular-mono uppercase tracking-wider text-[var(--math-ink-z)] block">
+            Determinant Axioms &amp; Computation • Ch. 2.2.2
+          </span>
+          <h2 className="text-xl font-math-serif font-semibold text-[var(--text-primary)]">
+            Row-Operation Laws, Cofactor Expansion, Adjugate &amp; Multiplicative Geometry
+          </h2>
+        </div>
+        <Link
+          href="/formulas/linear-algebra-eigen-decompositions#determinants-volume"
+          className="px-3 py-1.5 border border-[var(--border-subtle)] hover:border-[var(--math-ink-z)] bg-[var(--bg-canvas)] text-xs font-tabular-mono text-[var(--math-ink-z)] transition-colors shrink-0"
+        >
+          Open Determinant Formulas →
+        </Link>
+      </div>
+
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs font-math-serif text-[var(--text-secondary)] leading-relaxed">
+        <div className="p-4 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] space-y-2">
+          <span className="font-tabular-mono font-semibold text-[var(--math-ink-z)] block">
+            1. ROW OPERATIONS &amp; LU PRODUCT
+          </span>
+          <div className="p-2 border border-[var(--border-subtle)] bg-[var(--bg-panel)] overflow-x-auto">
+            <KaTeXMath math="R_i \leftarrow R_i + c R_j,\qquad PA = LU \implies \det(A) = (-1)^s \prod_{i=1}^n u_{ii}" block />
+          </div>
+          <p>
+            Swapping two rows flips the sign of <KaTeXMath math="\det(A)" />, scaling a row by <KaTeXMath math="c" />{" "}
+            scales <KaTeXMath math="\det(A)" /> by <KaTeXMath math="c" />, and row replacement leaves volume unchanged.
+            After <KaTeXMath math="s" /> row swaps into echelon form <KaTeXMath math="PA = LU" />, the determinant is
+            just the signed product of the pivots <KaTeXMath math="u_{ii}" />.
+          </p>
+        </div>
+
+        <div className="p-4 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] space-y-2">
+          <span className="font-tabular-mono font-semibold text-[var(--math-ink-upper)] block">
+            2. COFACTOR EXPANSION &amp; ADJUGATE
+          </span>
+          <div className="p-2 border border-[var(--border-subtle)] bg-[var(--bg-panel)] overflow-x-auto">
+            <KaTeXMath math="\det(A) = \sum_{j=1}^n (-1)^{i+j} a_{ij} M_{ij},\qquad A^{-1} = \frac{1}{\det A}\operatorname{adj}(A)" block />
+          </div>
+          <p>
+            Laplace expansion along any row or column reduces an <KaTeXMath math="n \times n" /> determinant to{" "}
+            <KaTeXMath math="(n-1)\times(n-1)" /> minors <KaTeXMath math="M_{ij}" />. Collecting signed cofactors into{" "}
+            <KaTeXMath math="\operatorname{adj}(A)" /> yields an explicit inverse formula and Cramer&apos;s rule{" "}
+            <KaTeXMath math="x_k = \det(A_k)/\det(A)" /> for small symbolic systems.
+          </p>
+        </div>
+
+        <div className="p-4 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] space-y-2">
+          <span className="font-tabular-mono font-semibold text-[var(--math-ink-sweep)] block">
+            3. MULTIPLICATIVE LAW &amp; JACOBIANS
+          </span>
+          <div className="p-2 border border-[var(--border-subtle)] bg-[var(--bg-panel)] overflow-x-auto">
+            <KaTeXMath math="\det(AB) = \det(A)\det(B),\quad \det(A^T) = \det(A),\quad \det(A^{-1}) = \frac{1}{\det(A)}" block />
+          </div>
+          <p>
+            Composed linear maps multiply their signed volume factors, so reversing <KaTeXMath math="A" /> inverts the
+            scale factor. In multivariable calculus, <KaTeXMath math="|\det(J_F)|" /> applies this exact linear measure
+            law to the local Jacobian approximation of nonlinear coordinate changes.
+          </p>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+export function QuadraticFormsSpectralLesson() {
+  return (
+    <section className="border border-[var(--border-subtle)] bg-[var(--bg-panel)] p-6 space-y-5">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-[var(--border-subtle)] pb-3">
+        <div>
+          <span className="text-xs font-tabular-mono uppercase tracking-wider text-[var(--math-ink-z)] block">
+            Symmetric Spectral Theory &amp; Inertia • Ch. 2.3.2
+          </span>
+          <h2 className="text-xl font-math-serif font-semibold text-[var(--text-primary)]">
+            Symmetric Matrices, Sylvester&apos;s Criterion, Law of Inertia &amp; Rayleigh Quotients
+          </h2>
+        </div>
+        <Link
+          href="/formulas/linear-algebra-eigen-decompositions#projections-quadratic-svd"
+          className="px-3 py-1.5 border border-[var(--border-subtle)] hover:border-[var(--math-ink-z)] bg-[var(--bg-canvas)] text-xs font-tabular-mono text-[var(--math-ink-z)] transition-colors shrink-0"
+        >
+          Open Quadratic Forms Formulas →
+        </Link>
+      </div>
+
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs font-math-serif text-[var(--text-secondary)] leading-relaxed">
+        <div className="p-4 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] space-y-2">
+          <span className="font-tabular-mono font-semibold text-[var(--math-ink-z)] block">
+            1. SYMMETRIZATION &amp; PRINCIPAL AXES
+          </span>
+          <div className="p-2 border border-[var(--border-subtle)] bg-[var(--bg-panel)] overflow-x-auto">
+            <KaTeXMath math="Q(\mathbf{x}) = \mathbf{x}^T A \mathbf{x} = \sum_{i=1}^n \lambda_i y_i^2,\qquad A = Q\Lambda Q^T,\; Q^T Q = I" block />
+          </div>
+          <p>
+            Any quadratic polynomial is written uniquely with a symmetric matrix <KaTeXMath math="A = A^T" /> by
+            splitting each cross term <KaTeXMath math="2b_{ij}x_i x_j" /> equally off the diagonal. By the Spectral
+            Theorem, orthogonal axes <KaTeXMath math="\mathbf{y} = Q^T\mathbf{x}" /> eliminate every cross product.
+          </p>
+        </div>
+
+        <div className="p-4 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] space-y-2">
+          <span className="font-tabular-mono font-semibold text-[var(--math-ink-x)] block">
+            2. SYLVESTER&apos;S MINORS &amp; INERTIA
+          </span>
+          <div className="p-2 border border-[var(--border-subtle)] bg-[var(--bg-panel)] overflow-x-auto">
+            <KaTeXMath math="\Delta_k > 0\;\forall k\;\text{(PD)},\qquad (-1)^k\Delta_k > 0\;\forall k\;\text{(ND)}" block />
+          </div>
+          <p>
+            Sylvester&apos;s criterion classifies strict definiteness directly from the leading principal minors{" "}
+            <KaTeXMath math="\Delta_1, \dots, \Delta_n" /> without solving for eigenvalues. Under any invertible change
+            of variables <KaTeXMath math="S^T A S" />, Sylvester&apos;s Law of Inertia keeps the sign counts{" "}
+            <KaTeXMath math="(n_+, n_-, n_0)" /> invariant.
+          </p>
+        </div>
+
+        <div className="p-4 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] space-y-2">
+          <span className="font-tabular-mono font-semibold text-[var(--math-ink-sweep)] block">
+            3. RAYLEIGH QUOTIENT &amp; HESSIANS
+          </span>
+          <div className="p-2 border border-[var(--border-subtle)] bg-[var(--bg-panel)] overflow-x-auto">
+            <KaTeXMath math="\lambda_{\min} \le \frac{\mathbf{x}^T A \mathbf{x}}{\mathbf{x}^T \mathbf{x}} \le \lambda_{\max}" block />
+          </div>
+          <p>
+            Normalizing onto the unit sphere bounds quadratic energy sharply between the extreme eigenvalues, attained
+            exclusively along the corresponding unit eigenvectors. This directly powers the multivariable Hessian
+            second-derivative test and structural stiffness stability.
+          </p>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+export function SingularValueDecompositionLesson() {
+  return (
+    <section className="border border-[var(--border-subtle)] bg-[var(--bg-panel)] p-6 space-y-5">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-[var(--border-subtle)] pb-3">
+        <div>
+          <span className="text-xs font-tabular-mono uppercase tracking-wider text-[var(--math-ink-z)] block">
+            SVD Anatomy &amp; Pseudoinverses • Ch. 2.3.3
+          </span>
+          <h2 className="text-xl font-math-serif font-semibold text-[var(--text-primary)]">
+            Four-Subspace SVD Bases, Condition Number, Pseudoinverse &amp; Eckart–Young
+          </h2>
+        </div>
+        <Link
+          href="/formulas/linear-algebra-eigen-decompositions#projections-quadratic-svd"
+          className="px-3 py-1.5 border border-[var(--border-subtle)] hover:border-[var(--math-ink-z)] bg-[var(--bg-canvas)] text-xs font-tabular-mono text-[var(--math-ink-z)] transition-colors shrink-0"
+        >
+          Open SVD &amp; Projections Formulas →
+        </Link>
+      </div>
+
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs font-math-serif text-[var(--text-secondary)] leading-relaxed">
+        <div className="p-4 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] space-y-2">
+          <span className="font-tabular-mono font-semibold text-[var(--math-ink-z)] block">
+            1. CONSTRUCTING U, Σ, V FOR ANY m × n
+          </span>
+          <div className="p-2 border border-[var(--border-subtle)] bg-[var(--bg-panel)] overflow-x-auto">
+            <KaTeXMath math="A^T A \mathbf{v}_i = \sigma_i^2 \mathbf{v}_i,\qquad \mathbf{u}_i = \frac{1}{\sigma_i} A \mathbf{v}_i\quad (\sigma_1 \ge \dots \ge \sigma_r > 0)" block />
+          </div>
+          <p>
+            Diagonalizing the symmetric positive-semidefinite Gram matrix <KaTeXMath math="A^T A" /> yields ordered
+            singular values <KaTeXMath math="\sigma_i" /> and orthonormal inputs <KaTeXMath math="\mathbf{v}_i" />.
+            Mapping each positive direction forward produces unit vectors <KaTeXMath math="\mathbf{u}_i" />, which
+            extend to orthonormal bases of <KaTeXMath math="\mathbb{R}^m" /> and <KaTeXMath math="\mathbb{R}^n" />.
+          </p>
+        </div>
+
+        <div className="p-4 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] space-y-2">
+          <span className="font-tabular-mono font-semibold text-[var(--math-ink-x)] block">
+            2. ORTHONORMAL FOUR SUBSPACES
+          </span>
+          <div className="p-2 border border-[var(--border-subtle)] bg-[var(--bg-panel)] overflow-x-auto">
+            <KaTeXMath math="\mathcal{C}(A) = \operatorname{span}\{\mathbf{u}_1,\dots,\mathbf{u}_r\},\qquad \mathcal{N}(A) = \operatorname{span}\{\mathbf{v}_{r+1},\dots,\mathbf{v}_n\}" block />
+          </div>
+          <p>
+            The first <KaTeXMath math="r" /> columns of <KaTeXMath math="V" /> span row space{" "}
+            <KaTeXMath math="\mathcal{C}(A^T)" /> while the remaining <KaTeXMath math="n-r" /> span{" "}
+            <KaTeXMath math="\mathcal{N}(A)" />; in output space, the last <KaTeXMath math="m-r" /> columns of{" "}
+            <KaTeXMath math="U" /> span left nullspace <KaTeXMath math="\mathcal{N}(A^T)" />, giving orthogonal bases for
+            all four fundamental subspaces.
+          </p>
+        </div>
+
+        <div className="p-4 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] space-y-2">
+          <span className="font-tabular-mono font-semibold text-[var(--math-ink-diff)] block">
+            3. CONDITIONING, PSEUDOINVERSE &amp; RANK-k
+          </span>
+          <div className="p-2 border border-[var(--border-subtle)] bg-[var(--bg-panel)] overflow-x-auto">
+            <KaTeXMath math="\kappa_2(A) = \frac{\sigma_1}{\sigma_r},\qquad A^+ = V\Sigma^+ U^T,\qquad \|A - A_k\|_2 = \sigma_{k+1}" block />
+          </div>
+          <p>
+            The spectral condition number <KaTeXMath math="\kappa_2(A)" /> measures sensitivity to perturbation, while
+            the Moore–Penrose pseudoinverse <KaTeXMath math="A^+" /> returns the minimum-norm least-squares solution.
+            By Eckart–Young–Mirsky, rank-<KaTeXMath math="k" /> truncation achieves optimal error{" "}
+            <KaTeXMath math="\|A - A_k\|_2 = \sigma_{k+1}" /> and{" "}
+            <KaTeXMath math="\|A - A_k\|_F = \sqrt{\sum_{i>k}\sigma_i^2}" />.
+          </p>
+        </div>
+      </div>
+    </section>
+  );
+}

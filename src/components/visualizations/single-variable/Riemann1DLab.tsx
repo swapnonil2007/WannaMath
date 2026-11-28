@@ -205,7 +205,7 @@ export function Riemann1DLab() {
           onClick={() => handleSelectPreset(preset)}
           className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-sans border border-[var(--border-subtle)] bg-[var(--bg-canvas)] text-[var(--text-secondary)]"
         >
-          <RotateCcw className="w-3.5 h-3.5" /> Reset
+          <RotateCcw className="w-3.5 h-3.5" aria-hidden="true" /> Reset
         </button>
       </div>
 
@@ -217,6 +217,7 @@ export function Riemann1DLab() {
             <button
               key={p.id}
               type="button"
+              aria-pressed={active}
               onClick={() => handleSelectPreset(p)}
               className={`px-3 py-1.5 text-xs font-sans border transition-colors ${
                 active
@@ -244,6 +245,7 @@ export function Riemann1DLab() {
           <button
             key={mKey}
             type="button"
+            aria-pressed={method === mKey}
             onClick={() => setMethod(mKey)}
             className={`px-3 py-1.5 text-xs font-sans border transition-colors ${
               method === mKey

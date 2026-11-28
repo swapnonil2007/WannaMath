@@ -28,9 +28,12 @@ import {
   RankNullityLesson,
   GaussEliminationSystemsLesson,
   LinearTransformationsRepLesson,
+  DeterminantVolumeScalingLesson,
   OrthogonalityGramSchmidtLesson,
   InnerProductCauchySchwarzLesson,
   DiagonalizationEigenLesson,
+  QuadraticFormsSpectralLesson,
+  SingularValueDecompositionLesson,
   HermitianUnitaryCayleyLesson,
 } from "@/components/lessons/Vol2WrittenLessons";
 import {
@@ -43,6 +46,7 @@ import {
   JointBivariateCovarianceLesson,
 } from "@/components/lessons/Vol6WrittenLessons";
 import {
+  EulerFormulaComplexPlaneLesson,
   ComplexAnalyticityHarmonicLesson,
   ComplexLineIntegralsLesson,
   CauchyIntegralDerivativesLesson,
@@ -88,6 +92,20 @@ import {
   MultipleRegressionRidgeLassoLesson,
   BayesianConjugateBootstrapLesson,
 } from "@/components/lessons/VolSWrittenLessons";
+import {
+  EpsilonDeltaLimitsLesson,
+  ContinuityIvtLesson,
+  SecantTangentDerivativeLesson,
+  LocalLinearityNewtonLesson,
+  ChainRuleImplicitLesson,
+  TaylorCurvatureLesson,
+  RiemannSumsDefiniteIntegralLesson,
+  FundamentalTheoremCalculusLesson,
+  SubstitutionIbpLesson,
+  SolidsOfRevolutionLesson,
+  SequencesPartialSumsLesson,
+  PowerSeriesConvergenceLesson,
+} from "@/components/lessons/Vol1WrittenLessons";
 import { buildChapterJsonLd } from "@/lib/seo/structuredData";
 import { buildPageMetadata } from "@/lib/seo/siteConfig";
 import { getAdaptiveAccentInk } from "@/lib/accentInk";
@@ -481,6 +499,7 @@ export default async function ChapterPage({
               </div>
             </div>
           </section>
+          <EpsilonDeltaLimitsLesson />
         </div>
       )}
 
@@ -526,30 +545,35 @@ export default async function ChapterPage({
               </div>
             </div>
           </section>
+          <ContinuityIvtLesson />
         </div>
       )}
 
       {chapter.slug === "secant-tangent-homotopy" && (
         <div className="space-y-10">
           <DynamicLabRenderer name="SecantTangentLab" />
+          <SecantTangentDerivativeLesson />
         </div>
       )}
 
       {chapter.slug === "local-linearity-differentials" && (
         <div className="space-y-10">
           <DynamicLabRenderer name="NewtonRaphsonLab" />
+          <LocalLinearityNewtonLesson />
         </div>
       )}
 
       {chapter.slug === "chain-rule-kinematics" && (
         <div className="space-y-10">
           <DynamicLabRenderer name="ChainRulePropagatorLab" />
+          <ChainRuleImplicitLesson />
         </div>
       )}
 
       {chapter.slug === "taylor-polynomials-curvature" && (
         <div className="space-y-10">
           <DynamicLabRenderer name="TaylorCurvatureLab" />
+          <TaylorCurvatureLesson />
         </div>
       )}
 
@@ -1086,36 +1110,42 @@ export default async function ChapterPage({
       {chapter.slug === "riemann-sums-1d" && (
         <div className="space-y-10">
           <DynamicLabRenderer name="Riemann1DLab" />
+          <RiemannSumsDefiniteIntegralLesson />
         </div>
       )}
 
       {chapter.slug === "fundamental-theorem-calculus" && (
         <div className="space-y-10">
           <DynamicLabRenderer name="FTCAccumulationLab" />
+          <FundamentalTheoremCalculusLesson />
         </div>
       )}
 
       {chapter.slug === "substitution-integration-by-parts" && (
         <div className="space-y-10">
           <DynamicLabRenderer name="SubstitutionIBPLab" />
+          <SubstitutionIbpLesson />
         </div>
       )}
 
       {chapter.slug === "solids-of-revolution" && (
         <div className="space-y-10">
           <DynamicLabRenderer name="SolidOfRevolutionLab" />
+          <SolidsOfRevolutionLesson />
         </div>
       )}
 
       {chapter.slug === "sequences-partial-sums" && (
         <div className="space-y-10">
           <DynamicLabRenderer name="PartialSumSeriesLab" />
+          <SequencesPartialSumsLesson />
         </div>
       )}
 
       {chapter.slug === "power-series-convergence" && (
         <div className="space-y-10">
           <DynamicLabRenderer name="PowerSeriesConvergenceLab" />
+          <PowerSeriesConvergenceLesson />
         </div>
       )}
 
@@ -3499,6 +3529,8 @@ export default async function ChapterPage({
               </div>
             </div>
           </section>
+
+          <DeterminantVolumeScalingLesson />
         </div>
       )}
 
@@ -3666,6 +3698,8 @@ export default async function ChapterPage({
               </div>
             </div>
           </section>
+
+          <QuadraticFormsSpectralLesson />
         </div>
       )}
 
@@ -3718,6 +3752,8 @@ export default async function ChapterPage({
               </div>
             </div>
           </section>
+
+          <SingularValueDecompositionLesson />
         </div>
       )}
 
@@ -3776,6 +3812,8 @@ export default async function ChapterPage({
               </div>
             </div>
           </section>
+
+          <EulerFormulaComplexPlaneLesson />
         </div>
       )}
 

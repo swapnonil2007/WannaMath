@@ -1,6 +1,6 @@
 # 01 — Global 6-Volume Curriculum & Build Status (`wanna math` v2.0)
 
-> **Last Updated:** 2026-11-26 — All 6 Core Volumes 100% Published (`85` Chapters, `104` Labs) + `20` Formula Reference Sheets (`/formulas` across all 7 Volumes I–VI & S) + **Statistics Volume (`Volume S`, `/statistics`) 100% Published (`18/18` Chapters, `18` Labs, `heroIntro` & `VolSWrittenLessons`; `103` Chapters & `122` Labs Textbook-Wide)**
+> **Last Updated:** 2026-11-28 — All 6 Core Volumes 100% Published (`85` Chapters, `104` Labs) + `20` Formula Reference Sheets (`/formulas` across all 7 Volumes I–VI & S) + **Statistics Volume (`Volume S`, `/statistics`) 100% Published (`18/18` Chapters, `18` Labs; `103` Chapters & `122` Labs Textbook-Wide) + Pass A Parity Complete across Vol I, II, IV, V, VI & S (`77/77` chapters with `heroIntro`, `heroActionLinks`, `VolXWrittenLessons` & full lab a11y)**
 > **Active Branch:** `main` (`https://github.com/swapnonil2007/WannaMath.git`)
 > **Master Architecture Plan:** [`archive/00_MASTER_TEXTBOOK_PLAN.md`](./00_MASTER_TEXTBOOK_PLAN.md)
 
@@ -10,12 +10,12 @@
 
 | Volume | Slug | Accent Token | Modules | Chapters | Status |
 | :--- | :--- | :--- | :---: | :---: | :--- |
-| **Volume I: Single-Variable Calculus** | `/single-variable-calculus` | `#8D9FCE` (Periwinkle) | 4 | 17 | **`published` (17/17 Published — 17 Labs + 4 Formula Sheets Live)** |
-| **Volume II: Linear Algebra & Space Geometry** | `/linear-algebra` | `#96B898` (Sage Green) | 3 | 12 | **`published` (12/12 Published — 12 Labs + 2 Formula Sheets Live)** |
+| **Volume I: Single-Variable Calculus** | `/single-variable-calculus` | `#8D9FCE` (Periwinkle) | 4 | 17 | **`published` (17/17 Published — 17 Labs + `Vol1WrittenLessons` + 4 Formula Sheets Live)** |
+| **Volume II: Linear Algebra & Space Geometry** | `/linear-algebra` | `#96B898` (Sage Green) | 3 | 12 | **`published` (12/12 Published — 12 Labs + `Vol2WrittenLessons` [12/12] + 2 Formula Sheets Live)** |
 | **Volume III: Multivariable & Vector Calculus** | `/multivariable-calculus` | `#029091` (Deep Teal) | 3 | 26 | **`published` (26/26 Published — 42 Labs + 5 Formula Sheets Live)** |
 | **Volume IV: Differential Equations & Dynamical Systems** | `/differential-equations` | `#D35323` (Persimmon) | 4 | 13 | **`published` (13/13 Published — 13 Labs + `Vol4WrittenLessons` + 2 Formula Sheets Live)** |
-| **Volume V: Transforms & Complex Analysis** | `/transforms-complex-analysis` | `#D5658B` (Dusty Rose) | 4 | 10 | **`published` (10/10 Published — 11 Labs + 2 Formula Sheets Live)** |
-| **Volume VI: Probability, Statistics & Numerical Methods** | `/probability-numerical-methods` | `#AAA36D` (Olive Gold) | 2 | 7 | **`published` (7/7 Published — 9 Labs + 2 Formula Sheets Live)** |
+| **Volume V: Transforms & Complex Analysis** | `/transforms-complex-analysis` | `#D5658B` (Dusty Rose) | 4 | 10 | **`published` (10/10 Published — 11 Labs + `Vol5WrittenLessons` [10/10] + 2 Formula Sheets Live)** |
+| **Volume VI: Probability, Statistics & Numerical Methods** | `/probability-numerical-methods` | `#AAA36D` (Olive Gold) | 2 | 7 | **`published` (7/7 Published — 9 Labs + `Vol6WrittenLessons` [7/7] + 2 Formula Sheets Live)** |
 | **Statistics Volume (`Volume S`): Statistics & Inference** *(Separate `Statistics TOC`)* | `/statistics` | `#D5658B` (Dusty Rose) | 6 | 18 | **`published` (18/18 Published — 18 Labs + `VolSWrittenLessons` + 3 Formula Sheets Live)** |
 
 ---
@@ -26,36 +26,36 @@
 | Chapter ID | Canonical Route | Title | Status | Live Interactive Component Keys |
 | :--- | :--- | :--- | :--- | :--- |
 | `1.1.1` | `/single-variable-calculus/limits-continuity/limits` | Limits, Left-Hand & Right-Hand Approach (LHL & RHL) | **`published`** | `OneSidedLimitsExplorerLab`, `LimitsAtInfinityAndTechniquesLab` *(+ Hero Link -> `/formulas/limits`)* |
-| `1.1.2` | `/single-variable-calculus/limits-continuity/epsilon-delta-limits` | $\varepsilon$-$\delta$ Neighborhoods & Limit Convergence | **`published`** | `EpsilonDeltaCorridorLab` |
-| `1.1.3` | `/single-variable-calculus/limits-continuity/continuity-ivt` | Continuity, Intermediate Value Theorem & Asymptotes | **`published`** | `IVTBisectionLab` |
+| `1.1.2` | `/single-variable-calculus/limits-continuity/epsilon-delta-limits` | $\varepsilon$-$\delta$ Neighborhoods & Limit Convergence | **`published`** | `EpsilonDeltaCorridorLab` *(+ Hero Link -> `/formulas/limits`)* |
+| `1.1.3` | `/single-variable-calculus/limits-continuity/continuity-ivt` | Continuity, Intermediate Value Theorem & Asymptotes | **`published`** | `IVTBisectionLab` *(+ Hero Link -> `/formulas/limits`)* |
 
 ### Module 1.2: Differential Calculus & Local Linearity (`/single-variable-calculus/differential-calculus`) — **ALL PUBLISHED (8/8)**
 | Chapter ID | Canonical Route | Title | Status | Live Interactive Component Keys |
 | :--- | :--- | :--- | :--- | :--- |
 | `1.2.1` | `/single-variable-calculus/differential-calculus/secant-tangent-homotopy` | Secant-to-Tangent Homotopy & Instantaneous Rate | **`published`** | `SecantTangentLab` *(+ Hero Link -> `/formulas/derivatives`)* |
-| `1.2.2` | `/single-variable-calculus/differential-calculus/local-linearity-differentials` | Local Linearity, Differentials & Newton-Raphson | **`published`** | `NewtonRaphsonLab` |
-| `1.2.3` | `/single-variable-calculus/differential-calculus/chain-rule-kinematics` | Chain Rule, Implicit Differentiation & Related Rates | **`published`** | `ChainRulePropagatorLab` |
+| `1.2.2` | `/single-variable-calculus/differential-calculus/local-linearity-differentials` | Local Linearity, Differentials & Newton-Raphson | **`published`** | `NewtonRaphsonLab` *(+ Hero Link -> `/formulas/derivatives`)* |
+| `1.2.3` | `/single-variable-calculus/differential-calculus/chain-rule-kinematics` | Chain Rule, Implicit Differentiation & Related Rates | **`published`** | `ChainRulePropagatorLab` *(+ Hero Link -> `/formulas/derivatives`)* |
 | `1.2.4` | `/single-variable-calculus/differential-calculus/taylor-polynomials-curvature` | Taylor Polynomials & Curvature Osculating Circles | **`published`** | `TaylorCurvatureLab` *(+ Hero Link -> `/formulas/taylor-expansions`)* |
-| `1.2.5` | `/single-variable-calculus/differential-calculus/mean-value-theorems` | *Sub-Parent: The Mean Value Theorems* — Rolle, Lagrange & Cauchy Overview | **`published`** | *Theorem Family Overview (0 Labs)* |
-| `1.2.5a` | `/single-variable-calculus/differential-calculus/rolles-theorem` | *Sub-Parent: The Mean Value Theorems* — Rolle's Theorem: Horizontal Tangents & Stationary Points | **`published`** | `RollesTheoremLab` |
-| `1.2.5b` | `/single-variable-calculus/differential-calculus/lagrange-mean-value-theorem` | *Sub-Parent: The Mean Value Theorems* — Lagrange's Mean Value Theorem (LMVT): Parallel Tangents | **`published`** | `LagrangeMVTLab` |
-| `1.2.5c` | `/single-variable-calculus/differential-calculus/cauchy-mean-value-theorem` | *Sub-Parent: The Mean Value Theorems* — Cauchy's Mean Value Theorem (CMVT): Parametric Tangents & L'Hôpital Bridge | **`published`** | `CauchyMVTLab` |
+| `1.2.5` | `/single-variable-calculus/differential-calculus/mean-value-theorems` | *Sub-Parent: The Mean Value Theorems* — Rolle, Lagrange & Cauchy Overview | **`published`** | *Theorem Family Overview (0 Labs; + Hero Link -> `/formulas/derivatives`)* |
+| `1.2.5a` | `/single-variable-calculus/differential-calculus/rolles-theorem` | *Sub-Parent: The Mean Value Theorems* — Rolle's Theorem: Horizontal Tangents & Stationary Points | **`published`** | `RollesTheoremLab` *(+ Hero Link -> `/formulas/derivatives`)* |
+| `1.2.5b` | `/single-variable-calculus/differential-calculus/lagrange-mean-value-theorem` | *Sub-Parent: The Mean Value Theorems* — Lagrange's Mean Value Theorem (LMVT): Parallel Tangents | **`published`** | `LagrangeMVTLab` *(+ Hero Link -> `/formulas/derivatives`)* |
+| `1.2.5c` | `/single-variable-calculus/differential-calculus/cauchy-mean-value-theorem` | *Sub-Parent: The Mean Value Theorems* — Cauchy's Mean Value Theorem (CMVT): Parametric Tangents & L'Hôpital Bridge | **`published`** | `CauchyMVTLab` *(+ Hero Link -> `/formulas/derivatives`)* |
 
 ### Module 1.3: Single-Variable Integration & Accumulation (`/single-variable-calculus/integral-calculus`) — **ALL PUBLISHED (4/4)**
 | Chapter ID | Canonical Route | Title | Status | Live Interactive Component Keys |
 | :--- | :--- | :--- | :--- | :--- |
 | `1.3.1` | `/single-variable-calculus/integral-calculus/riemann-sums-1d` | 1D Riemann Sums, Darboux Bounds & Definite Area | **`published`** | `Riemann1DLab` *(+ Hero Link -> `/formulas/integrals`)* |
-| `1.3.2` | `/single-variable-calculus/integral-calculus/fundamental-theorem-calculus` | The Fundamental Theorem of Calculus: Accumulation vs. Slope | **`published`** | `FTCAccumulationLab` |
-| `1.3.3` | `/single-variable-calculus/integral-calculus/substitution-integration-by-parts` | $u$-Substitution & Integration by Parts Geometry | **`published`** | `SubstitutionIBPLab` |
-| `1.3.4` | `/single-variable-calculus/integral-calculus/solids-of-revolution` | Solids of Revolution: Disks, Washers & Cylindrical Shells | **`published`** | `SolidOfRevolutionLab` |
+| `1.3.2` | `/single-variable-calculus/integral-calculus/fundamental-theorem-calculus` | The Fundamental Theorem of Calculus: Accumulation vs. Slope | **`published`** | `FTCAccumulationLab` *(+ Hero Link -> `/formulas/integrals`)* |
+| `1.3.3` | `/single-variable-calculus/integral-calculus/substitution-integration-by-parts` | $u$-Substitution & Integration by Parts Geometry | **`published`** | `SubstitutionIBPLab` *(+ Hero Link -> `/formulas/integrals`)* |
+| `1.3.4` | `/single-variable-calculus/integral-calculus/solids-of-revolution` | Solids of Revolution: Disks, Washers & Cylindrical Shells | **`published`** | `SolidOfRevolutionLab` *(+ Hero Link -> `/formulas/integrals`)* |
 
 ### Module 1.4: Infinite Series & Power Series Convergence (`/single-variable-calculus/infinite-series`) — **ALL PUBLISHED (2/2)**
 | Chapter ID | Canonical Route | Title | Status | Live Interactive Component Keys |
 | :--- | :--- | :--- | :--- | :--- |
-| `1.4.1` | `/single-variable-calculus/infinite-series/sequences-partial-sums` | Sequences, Partial Sums & Geometric Convergence | **`published`** | `PartialSumSeriesLab` |
-| `1.4.2` | `/single-variable-calculus/infinite-series/power-series-convergence` | Power Series, Radius of Convergence & Analytic Functions | **`published`** | `PowerSeriesConvergenceLab` |
+| `1.4.1` | `/single-variable-calculus/infinite-series/sequences-partial-sums` | Sequences, Partial Sums & Geometric Convergence | **`published`** | `PartialSumSeriesLab` *(+ Hero Link -> `/formulas/convergence-gamma-beta#series-decision-table`)* |
+| `1.4.2` | `/single-variable-calculus/infinite-series/power-series-convergence` | Power Series, Radius of Convergence & Analytic Functions | **`published`** | `PowerSeriesConvergenceLab` *(+ Hero Link -> `/formulas/taylor-expansions#convergence-summary`)* |
 
-*(All 4 Modules, all 17 Chapters with box-free `heroIntro` briefs, all 17 Interactive Labs, and all 4 Formula Reference Sheets `/formulas/{limits,derivatives,taylor-expansions,integrals}` of **Volume I** are 100% Published; detailed index in [`archive/volumes/vol_01_single_variable/README.md`](./volumes/vol_01_single_variable/README.md).)*
+*(All 4 Modules, all 17 Chapters with box-free `heroIntro` & `heroActionLinks`, pure Server-Component `Vol1WrittenLessons.tsx` [12 sections] + `1.1.1`/`1.2.5` sections, all 17 accessibility-verified Interactive Labs, and all 4 Formula Reference Sheets `/formulas/{limits,derivatives,taylor-expansions,integrals}` of **Volume I** are 100% Published; detailed index in [`archive/volumes/vol_01_single_variable/README.md`](./volumes/vol_01_single_variable/README.md).)*
 
 ---
 
@@ -104,12 +104,13 @@
 
 > **Volume III Formula Reference Sheets (`/formulas`):** All `26` Volume III chapters include box-free `heroIntro` briefs (`The Question You Should Ask` & `In Simple Words & Math`), first-principles written prose across `3.1.1`–`3.3.7b`, and `5` dedicated Volume III reference sheets (`/formulas/multivariable-derivatives`, `/formulas/ode-methods`, `/formulas/multiple-integrals-jacobians`, `/formulas/convergence-gamma-beta`, `/formulas/vector-calculus`).
 >
-> **Volume II, Volume IV, Volume V, Volume VI & Volume S Expansions (`/formulas`):**
-> - **Volume II (`linear-algebra` — `12/12` Chapters, `12` Labs):** Added `heroIntro` briefs (`12/12`), `2` Formula Reference Sheets (`/formulas/linear-algebra-spaces-systems`, `/formulas/linear-algebra-eigen-decompositions`), `Vol2WrittenLessons.tsx` (`9` chapters), and `3` new interactive chapters (`2.1.4` `GaussEliminationRrefLab`, `2.2.4` `InnerProductNormCauchySchwarzLab`, `2.3.4` `ComplexMatrixSpectrumCayleyLab`).
-> - **Volume IV (`differential-equations` — `13/13` Chapters, `13` Labs):** Added `heroIntro` briefs (`13/13`), `2` Formula Reference Sheets (`/formulas/differential-equations-odes`, `/formulas/dynamical-systems-pdes`), `Vol4WrittenLessons.tsx` (`13/13`), and `5` dedicated ODE chapters (`4.1.3` `ExactOdePotentialLab`, `4.2.3` `ConstantCoeffHigherOrderLab`, `4.2.4` `VariationOfParametersLab`, `4.2.5` `CauchyEulerEquidimensionalLab`, `4.2.6` `PowerSeriesOdeLab`) while preserving all `8` existing canonical URLs.
-> - **Volume V (`transforms-complex-analysis` — `10/10` Chapters, `11` Labs):** Added `heroIntro` briefs (`10/10`), `2` Formula Reference Sheets (`/formulas/complex-analysis` & `/formulas/laplace-fourier-transforms`), `Vol5WrittenLessons.tsx` (`9` chapters covering `5.1.2`–`5.4.2`), `ComplexLimitHarmonicLab` on `5.1.2`, `2` new Module `5.2` chapters (`5.2.1` `ComplexLineIntegralPathLab`, `5.2.3` `TaylorLaurentAnnulusLab`), and upgraded `CauchyContourLab` ($n$-th derivatives) & `ResidueTheoremLab` (Unit-Circle Trig & Jordan's Lemma Fourier) while preserving canonical URLs `5.2.2` and `5.2.4`.
-> - **Volume VI (`probability-numerical-methods` — `7/7` Chapters, `9` Labs):** Added `heroIntro` briefs (`7/7`), `2` Formula Reference Sheets (`/formulas/probability-distributions` & `/formulas/numerical-analysis`), `Vol6WrittenLessons.tsx` (`7/7` chapters covering `6.1.1`–`6.2.5`), and `3` new interactive chapters (`6.2.1` `JacobiGaussSeidelLab`, `6.2.2` `BracketingRootFindingLab` + `OpenRootFindingLab`, `6.2.3` `FiniteDifferenceNewtonLab` + `LagrangeInterpolationLab`), preserving canonical URLs `6.2.4` and `6.2.5`.
-> - **Volume S (`statistics` — `18/18` Chapters, `18` Labs):** Added `heroIntro` (`18/18`), `3` Formula Reference Sheets (`/formulas/statistics-descriptive-probability`, `/formulas/statistics-inference-anova`, `/formulas/statistics-regression-bayesian`), `VolSWrittenLessons.tsx` (`18/18`), and `aria-pressed` lab polish across all `18` interactive labs.
+> **Volume I, Volume II, Volume IV, Volume V, Volume VI & Volume S Parity Summary (`77/77` Chapters):**
+> - **Volume I (`single-variable-calculus` — `17/17` Chapters, `17` Labs):** Added `heroIntro` (`17/17`), `heroActionLinks` (`17/17`, Option A Module `1.4` anchors to `/formulas/convergence-gamma-beta#series-decision-table` & `/formulas/taylor-expansions#convergence-summary`), pure Server-Component `Vol1WrittenLessons.tsx` (`12` dedicated sections + `1.1.1`/`1.2.5` sections), and full lab a11y parity (`25` `aria-hidden="true"`, `29` `aria-pressed`).
+> - **Volume II (`linear-algebra` — `12/12` Chapters, `12` Labs):** Added `heroIntro` & `heroActionLinks` (`12/12`), `2` Formula Reference Sheets (`/formulas/linear-algebra-spaces-systems`, `/formulas/linear-algebra-eigen-decompositions`), `Vol2WrittenLessons.tsx` (`12/12` chapters including `2.2.2`, `2.3.2`, `2.3.3`), `3` new interactive chapters (`2.1.4` `GaussEliminationRrefLab`, `2.2.4` `InnerProductNormCauchySchwarzLab`, `2.3.4` `ComplexMatrixSpectrumCayleyLab`), and `22` `aria-pressed` lab fixes.
+> - **Volume IV (`differential-equations` — `13/13` Chapters, `13` Labs):** Added `heroIntro` & `heroActionLinks` (`13/13`), `2` Formula Reference Sheets (`/formulas/differential-equations-odes`, `/formulas/dynamical-systems-pdes`), `Vol4WrittenLessons.tsx` (`13/13`), and `5` dedicated ODE chapters (`4.1.3` `ExactOdePotentialLab`, `4.2.3` `ConstantCoeffHigherOrderLab`, `4.2.4` `VariationOfParametersLab`, `4.2.5` `CauchyEulerEquidimensionalLab`, `4.2.6` `PowerSeriesOdeLab`) while preserving all `8` existing canonical URLs.
+> - **Volume V (`transforms-complex-analysis` — `10/10` Chapters, `11` Labs):** Added `heroIntro` & `heroActionLinks` (`10/10`), `2` Formula Reference Sheets (`/formulas/complex-analysis` & `/formulas/laplace-fourier-transforms`), `Vol5WrittenLessons.tsx` (`10/10` chapters covering `5.1.1`–`5.4.2`), `ComplexLimitHarmonicLab` on `5.1.2`, `2` new Module `5.2` chapters (`5.2.1` `ComplexLineIntegralPathLab`, `5.2.3` `TaylorLaurentAnnulusLab`), upgraded `CauchyContourLab` ($n$-th derivatives) & `ResidueTheoremLab` (Unit-Circle Trig & Jordan's Lemma Fourier) while preserving canonical URLs `5.2.2` and `5.2.4`, and `5` `aria-pressed` lab fixes.
+> - **Volume VI (`probability-numerical-methods` — `7/7` Chapters, `9` Labs):** Added `heroIntro` & `heroActionLinks` (`7/7`), `2` Formula Reference Sheets (`/formulas/probability-distributions` & `/formulas/numerical-analysis`), `Vol6WrittenLessons.tsx` (`7/7` chapters covering `6.1.1`–`6.2.5`), `3` new interactive chapters (`6.2.1` `JacobiGaussSeidelLab`, `6.2.2` `BracketingRootFindingLab` + `OpenRootFindingLab`, `6.2.3` `FiniteDifferenceNewtonLab` + `LagrangeInterpolationLab`), preserving canonical URLs `6.2.4` and `6.2.5`, plus `3` `aria-pressed` lab fixes.
+> - **Volume S (`statistics` — `18/18` Chapters, `18` Labs):** Added `heroIntro` & `heroActionLinks` (`18/18`), `3` Formula Reference Sheets (`/formulas/statistics-descriptive-probability`, `/formulas/statistics-inference-anova`, `/formulas/statistics-regression-bayesian`), `VolSWrittenLessons.tsx` (`18/18`), and `aria-pressed` lab polish across all `18` interactive labs.
 
 ---
 

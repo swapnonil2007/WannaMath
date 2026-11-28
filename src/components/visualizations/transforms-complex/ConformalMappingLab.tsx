@@ -186,6 +186,7 @@ export function ConformalMappingLab() {
               <button
                 key={m.id}
                 type="button"
+                aria-pressed={mappingId === m.id}
                 onClick={() => handleSelectMap(m)}
                 className={`rounded-lg border px-3 py-1.5 font-sans text-xs font-medium transition-colors ${
                   mappingId === m.id

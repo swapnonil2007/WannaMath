@@ -189,7 +189,7 @@ export function PowerSeriesConvergenceLab() {
           }}
           className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-sans border border-[var(--border-subtle)] bg-[var(--bg-canvas)] text-[var(--text-secondary)]"
         >
-          <RotateCcw className="w-3.5 h-3.5" /> Reset
+          <RotateCcw className="w-3.5 h-3.5" aria-hidden="true" /> Reset
         </button>
       </div>
 
@@ -199,6 +199,7 @@ export function PowerSeriesConvergenceLab() {
           <button
             key={p.id}
             type="button"
+            aria-pressed={p.id === preset.id}
             onClick={() => handleSelectPreset(p)}
             className={`px-3 py-1.5 text-xs font-sans border transition-colors ${
               p.id === preset.id

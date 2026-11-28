@@ -167,6 +167,7 @@ export function FourSubspacesLab() {
             <button
               key={p.id}
               type="button"
+              aria-pressed={presetId === p.id}
               onClick={() => {
                 setPresetId(p.id);
                 setA(p.a);

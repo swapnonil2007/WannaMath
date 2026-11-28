@@ -235,6 +235,7 @@ export function EigenvectorCompassLab() {
               <button
                 key={p.id}
                 type="button"
+                aria-pressed={activePresetId === p.id}
                 onClick={() => {
                   setMatrix(p.matrix);
                   setActivePresetId(p.id);
@@ -286,6 +287,7 @@ export function EigenvectorCompassLab() {
               </span>
               <button
                 type="button"
+                aria-pressed={isSweeping}
                 onClick={() => setIsSweeping((s) => !s)}
                 className={`rounded border px-2.5 py-0.5 font-sans text-xs font-medium ${
                   isSweeping

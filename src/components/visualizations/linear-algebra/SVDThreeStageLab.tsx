@@ -206,6 +206,7 @@ export function SVDThreeStageLab() {
               <button
                 key={p.id}
                 type="button"
+                aria-pressed={activePresetId === p.id}
                 onClick={() => {
                   setMatrix(p.matrix);
                   setActivePresetId(p.id);
@@ -255,6 +256,7 @@ export function SVDThreeStageLab() {
               <span className="font-sans text-xs font-semibold text-[#FBEAA4]">{stageLabel}</span>
               <button
                 type="button"
+                aria-pressed={showRank1}
                 onClick={() => setShowRank1((s) => !s)}
                 className={`rounded border px-2.5 py-0.5 font-sans text-xs font-medium ${
                   showRank1
@@ -276,6 +278,7 @@ export function SVDThreeStageLab() {
                 <button
                   key={btn.val}
                   type="button"
+                  aria-pressed={Math.abs(stage - btn.val) < 0.12}
                   onClick={() => setStage(btn.val)}
                   className={`rounded border py-1 font-sans text-xs font-medium ${
                     Math.abs(stage - btn.val) < 0.12

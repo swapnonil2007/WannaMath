@@ -114,6 +114,7 @@ export function ChangeOfBasisLab() {
             <button
               key={p.id}
               type="button"
+              aria-pressed={presetId === p.id}
               onClick={() => {
                 setPresetId(p.id);
                 setB1(p.b1);

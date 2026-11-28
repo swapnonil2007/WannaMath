@@ -255,7 +255,7 @@ export function SolidOfRevolutionLab() {
           }}
           className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-sans border border-[var(--border-subtle)] bg-[var(--bg-canvas)] text-[var(--text-secondary)]"
         >
-          <RotateCcw className="w-3.5 h-3.5" /> Reset View
+          <RotateCcw className="w-3.5 h-3.5" aria-hidden="true" /> Reset View
         </button>
       </div>
 
@@ -265,6 +265,7 @@ export function SolidOfRevolutionLab() {
           <button
             key={p.id}
             type="button"
+            aria-pressed={p.id === preset.id}
             onClick={() => handleSelectPreset(p)}
             className={`px-3 py-1.5 text-xs font-sans border transition-colors ${
               p.id === preset.id
@@ -320,6 +321,7 @@ export function SolidOfRevolutionLab() {
         <div className="flex items-center gap-2">
           <button
             type="button"
+            aria-pressed={sliceMethod === "washer"}
             onClick={() => setSliceMethod("washer")}
             disabled={preset.axis === "y"}
             className={`px-3 py-1.5 text-xs font-sans border ${
@@ -332,6 +334,7 @@ export function SolidOfRevolutionLab() {
           </button>
           <button
             type="button"
+            aria-pressed={sliceMethod === "shell"}
             onClick={() => setSliceMethod("shell")}
             className={`px-3 py-1.5 text-xs font-sans border ${
               sliceMethod === "shell"

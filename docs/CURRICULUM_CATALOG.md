@@ -23,48 +23,51 @@ All **6 Core Volumes, 20 Modules, 85 Chapters, and 104 Interactive Laboratories*
 
 - **Registry Source:** [`src/registry/vol1-single-variable.ts`](../src/registry/vol1-single-variable.ts)
 - **Lab Directory:** `src/components/visualizations/single-variable/`
+- **Written Lessons Module:** [`Vol1WrittenLessons.tsx`](../src/components/lessons/Vol1WrittenLessons.tsx)
 - **Formula Reference Index:** [`/formulas`](../src/app/formulas/page.tsx) (`/formulas/limits`, `/formulas/derivatives`, `/formulas/taylor-expansions`, `/formulas/integrals`)
 
 ### Module 1.1: Limits & Continuity (`/single-variable-calculus/limits-continuity`)
 | ID | Route | Chapter Title | Est. | Mode | Interactive Lab (`componentKey`) |
 | :--- | :--- | :--- | :---: | :---: | :--- |
 | `1.1.1` | `/single-variable-calculus/limits-continuity/limits` | Limits, Left-Hand & Right-Hand Approach (LHL & RHL) | 30 min | `2D` | `OneSidedLimitsExplorerLab`, `LimitsAtInfinityAndTechniquesLab` *(Hero Link: `/formulas/limits`)* |
-| `1.1.2` | `/single-variable-calculus/limits-continuity/epsilon-delta-limits` | ε-δ Neighborhoods & Limit Convergence | 25 min | `2D` | `EpsilonDeltaCorridorLab` |
-| `1.1.3` | `/single-variable-calculus/limits-continuity/continuity-ivt` | Continuity, Intermediate Value Theorem & Asymptotes | 20 min | `2D` | `IVTBisectionLab` |
+| `1.1.2` | `/single-variable-calculus/limits-continuity/epsilon-delta-limits` | ε-δ Neighborhoods & Limit Convergence | 25 min | `2D` | `EpsilonDeltaCorridorLab` *(Hero Link: `/formulas/limits`)* |
+| `1.1.3` | `/single-variable-calculus/limits-continuity/continuity-ivt` | Continuity, Intermediate Value Theorem & Asymptotes | 20 min | `2D` | `IVTBisectionLab` *(Hero Link: `/formulas/limits`)* |
 
 ### Module 1.2: Differential Calculus & Local Linearity (`/single-variable-calculus/differential-calculus`)
 | ID | Route | Chapter Title | Est. | Mode | Interactive Lab (`componentKey`) |
 | :--- | :--- | :--- | :---: | :---: | :--- |
 | `1.2.1` | `/single-variable-calculus/differential-calculus/secant-tangent-homotopy` | Secant-to-Tangent Homotopy & Instantaneous Rate | 25 min | `2D` | `SecantTangentLab` *(Hero Link: `/formulas/derivatives`)* |
-| `1.2.2` | `/single-variable-calculus/differential-calculus/local-linearity-differentials` | Local Linearity, Differentials & Newton-Raphson | 25 min | `2D` | `NewtonRaphsonLab` |
-| `1.2.3` | `/single-variable-calculus/differential-calculus/chain-rule-kinematics` | Chain Rule, Implicit Differentiation & Related Rates | 25 min | `2D` | `ChainRulePropagatorLab` |
+| `1.2.2` | `/single-variable-calculus/differential-calculus/local-linearity-differentials` | Local Linearity, Differentials & Newton-Raphson | 25 min | `2D` | `NewtonRaphsonLab` *(Hero Link: `/formulas/derivatives`)* |
+| `1.2.3` | `/single-variable-calculus/differential-calculus/chain-rule-kinematics` | Chain Rule, Implicit Differentiation & Related Rates | 25 min | `2D` | `ChainRulePropagatorLab` *(Hero Link: `/formulas/derivatives`)* |
 | `1.2.4` | `/single-variable-calculus/differential-calculus/taylor-polynomials-curvature` | Taylor Polynomials & Curvature Osculating Circles | 30 min | `2D` | `TaylorCurvatureLab` *(Hero Link: `/formulas/taylor-expansions`)* |
-| `1.2.5` | `/single-variable-calculus/differential-calculus/mean-value-theorems` | *Mean Value Theorems* — Rolle, Lagrange & Cauchy Overview | 20 min | `Overview` | *Theorem Family Overview (0 Labs)* |
-| `1.2.5a` | `/single-variable-calculus/differential-calculus/rolles-theorem` | *Mean Value Theorems* — Rolle's Theorem: Horizontal Tangents & Stationary Points | 25 min | `2D` | `RollesTheoremLab` |
-| `1.2.5b` | `/single-variable-calculus/differential-calculus/lagrange-mean-value-theorem` | *Mean Value Theorems* — Lagrange's Mean Value Theorem (LMVT): Parallel Tangents | 30 min | `2D` | `LagrangeMVTLab` |
-| `1.2.5c` | `/single-variable-calculus/differential-calculus/cauchy-mean-value-theorem` | *Mean Value Theorems* — Cauchy's Mean Value Theorem (CMVT): Parametric Tangents & L'Hôpital Bridge | 30 min | `Dual 2D` | `CauchyMVTLab` |
+| `1.2.5` | `/single-variable-calculus/differential-calculus/mean-value-theorems` | *Mean Value Theorems* — Rolle, Lagrange & Cauchy Overview | 20 min | `Overview` | *Theorem Family Overview (0 Labs)* *(Hero Link: `/formulas/derivatives`)* |
+| `1.2.5a` | `/single-variable-calculus/differential-calculus/rolles-theorem` | *Mean Value Theorems* — Rolle's Theorem: Horizontal Tangents & Stationary Points | 25 min | `2D` | `RollesTheoremLab` *(Hero Link: `/formulas/derivatives`)* |
+| `1.2.5b` | `/single-variable-calculus/differential-calculus/lagrange-mean-value-theorem` | *Mean Value Theorems* — Lagrange's Mean Value Theorem (LMVT): Parallel Tangents | 30 min | `2D` | `LagrangeMVTLab` *(Hero Link: `/formulas/derivatives`)* |
+| `1.2.5c` | `/single-variable-calculus/differential-calculus/cauchy-mean-value-theorem` | *Mean Value Theorems* — Cauchy's Mean Value Theorem (CMVT): Parametric Tangents & L'Hôpital Bridge | 30 min | `Dual 2D` | `CauchyMVTLab` *(Hero Link: `/formulas/derivatives`)* |
 
 ### Module 1.3: Single-Variable Integration & Accumulation (`/single-variable-calculus/integral-calculus`)
 | ID | Route | Chapter Title | Est. | Mode | Interactive Lab (`componentKey`) |
 | :--- | :--- | :--- | :---: | :---: | :--- |
 | `1.3.1` | `/single-variable-calculus/integral-calculus/riemann-sums-1d` | 1D Riemann Sums, Darboux Bounds & Definite Area | 25 min | `2D` | `Riemann1DLab` *(Hero Link: `/formulas/integrals`)* |
-| `1.3.2` | `/single-variable-calculus/integral-calculus/fundamental-theorem-calculus` | The Fundamental Theorem of Calculus: Accumulation vs. Slope | 30 min | `2D` | `FTCAccumulationLab` |
-| `1.3.3` | `/single-variable-calculus/integral-calculus/substitution-integration-by-parts` | u-Substitution & Integration by Parts Geometry | 25 min | `2D` | `SubstitutionIBPLab` |
-| `1.3.4` | `/single-variable-calculus/integral-calculus/solids-of-revolution` | Solids of Revolution: Disks, Washers & Cylindrical Shells | 30 min | `2D + 3D` | `SolidOfRevolutionLab` |
+| `1.3.2` | `/single-variable-calculus/integral-calculus/fundamental-theorem-calculus` | The Fundamental Theorem of Calculus: Accumulation vs. Slope | 30 min | `2D` | `FTCAccumulationLab` *(Hero Link: `/formulas/integrals`)* |
+| `1.3.3` | `/single-variable-calculus/integral-calculus/substitution-integration-by-parts` | u-Substitution & Integration by Parts Geometry | 25 min | `2D` | `SubstitutionIBPLab` *(Hero Link: `/formulas/integrals`)* |
+| `1.3.4` | `/single-variable-calculus/integral-calculus/solids-of-revolution` | Solids of Revolution: Disks, Washers & Cylindrical Shells | 30 min | `2D + 3D` | `SolidOfRevolutionLab` *(Hero Link: `/formulas/integrals`)* |
 
 ### Module 1.4: Infinite Series & Power Series Convergence (`/single-variable-calculus/infinite-series`)
 | ID | Route | Chapter Title | Est. | Mode | Interactive Lab (`componentKey`) |
 | :--- | :--- | :--- | :---: | :---: | :--- |
-| `1.4.1` | `/single-variable-calculus/infinite-series/sequences-partial-sums` | Sequences, Partial Sums & Geometric Convergence | 25 min | `2D` | `PartialSumSeriesLab` |
-| `1.4.2` | `/single-variable-calculus/infinite-series/power-series-convergence` | Power Series, Radius of Convergence & Analytic Functions | 25 min | `2D` | `PowerSeriesConvergenceLab` |
+| `1.4.1` | `/single-variable-calculus/infinite-series/sequences-partial-sums` | Sequences, Partial Sums & Geometric Convergence | 25 min | `2D` | `PartialSumSeriesLab` *(Hero Link: `/formulas/convergence-gamma-beta#series-decision-table`)* |
+| `1.4.2` | `/single-variable-calculus/infinite-series/power-series-convergence` | Power Series, Radius of Convergence & Analytic Functions | 25 min | `2D` | `PowerSeriesConvergenceLab` *(Hero Link: `/formulas/taylor-expansions#convergence-summary`)* |
 
 ### Volume I Formula Reference Sheets (`/formulas`)
-| Sheet Slug | Canonical Route | Linked Hero Chapter | Scope & Special Verifications |
+| Sheet Slug | Canonical Route | Linked Hero Chapters | Scope & Special Verifications |
 | :--- | :--- | :--- | :--- |
-| `limits` | `/formulas/limits` | `1.1.1` (`limits`) | Limit laws, trig/exp limits, L'Hôpital caveats, even-root conditions |
-| `derivatives` | `/formulas/derivatives` | `1.2.1` (`secant-tangent-homotopy`) | Differentiation rules, trig, inverse trig, hyperbolic, $a^x / \log_a x$ |
-| `taylor-expansions` | `/formulas/taylor-expansions` | `1.2.4` (`taylor-polynomials-curvature`) | Maclaurin series for $e^x$, $\ln(1\pm x)$, trig, inverse trig, $(1+x)^\alpha$ & intervals $I$ |
-| `integrals` | `/formulas/integrals` | `1.3.1` (`riemann-sums-1d`) | Standard antiderivatives, $\operatorname{sech} u \to \tan^{-1}(\sinh u)+C$, $\frac{1}{u\sqrt{u^2-a^2}} \to \frac{1}{a}\sec^{-1}(\|u\|/a)+C$ |
+| `limits` | `/formulas/limits` | `1.1.1`–`1.1.3` (`limits`–`continuity-ivt`) | Limit laws, trig/exp limits, L'Hôpital caveats, even-root conditions |
+| `derivatives` | `/formulas/derivatives` | `1.2.1`–`1.2.3`, `1.2.5`–`1.2.5c` (`secant-tangent-homotopy`–`cauchy-mean-value-theorem`) | Differentiation rules, trig, inverse trig, hyperbolic, $a^x / \log_a x$, Mean Value Theorems |
+| `taylor-expansions` | `/formulas/taylor-expansions` | `1.2.4`, `1.4.2` (`taylor-polynomials-curvature`, `power-series-convergence`) | Maclaurin series for $e^x$, $\ln(1\pm x)$, trig, inverse trig, $(1+x)^\alpha$ & intervals $I$ |
+| `integrals` | `/formulas/integrals` | `1.3.1`–`1.3.4` (`riemann-sums-1d`–`solids-of-revolution`) | Standard antiderivatives, $\operatorname{sech} u \to \tan^{-1}(\sinh u)+C$, $\frac{1}{u\sqrt{u^2-a^2}} \to \frac{1}{a}\sec^{-1}(\|u\|/a)+C$ |
+
+*(Note: Chapter `1.4.1` links directly to `/formulas/convergence-gamma-beta#series-decision-table` alongside Module `3.2.5`.)*
 
 ---
 

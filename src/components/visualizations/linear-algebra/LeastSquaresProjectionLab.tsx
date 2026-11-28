@@ -184,6 +184,7 @@ export function LeastSquaresProjectionLab() {
                 <button
                   key={preset.id}
                   type="button"
+                  aria-pressed={active}
                   onClick={() => applyPreset(preset)}
                   className={`rounded-lg border px-3 py-1.5 font-sans text-xs font-medium transition-colors ${
                     active

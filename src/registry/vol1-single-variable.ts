@@ -111,6 +111,12 @@ export const VOL1_SINGLE_VARIABLE: VolumeMetadata = {
           ],
           engineeringContext:
             "Manufacturing tolerance specification and sensor calibration error bounds.",
+          heroActionLinks: [
+            {
+              label: "Open Limit & Continuity Formulas",
+              href: "/formulas/limits",
+            },
+          ],
           heroIntro: {
             questionToAsk:
               "If someone demands that $f(x)$ stay within any tiny error margin $\\varepsilon > 0$ of a target height $L$, how close must $x$ stay to $a$ (without touching $a$) to guarantee it?",
@@ -159,6 +165,12 @@ export const VOL1_SINGLE_VARIABLE: VolumeMetadata = {
           ],
           engineeringContext:
             "Bisection root-finding algorithms and thermal equilibrium existence proofs.",
+          heroActionLinks: [
+            {
+              label: "Open Limit & Continuity Formulas",
+              href: "/formulas/limits",
+            },
+          ],
           heroIntro: {
             questionToAsk:
               "When can you trace a curve across $x = a$ without lifting your pencil—and why does an unbroken curve guarantee a crossing at every height between $f(a)$ and $f(b)$?",
@@ -272,6 +284,12 @@ export const VOL1_SINGLE_VARIABLE: VolumeMetadata = {
           ],
           engineeringContext:
             "Tolerance propagation in measurements (dy ≈ Δy) and quadratic root solvers inside CAD and SPICE simulators.",
+          heroActionLinks: [
+            {
+              label: "Open Derivative Formulas",
+              href: "/formulas/derivatives",
+            },
+          ],
           heroIntro: {
             questionToAsk:
               "Once a smooth curve behaves like a straight line up close, how accurately can that tangent predict nearby values—and how can it hunt down roots $f(x) = 0$?",
@@ -319,6 +337,12 @@ export const VOL1_SINGLE_VARIABLE: VolumeMetadata = {
           ],
           engineeringContext:
             "Multi-stage gearboxes, neural backpropagation gradients, and coupled mechanical kinematics.",
+          heroActionLinks: [
+            {
+              label: "Open Derivative Formulas",
+              href: "/formulas/derivatives",
+            },
+          ],
           heroIntro: {
             questionToAsk:
               "When an input $x$ drives an intermediate variable $u = g(x)$ which in turn drives $y = f(u)$, how does a small nudge $dx$ scale into the final output change $dy$?",
@@ -428,6 +452,12 @@ export const VOL1_SINGLE_VARIABLE: VolumeMetadata = {
           ],
           engineeringContext:
             "Average-to-instantaneous speed guarantees, Lipschitz error bounds in numerical solvers, and proving L'Hôpital's Rule.",
+          heroActionLinks: [
+            {
+              label: "Open Derivative Formulas",
+              href: "/formulas/derivatives",
+            },
+          ],
           heroIntro: {
             questionToAsk:
               "When does the overall change of a function between $x = a$ and $x = b$ force its instantaneous derivative $f'(c)$ to match that average rate at some moment $c \\in (a, b)$ inside the interval?",
@@ -469,6 +499,12 @@ export const VOL1_SINGLE_VARIABLE: VolumeMetadata = {
           ],
           engineeringContext:
             "Root separation in polynomials, zero-velocity turnaround detection, and stationary equilibrium proofs.",
+          heroActionLinks: [
+            {
+              label: "Open Derivative Formulas",
+              href: "/formulas/derivatives",
+            },
+          ],
           heroIntro: {
             questionToAsk:
               "If a smooth curve starts and ends at the exact same height $f(a) = f(b)$, why is it mathematically impossible to get from $a$ to $b$ without flattening out ($f'(c) = 0$) somewhere in between?",
@@ -521,6 +557,12 @@ export const VOL1_SINGLE_VARIABLE: VolumeMetadata = {
           ],
           engineeringContext:
             "Average-speed enforcement guarantees, Lipschitz error estimates, and proving f'(x) > 0 implies strict monotonicity.",
+          heroActionLinks: [
+            {
+              label: "Open Derivative Formulas",
+              href: "/formulas/derivatives",
+            },
+          ],
           heroIntro: {
             questionToAsk:
               "If a car covers $120\\text{ km}$ in $2\\text{ hours}$ (average speed $60\\text{ km/h}$), why must its speedometer read $60\\text{ km/h}$ at least once—even if it constantly speeds up and slows down?",
@@ -574,6 +616,12 @@ export const VOL1_SINGLE_VARIABLE: VolumeMetadata = {
           ],
           engineeringContext:
             "Parametric velocity alignment along planar trajectories and rigorous derivation of L'Hôpital's Rule for 0/0 limits.",
+          heroActionLinks: [
+            {
+              label: "Open Derivative Formulas",
+              href: "/formulas/derivatives",
+            },
+          ],
           heroIntro: {
             questionToAsk:
               "Why can't you prove $\\frac{f(b)-f(a)}{g(b)-g(a)} = \\frac{f'(c)}{g'(c)}$ by simply applying Lagrange's MVT separately to $f$ and $g$—and what geometric chord in the $(g(t), f(t))$-plane guarantees a single shared $c$?",
@@ -687,6 +735,12 @@ export const VOL1_SINGLE_VARIABLE: VolumeMetadata = {
           ],
           engineeringContext:
             "Deriving position from velocity profiles, capacitor charge accumulation Q(t) = ∫I(τ)dτ, and non-elementary erf(x) tables.",
+          heroActionLinks: [
+            {
+              label: "Open Integral Formulas",
+              href: "/formulas/integrals",
+            },
+          ],
           heroIntro: {
             questionToAsk:
               "Why does accumulating area under a curve (integration) turn out to be the exact inverse of measuring tangent slopes (differentiation)?",
@@ -735,6 +789,12 @@ export const VOL1_SINGLE_VARIABLE: VolumeMetadata = {
           ],
           engineeringContext:
             "Weak-form finite element integration by parts (transferring derivatives onto test functions) and coordinate normalization.",
+          heroActionLinks: [
+            {
+              label: "Open Integral Formulas",
+              href: "/formulas/integrals",
+            },
+          ],
           heroIntro: {
             questionToAsk:
               "When an integral doesn't match a basic antiderivative, how do stretching the horizontal axis or splitting a rectangle in the $(u, v)$-plane unlock an exact answer?",
@@ -783,6 +843,12 @@ export const VOL1_SINGLE_VARIABLE: VolumeMetadata = {
           ],
           engineeringContext:
             "Turned lathe components, parabolic antenna reflectors, axisymmetric pressure vessels, and nozzle volumes.",
+          heroActionLinks: [
+            {
+              label: "Open Integral Formulas",
+              href: "/formulas/integrals",
+            },
+          ],
           heroIntro: {
             questionToAsk:
               "When you spin a 2D region $360^\\circ$ around an axis to form a 3D solid, when should you stack perpendicular washers versus unroll nested cylindrical shells?",
@@ -841,6 +907,12 @@ export const VOL1_SINGLE_VARIABLE: VolumeMetadata = {
           ],
           engineeringContext:
             "Digital IIR filter impulse responses, compound annuity cashflows, and Monte Carlo asymptotic tail bounds.",
+          heroActionLinks: [
+            {
+              label: "Open Series Convergence Tests",
+              href: "/formulas/convergence-gamma-beta#series-decision-table",
+            },
+          ],
           heroIntro: {
             questionToAsk:
               "How can adding infinitely many nonzero numbers settle onto a finite sum—and why is $a_n \\to 0$ necessary yet not enough to guarantee convergence?",
@@ -888,6 +960,12 @@ export const VOL1_SINGLE_VARIABLE: VolumeMetadata = {
           ],
           engineeringContext:
             "Frequency-domain Z-transforms, Chebyshev/Taylor firmware approximations, and complex pole stability margins.",
+          heroActionLinks: [
+            {
+              label: "Open Taylor & Power Series Formulas",
+              href: "/formulas/taylor-expansions#convergence-summary",
+            },
+          ],
           heroIntro: {
             questionToAsk:
               "For which inputs $x$ does an infinite polynomial $\\sum_{n=0}^{\\infty} c_n(x - a)^n$ actually converge—and why can a smooth real curve still explode past a finite radius $R$?",

@@ -288,6 +288,7 @@ export function LimitsAtInfinityAndTechniquesLab() {
             <button
               key={p.id}
               type="button"
+              aria-pressed={active}
               onClick={() => handleSelectPreset(p)}
               className={`px-3 py-1.5 text-xs font-sans border transition-colors cursor-pointer ${
                 active

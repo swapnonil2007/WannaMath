@@ -266,6 +266,7 @@ export function RungeKuttaSlopeLab() {
               <button
                 key={o.id}
                 type="button"
+                aria-pressed={active}
                 onClick={() => {
                   setOdeId(o.id);
                   setInspectIdx(1);
