@@ -125,6 +125,7 @@ import {
 import { buildChapterJsonLd } from "@/lib/seo/structuredData";
 import { buildPageMetadata } from "@/lib/seo/siteConfig";
 import { getAdaptiveAccentInk } from "@/lib/accentInk";
+import { stripMathDelimiters } from "@/lib/mathText";
 
 export function generateStaticParams() {
   return getAllResolvedChapters().map((item) => ({
@@ -158,17 +159,19 @@ export async function generateMetadata({
     chapter.labs.length > 0
       ? `Includes ${chapter.labs.length} interactive 2D/3D visualization${chapter.labs.length > 1 ? "s" : ""}.`
       : "";
-  const description = [
-    chapter.subtitle,
-    chapter.engineeringContext,
-    labSummary,
-    `From ${volume.title} (${mod.title}).`,
-  ]
-    .filter(Boolean)
-    .join(" ");
+  const description = stripMathDelimiters(
+    [
+      chapter.subtitle,
+      chapter.engineeringContext,
+      labSummary,
+      `From ${volume.title} (${mod.title}).`,
+    ]
+      .filter(Boolean)
+      .join(" ")
+  );
 
   return buildPageMetadata({
-    title: `${chapter.title} (${chapter.id})`,
+    title: `${stripMathDelimiters(chapter.title)} (${chapter.id})`,
     description,
     path: `/${volume.slug}/${mod.slug}/${chapter.slug}`,
     type: "article",

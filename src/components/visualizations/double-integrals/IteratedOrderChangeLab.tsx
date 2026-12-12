@@ -882,8 +882,7 @@ export function IteratedOrderChangeLab() {
           <div className="flex items-center gap-2 text-xs font-tabular-mono uppercase tracking-wider text-[var(--math-ink-sweep)]">
             <Layers className="w-4 h-4" aria-hidden="true" />
             <span>
-              Interactive Laboratory 01.2 – 01.4 • Slicing, Limits &amp; Order
-              Change
+              Lab 3.2.1B • Slicing, Limits &amp; Order Reversal
             </span>
           </div>
           <h2 className="font-math-serif text-2xl sm:text-3xl font-semibold text-[var(--text-primary)]">

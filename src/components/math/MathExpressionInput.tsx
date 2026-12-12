@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useId, useMemo, useRef, useState, useEffect } from "react";
-import { AlertCircle, Check, Sparkles } from "lucide-react";
+import { AlertCircle, Check, HelpCircle, Sparkles } from "lucide-react";
 import { compileMathExpression } from "@/lib/mathParser";
 import { getAdaptiveAccentInk } from "@/lib/accentInk";
 import { KaTeXMath } from "@/components/math/KaTeXMath";
@@ -56,6 +56,7 @@ export function MathExpressionInput({
   const [draft, setDraft] = useState<string>(value);
   const [hasBlurredOrSubmitted, setHasBlurredOrSubmitted] =
     useState<boolean>(false);
+  const [showHelp, setShowHelp] = useState<boolean>(false);
 
   // Sync draft when external preset changes value
   useEffect(() => {
@@ -129,12 +130,16 @@ export function MathExpressionInput({
   const tokensToDisplay = quickTokens ?? DEFAULT_TOKENS;
 
   return (
-    <div className="border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-3 space-y-2">
-      {/* Label & Allowed Variables Hint ABOVE the input */}
-      <div className="flex flex-wrap items-center justify-between gap-1">
+    <div
+      className={`border border-[var(--border-subtle)] bg-[var(--bg-canvas)] ${
+        compact ? "p-2.5 space-y-1.5" : "p-2.5 sm:p-3 space-y-2"
+      }`}
+    >
+      {/* Label & Optional Syntax Help Toggle ABOVE the input */}
+      <div className="flex flex-wrap items-center justify-between gap-1.5">
         <label
           htmlFor={inputId}
-          className="text-xs font-tabular-mono font-semibold text-[var(--text-primary)] flex items-center gap-1.5"
+          className="text-xs font-sans font-semibold text-[var(--text-primary)] flex items-center gap-1.5"
         >
           <Sparkles
             className="w-3.5 h-3.5 shrink-0"
@@ -143,16 +148,112 @@ export function MathExpressionInput({
           />
           <span>{label}</span>
         </label>
-        <span
-          id={hintId}
-          className="text-[11px] font-tabular-mono text-[var(--text-muted)]"
+        <button
+          type="button"
+          onClick={() => setShowHelp((v) => !v)}
+          aria-expanded={showHelp}
+          aria-controls={hintId}
+          className="inline-flex items-center gap-1 text-[11px] font-tabular-mono text-[var(--text-muted)] hover:text-[var(--text-primary)] cursor-pointer"
         >
-          Vars: {allowedVars.length > 0 ? allowedVars.join(", ") : "constants"}{" "}
-          • Ops: + - * / ^ sqrt sin cos exp
-        </span>
+          <HelpCircle className="w-3 h-3" aria-hidden="true" />
+          <span>{showHelp ? "Hide syntax" : "Syntax"}</span>
+        </button>
       </div>
 
-      {/* Quick-Insert Math Symbol Keypad */}
+      {showHelp && (
+        <p
+          id={hintId}
+          className="px-2.5 py-1 border border-[var(--border-subtle)] bg-[var(--bg-panel)] text-[11px] font-sans text-[var(--text-secondary)]"
+        >
+          Vars:{" "}
+          <code className="font-tabular-mono text-[var(--text-primary)]">
+            {allowedVars.length > 0 ? allowedVars.join(", ") : "constants"}
+          </code>{" "}
+          • Ops:{" "}
+          <code className="font-tabular-mono">
+            + - * / ^ sqrt sin cos exp ln
+          </code>
+        </p>
+      )}
+
+      {/* Compact Inline Input + Inline KaTeX Preview */}
+      <div className="grid grid-cols-1 md:grid-cols-12 gap-2 items-stretch">
+        <div
+          className={`${
+            compact ? "md:col-span-12" : "md:col-span-7"
+          } flex items-stretch gap-1.5`}
+        >
+          {prefixLatex && (
+            <div className="px-2 py-1 border border-[var(--border-subtle)] bg-[var(--bg-panel)] text-xs flex items-center shrink-0 text-[var(--text-secondary)]">
+              <KaTeXMath math={prefixLatex} />
+            </div>
+          )}
+
+          <input
+            ref={inputRef}
+            id={inputId}
+            type="text"
+            value={draft}
+            onChange={handleInputChange}
+            onBlur={handleCommit}
+            onKeyDown={handleKeyDown}
+            placeholder={placeholder}
+            autoCorrect="off"
+            autoCapitalize="none"
+            spellCheck={false}
+            aria-invalid={showError ? "true" : "false"}
+            aria-describedby={
+              showError && showHelp
+                ? `${hintId} ${errorId}`
+                : showError
+                ? errorId
+                : showHelp
+                ? hintId
+                : undefined
+            }
+            className={`w-full px-2.5 py-1 text-sm font-tabular-mono bg-[var(--bg-panel)] text-[var(--text-primary)] border focus:outline-none transition-colors ${
+              showError
+                ? "border-[var(--math-ink-upper)]"
+                : "border-[var(--border-strong)] focus:border-[var(--math-ink-x)]"
+            }`}
+          />
+
+          <button
+            type="button"
+            onClick={handleCommit}
+            className="px-2.5 py-1 border border-[var(--border-strong)] bg-[var(--bg-panel-elevated)] hover:bg-[var(--bg-panel)] text-xs font-tabular-mono font-medium text-[var(--text-primary)] flex items-center gap-1 shrink-0 cursor-pointer"
+            title="Plot custom expression"
+          >
+            <Check
+              className="w-3.5 h-3.5"
+              style={{
+                color: compiled.valid
+                  ? "var(--math-ink-y)"
+                  : "var(--math-ink-upper)",
+              }}
+              aria-hidden="true"
+            />
+            <span>Plot</span>
+          </button>
+        </div>
+
+        {/* Inline Live KaTeX Preview beside input on md+ */}
+        <div
+          className={`${
+            compact ? "md:col-span-12" : "md:col-span-5"
+          } px-2.5 py-1 border border-[var(--border-subtle)] bg-[var(--bg-panel)] flex items-center text-xs text-[var(--text-primary)] overflow-x-auto`}
+        >
+          <KaTeXMath
+            math={
+              prefixLatex
+                ? `${prefixLatex} ${compiled.tex}`
+                : compiled.tex
+            }
+          />
+        </div>
+      </div>
+
+      {/* Slim Quick-Insert Math Symbol Keypad */}
       {!compact && (
         <div
           role="group"
@@ -164,77 +265,13 @@ export function MathExpressionInput({
               key={tok.label}
               type="button"
               onClick={() => handleInsertToken(tok.insert)}
-              className="px-2 py-0.5 text-[11px] font-tabular-mono border border-[var(--border-subtle)] bg-[var(--bg-panel)] hover:border-[var(--border-strong)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] cursor-pointer transition-colors"
+              className="px-1.5 py-0.5 text-[11px] font-tabular-mono border border-[var(--border-subtle)] bg-[var(--bg-panel)] hover:border-[var(--border-strong)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] cursor-pointer transition-colors"
             >
               {tok.label}
             </button>
           ))}
         </div>
       )}
-
-      {/* Input Row + Apply Button */}
-      <div className="flex items-stretch gap-1.5">
-        {prefixLatex && (
-          <div className="px-2.5 py-1.5 border border-[var(--border-subtle)] bg-[var(--bg-panel)] text-xs flex items-center shrink-0 text-[var(--text-secondary)]">
-            <KaTeXMath math={prefixLatex} />
-          </div>
-        )}
-
-        <input
-          ref={inputRef}
-          id={inputId}
-          type="text"
-          value={draft}
-          onChange={handleInputChange}
-          onBlur={handleCommit}
-          onKeyDown={handleKeyDown}
-          placeholder={placeholder}
-          autoCorrect="off"
-          autoCapitalize="none"
-          spellCheck={false}
-          aria-invalid={showError ? "true" : "false"}
-          aria-describedby={showError ? `${hintId} ${errorId}` : hintId}
-          className={`w-full px-3 py-1.5 text-sm font-tabular-mono bg-[var(--bg-panel)] text-[var(--text-primary)] border focus:outline-none transition-colors ${
-            showError
-              ? "border-[var(--math-ink-upper)]"
-              : "border-[var(--border-strong)] focus:border-[var(--accent-color)]"
-          }`}
-        />
-
-        <button
-          type="button"
-          onClick={handleCommit}
-          className="px-3 py-1.5 border border-[var(--border-strong)] bg-[var(--bg-panel-elevated)] hover:bg-[var(--bg-panel)] text-xs font-tabular-mono font-medium text-[var(--text-primary)] flex items-center gap-1 shrink-0 cursor-pointer"
-          title="Plot custom expression"
-        >
-          <Check
-            className="w-3.5 h-3.5"
-            style={{
-              color: compiled.valid
-                ? "var(--math-ink-y)"
-                : "var(--math-ink-upper)",
-            }}
-            aria-hidden="true"
-          />
-          <span>Plot</span>
-        </button>
-      </div>
-
-      {/* Live KaTeX Typeset Preview */}
-      <div className="px-2.5 py-1.5 border border-[var(--border-subtle)] bg-[var(--bg-panel)] flex items-center justify-between gap-2 text-xs overflow-x-auto">
-        <span className="text-[10px] font-tabular-mono uppercase text-[var(--text-muted)] shrink-0">
-          Live TeX Preview:
-        </span>
-        <div className="text-[var(--text-primary)]">
-          <KaTeXMath
-            math={
-              prefixLatex
-                ? `${prefixLatex} ${compiled.tex}`
-                : compiled.tex
-            }
-          />
-        </div>
-      </div>
 
       {/* Accessible Error Message (shown only after blur or submit if invalid) */}
       {showError && (

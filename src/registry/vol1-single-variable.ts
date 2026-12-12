@@ -183,7 +183,7 @@ export const VOL1_SINGLE_VARIABLE: VolumeMetadata = {
             question:
               "When does a continuous function guarantee a crossing f(c) = N inside [a, b], and what catastrophic failure happens if a root-finder trusts sign changes blindly across a discontinuity?",
             labInteraction:
-              "Step through bisection iterations in Lab 1.1.3A across cubic, transcendental, jump-discontinuity, and vertical-asymptote curves while shrinking the bracketing interval [a_k, b_k].",
+              "Step through bisection iterations in Lab 1.1.3A across cubic, transcendental, jump-discontinuity, and vertical-asymptote curves while shrinking the bracketing interval $[a_k, b_k]$.",
             symbolicFormalizationLatex:
               "f \\in C([a,b]) \\;\\&\\; (f(a)-N)(f(b)-N) < 0 \\implies \\exists c \\in (a,b) : f(c) = N",
             edgeCasesAndBridge:
@@ -306,7 +306,7 @@ export const VOL1_SINGLE_VARIABLE: VolumeMetadata = {
             symbolicFormalizationLatex:
               "0 = f(x_n) + f'(x_n)(x_{n+1} - x_n) \\implies x_{n+1} = x_n - \\frac{f(x_n)}{f'(x_n)}",
             edgeCasesAndBridge:
-              "Near stationary points where f'(x_n) ≈ 0, tangent lines shoot nearly horizontally or enter limit cycles; next, Chapter 1.2.3 tracks how derivatives multiply across nested compositions.",
+              "Near stationary points where $f'(x_n) \\approx 0$, tangent lines shoot nearly horizontally or enter limit cycles; next, Chapter 1.2.3 tracks how derivatives multiply across nested compositions.",
           },
           labs: [
             {
@@ -395,7 +395,7 @@ export const VOL1_SINGLE_VARIABLE: VolumeMetadata = {
             {
               label: "See Common Taylor Expansions",
               href: "/formulas/taylor-expansions",
-              description: "Maclaurin series for e^x, ln(1±x), trig, inverse trig, binomial & convergence intervals",
+              description: "Maclaurin series for $e^x$, $\\ln(1\\pm x)$, trig, inverse trig, binomial & convergence intervals",
             },
           ],
           heroIntro: {
@@ -408,9 +408,9 @@ export const VOL1_SINGLE_VARIABLE: VolumeMetadata = {
           },
           pedagogicalRhythm: {
             question:
-              "How does matching k-th derivatives at a single anchor x = a allow a polynomial P_n(x) to hug curves far away—and what geometric circle shares the exact 2nd-order Taylor bend?",
+              "How does matching $k$-th derivatives at a single anchor $x = a$ allow a polynomial $P_n(x)$ to hug curves far away—and what geometric circle shares the exact 2nd-order Taylor bend?",
             labInteraction:
-              "Scrub polynomial degree n ∈ [1, 12] and center a in Lab 1.2.4A while toggling the osculating circle R = 1/κ(a) and inspecting the pointwise remainder |R_n(x)|.",
+              "Scrub polynomial degree $n \\in [1, 12]$ and center $a$ in Lab 1.2.4A while toggling the osculating circle $R = 1/\\kappa(a)$ and inspecting the pointwise remainder $|R_n(x)|$.",
             symbolicFormalizationLatex:
               "P_2(x) = f(a) + f'(a)(x-a) + \\frac{f''(a)}{2}(x-a)^2 \\iff \\text{Curvature match } \\kappa(a) = \\frac{|f''(a)|}{(1+[f'(a)]^2)^{3/2}}",
             edgeCasesAndBridge:
@@ -517,7 +517,7 @@ export const VOL1_SINGLE_VARIABLE: VolumeMetadata = {
             question:
               "Which three hypotheses guarantee a horizontal tangent f'(c) = 0, and how does dropping even one hypothesis produce an instant counterexample?",
             labInteraction:
-              "Sweep probe x₀ across [a, b] in Lab 1.2.5a to inspect verified stationary points c_k, then switch to the corner (1 − |x|) and endpoint-jump presets to watch why differentiability on (a, b) and continuity on [a, b] are both essential.",
+              "Sweep probe $x_0$ across $[a, b]$ in Lab 1.2.5a to inspect verified stationary points $c_k$, then switch to the corner $(1 - |x|)$ and endpoint-jump presets to watch why differentiability on $(a, b)$ and continuity on $[a, b]$ are both essential.",
             symbolicFormalizationLatex:
               "f(a) = f(b),\\; f \\in C([a,b]) \\cap D((a,b)) \\implies \\exists\\, c \\in (a,b) : f'(c) = 0",
             edgeCasesAndBridge:
@@ -575,7 +575,7 @@ export const VOL1_SINGLE_VARIABLE: VolumeMetadata = {
             question:
               "How does subtracting the tilted secant line convert Lagrange's Mean Value Theorem into Rolle's Theorem on the gap function h(x)?",
             labInteraction:
-              "Animate the parallel tangent sweep across [a, b] and toggle the synchronized auxiliary Rolle function h(x) in Lab 1.2.5b, then inspect a cusp failure on (x²)^(1/3).",
+              "Animate the parallel tangent sweep across $[a, b]$ and toggle the synchronized auxiliary Rolle function $h(x)$ in Lab 1.2.5b, then inspect a cusp failure on $(x^2)^{1/3}$.",
             symbolicFormalizationLatex:
               "h(x) = f(x) - \\left[f(a) + \\frac{f(b)-f(a)}{b-a}(x-a)\\right] \\implies h'(c) = 0 \\iff f'(c) = \\frac{f(b)-f(a)}{b-a}",
             edgeCasesAndBridge:
@@ -632,9 +632,9 @@ export const VOL1_SINGLE_VARIABLE: VolumeMetadata = {
           },
           pedagogicalRhythm: {
             question:
-              "How does parametric trajectory (g(t), f(t)) unite f'(c)/g'(c) at a single shared t = c instead of mismatched c_f and c_g?",
+              "How does parametric trajectory $(g(t), f(t))$ unite $f'(c)/g'(c)$ at a single shared $t = c$ instead of mismatched $c_f$ and $c_g$?",
             labInteraction:
-              "Inspect the parametric (g(t), f(t)) plane alongside separate f(t), g(t) plots in Lab 1.2.5c to see why c_f ≠ c_g ≠ c_Cauchy and test what fails when g'(t) hits zero.",
+              "Inspect the parametric $(g(t), f(t))$ plane alongside separate $f(t), g(t)$ plots in Lab 1.2.5c to see why $c_f \\neq c_g \\neq c_{\\text{Cauchy}}$ and test what fails when $g'(t)$ hits zero.",
             symbolicFormalizationLatex:
               "H(t) = [f(b)-f(a)]\\,g(t) - [g(b)-g(a)]\\,f(t) \\implies H(a)=H(b) \\implies H'(c)=0",
             edgeCasesAndBridge:
@@ -644,10 +644,10 @@ export const VOL1_SINGLE_VARIABLE: VolumeMetadata = {
             {
               id: "lab-1-2-5c",
               slug: "cauchy-parametric-tangent",
-              title: "Cauchy's MVT Parametric Chord-Tangent & c_f ≠ c_g Lab",
+              title: "Cauchy's MVT Parametric Chord-Tangent & $c_f \\neq c_g$ Lab",
               componentKey: "CauchyMVTLab",
               summary:
-                "Visualize (g(t), f(t)) tangent vectors parallel to the endpoint chord and see why separate Lagrange points c_f and c_g rarely coincide.",
+                "Visualize $(g(t), f(t))$ tangent vectors parallel to the endpoint chord and see why separate Lagrange points $c_f$ and $c_g$ rarely coincide.",
               formulaLatex: "\\frac{f'(c)}{g'(c)} = \\frac{f(b)-f(a)}{g(b)-g(a)}",
               dimensionBadge: "Dual 2D",
             },
@@ -896,7 +896,7 @@ export const VOL1_SINGLE_VARIABLE: VolumeMetadata = {
           slug: "sequences-partial-sums",
           title: "Sequences, Partial Sums & Geometric Convergence",
           subtitle:
-            "Compare discrete partial sums S_N against continuous improper integral bounds.",
+            "Compare discrete partial sums $S_N$ against continuous improper integral bounds.",
           status: "published",
           estimatedMinutes: 25,
           prerequisites: ["1.3.1"],
@@ -925,11 +925,11 @@ export const VOL1_SINGLE_VARIABLE: VolumeMetadata = {
             question:
               "When does an infinite sum of shrinking numbers settle onto a finite limit—and why does the harmonic series 1/n diverge even though its terms march cleanly to zero?",
             labInteraction:
-              "Inspect sequence terms a_n alongside their continuous integral envelope f(x) and running partial-sum staircase S_N in Lab 1.4.1A across geometric, p-series, alternating harmonic, and telescoping sums.",
+              "Inspect sequence terms $a_n$ alongside their continuous integral envelope $f(x)$ and running partial-sum staircase $S_N$ in Lab 1.4.1A across geometric, $p$-series, alternating harmonic, and telescoping sums.",
             symbolicFormalizationLatex:
               "\\int_1^N x^{-p}\\,dx \\le \\sum_{n=1}^N n^{-p} \\le 1 + \\int_1^N x^{-p}\\,dx \\implies \\text{converges} \\iff p > 1",
             edgeCasesAndBridge:
-              "a_n → 0 is necessary but NOT sufficient for convergence (1/n diverges); alternating signs rescue 1/n to conditional convergence ln(2). Next, Chapter 1.4.2 turns numerical coefficients into power series functions f(x).",
+              "$a_n \\to 0$ is necessary but NOT sufficient for convergence ($1/n$ diverges); alternating signs rescue $1/n$ to conditional convergence $\\ln(2)$. Next, Chapter 1.4.2 turns numerical coefficients into power series functions $f(x)$.",
           },
           labs: [
             {

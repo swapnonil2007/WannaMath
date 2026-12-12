@@ -12,10 +12,12 @@ import {
 } from "lucide-react";
 import { getAllVolumes, getModuleBySlugs } from "@/registry/index";
 import { KaTeXMath } from "@/components/math/KaTeXMath";
+import { MathRichText } from "@/components/math/MathRichText";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { buildModuleJsonLd } from "@/lib/seo/structuredData";
 import { buildPageMetadata } from "@/lib/seo/siteConfig";
 import { getAdaptiveAccentInk } from "@/lib/accentInk";
+import { stripMathDelimiters } from "@/lib/mathText";
 
 export function generateStaticParams() {
   const params: { volume: string; module: string }[] = [];
@@ -42,8 +44,10 @@ export async function generateMetadata({
   }
   const { volume, module: mod } = resolved;
   return buildPageMetadata({
-    title: `${mod.title} (Module ${mod.numberLabel})`,
-    description: `${mod.description} Explore ${mod.chapters.length} interactive chapters in Volume ${volume.volumeNumber}: ${volume.title}.`,
+    title: `${stripMathDelimiters(mod.title)} (Module ${mod.numberLabel})`,
+    description: stripMathDelimiters(
+      `${mod.description} Explore ${mod.chapters.length} interactive chapters in Volume ${volume.volumeNumber}: ${volume.title}.`
+    ),
     path: `/${volume.slug}/${mod.slug}`,
   });
 }
@@ -102,11 +106,11 @@ export default async function ModulePage({
         </div>
 
         <h1 className="font-math-serif text-4xl sm:text-5xl font-semibold text-[var(--text-primary)] tracking-tight leading-tight">
-          {mod.title}
+          <MathRichText text={mod.title} />
         </h1>
 
         <p className="font-math-serif text-lg text-[var(--text-secondary)] leading-relaxed">
-          {mod.description}
+          <MathRichText text={mod.description} />
         </p>
       </section>
 
@@ -186,12 +190,12 @@ export default async function ModulePage({
                     href={chRoute}
                     className="hover:underline underline-offset-4"
                   >
-                    {chapter.title}
+                    <MathRichText text={chapter.title} />
                   </Link>
                 </h2>
 
                 <p className="font-math-serif text-sm text-[var(--text-secondary)] leading-relaxed">
-                  {chapter.subtitle}
+                  <MathRichText text={chapter.subtitle} />
                 </p>
 
                 {chapter.keyEquationsLatex[0] && (
@@ -216,7 +220,7 @@ export default async function ModulePage({
                             {chapter.id}.{idx + 1}
                           </span>
                           <span>
-                            {lab.title} (<code>{lab.componentKey}</code>)
+                            <MathRichText text={lab.title} />
                           </span>
                         </li>
                       ))}

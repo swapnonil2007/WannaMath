@@ -12,6 +12,7 @@ import {
   X,
 } from "lucide-react";
 import { getAdaptiveAccentInk } from "@/lib/accentInk";
+import { stripMathDelimiters } from "@/lib/mathText";
 import type { TocVolumeItem } from "@/registry/types";
 
 export function TextbookSidebar({ volumes }: { volumes: TocVolumeItem[] }) {
@@ -72,13 +73,13 @@ export function TextbookSidebar({ volumes }: { volumes: TocVolumeItem[] }) {
         className="min-h-[36px] px-2.5 sm:px-3 py-1.5 border border-[var(--border-strong)] bg-[var(--bg-canvas)] hover:bg-[var(--bg-panel-elevated)] text-xs font-tabular-mono font-medium text-[var(--text-primary)] flex items-center gap-1.5 sm:gap-2 cursor-pointer transition-colors whitespace-nowrap"
       >
         <BookOpen className="w-3.5 h-3.5 text-[var(--math-ink-z)]" aria-hidden="true" />
-        <span>6-Volume TOC</span>
+        <span>Engineering Math</span>
       </button>
 
       <dialog
         ref={dialogRef}
         id={dialogId}
-        aria-label="6-Volume Engineering Mathematics Textbook Table of Contents"
+        aria-label="Engineering Math Volumes Table of Contents"
         onClick={handleBackdropClick}
         onClose={() => setIsOpen(false)}
         className="m-0 p-0 max-w-none max-h-none w-full h-full bg-transparent backdrop:bg-black/60 open:flex"
@@ -91,10 +92,10 @@ export function TextbookSidebar({ volumes }: { volumes: TocVolumeItem[] }) {
           <div className="p-4 border-b border-[var(--border-subtle)] bg-[var(--bg-canvas)] flex items-center justify-between gap-3">
             <div>
               <span className="text-[10px] font-tabular-mono uppercase tracking-wider text-[var(--math-ink-z)] block">
-                4-Tier Textbook Index • Vol → Mod → Ch → Lab
+                Browse 6 Volumes • 85 Chapters
               </span>
               <h2 className="font-math-serif text-lg font-semibold text-[var(--text-primary)]">
-                Engineering Mathematics Volumes I–VI
+                Engineering Math Volumes I–VI
               </h2>
             </div>
 
@@ -230,7 +231,7 @@ export function TextbookSidebar({ volumes }: { volumes: TocVolumeItem[] }) {
                                       >
                                         {ch.id}
                                       </span>
-                                      {ch.title}
+                                      {stripMathDelimiters(ch.title)}
                                     </span>
 
                                     {isPub ? (

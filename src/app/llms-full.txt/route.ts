@@ -9,6 +9,7 @@ import {
   SITE_URL,
   absoluteUrl,
 } from "@/lib/seo/siteConfig";
+import { stripMathDelimiters } from "@/lib/mathText";
 
 export const dynamic = "force-static";
 
@@ -53,20 +54,20 @@ export function GET() {
 
     for (const mod of vol.modules) {
       lines.push(
-        `### Module ${mod.numberLabel}: ${mod.title} (${absoluteUrl(`/${vol.slug}/${mod.slug}`)})`
+        `### Module ${mod.numberLabel}: ${stripMathDelimiters(mod.title)} (${absoluteUrl(`/${vol.slug}/${mod.slug}`)})`
       );
       lines.push("");
-      lines.push(mod.description);
+      lines.push(stripMathDelimiters(mod.description));
       lines.push("");
 
       for (const ch of mod.chapters) {
         const chapterUrl = absoluteUrl(`/${vol.slug}/${mod.slug}/${ch.slug}`);
-        lines.push(`#### ${ch.id} — ${ch.title}`);
+        lines.push(`#### ${ch.id} — ${stripMathDelimiters(ch.title)}`);
         lines.push(`- **URL:** ${chapterUrl}`);
         lines.push(
           `- **Status:** ${ch.status} | **Estimated Time:** ${ch.estimatedMinutes} min${ch.dimensionBadge ? ` | **Mode:** ${ch.dimensionBadge}` : ""}`
         );
-        lines.push(`- **Summary:** ${ch.subtitle}`);
+        lines.push(`- **Summary:** ${stripMathDelimiters(ch.subtitle)}`);
         if (ch.engineeringContext) {
           lines.push(`- **Engineering Context:** ${ch.engineeringContext}`);
         }
@@ -80,20 +81,20 @@ export function GET() {
         }
         if (ch.pedagogicalRhythm) {
           lines.push(
-            `- **Guiding Question:** ${ch.pedagogicalRhythm.question}`
+            `- **Guiding Question:** ${stripMathDelimiters(ch.pedagogicalRhythm.question)}`
           );
           lines.push(
             `- **Formalization Formula:** \`${ch.pedagogicalRhythm.symbolicFormalizationLatex}\``
           );
           lines.push(
-            `- **Edge Cases & Next Bridge:** ${ch.pedagogicalRhythm.edgeCasesAndBridge}`
+            `- **Edge Cases & Next Bridge:** ${stripMathDelimiters(ch.pedagogicalRhythm.edgeCasesAndBridge)}`
           );
         }
         if (ch.labs.length > 0) {
           lines.push("- **Interactive Laboratories:**");
           for (const lab of ch.labs) {
             lines.push(
-              `  - **${lab.title}**${lab.dimensionBadge ? ` [${lab.dimensionBadge}]` : ""}: ${lab.summary}${lab.formulaLatex ? ` (Formula: \`${lab.formulaLatex}\`)` : ""}`
+              `  - **${stripMathDelimiters(lab.title)}**${lab.dimensionBadge ? ` [${lab.dimensionBadge}]` : ""}: ${stripMathDelimiters(lab.summary)}${lab.formulaLatex ? ` (Formula: \`${lab.formulaLatex}\`)` : ""}`
             );
           }
         }

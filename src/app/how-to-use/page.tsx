@@ -26,7 +26,7 @@ import { getChapterById } from "@/registry/index";
 export const metadata: Metadata = buildPageMetadata({
   title: "How to Use Wanna Math",
   description:
-    "Quick-start orientation for wanna math: navigate the 6-Volume TOC and Statistics TOC, type live math expressions, orbit 3D WebGL surfaces, read the semantic Butterfly color palette, and pick your starting track.",
+    "Quick-start orientation for wanna math: browse Engineering Math, Statistics, and Formula Sheets, type live math expressions, orbit 3D surfaces, read the semantic Butterfly color palette, and pick your starting track.",
   path: "/how-to-use",
 });
 
@@ -108,7 +108,7 @@ export default function HowToUsePage() {
     },
     {
       title: "Statistics Zero to Data Science",
-      badge: "Volume S • Dedicated Statistics TOC",
+      badge: "Statistics Volume • Interactive Track",
       accentHex: "#D5658B",
       description:
         "Learn histograms and outlier balance beams first, then conquer Bayes' Theorem, the CLT, and 3D Lasso/OLS.",
@@ -192,13 +192,15 @@ export default function HowToUsePage() {
               <span>01. DUAL-DRAWER NAVIGATION</span>
             </div>
             <h2 className="font-math-serif text-xl font-semibold text-[var(--text-primary)]">
-              6-Volume TOC vs. Statistics TOC
+              Engineering Math vs. Statistics vs. Formula Sheets
             </h2>
             <p className="font-math-serif text-sm text-[var(--text-secondary)] leading-relaxed">
-              Use the top-left <strong>6-Volume TOC</strong> button for Calculus, Linear Algebra,
-              ODEs, Transforms, and Numerical Methods. Open <strong>Statistics TOC</strong> right
-              beside it for Descriptive Stats through Bayes &amp; Bootstrap, or browse every link at once
-              in <Link href="/roadmap" className="underline underline-offset-4 text-[var(--math-ink-x)]">Syllabus Matrix</Link>.
+              Click <strong>Engineering Math</strong> in the top bar for Calculus, Linear Algebra,
+              ODEs, Transforms, and Numerical Methods. Open <strong>Statistics</strong> right beside
+              it for Descriptive Stats through Bayes &amp; Bootstrap, browse{" "}
+              <Link href="/formulas" className="underline underline-offset-4 text-[var(--math-ink-z)]">Formula Sheets</Link>{" "}
+              for quick study summaries, or view{" "}
+              <Link href="/roadmap" className="underline underline-offset-4 text-[var(--math-ink-x)]">All Topics</Link>.
             </p>
           </article>
 

@@ -134,7 +134,7 @@ export default function AboutPage() {
               className="min-h-[38px] px-4 py-2 border border-[var(--border-strong)] bg-[var(--bg-canvas)] hover:bg-[var(--bg-panel-elevated)] text-xs font-tabular-mono font-medium text-[var(--text-primary)] flex items-center gap-2 transition-colors"
             >
               <Map className="w-3.5 h-3.5 text-[var(--math-ink-grid)]" aria-hidden="true" />
-              <span>Open Syllabus Matrix</span>
+              <span>Browse All Topics</span>
             </Link>
           </div>
         </div>

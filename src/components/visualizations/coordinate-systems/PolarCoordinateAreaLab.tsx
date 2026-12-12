@@ -289,8 +289,7 @@ export function PolarCoordinateAreaLab() {
           <div className="flex items-center gap-2 text-xs font-tabular-mono uppercase tracking-wider text-[var(--math-ink-grid)]">
             <Compass className="w-4 h-4" aria-hidden="true" />
             <span>
-              Interactive Laboratory 03.1 • 2D Polar vs. Cartesian &amp; Area
-              Element dA
+              Lab 3.2.3A • 2D Polar vs. Cartesian &amp; Area Element dA
             </span>
           </div>
           <h2 className="font-math-serif text-2xl sm:text-3xl font-semibold text-[var(--text-primary)]">

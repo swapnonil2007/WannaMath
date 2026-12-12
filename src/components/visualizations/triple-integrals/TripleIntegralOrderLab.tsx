@@ -1012,8 +1012,7 @@ export function TripleIntegralOrderLab() {
           <div className="flex items-center gap-2 text-xs font-tabular-mono uppercase tracking-wider text-[var(--math-ink-z)]">
             <Box className="w-4 h-4" aria-hidden="true" />
             <span>
-              Interactive Laboratory 02.1 – 02.3 • 3-Stage Collapse &amp; All 6
-              Orders
+              Lab 3.2.2A • 3-Stage Collapse &amp; All 6 Integration Orders
             </span>
           </div>
           <h2 className="font-math-serif text-2xl sm:text-3xl font-semibold text-[var(--text-primary)]">

@@ -10,6 +10,7 @@ import {
   SITE_URL,
   absoluteUrl,
 } from "@/lib/seo/siteConfig";
+import { stripMathDelimiters } from "@/lib/mathText";
 
 export const dynamic = "force-static";
 
@@ -56,7 +57,7 @@ export function GET() {
     "## Core Entry Points",
     "",
     `- [Home Overview](${absoluteUrl("/")}): Interactive 3D preview, Module 3.2 highlights, 6-volume directory, and Statistics Volume (18 chapters).`,
-    `- [Full Syllabus Matrix](${absoluteUrl("/roadmap")}): Complete structured map across all ${volumes.length} volumes and ${totalChapters} chapters.`,
+    `- [All Topics](${absoluteUrl("/roadmap")}): Complete structured map across all ${volumes.length} volumes and ${totalChapters} chapters.`,
     `- [Formula Reference Sheets](${absoluteUrl("/formulas")}): ${formulaSheets.length} verified engineering mathematics reference sheets (${formulaSheets.map((s) => `[${s.shortTitle}](${absoluteUrl(`/formulas/${s.slug}`)})`).join(", ")}).`,
     `- [How to Use Guide](${absoluteUrl("/how-to-use")}): Quick-start orientation, interactive formula sandbox, 2D/3D viewport controls, Butterfly color dictionary, and starter tracks.`,
     `- [About & Creator](${absoluteUrl("/about")}): Open-source philosophy, contributor info, and creator profile (${CREATOR.name}).`,
@@ -78,7 +79,7 @@ export function GET() {
     lines.push("");
     for (const mod of vol.modules) {
       lines.push(
-        `- [Module ${mod.numberLabel}: ${mod.title}](${absoluteUrl(`/${vol.slug}/${mod.slug}`)}) (${mod.chapters.length} chapters): ${mod.description}`
+        `- [Module ${mod.numberLabel}: ${stripMathDelimiters(mod.title)}](${absoluteUrl(`/${vol.slug}/${mod.slug}`)}) (${mod.chapters.length} chapters): ${stripMathDelimiters(mod.description)}`
       );
     }
     lines.push("");
@@ -89,7 +90,7 @@ export function GET() {
   for (const item of resolvedChapters) {
     if (FLAGSHIP_CHAPTER_IDS.has(item.chapter.id)) {
       lines.push(
-        `- [${item.chapter.id} ${item.chapter.title}](${absoluteUrl(item.route)}): ${item.chapter.subtitle}`
+        `- [${item.chapter.id} ${stripMathDelimiters(item.chapter.title)}](${absoluteUrl(item.route)}): ${stripMathDelimiters(item.chapter.subtitle)}`
       );
     }
   }

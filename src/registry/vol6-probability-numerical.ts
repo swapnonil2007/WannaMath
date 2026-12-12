@@ -31,7 +31,7 @@ export const VOL6_PROBABILITY_NUMERICAL: VolumeMetadata = {
           slug: "continuous-pdfs-cdfs",
           title: "Continuous PDFs, CDFs & Expectation Integrals",
           subtitle:
-            "Connect probability P(a ≤ X ≤ b) directly to the area under density f_X(x) and the height difference of F_X(x).",
+            "Connect probability $P(a \\le X \\le b)$ directly to the area under density $f_X(x)$ and the height difference of $F_X(x)$.",
           status: "published",
           estimatedMinutes: 25,
           prerequisites: ["1.3.2"],
@@ -55,9 +55,9 @@ export const VOL6_PROBABILITY_NUMERICAL: VolumeMetadata = {
             "Component MTBF reliability lifetimes (Weibull/Exponential), Gaussian thermal sensor noise bounds, and Bayesian Beta prior updating.",
           pedagogicalRhythm: {
             question:
-              "If a single continuous outcome x has zero probability P(X = x) = 0, how does density f_X(x) determine interval probabilities—and why does F_X(b) − F_X(a) match the shaded area?",
+              "If a single continuous outcome $x$ has zero probability $P(X = x) = 0$, how does density $f_X(x)$ determine interval probabilities—and why does $F_X(b) - F_X(a)$ match the shaded area?",
             labInteraction:
-              "Switch across Gaussian, Exponential, Weibull, and Beta distributions, slide [a, b] bounds or click quantiles, and track the E[X] balance fulcrum alongside F_X(x).",
+              "Switch across Gaussian, Exponential, Weibull, and Beta distributions, slide $[a, b]$ bounds or click quantiles, and track the $\\mathbb{E}[X]$ balance fulcrum alongside $F_X(x)$.",
             symbolicFormalizationLatex:
               "P(a \\le X \\le b) = \\int_{a}^{b} f_X(x)\\,dx = F_X(b) - F_X(a), \\qquad F'_X(x) = f_X(x)",
             edgeCasesAndBridge:
@@ -111,11 +111,11 @@ export const VOL6_PROBABILITY_NUMERICAL: VolumeMetadata = {
             question:
               "How does correlation ρ tilt a 3D joint probability bell—and why does observing X = x₀ both shift E[Y | x₀] and shrink remaining uncertainty σ_y²(1 − ρ²)?",
             labInteraction:
-              "Adjust correlation ρ ∈ (−0.92, 0.92) and spreads σ_x, σ_y while clicking slice x₀ to compare the 3D bell, back-wall marginals f_X/f_Y, 1σ/2σ ellipses, and conditional slice f_{Y|X}(y | x₀).",
+              "Adjust correlation $\\rho \\in (-0.92, 0.92)$ and spreads $\\sigma_x, \\sigma_y$ while clicking slice $x_0$ to compare the 3D bell, back-wall marginals $f_X, f_Y$, $1\\sigma/2\\sigma$ ellipses, and conditional slice $f_{Y|X}(y \\mid x_0)$.",
             symbolicFormalizationLatex:
               "f_X(x) = \\int_{-\\infty}^{\\infty} f_{X,Y}(x,y)\\,dy, \\qquad f_{Y|X}(y\\mid x_0) = \\frac{f_{X,Y}(x_0,y)}{f_X(x_0)}",
             edgeCasesAndBridge:
-              "Notice that rotating ρ tilts the conditional mean E[Y | x₀] = ρ(σ_y/σ_x)x₀ without altering either marginal bell f_X or f_Y! Next, Module 6.2 computes linear systems, roots, interpolants, integrals, and ODE flows numerically.",
+              "Notice that rotating $\\rho$ tilts the conditional mean $\\mathbb{E}[Y \\mid x_0] = \\rho(\\sigma_y/\\sigma_x)x_0$ without altering either marginal bell $f_X$ or $f_Y$! Next, Module 6.2 computes linear systems, roots, interpolants, integrals, and ODE flows numerically.",
           },
           keyEquationsLatex: [
             "f_X(x) = \\int_{-\\infty}^{\\infty} f_{X,Y}(x,y)\\,dy, \\qquad f_{Y|X}(y|x) = \\frac{f_{X,Y}(x,y)}{f_X(x)}",
@@ -246,7 +246,7 @@ export const VOL6_PROBABILITY_NUMERICAL: VolumeMetadata = {
               title: "Bisection vs. Regula Falsi (False Position) Comparator",
               componentKey: "BracketingRootFindingLab",
               summary:
-                "Step through [a_k, b_k] brackets, secant intercepts, and convex Regula Falsi endpoint stagnation.",
+                "Step through $[a_k, b_k]$ brackets, secant intercepts, and convex Regula Falsi endpoint stagnation.",
               formulaLatex: "c_k = \\frac{a_k f(b_k) - b_k f(a_k)}{f(b_k) - f(a_k)}",
               dimensionBadge: "2D",
             },
@@ -267,7 +267,7 @@ export const VOL6_PROBABILITY_NUMERICAL: VolumeMetadata = {
           slug: "finite-differences-interpolation",
           title: "Finite Differences, Newton & Lagrange Interpolation",
           subtitle:
-            "Build forward/backward difference triangles, evaluate non-uniform Lagrange cardinal basis polynomials L_k(x), and bound remainder error.",
+            "Build forward/backward difference triangles, evaluate non-uniform Lagrange cardinal basis polynomials $L_k(x)$, and bound remainder error.",
           status: "published",
           estimatedMinutes: 35,
           prerequisites: ["1.2.4", "6.2.2"],
@@ -293,7 +293,7 @@ export const VOL6_PROBABILITY_NUMERICAL: VolumeMetadata = {
             question:
               "Why do truncated Newton Forward and Backward curves differ mid-table yet coincide at degree n—and why can high-degree uniform interpolation blow up near edges?",
             labInteraction:
-              "Edit y_i entries in the difference triangle to watch Δ^k diagonals shift, then test non-uniform nodes in the Lagrange basis explorer.",
+              "Edit $y_i$ entries in the difference triangle to watch $\\Delta^k$ diagonals shift, then test non-uniform nodes in the Lagrange basis explorer.",
             symbolicFormalizationLatex:
               "P_n(x) = \\sum_{k=0}^{n} y_k L_k(x), \\qquad R_n(x) = \\frac{f^{(n+1)}(\\xi)}{(n+1)!}\\prod_{i=0}^{n}(x - x_i)",
             edgeCasesAndBridge:
@@ -320,7 +320,7 @@ export const VOL6_PROBABILITY_NUMERICAL: VolumeMetadata = {
               title: "Lagrange Basis Polynomials Lₖ(x) & Non-Uniform Interpolant",
               componentKey: "LagrangeInterpolationLab",
               summary:
-                "Verify L_k(x_j) = δ_{kj}, partition of unity Σ L_k(x) = 1, and non-uniform polynomial curves.",
+                "Verify $L_k(x_j) = \\delta_{kj}$, partition of unity $\\sum L_k(x) = 1$, and non-uniform polynomial curves.",
               formulaLatex: "L_k(x) = \\prod_{j\\neq k}\\frac{x-x_j}{x_k-x_j}",
               dimensionBadge: "2D",
             },
@@ -410,7 +410,7 @@ export const VOL6_PROBABILITY_NUMERICAL: VolumeMetadata = {
             question:
               "Why does Euler drift rapidly off curved trajectories—and how do four intermediate slope probes (k₁, k₂, k₃, k₄) with weights (1, 2, 2, 1)/6 achieve O(h⁴) global accuracy?",
             labInteraction:
-              "Coarsen step size h ∈ [0.15, 1.1] and scrub the magnified step index [t_n, t_n + h] to compare global trajectories alongside all four live slope needles k₁..k₄.",
+              "Coarsen step size $h \\in [0.15, 1.1]$ and scrub the magnified step index $[t_n, t_n + h]$ to compare global trajectories alongside all four live slope needles $k_1 \\dots k_4$.",
             symbolicFormalizationLatex:
               "y_{n+1} = y_n + \\frac{h}{6}(k_1 + 2k_2 + 2k_3 + k_4)",
             edgeCasesAndBridge:
@@ -426,7 +426,7 @@ export const VOL6_PROBABILITY_NUMERICAL: VolumeMetadata = {
               title: "Euler vs. Heun vs. RK4 Slope Probe Magnifier",
               componentKey: "RungeKuttaSlopeLab",
               summary:
-                "Adjust step size h and zoom into a single time step [t_n, t_n + h] to compare k₁, k₂, k₃, k₄.",
+                "Adjust step size $h$ and zoom into a single time step $[t_n, t_n + h]$ to compare $k_1, k_2, k_3, k_4$.",
               formulaLatex: "k_1 = f(t_n, y_n),\\; k_2 = f(t_n + \\tfrac{h}{2}, y_n + \\tfrac{h}{2}k_1)",
               dimensionBadge: "2D",
             },

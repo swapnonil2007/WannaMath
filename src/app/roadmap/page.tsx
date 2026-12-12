@@ -5,21 +5,21 @@ import {
   CheckCircle2,
   Clock,
   ChevronRight,
-  FolderGit2,
   ArrowRight,
   Layers,
 } from "lucide-react";
 import { getTextbookVolumes } from "@/registry/index";
 import { KaTeXMath } from "@/components/math/KaTeXMath";
+import { MathRichText } from "@/components/math/MathRichText";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { buildRoadmapJsonLd } from "@/lib/seo/structuredData";
 import { buildPageMetadata } from "@/lib/seo/siteConfig";
 import { getAdaptiveAccentInk } from "@/lib/accentInk";
 
 export const metadata: Metadata = buildPageMetadata({
-  title: "6-Volume Syllabus Matrix & Curriculum Roadmap",
+  title: "All Topics — Full Curriculum Guide",
   description:
-    "Complete 6-volume, 20-module, 85-chapter curriculum matrix for Wanna Math—covering single-variable calculus, linear algebra, multivariable calculus, differential equations, complex transforms, and numerical methods.",
+    "Browse all 6 Engineering Mathematics volumes (85 chapters) plus the dedicated Statistics volume and 20 Formula Sheets across Wanna Math.",
   path: "/roadmap",
 });
 
@@ -39,24 +39,29 @@ export default function RoadmapPage() {
         </Link>
         <ChevronRight className="w-3.5 h-3.5" aria-hidden="true" />
         <span className="text-[var(--text-primary)] font-medium">
-          6-Volume Textbook Architecture &amp; Curriculum Matrix
+          All Topics
         </span>
       </nav>
 
       {/* Header */}
       <section className="max-w-3xl space-y-3">
         <span className="px-2.5 py-1 border border-[var(--border-strong)] bg-[var(--bg-panel)] text-xs font-tabular-mono text-[var(--math-ink-grid)] inline-block">
-          4-TIER PEDAGOGICAL TAXONOMY • VOL → MOD → CH → LAB
+          6 ENGINEERING MATH VOLUMES • 85 CHAPTERS
         </span>
         <h1 className="font-math-serif text-4xl sm:text-5xl font-semibold text-[var(--text-primary)]">
-          6-Volume Engineering Mathematics Master Syllabus
+          All Engineering Mathematics Topics
         </h1>
         <p className="font-math-serif text-lg text-[var(--text-secondary)] leading-relaxed">
-          <strong>wanna math</strong> is architected as a complete 6-Volume
-          interactive Engineering Mathematics textbook. Every volume, module,
-          chapter, and laboratory is registered in{" "}
-          <code>src/registry/</code> and tracked in{" "}
-          <code>archive/01_GLOBAL_STATUS.md</code>.
+          Browse every volume, module, and interactive chapter across{" "}
+          <strong>wanna math</strong>. Looking for data analysis, probability, and inference? Open the{" "}
+          <Link href="/statistics" className="underline underline-offset-4 text-[var(--math-ink-lower)]">
+            Statistics Volume
+          </Link>{" "}
+          or jump straight to the{" "}
+          <Link href="/formulas" className="underline underline-offset-4 text-[var(--math-ink-z)]">
+            20 Formula Sheets
+          </Link>
+          .
         </p>
       </section>
 
@@ -143,7 +148,7 @@ export default function RoadmapPage() {
                       </div>
 
                       <h3 className="font-math-serif text-lg font-semibold text-[var(--text-primary)]">
-                        {mod.title}
+                        <MathRichText text={mod.title} />
                       </h3>
 
                       <ul className="space-y-2 pt-1">
@@ -170,7 +175,7 @@ export default function RoadmapPage() {
                                   >
                                     {ch.id}
                                   </span>
-                                  {ch.title}
+                                  <MathRichText text={ch.title} />
                                 </Link>
                                 {isPub ? (
                                   <CheckCircle2
@@ -192,7 +197,9 @@ export default function RoadmapPage() {
                               <div className="flex items-center justify-between text-[10px] font-tabular-mono text-[var(--text-muted)]">
                                 <span className="flex items-center gap-1 truncate">
                                   <Layers className="w-3 h-3 shrink-0" aria-hidden="true" />
-                                  {ch.labs.map((l) => l.componentKey).join(", ")}
+                                  {ch.labs.length > 0
+                                    ? `${ch.labs.length} Interactive Lab${ch.labs.length > 1 ? "s" : ""}`
+                                    : "Topic Overview"}
                                 </span>
                                 <span>{ch.estimatedMinutes}m</span>
                               </div>
@@ -209,26 +216,43 @@ export default function RoadmapPage() {
         })}
       </section>
 
-      {/* Agent Archive Notice */}
-      <section className="border border-[var(--border-subtle)] bg-[var(--bg-panel)] p-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
-        <div className="flex items-start gap-3">
-          <FolderGit2
-            className="w-6 h-6 text-[var(--math-ink-diff)] shrink-0 mt-0.5"
-            aria-hidden="true"
-          />
+      {/* Statistics Volume & Formula Sheets Quick Links */}
+      <section className="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <Link
+          href="/statistics"
+          className="border border-[var(--border-subtle)] hover:border-[var(--border-strong)] bg-[var(--bg-panel)] p-5 flex items-center justify-between gap-4 transition-colors"
+        >
           <div className="space-y-1">
-            <h2 className="font-math-serif text-lg font-semibold text-[var(--text-primary)]">
-              Agent Continuity Archive (<code>/archive</code> &amp;{" "}
-              <code>AGENTS.md</code>)
+            <span className="text-xs font-tabular-mono uppercase tracking-wider text-[var(--math-ink-lower)] block">
+              Dedicated Companion Volume
+            </span>
+            <h2 className="font-math-serif text-xl font-semibold text-[var(--text-primary)]">
+              Statistics Volume (18 Chapters &amp; Interactive Labs)
             </h2>
-            <p className="text-sm text-[var(--text-secondary)]">
-              All architectural plans (<code>00_MASTER_TEXTBOOK_PLAN.md</code>),
-              global status matrices (<code>01_GLOBAL_STATUS.md</code>), design
-              tokens, and volume logs are stored in <code>/archive</code> for
-              seamless multi-agent handoff.
+            <p className="text-sm font-math-serif text-[var(--text-secondary)]">
+              Descriptive statistics, probability, CLT, inference, ANOVA, regression, and Bayes.
             </p>
           </div>
-        </div>
+          <ArrowRight className="w-5 h-5 shrink-0 text-[var(--math-ink-lower)]" aria-hidden="true" />
+        </Link>
+
+        <Link
+          href="/formulas"
+          className="border border-[var(--border-subtle)] hover:border-[var(--border-strong)] bg-[var(--bg-panel)] p-5 flex items-center justify-between gap-4 transition-colors"
+        >
+          <div className="space-y-1">
+            <span className="text-xs font-tabular-mono uppercase tracking-wider text-[var(--math-ink-z)] block">
+              Quick Study Reference
+            </span>
+            <h2 className="font-math-serif text-xl font-semibold text-[var(--text-primary)]">
+              All 20 Verified Formula Reference Sheets
+            </h2>
+            <p className="text-sm font-math-serif text-[var(--text-secondary)]">
+              Standard derivatives, integrals, series tests, vector theorems, ODEs, and statistics tables.
+            </p>
+          </div>
+          <ArrowRight className="w-5 h-5 shrink-0 text-[var(--math-ink-z)]" aria-hidden="true" />
+        </Link>
       </section>
     </div>
   );

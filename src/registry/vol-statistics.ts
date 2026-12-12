@@ -507,7 +507,7 @@ export const VOL_STATISTICS: VolumeMetadata = {
             question:
               "Why did William Gosset ('Student') discover wider tails when dividing (x̄ − μ) by s/√n instead of σ/√n—and how do χ² and F arise from squaring Normal errors?",
             labInteraction:
-              "Switch among χ²_k, Student's t_ν vs. N(0,1), and F_{d₁,d₂}, scrub degrees of freedom, and sample live Zᵢ draws to confirm empirical histograms match the exact PDFs.",
+              "Switch among $\\chi^2_k$, Student's $t_\\nu$ vs. $\\mathcal{N}(0,1)$, and $F_{d_1,d_2}$, scrub degrees of freedom, and sample live $Z_i$ draws to confirm empirical histograms match the exact PDFs.",
             symbolicFormalizationLatex:
               "\\chi^2_k = \\sum_{i=1}^{k} Z_i^2, \\qquad t_\\nu = \\frac{Z}{\\sqrt{\\chi^2_\\nu/\\nu}}, \\qquad F_{d_1,d_2} = \\frac{\\chi^2_{d_1}/d_1}{\\chi^2_{d_2}/d_2}",
             edgeCasesAndBridge:

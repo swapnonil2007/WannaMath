@@ -430,8 +430,7 @@ export function TripleVoxelDensityLab() {
           <div className="flex items-center gap-2 text-xs font-tabular-mono uppercase tracking-wider text-[var(--math-ink-y)]">
             <Grid className="w-4 h-4" aria-hidden="true" />
             <span>
-              Interactive Laboratory 02.4 • 3D Voxels, Scalar Density &amp;
-              Center of Mass
+              Lab 3.2.2B • 3D Voxels, Scalar Density &amp; Center of Mass
             </span>
           </div>
           <h2 className="font-math-serif text-2xl sm:text-3xl font-semibold text-[var(--text-primary)]">

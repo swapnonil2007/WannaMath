@@ -167,7 +167,7 @@ export const VOL4_DIFFERENTIAL_EQUATIONS: VolumeMetadata = {
             "Conservative potential fields in electrostatics and fluid stream functions, exact thermodynamic differentials (dU, dS, Maxwell relations), and nonlinear curve families.",
           pedagogicalRhythm: {
             question:
-              "How can we solve M(x,y)dx + N(x,y)dy = 0 implicitly as F(x,y) = C—and what if M_y ≠ N_x breaks exactness?",
+              "How can we solve $M(x,y)\\,dx + N(x,y)\\,dy = 0$ implicitly as $F(x,y) = C$—and what if $M_y \\neq N_x$ breaks exactness?",
             labInteraction:
               "Click anywhere in the (x,y) plane to pin an initial condition (x₀, y₀), inspect the active contour F(x,y) = C, toggle ∇F vs. tangent vectors, and compare raw non-exact curl against integrating-factor rescue μ(x) and μ(y).",
             symbolicFormalizationLatex:
@@ -182,7 +182,7 @@ export const VOL4_DIFFERENTIAL_EQUATIONS: VolumeMetadata = {
               title: "Exact Differential Equations, Curl Test & Integrating Factor Lab",
               componentKey: "ExactOdePotentialLab",
               summary:
-                "Click (x₀, y₀) to trace conservative contours F(x,y) = C, verify M_y = N_x, and apply integrating factors μ(x) or μ(y).",
+                "Click $(x_0, y_0)$ to trace conservative contours $F(x,y) = C$, verify $M_y = N_x$, and apply integrating factors $\\mu(x)$ or $\\mu(y)$.",
               formulaLatex: "\\frac{\\partial (\\mu M)}{\\partial y} = \\frac{\\partial (\\mu N)}{\\partial x}",
               dimensionBadge: "2D",
             },
@@ -238,7 +238,7 @@ export const VOL4_DIFFERENTIAL_EQUATIONS: VolumeMetadata = {
             symbolicFormalizationLatex:
               "x(t) = \\begin{cases} e^{-\\zeta\\omega_n t}(A\\cos\\omega_d t + B\\sin\\omega_d t) & \\zeta < 1 \\\\ (c_1 + c_2 t)e^{-\\omega_n t} & \\zeta = 1 \\\\ c_1 e^{s_1 t} + c_2 e^{s_2 t} & \\zeta > 1 \\end{cases}",
             edgeCasesAndBridge:
-              "At ζ = 1, the double root produces the secular factor t·e^(-ω_n t), giving fastest return without overshoot. Next, Chapter 4.2.2 adds periodic external forcing F₀cos(ωt) to unlock beats and resonance.",
+              "At $\\zeta = 1$, the double root produces the secular factor $t e^{-\\omega_n t}$, giving fastest return without overshoot. Next, Chapter 4.2.2 adds periodic external forcing $F_0 \\cos(\\omega t)$ to unlock beats and resonance.",
           },
           labs: [
             {
@@ -342,7 +342,7 @@ export const VOL4_DIFFERENTIAL_EQUATIONS: VolumeMetadata = {
             question:
               "How do algebraic root multiplicities in P(r) = 0 control both homogeneous basis completeness and particular-solution resonance shifts?",
             labInteraction:
-              "Switch across 3rd- and 4th-order root configurations, scrub basis weights C₁…C₄ to superpose modes, verify Abel's Wronskian W(t), and select forcing functions g(t) to watch root collisions trigger t^s shifts.",
+              "Switch across 3rd- and 4th-order root configurations, scrub basis weights $C_1 \\dots C_4$ to superpose modes, verify Abel's Wronskian $W(t)$, and select forcing functions $g(t)$ to watch root collisions trigger $t^s$ shifts.",
             symbolicFormalizationLatex:
               "y(t) = \\sum_{k=1}^{n} C_k y_k(t) + y_p(t), \\qquad \\det\\bigl[y_j^{(i-1)}(0)\\bigr] \\neq 0",
             edgeCasesAndBridge:
@@ -355,7 +355,7 @@ export const VOL4_DIFFERENTIAL_EQUATIONS: VolumeMetadata = {
               title: "Higher-Order Characteristic Roots, Wronskian & Undetermined Coefficients Lab",
               componentKey: "ConstantCoeffHigherOrderLab",
               summary:
-                "Visualize complex root multiplicities, Abel's Wronskian W(t), mode superposition, and t^s resonance shifts.",
+                "Visualize complex root multiplicities, Abel's Wronskian $W(t)$, mode superposition, and $t^s$ resonance shifts.",
               formulaLatex: "P(D)y = g(t) \\implies y = y_h + y_p",
               dimensionBadge: "2D",
             },
@@ -394,9 +394,9 @@ export const VOL4_DIFFERENTIAL_EQUATIONS: VolumeMetadata = {
             "Impulse-driven beams and variable-stiffness spring systems under non-periodic forcing (ln x, 1/x, sec x, arbitrary sensor logs) and Green's function boundary kernels.",
           pedagogicalRhythm: {
             question:
-              "Why does imposing u₁'y₁ + u₂'y₂ = 0 cleanly decouple y_p'' into two first-order integrals over the Wronskian W(x)?",
+              "Why does imposing $u_1' y_1 + u_2' y_2 = 0$ cleanly decouple $y_p''$ into two first-order integrals over the Wronskian $W(x)$?",
             labInteraction:
-              "Switch across sec x, tan x, eˣ/x, and variable-coefficient x²y'' − 2xy' + 2y = x³ ln x, scrub probe x₀, and watch Lagrange's zero constraint hold to zero while u₁(x), u₂(x) shape y_p(x).",
+              "Switch across $\\sec x$, $\\tan x$, $e^x/x$, and variable-coefficient $x^2 y'' - 2x y' + 2y = x^3 \\ln x$, scrub probe $x_0$, and watch Lagrange's zero constraint hold to zero while $u_1(x), u_2(x)$ shape $y_p(x)$.",
             symbolicFormalizationLatex:
               "y_p(x) = -y_1\\!\\int \\frac{y_2 g}{W}\\,dx + y_2\\!\\int \\frac{y_1 g}{W}\\,dx \\quad (\\text{monic form } a_2 = 1)",
             edgeCasesAndBridge:
@@ -502,9 +502,9 @@ export const VOL4_DIFFERENTIAL_EQUATIONS: VolumeMetadata = {
             "Circular drumhead vibration modes (Bessel J₀, Y₀), optical caustics and quantum turning points (Airy Ai, Bi), spherical multipoles (Legendre), and harmonic oscillator wavefunctions (Hermite).",
           pedagogicalRhythm: {
             question:
-              "Why can a real ODE solution look smooth everywhere yet have a series that explodes outside |x| = 1, while singular ODEs require fractional Frobenius powers x^r?",
+              "Why can a real ODE solution look smooth everywhere yet have a series that explodes outside $|x| = 1$, while singular ODEs require fractional Frobenius powers $x^r$?",
             labInteraction:
-              "Scrub series truncation order N from 1 to 14 across Airy's equation, the complex-pole arctan(x) wall at R = 1, fractional Frobenius x^{1/2} modes, and Bessel J₀(x).",
+              "Scrub series truncation order $N$ from 1 to 14 across Airy's equation, the complex-pole $\\arctan(x)$ wall at $R = 1$, fractional Frobenius $x^{1/2}$ modes, and Bessel $J_0(x)$.",
             symbolicFormalizationLatex:
               "r_1 - r_2 \\notin \\mathbb{Z}_{\\ge 0} \\implies y_2 = x^{r_2}\\sum b_n x^n; \\quad r_1 = r_2 \\implies y_2 = y_1\\ln x + x^{r_1}\\sum c_n x^n",
             edgeCasesAndBridge:
@@ -686,13 +686,13 @@ export const VOL4_DIFFERENTIAL_EQUATIONS: VolumeMetadata = {
             "Laser annealing & semiconductor thermal dissipation, bridge/slab transient heat conduction, chemical Fickian concentration diffusion, and Gaussian image blur.",
           pedagogicalRhythm: {
             question:
-              "Why does thermal diffusion u_t = α u_xx immediately round sharp corners and spikes into smooth sinusoids instead of translating pulses sideways?",
+              "Why does thermal diffusion $u_t = \\alpha u_{xx}$ immediately round sharp corners and spikes into smooth sinusoids instead of translating pulses sideways?",
             labInteraction:
-              "Switch between Square Pulse, Triangle Tent, Dual Hotspots, and custom f(x) under Dirichlet (u=0) or Insulated Neumann (u_x=0) boundaries while inspecting the decaying Fourier mode spectrum.",
+              "Switch between Square Pulse, Triangle Tent, Dual Hotspots, and custom $f(x)$ under Dirichlet ($u=0$) or Insulated Neumann ($u_x=0$) boundaries while inspecting the decaying Fourier mode spectrum.",
             symbolicFormalizationLatex:
               "b_n(t) = b_n(0)\\,e^{-\\alpha(n\\pi/L)^2 t}, \\qquad u_{xx} < 0 \\implies u_t < 0",
             edgeCasesAndBridge:
-              "Under Neumann insulation u_x = 0, total heat energy is conserved and every initial profile flattens toward its spatial mean a₀/2; in contrast, hyperbolic waves (Chapter 4.4.2) propagate energy across space without decaying.",
+              "Under Neumann insulation $u_x = 0$, total heat energy is conserved and every initial profile flattens toward its spatial mean $a_0/2$; in contrast, hyperbolic waves (Chapter 4.4.2) propagate energy across space without decaying.",
           },
           labs: [
             {
@@ -740,7 +740,7 @@ export const VOL4_DIFFERENTIAL_EQUATIONS: VolumeMetadata = {
             "Acoustic musical instruments & string harmonics, seismic ground wave propagation, electromagnetic waveguides, and structural membrane vibration (Chladni resonance).",
           pedagogicalRhythm: {
             question:
-              "How can a single hyperbolic PDE u_tt = c² ∇²u act both as half-height pulses gliding past each other on a string AND stationary geometric Chladni nodal patterns on a drumhead?",
+              "How can a single hyperbolic PDE $u_{tt} = c^2 \\nabla^2 u$ act both as half-height pulses gliding past each other on a string AND stationary geometric Chladni nodal patterns on a drumhead?",
             labInteraction:
               "Watch Gaussian & custom pulses split into D'Alembert right/left waves and reflect upside-down at pinned ends in 1D, then mix degenerate square eigenmodes (m₁, n₁) + β(m₂, n₂) to carve 2D Chladni sand curves.",
             symbolicFormalizationLatex:

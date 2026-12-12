@@ -1055,8 +1055,7 @@ export function Curvilinear3DSurfacesAndElementLab() {
           <div className="flex items-center gap-2 text-xs font-tabular-mono uppercase tracking-wider text-[var(--math-ink-z)]">
             <Layers className="w-4 h-4" aria-hidden="true" />
             <span>
-              Interactive Laboratory 03.2 – 03.3 • 3D Coordinate Surfaces, Basis
-              Triads &amp; dV Magnifier
+              Lab 3.2.3B • 3D Coordinate Surfaces, Basis Triads &amp; dV Magnifier
             </span>
           </div>
           <h2 className="font-math-serif text-2xl sm:text-3xl font-semibold text-[var(--text-primary)]">

@@ -168,7 +168,7 @@ export const VOL2_LINEAR_ALGEBRA: VolumeMetadata = {
             question:
               "Every linear map Ax decomposes both domain ℝⁿ and codomain ℝᵐ into perpendicular pairs—how does Row Space carry all information while Nullspace vanishes?",
             labInteraction:
-              "Click domain vector x to watch x = x_r + x_n split orthogonally across Row Space and Nullspace, then slide α along N(A) and verify Ax stays completely fixed in Column Space C(A).",
+              "Click domain vector $x$ to watch $x = x_r + x_n$ split orthogonally across Row Space and Nullspace, then slide $\\alpha$ along $N(A)$ and verify $Ax$ stays completely fixed in Column Space $C(A)$.",
             symbolicFormalizationLatex:
               "A(\\mathbf{x}_r + \\mathbf{x}_n) = A\\mathbf{x}_r + \\mathbf{0}, \\qquad \\mathcal{R}(A^T) \\xrightarrow{\\;\\sim\\;} \\mathcal{C}(A)",
             edgeCasesAndBridge:
@@ -181,7 +181,7 @@ export const VOL2_LINEAR_ALGEBRA: VolumeMetadata = {
               title: "Strang's Four Fundamental Subspaces Action Diagram",
               componentKey: "FourSubspacesLab",
               summary:
-                "Decompose any vector x = x_row + x_null and watch A(x_row + x_null) = Ax_row.",
+                "Decompose any vector $x = x_{\\text{row}} + x_{\\text{null}}$ and watch $A(x_{\\text{row}} + x_{\\text{null}}) = Ax_{\\text{row}}$.",
               formulaLatex: "A(\\mathbf{x}_r + \\mathbf{x}_n) = A\\mathbf{x}_r + \\mathbf{0}",
               dimensionBadge: "2D + 3D",
             },
@@ -666,7 +666,7 @@ export const VOL2_LINEAR_ALGEBRA: VolumeMetadata = {
             },
           ],
           engineeringContext:
-            "Quantum mechanical Hermitian observables & unitary time-evolution gates, skew-Hermitian gyroscope generators, discrete-time FFT unitary transforms, and control matrix-exponential e^(At) reduction via Cayley–Hamilton.",
+            "Quantum mechanical Hermitian observables & unitary time-evolution gates, skew-Hermitian gyroscope generators, discrete-time FFT unitary transforms, and control matrix-exponential $e^{At}$ reduction via Cayley–Hamilton.",
           pedagogicalRhythm: {
             question:
               "Why do Hermitian eigenvalues stay real, Unitary eigenvalues preserve unit magnitude, and defective matrices still obey p(A) = 0?",

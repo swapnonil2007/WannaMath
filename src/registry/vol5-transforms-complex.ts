@@ -31,7 +31,7 @@ export const VOL5_TRANSFORMS_COMPLEX: VolumeMetadata = {
           slug: "euler-formula-complex-plane",
           title: "Complex Plane, Euler's Formula & Phasor Geometry",
           subtitle:
-            "See multiplication by r e^(iθ) as simultaneous radial scaling and rotation in the Argand plane.",
+            "See multiplication by $r e^{i\\theta}$ as simultaneous radial scaling and rotation in the Argand plane.",
           status: "published",
           estimatedMinutes: 25,
           prerequisites: ["1.4.2"],
@@ -55,9 +55,9 @@ export const VOL5_TRANSFORMS_COMPLEX: VolumeMetadata = {
             "AC impedance phasor networks, quadrature RF I/Q modulation, quantum probability-amplitude phase evolution, and damping/oscillation envelopes.",
           pedagogicalRhythm: {
             question:
-              "Why does imaginary exponentiation e^{iωt} produce circles and waves instead of blowing up like e^{σt}—and what does multiplying complex numbers look like geometrically?",
+              "Why does imaginary exponentiation $e^{i\\omega t}$ produce circles and waves instead of blowing up like $e^{\\sigma t}$—and what does multiplying complex numbers look like geometrically?",
             labInteraction:
-              "Play or scrub the 3D helix z(t) = A e^{(σ+iω)t} to see cosine and sine walls cast by a single rotating vector, then toggle Multiply z₁·z₂ in the 2D Argand plane.",
+              "Play or scrub the 3D helix $z(t) = A e^{(\\sigma+i\\omega)t}$ to see cosine and sine walls cast by a single rotating vector, then toggle Multiply $z_1 \\cdot z_2$ in the 2D Argand plane.",
             symbolicFormalizationLatex:
               "e^{(\\sigma + i\\omega)t} = e^{\\sigma t}(\\color{#8D9FCE}{\\cos\\omega t} + i\\,\\color{#96B898}{\\sin\\omega t}), \\qquad z_1 z_2 = r_1 r_2 e^{i(\\theta_1 + \\theta_2)}",
             edgeCasesAndBridge:
@@ -74,7 +74,7 @@ export const VOL5_TRANSFORMS_COMPLEX: VolumeMetadata = {
               title: "3D Complex Exponential Helix (t, Re, Im) & Phasor Lab",
               componentKey: "EulerHelixPhasorLab",
               summary:
-                "Project the 3D helix e^(iωt) onto real cos(ωt) and imaginary sin(ωt) walls.",
+                "Project the 3D helix $e^{i\\omega t}$ onto real $\\cos(\\omega t)$ and imaginary $\\sin(\\omega t)$ walls.",
               formulaLatex: "e^{(\\sigma + i\\omega)t} = e^{\\sigma t}(\\cos\\omega t + i\\sin\\omega t)",
               dimensionBadge: "2D + 3D",
             },
@@ -111,7 +111,7 @@ export const VOL5_TRANSFORMS_COMPLEX: VolumeMetadata = {
             question:
               "Out of all smooth 2D coordinate maps (u(x,y), v(x,y)), what extraordinary algebraic symmetry makes a function complex-differentiable, harmonic, and angle-preserving all at once?",
             labInteraction:
-              "First test directional rays and harmonic conjugate grids in Lab 5.1.2A, then morph conformal maps z², e^z, 1/z, and Joukowski Airfoil in Lab 5.1.2B.",
+              "First test directional rays and harmonic conjugate grids in Lab 5.1.2A, then morph conformal maps $z^2$, $e^z$, $1/z$, and Joukowski Airfoil in Lab 5.1.2B.",
             symbolicFormalizationLatex:
               "\\frac{\\partial u}{\\partial x} = \\frac{\\partial v}{\\partial y}, \\qquad \\frac{\\partial u}{\\partial y} = -\\frac{\\partial v}{\\partial x} \\;\\Longrightarrow\\; \\nabla^2 u = 0,\\; \\nabla u \\cdot \\nabla v = 0",
             edgeCasesAndBridge:
@@ -135,7 +135,7 @@ export const VOL5_TRANSFORMS_COMPLEX: VolumeMetadata = {
             {
               id: "lab-5-1-2b",
               slug: "conformal-grid-morpher",
-              title: "Conformal Mapping Grid Morpher (z², e^z, 1/z, Joukowski)",
+              title: "Conformal Mapping Grid Morpher ($z^2, e^z, 1/z$, Joukowski)",
               componentKey: "ConformalMappingLab",
               summary:
                 "Verify 90° angle preservation between level curves of u(x,y) and v(x,y).",
@@ -152,7 +152,7 @@ export const VOL5_TRANSFORMS_COMPLEX: VolumeMetadata = {
       numberLabel: "5.2",
       title: "Contour Integration, Laurent Series & Residues",
       description:
-        "Complex line integrals ∫_γ f(z) dz & path independence, Cauchy's Integral Theorem & n-th derivatives, Taylor/Laurent annular series, and Residue evaluation of real integrals.",
+        "Complex line integrals $\\int_\\gamma f(z)\\,dz$ & path independence, Cauchy's Integral Theorem & $n$-th derivatives, Taylor/Laurent annular series, and Residue evaluation of real integrals.",
       accentHex: "#B95869",
       chapters: [
         {
@@ -160,7 +160,7 @@ export const VOL5_TRANSFORMS_COMPLEX: VolumeMetadata = {
           slug: "complex-line-integrals-path-independence",
           title: "Complex Line Integrals, Path Independence & ML-Bound",
           subtitle:
-            "Compare open paths γ₁, γ₂, γ₃ from z_A to z_B to see why analytic integrands depend only on endpoints while z̄ depends on route.",
+            "Compare open paths $\\gamma_1, \\gamma_2, \\gamma_3$ from $z_A$ to $z_B$ to see why analytic integrands depend only on endpoints while $\\bar{z}$ depends on route.",
           status: "published",
           estimatedMinutes: 25,
           prerequisites: ["3.3.4", "5.1.2"],
@@ -184,9 +184,9 @@ export const VOL5_TRANSFORMS_COMPLEX: VolumeMetadata = {
             "Electromagnetic complex potential drops, 2D vortex-free aerodynamic circulation, and large-arc decay estimates via the ML-inequality.",
           pedagogicalRhythm: {
             question:
-              "Why do three completely different routes from z_A to z_B give identical answers for z², e^z, and cos(z), yet diverge for z̄ and |z|²?",
+              "Why do three completely different routes from $z_A$ to $z_B$ give identical answers for $z^2$, $e^z$, and $\\cos(z)$, yet diverge for $\\bar{z}$ and $|z|^2$?",
             labInteraction:
-              "Reposition endpoints z_A and z_B on the complex plane and inspect live integrals, arc lengths, and ML-bounds across straight, parabolic, and L-corner routes.",
+              "Reposition endpoints $z_A$ and $z_B$ on the complex plane and inspect live integrals, arc lengths, and ML-bounds across straight, parabolic, and L-corner routes.",
             symbolicFormalizationLatex:
               "\\int_{z_A}^{z_B} f(z)\\,dz = F(z_B) - F(z_A), \\qquad \\left|\\int_\\gamma f(z)\\,dz\\right| \\le M\\,L",
             edgeCasesAndBridge:
@@ -240,7 +240,7 @@ export const VOL5_TRANSFORMS_COMPLEX: VolumeMetadata = {
             question:
               "Why can you stretch and wiggle a closed contour C arbitrarily in the complex plane without changing ∮ f(z) dz—unless the loop crosses a singularity?",
             labInteraction:
-              "Drag contour C across poles, test Cauchy derivative orders n = 0, 1, 2, and watch the numerical loop integral jump cleanly in multiples of 2πi f^(n)(z₀)/n!.",
+              "Drag contour $C$ across poles, test Cauchy derivative orders $n = 0, 1, 2$, and watch the numerical loop integral jump cleanly in multiples of $2\\pi i\\,f^{(n)}(z_0)/n!$.",
             symbolicFormalizationLatex:
               "\\oint_{C} f(z)\\,dz = 0 \\;\\text{(analytic inside }C\\text{)}, \\qquad f^{(n)}(z_0) = \\frac{n!}{2\\pi i}\\oint_{C} \\frac{f(z)}{(z - z_0)^{n+1}}\\,dz",
             edgeCasesAndBridge:
@@ -291,9 +291,9 @@ export const VOL5_TRANSFORMS_COMPLEX: VolumeMetadata = {
             "Digital filter stability shells (Z-transform Laurent ROC), asymptotic multipole potential expansions, and transfer-function partial-fraction synthesis.",
           pedagogicalRhythm: {
             question:
-              "Why do 1/((z−1)(z−2)) expansions jump completely across |z|<1, 1<|z|<2, and |z|>2 — and how wild does e^(1/z) get near z = 0?",
+              "Why do $1/((z-1)(z-2))$ expansions jump completely across $|z|<1$, $1<|z|<2$, and $|z|>2$ — and how wild does $e^{1/z}$ get near $z = 0$?",
             labInteraction:
-              "Click anywhere on the complex plane to test convergence inside/outside Taylor disks and Laurent annuli, then classify sin(z)/z, e^z/z², and e^(1/z).",
+              "Click anywhere on the complex plane to test convergence inside/outside Taylor disks and Laurent annuli, then classify $\\sin(z)/z$, $e^z/z^2$, and $e^{1/z}$.",
             symbolicFormalizationLatex:
               "f(z) = \\sum_{n=0}^{\\infty} a_n(z-z_0)^n + \\sum_{n=1}^{\\infty} \\frac{b_n}{(z-z_0)^n}",
             edgeCasesAndBridge:
@@ -350,7 +350,7 @@ export const VOL5_TRANSFORMS_COMPLEX: VolumeMetadata = {
             symbolicFormalizationLatex:
               "\\oint_{C} f(z)\\,dz = 2\\pi i \\sum_{z_k \\in \\operatorname{int}(C)} \\operatorname{Res}(f, z_k), \\qquad \\operatorname{Res}\\!\\left(f, z_0\\right) = a_{-1}",
             edgeCasesAndBridge:
-              "For higher-order poles of order m, pure 1/(z−z₀)^m loops integrate to 0 unless lower-order terms exist via derivatives of (z−z₀)^m f(z). Module 5.3 applies these poles directly to Laplace Transforms.",
+              "For higher-order poles of order $m$, pure $1/(z-z_0)^m$ loops integrate to $0$ unless lower-order terms exist via derivatives of $(z-z_0)^m f(z)$. Module 5.3 applies these poles directly to Laplace Transforms.",
           },
           keyEquationsLatex: [
             "\\oint_{C} f(z)\\,dz = 2\\pi i \\sum_{k} \\operatorname{Res}(f, z_k)",
@@ -467,7 +467,7 @@ export const VOL5_TRANSFORMS_COMPLEX: VolumeMetadata = {
             symbolicFormalizationLatex:
               "(x * h)(t) = \\int_{0}^{t} x(\\tau)\\,h(t - \\tau)\\,d\\tau \\;\\longleftrightarrow\\; Y(s) = X(s)H(s)",
             edgeCasesAndBridge:
-              "When an input sharp step enters a first-order RC exponential kernel, corners smooth out cleanly into 1 − e^{-at}. Module 5.4 specializes this Laplace jω-axis slice into Fourier Series & Transforms.",
+              "When an input sharp step enters a first-order RC exponential kernel, corners smooth out cleanly into $1 - e^{-at}$. Module 5.4 specializes this Laplace $j\\omega$-axis slice into Fourier Series & Transforms.",
           },
           keyEquationsLatex: [
             "(x * h)(t) = \\int_{0}^{t} x(\\tau)\\,h(t - \\tau)\\,d\\tau \\;\\longleftrightarrow\\; X(s)H(s)",
@@ -597,7 +597,7 @@ export const VOL5_TRANSFORMS_COMPLEX: VolumeMetadata = {
               title: "Complex Winding Machine & Time-Bandwidth Duality Lab",
               componentKey: "FourierTransformWindingLab",
               summary:
-                "Track center-of-mass of f(t)e^(-iωt) as winding frequency ω sweeps.",
+                "Track center-of-mass of $f(t)e^{-i\\omega t}$ as winding frequency $\\omega$ sweeps.",
               formulaLatex: "\\mathcal{F}\\{f(a t)\\} = \\frac{1}{|a|}\\hat{f}\\!\\left(\\frac{\\omega}{a}\\right)",
               dimensionBadge: "Dual 2D",
             },

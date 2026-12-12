@@ -12,6 +12,7 @@ import {
   X,
 } from "lucide-react";
 import { getAdaptiveAccentInk } from "@/lib/accentInk";
+import { stripMathDelimiters } from "@/lib/mathText";
 import type { TocVolumeItem } from "@/registry/types";
 
 export function StatisticsSidebar({ volume }: { volume: TocVolumeItem }) {
@@ -90,7 +91,7 @@ export function StatisticsSidebar({ volume }: { volume: TocVolumeItem }) {
           className="w-3.5 h-3.5 text-[var(--math-ink-x)]"
           aria-hidden="true"
         />
-        <span>Statistics TOC</span>
+        <span>Statistics</span>
       </button>
 
       <dialog
@@ -109,10 +110,10 @@ export function StatisticsSidebar({ volume }: { volume: TocVolumeItem }) {
           <div className="p-4 border-b border-[var(--border-subtle)] bg-[var(--bg-canvas)] flex items-center justify-between gap-3">
             <div>
               <span className="text-[10px] font-tabular-mono uppercase tracking-wider text-[var(--math-ink-x)] block">
-                4-Tier Statistics Index • Vol S → Mod → Ch → Lab
+                Browse 6 Modules • 18 Chapters
               </span>
               <h2 className="font-math-serif text-lg font-semibold text-[var(--text-primary)]">
-                Interactive Statistics (S.1–S.6)
+                Statistics &amp; Inference (S.1–S.6)
               </h2>
             </div>
 
@@ -253,7 +254,7 @@ export function StatisticsSidebar({ volume }: { volume: TocVolumeItem }) {
                                 >
                                   {ch.id}
                                 </span>
-                                {ch.title}
+                                {stripMathDelimiters(ch.title)}
                               </span>
 
                               {isPub ? (

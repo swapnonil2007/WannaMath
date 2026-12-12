@@ -595,7 +595,7 @@ export function RiemannVolumeLab() {
         <div className="space-y-1">
           <div className="flex items-center gap-2 text-xs font-tabular-mono uppercase tracking-wider text-[var(--math-ink-x)]">
             <Box className="w-4 h-4" aria-hidden="true" />
-            <span>Interactive Laboratory 01.1 • Riemann Volume Convergence</span>
+            <span>Lab 3.2.1A • Riemann Volume Convergence</span>
           </div>
           <h2 className="font-math-serif text-2xl sm:text-3xl font-semibold text-[var(--text-primary)]">
             From 2D Partition Sub-Rectangles to 3D Riemann Columns

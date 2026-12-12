@@ -54,7 +54,7 @@ export default function HomePage() {
             <div className="inline-flex items-center gap-2 px-3 py-1 border border-[var(--border-strong)] bg-[var(--bg-panel)] text-xs font-tabular-mono text-[var(--text-secondary)]">
               <Sparkles className="w-3.5 h-3.5 text-[var(--math-ink-diff)]" aria-hidden="true" />
               <span>
-                wanna math v2.0 • 6-Volume Interactive Engineering Mathematics Textbook
+                Free Interactive Engineering Math &amp; Statistics Textbook
               </span>
             </div>
 
@@ -67,8 +67,8 @@ export default function HomePage() {
               Traditional textbooks present engineering mathematics as static
               algebraic formulas. <strong>wanna math</strong> pairs traditional{" "}
               <KaTeXMath math="\TeX" /> typesetting with synchronized 2D domain
-              plots and 3D spatial viewports across a structured{" "}
-              <strong>Volume → Module → Chapter → Lab</strong> curriculum.
+              plots and 3D spatial viewports across structured{" "}
+              <strong>volumes, chapters, and hands-on interactive labs</strong>.
             </p>
           </div>
 

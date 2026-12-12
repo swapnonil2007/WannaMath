@@ -13,10 +13,12 @@ import {
 } from "lucide-react";
 import { getAllVolumes, getVolumeBySlug } from "@/registry/index";
 import { KaTeXMath } from "@/components/math/KaTeXMath";
+import { MathRichText } from "@/components/math/MathRichText";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { buildVolumeJsonLd } from "@/lib/seo/structuredData";
 import { buildPageMetadata } from "@/lib/seo/siteConfig";
 import { getAdaptiveAccentInk } from "@/lib/accentInk";
+import { stripMathDelimiters } from "@/lib/mathText";
 
 export function generateStaticParams() {
   return getAllVolumes().map((vol) => ({
@@ -42,8 +44,10 @@ export async function generateMetadata({
     0
   );
   return buildPageMetadata({
-    title: `Vol. ${volume.volumeNumber}: ${volume.title}`,
-    description: `${volume.description} Explore ${volume.modules.length} modules and ${totalChapters} interactive chapters with 2D/3D visualizations.`,
+    title: `Vol. ${volume.volumeNumber}: ${stripMathDelimiters(volume.title)}`,
+    description: stripMathDelimiters(
+      `${volume.description} Explore ${volume.modules.length} modules and ${totalChapters} interactive chapters with 2D/3D visualizations.`
+    ),
     path: `/${volume.slug}`,
   });
 }
@@ -185,11 +189,11 @@ export default async function VolumePage({
                         href={modRoute}
                         className="hover:underline underline-offset-4"
                       >
-                        {mod.title}
+                        <MathRichText text={mod.title} />
                       </Link>
                     </h3>
                     <p className="font-math-serif text-sm text-[var(--text-secondary)] leading-relaxed">
-                      {mod.description}
+                      <MathRichText text={mod.description} />
                     </p>
                   </div>
 
@@ -253,12 +257,12 @@ export default async function VolumePage({
                               href={chRoute}
                               className="hover:underline underline-offset-4"
                             >
-                              {chapter.title}
+                              <MathRichText text={chapter.title} />
                             </Link>
                           </h4>
 
                           <p className="text-xs font-math-serif text-[var(--text-secondary)] leading-relaxed">
-                            {chapter.subtitle}
+                            <MathRichText text={chapter.subtitle} />
                           </p>
                         </div>
 

@@ -86,7 +86,7 @@ export const VOL3_MULTIVARIABLE: VolumeMetadata = {
           slug: "partial-derivatives-tangent-planes",
           title: "Partial Derivatives, Mixed Partials, Chain Rule & Tangent Planes",
           subtitle:
-            "Slice surfaces into 1D partial curves, verify Clairaut's Theorem f_xy = f_yx, trace multivariable chain rule trees, and solve implicit surface tangents.",
+            "Slice surfaces into 1D partial curves, verify Clairaut's Theorem $f_{xy} = f_{yx}$, trace multivariable chain rule trees, and solve implicit surface tangents.",
           status: "published",
           estimatedMinutes: 40,
           prerequisites: ["1.2.1", "1.2.2", "3.1.1"],
@@ -121,7 +121,7 @@ export const VOL3_MULTIVARIABLE: VolumeMetadata = {
             symbolicFormalizationLatex:
               "L(x,y) = f(x_0,y_0) + \\color{#8D9FCE}{f_x}(x-x_0) + \\color{#96B898}{f_y}(y-y_0), \\quad \\frac{dz}{dt} = \\nabla f \\cdot \\mathbf{r}'(t)",
             edgeCasesAndBridge:
-              "Coordinate partials only measure slope along the x and y axes—to find the slope in any arbitrary compass direction u, we package ⟨f_x, f_y⟩ into the gradient vector ∇f in Chapter 3.1.3.",
+              "Coordinate partials only measure slope along the $x$ and $y$ axes—to find the slope in any arbitrary compass direction $\\hat{\\mathbf{u}}$, we package $\\langle f_x, f_y \\rangle$ into the gradient vector $\\nabla f$ in Chapter 3.1.3.",
           },
           labs: [
             {
@@ -130,7 +130,7 @@ export const VOL3_MULTIVARIABLE: VolumeMetadata = {
               title: "Partial Slice Curves & 3D Tangent Plane Linearization Lab",
               componentKey: "PartialDerivativeTangentPlaneLab",
               summary:
-                "Inspect tangent vectors T_x = (1, 0, f_x) and T_y = (0, 1, f_y) and their normal n = (-f_x, -f_y, 1).",
+                "Inspect tangent vectors $T_x = (1, 0, f_x)$ and $T_y = (0, 1, f_y)$ and their normal $\\mathbf{n} = (-f_x, -f_y, 1)$.",
               formulaLatex: "dz = \\frac{\\partial f}{\\partial x}dx + \\frac{\\partial f}{\\partial y}dy",
               dimensionBadge: "2D + 3D",
             },
@@ -140,7 +140,7 @@ export const VOL3_MULTIVARIABLE: VolumeMetadata = {
               title: "Higher-Order Mixed Partials, Chain Rule & Implicit Differentiation Lab",
               componentKey: "HigherOrderChainImplicitLab",
               summary:
-                "Test Clairaut symmetry f_xy = f_yx (and its failure), compute live Chain Rule trees, and probe implicit slopes -F_x/F_z.",
+                "Test Clairaut symmetry $f_{xy} = f_{yx}$ (and its failure), compute live Chain Rule trees, and probe implicit slopes $-F_x/F_z$.",
               formulaLatex: "f_{xy} = f_{yx}, \\; \\frac{\\partial z}{\\partial x} = -\\frac{F_x}{F_z}",
               dimensionBadge: "2D + 3D",
             },
@@ -191,7 +191,7 @@ export const VOL3_MULTIVARIABLE: VolumeMetadata = {
             symbolicFormalizationLatex:
               "df = \\nabla f \\cdot d\\mathbf{r} \\implies D_{\\mathbf{u}}f = \\color{#D35323}{\\nabla f} \\cdot \\color{#8D9FCE}{\\mathbf{u}} = \\|\\nabla f\\|\\cos\\theta \\in [-\\|\\nabla f\\|,\\; +\\|\\nabla f\\|]",
             edgeCasesAndBridge:
-              "Because D_u f = 0 along a level curve or surface, ∇f is strictly perpendicular to contours—powering Lagrange Multipliers (Ch. 3.1.4) and Vector Calculus Gradient & Conservative Fields (Ch. 3.3.1–3.3.3).",
+              "Because $D_{\\hat{\\mathbf{u}}} f = 0$ along a level curve or surface, $\\nabla f$ is strictly perpendicular to contours—powering Lagrange Multipliers (Ch. 3.1.4) and Vector Calculus Gradient & Conservative Fields (Ch. 3.3.1–3.3.3).",
           },
           labs: [
             {
@@ -200,7 +200,7 @@ export const VOL3_MULTIVARIABLE: VolumeMetadata = {
               title: "Directional Derivative Slicing Plane & Gradient Compass Lab",
               componentKey: "GradientDirectionalDerivativeLab",
               summary:
-                "Rotate unit heading vector u through 360° and compare directional slope D_u f against ∇f.",
+                "Rotate unit heading vector $\\hat{\\mathbf{u}}$ through $360^\\circ$ and compare directional slope $D_{\\hat{\\mathbf{u}}} f$ against $\\nabla f$.",
               formulaLatex: "D_{\\mathbf{u}}f = \\nabla f \\cdot \\mathbf{u}",
               dimensionBadge: "2D + 3D",
             },
@@ -345,7 +345,7 @@ export const VOL3_MULTIVARIABLE: VolumeMetadata = {
           slug: "taylor-expansions",
           title: "Taylor Expansions: Single-Variable & Multivariable",
           subtitle:
-            "Osculating 1D Taylor polynomials T_n(x), Lagrange remainder bounds, and 2D quadratic Hessian expansions T₂(x,y) around (x₀, y₀).",
+            "Osculating 1D Taylor polynomials $T_n(x)$, Lagrange remainder bounds, and 2D quadratic Hessian expansions $T_2(x,y)$ around $(x_0, y_0)$.",
           status: "published",
           estimatedMinutes: 35,
           prerequisites: ["3.1.2", "3.1.5"],
@@ -381,11 +381,11 @@ export const VOL3_MULTIVARIABLE: VolumeMetadata = {
             question:
               "How do higher-order derivatives let a simple polynomial match not just a function's height and slope, but also its 1D and 2D curvature around an operating point?",
             labInteraction:
-              "Vary degree n and center x₀ in Lab 3.1.6A to see the Lagrange remainder |R_n(x)| shrink inside the convergence disk, then compare T₁ tangent planes against quadratic Hessian bowls T₂(x,y) in Lab 3.1.6B.",
+              "Vary degree $n$ and center $x_0$ in Lab 3.1.6A to see the Lagrange remainder $|R_n(x)|$ shrink inside the convergence disk, then compare $T_1$ tangent planes against quadratic Hessian bowls $T_2(x,y)$ in Lab 3.1.6B.",
             symbolicFormalizationLatex:
               "T_2(\\mathbf{p}_0 + \\mathbf{h}) = f(\\mathbf{p}_0) + \\color{#8D9FCE}{\\nabla f \\cdot \\mathbf{h}} + \\frac{1}{2}\\color{#D35323}{\\mathbf{h}^T \\mathbf{H}_f \\mathbf{h}}",
             edgeCasesAndBridge:
-              "Near singularities or poles (such as 1/(1-x) at x = 1), Taylor series diverge outside the distance to the nearest singularity; meanwhile the quadratic Hessian form 1/2 h^T H h directly powers the Second Derivative Test in Chapter 3.1.8.",
+              "Near singularities or poles (such as $1/(1-x)$ at $x = 1$), Taylor series diverge outside the distance to the nearest singularity; meanwhile the quadratic Hessian form $\\frac{1}{2}\\mathbf{h}^T H \\mathbf{h}$ directly powers the Second Derivative Test in Chapter 3.1.8.",
           },
           labs: [
             {
@@ -413,7 +413,7 @@ export const VOL3_MULTIVARIABLE: VolumeMetadata = {
           slug: "homogeneous-functions-eulers-theorem",
           title: "Homogeneous Functions & Euler's Theorems",
           subtitle:
-            "Radial scaling invariance f(tx, ty) = tⁿf(x, y), 1st-order Euler theorem xf_x + yf_y = nf, and 2nd-order identity x²f_xx + 2xyf_xy + y²f_yy = n(n-1)f.",
+            "Radial scaling invariance $f(tx, ty) = t^n f(x, y)$, 1st-order Euler theorem $x f_x + y f_y = n f$, and 2nd-order identity $x^2 f_{xx} + 2xy f_{xy} + y^2 f_{yy} = n(n-1)f$.",
           status: "published",
           estimatedMinutes: 35,
           prerequisites: ["3.1.2"],
@@ -444,19 +444,19 @@ export const VOL3_MULTIVARIABLE: VolumeMetadata = {
             question:
               "If scaling every coordinate radially by a factor t scales output by tⁿ, what universal partial differential equation must all such surfaces satisfy—both at 1st and 2nd order?",
             labInteraction:
-              "Slide scale factor t along rays in Lab 3.1.7A to verify f(tx, ty) = tⁿf(x,y) and xf_x + yf_y = nf, then test 2nd-order Euler identities and disguised inverse-trig homogeneous forms in Lab 3.1.7B.",
+              "Slide scale factor $t$ along rays in Lab 3.1.7A to verify $f(tx, ty) = t^n f(x,y)$ and $x f_x + y f_y = n f$, then test 2nd-order Euler identities and disguised inverse-trig homogeneous forms in Lab 3.1.7B.",
             symbolicFormalizationLatex:
               "\\color{#8D9FCE}{x}\\frac{\\partial f}{\\partial x} + \\color{#96B898}{y}\\frac{\\partial f}{\\partial y} = nf \\implies \\color{#D35323}{x^2 f_{xx} + 2xy f_{xy} + y^2 f_{yy}} = n(n-1)f",
             edgeCasesAndBridge:
-              "Even when u = g⁻¹(fₙ) looks non-homogeneous (such as arcsin or arctan quotients), applying Euler's Theorem to g(u) unlocks x u_x + y u_y = n g(u)/g'(u) = φ(u) and 2nd-order deduction φ(u)[φ'(u)-1].",
+              "Even when $u = g^{-1}(f_n)$ looks non-homogeneous (such as $\\arcsin$ or $\\arctan$ quotients), applying Euler's Theorem to $g(u)$ unlocks $x u_x + y u_y = n g(u)/g'(u) = \\phi(u)$ and 2nd-order deduction $\\phi(u)[\\phi'(u)-1]$.",
           },
           labs: [
             {
               id: "lab-3-1-7a",
               slug: "homogeneous-scaling-ray-lab",
-              title: "Radial Scaling f(tx, ty) = tⁿf(x,y) & 1st-Order Euler Lab",
+              title: "Radial Scaling $f(tx, ty) = t^n f(x,y)$ & 1st-Order Euler Lab",
               componentKey: "HomogeneousScalingRayLab",
-              summary: "Scale points radially along rays and verify xf_x + yf_y = nf.",
+              summary: "Scale points radially along rays and verify $x f_x + y f_y = n f$.",
               formulaLatex: "xf_x + yf_y = nf",
               dimensionBadge: "2D + 3D",
             },
@@ -465,7 +465,7 @@ export const VOL3_MULTIVARIABLE: VolumeMetadata = {
               slug: "eulers-theorem-second-order-lab",
               title: "2nd-Order Euler Identity & Composite Homogeneous Deductions",
               componentKey: "EulersTheoremSecondOrderLab",
-              summary: "Inspect x²f_xx + 2xyf_xy + y²f_yy = n(n-1)f and inverse-trig cases.",
+              summary: "Inspect $x^2 f_{xx} + 2xy f_{xy} + y^2 f_{yy} = n(n-1)f$ and inverse-trig cases.",
               formulaLatex: "x^2f_{xx}+2xyf_{xy}+y^2f_{yy}=n(n-1)f",
               dimensionBadge: "2D",
             },
@@ -476,7 +476,7 @@ export const VOL3_MULTIVARIABLE: VolumeMetadata = {
           slug: "maxima-minima-extrema",
           title: "Maxima & Minima: General Method & Second Derivative Test",
           subtitle:
-            "Classify critical points via the Hessian discriminant D = rt - s² = f_xx f_yy - f_xy² and resolve D = 0 degeneracies using Δf sign-change analysis.",
+            "Classify critical points via the Hessian discriminant $D = rt - s^2 = f_{xx} f_{yy} - f_{xy}^2$ and resolve $D = 0$ degeneracies using $\\Delta f$ sign-change analysis.",
           status: "published",
           estimatedMinutes: 35,
           prerequisites: ["3.1.4", "3.1.6"],
@@ -539,7 +539,7 @@ export const VOL3_MULTIVARIABLE: VolumeMetadata = {
           slug: "first-order-lde-bernoulli",
           title: "First-Order ODEs: LDE, Integrating Factors & Bernoulli's Equation",
           subtitle:
-            "Solve linear first-order differential equations y' + P(x)y = Q(x) via μ(x) = e^{∫P dx} and linearize Bernoulli equations via v = y^{1-n}.",
+            "Solve linear first-order differential equations $y' + P(x)y = Q(x)$ via $\\mu(x) = e^{\\int P\\,dx}$ and linearize Bernoulli equations via $v = y^{1-n}$.",
           status: "published",
           estimatedMinutes: 35,
           prerequisites: ["3.1.2", "3.2.1"],
@@ -573,7 +573,7 @@ export const VOL3_MULTIVARIABLE: VolumeMetadata = {
           },
           pedagogicalRhythm: {
             question:
-              "Why does multiplying a non-exact linear equation y' + P(x)y = Q(x) by the integrating factor μ(x) = e^{∫P dx} collapse its left-hand side into a single product derivative—and how does Bernoulli's substitution pull nonlinear flows into the same straight framework?",
+              "Why does multiplying a non-exact linear equation $y' + P(x)y = Q(x)$ by the integrating factor $\\mu(x) = e^{\\int P\\,dx}$ collapse its left-hand side into a single product derivative—and how does Bernoulli's substitution pull nonlinear flows into the same straight framework?",
             labInteraction:
               "Click to launch initial conditions across slope fields and integrating factor curves in Lab 3.1.9A, then compare nonlinear Bernoulli trajectories side-by-side against their linearized (x, v) flows in Lab 3.1.9B.",
             symbolicFormalizationLatex:
@@ -594,7 +594,7 @@ export const VOL3_MULTIVARIABLE: VolumeMetadata = {
             {
               id: "lab-3-1-9b",
               slug: "bernoulli-reduction-lab",
-              title: "Bernoulli Nonlinear-to-Linear Substitution v = y^{1-n} Lab",
+              title: "Bernoulli Nonlinear-to-Linear Substitution $v = y^{1-n}$ Lab",
               componentKey: "BernoulliReductionLab",
               summary: "Compare curved (x, y) Bernoulli slopes beside straightened (x, v) LDE slopes.",
               formulaLatex: "v = y^{1-n}",
@@ -647,7 +647,7 @@ export const VOL3_MULTIVARIABLE: VolumeMetadata = {
             symbolicFormalizationLatex:
               "a r^2 + b r + c = 0 \\implies \\begin{cases} \\Delta > 0: & C_1 e^{r_1 x} + C_2 e^{r_2 x} \\\\ \\Delta = 0: & (C_1 + C_2 x)e^{rx} \\\\ \\Delta < 0: & e^{\\alpha x}(C_1\\cos\\beta x + C_2\\sin\\beta x) \\end{cases}",
             edgeCasesAndBridge:
-              "At a repeated root Δ = 0, naive e^{rx} gives W ≡ 0 unless scaled by reduction of order via the limit (e^{(r+ε)x} - e^{rx})/ε → x e^{rx}; next, Chapter 3.1.11 solves non-homogeneous forcing g(x) and Cauchy-Euler equations.",
+              "At a repeated root $\\Delta = 0$, naive $e^{rx}$ gives $W \\equiv 0$ unless scaled by reduction of order via the limit $(e^{(r+\\varepsilon)x} - e^{rx})/\\varepsilon \\to x e^{rx}$; next, Chapter 3.1.11 solves non-homogeneous forcing $g(x)$ and Cauchy-Euler equations.",
           },
           labs: [
             {
@@ -675,7 +675,7 @@ export const VOL3_MULTIVARIABLE: VolumeMetadata = {
           slug: "operator-variation-cauchy-euler",
           title: "Operator Method (D), Variation of Parameters & Cauchy-Euler Equations",
           subtitle:
-            "Compute particular integrals with inverse operators 1/f(D), general forcing envelopes via Variation of Parameters, and solve Cauchy-Euler equations via x = e^t.",
+            "Compute particular integrals with inverse operators $1/f(D)$, general forcing envelopes via Variation of Parameters, and solve Cauchy-Euler equations via $x = e^t$.",
           status: "published",
           estimatedMinutes: 45,
           prerequisites: ["3.1.10"],
@@ -711,7 +711,7 @@ export const VOL3_MULTIVARIABLE: VolumeMetadata = {
             question:
               "How does the algebraic symbol D = d/dx turn particular-integral calculus into fraction algebra—what rescues non-exponential forcings like sec(x)—and why does t = ln x flatten every Cauchy-Euler equation into constant coefficients?",
             labInteraction:
-              "Test all five 1/f(D) inversion rules and resonance failures in Lab 3.1.11A (with live f(D)[y_p] = g(x) verification), then switch between Variation of Parameters and the Cauchy-Euler log-pullback in Lab 3.1.11B.",
+              "Test all five $1/f(D)$ inversion rules and resonance failures in Lab 3.1.11A (with live $f(D)[y_p] = g(x)$ verification), then switch between Variation of Parameters and the Cauchy-Euler log-pullback in Lab 3.1.11B.",
             symbolicFormalizationLatex:
               "x = e^t,\\; \\theta = x\\frac{d}{dx} \\implies x^k D^k = \\theta(\\theta - 1)\\cdots(\\theta - k + 1)",
             edgeCasesAndBridge:
@@ -723,7 +723,7 @@ export const VOL3_MULTIVARIABLE: VolumeMetadata = {
               slug: "operator-method-tutorial-lab",
               title: "Inverse Differential Operator 1/f(D) Tutorial & Step Solver",
               componentKey: "OperatorMethodTutorialLab",
-              summary: "Rules for e^{ax}, sin(ax)/cos(ax), x^m, shift e^{ax}V(x), and resonance failure.",
+              summary: "Rules for $e^{ax}$, $\\sin(ax)/\\cos(ax)$, $x^m$, shift $e^{ax}V(x)$, and resonance failure.",
               formulaLatex: "y_p = \\frac{1}{f(D)}g(x)",
               dimensionBadge: "2D",
             },
@@ -986,9 +986,9 @@ export const VOL3_MULTIVARIABLE: VolumeMetadata = {
           },
           pedagogicalRhythm: {
             question:
-              "When we deform a complicated physical domain R_xy back into a clean rectangle R_uv in parameter space, how much does each infinitesimal grid square stretch, compress, or twist?",
+              "When we deform a complicated physical domain $R_{xy}$ back into a clean rectangle $R_{uv}$ in parameter space, how much does each infinitesimal grid square stretch, compress, or twist?",
             labInteraction:
-              "Animate the homotopy slider t ∈ [0,1] from (u,v) to (x,y), click anywhere in parameter space to compare the tangent parallelogram r_u Δu × r_v Δv against the true curved patch, and solve domain pullback integrals.",
+              "Animate the homotopy slider $t \\in [0,1]$ from $(u,v)$ to $(x,y)$, click anywhere in parameter space to compare the tangent parallelogram $\\mathbf{r}_u \\Delta u \\times \\mathbf{r}_v \\Delta v$ against the true curved patch, and solve domain pullback integrals.",
             symbolicFormalizationLatex:
               "\\Delta A_{xy} \\approx \\|\\mathbf{r}_u \\times \\mathbf{r}_v\\|\\,\\Delta u\\,\\Delta v = \\left|\\det J(u,v)\\right|\\,\\Delta u\\,\\Delta v",
             edgeCasesAndBridge:
@@ -1059,7 +1059,7 @@ export const VOL3_MULTIVARIABLE: VolumeMetadata = {
             symbolicFormalizationLatex:
               "\\begin{aligned} &0 \\le f(x) \\le g(x),\\; \\int_a^\\infty g < \\infty \\implies \\int_a^\\infty f < \\infty \\\\ &\\lim_{n\\to\\infty}\\left|\\frac{a_{n+1}}{a_n}\\right| = L \\;\\begin{cases} < 1 & \\text{abs. convergent} \\\\ > 1 & \\text{divergent} \\\\ = 1 & \\text{inconclusive} \\end{cases} \\end{aligned}",
             edgeCasesAndBridge:
-              "Harmonic decay (1/x, ∑1/n) sits directly on the divergence knife-edge (p = 1) even though terms vanish! Exponentially damped power integrals x^(z-1) e^(-x) converge for all z > 0—defining Euler's Gamma Function in Chapter 3.2.6.",
+              "Harmonic decay ($1/x$, $\\sum 1/n$) sits directly on the divergence knife-edge ($p = 1$) even though terms vanish! Exponentially damped power integrals $x^{z-1} e^{-x}$ converge for all $z > 0$—defining Euler's Gamma Function in Chapter 3.2.6.",
           },
           labs: [
             {
@@ -1089,7 +1089,7 @@ export const VOL3_MULTIVARIABLE: VolumeMetadata = {
           slug: "gamma-and-beta-functions",
           title: "Gamma & Beta Functions (Eulerian Integrals)",
           subtitle:
-            "Extend factorial n! smoothly to real numbers via Γ(z) = ∫₀^∞ t^(z-1) e^(-t) dt, prove Γ(1/2) = √π, and unify B(p,q) with Γ(p)Γ(q)/Γ(p+q) via polar coordinates.",
+            "Extend factorial $n!$ smoothly to real numbers via $\\Gamma(z) = \\int_0^\\infty t^{z-1} e^{-t}\\,dt$, prove $\\Gamma(1/2) = \\sqrt{\\pi}$, and unify $B(p,q)$ with $\\Gamma(p)\\Gamma(q)/\\Gamma(p+q)$ via polar coordinates.",
           status: "published",
           estimatedMinutes: 40,
           prerequisites: ["3.2.3", "3.2.5"],
@@ -1120,7 +1120,7 @@ export const VOL3_MULTIVARIABLE: VolumeMetadata = {
             question:
               "How can we continuously interpolate the discrete factorial n! across fractional and negative values—and how do tricky trigonometric integrals like ∫₀^(π/2) sin⁵θ cos⁴θ dθ evaluate in seconds without repeated parts?",
             labInteraction:
-              "Scrub parameter z to reshape the Gamma kernel t^(z-1)e^(-t) and trace poles across the Γ(x) curve, then adjust (p,q) to inspect the algebraic & trigonometric Beta curves alongside the 3D polar-coordinate proof.",
+              "Scrub parameter $z$ to reshape the Gamma kernel $t^{z-1}e^{-t}$ and trace poles across the $\\Gamma(x)$ curve, then adjust $(p,q)$ to inspect the algebraic & trigonometric Beta curves alongside the 3D polar-coordinate proof.",
             symbolicFormalizationLatex:
               "\\Gamma(p)\\Gamma(q) = 4\\int_0^\\infty\\int_0^\\infty x^{2p-1}y^{2q-1}e^{-(x^2+y^2)}\\,dx\\,dy = \\left(2\\int_0^\\infty r^{2(p+q)-1}e^{-r^2}\\,dr\\right)\\left(2\\int_0^{\\pi/2}\\cos^{2p-1}\\theta\\sin^{2q-1}\\theta\\,d\\theta\\right) = \\Gamma(p+q)\\mathrm{B}(p,q)",
             edgeCasesAndBridge:
@@ -1133,7 +1133,7 @@ export const VOL3_MULTIVARIABLE: VolumeMetadata = {
               title: "Euler's Gamma Function Γ(z), Integration-by-Parts Ladder & Analytic Poles Lab",
               componentKey: "GammaFunctionLab",
               summary:
-                "Explore the integrand peak t^(z-1)e^(-t), recurrence Γ(z+1) = z Γ(z), Gaussian half-integer Γ(1/2) = √π, and simple poles at z ≤ 0.",
+                "Explore the integrand peak $t^{z-1}e^{-t}$, recurrence $\\Gamma(z+1) = z\\,\\Gamma(z)$, Gaussian half-integer $\\Gamma(1/2) = \\sqrt{\\pi}$, and simple poles at $z \\le 0$.",
               formulaLatex: "\\Gamma(z+1) = z\\,\\Gamma(z)",
               dimensionBadge: "2D",
             },
@@ -1236,7 +1236,7 @@ export const VOL3_MULTIVARIABLE: VolumeMetadata = {
             {
               label: "See Vector Calculus & Integral Theorem Formulas",
               href: "/formulas/vector-calculus",
-              description: "Directional derivatives D_u f = ∇f·û, Del identities & vector theorems",
+              description: "Directional derivatives $D_{\\hat{\\mathbf{u}}} f = \\nabla f \\cdot \\hat{\\mathbf{u}}$, Del identities & vector theorems",
             },
           ],
           heroIntro: {
@@ -1249,7 +1249,7 @@ export const VOL3_MULTIVARIABLE: VolumeMetadata = {
           },
           pedagogicalRhythm: {
             question:
-              "Given an arbitrary non-unit direction vector v = ⟨v_x, v_y, v_z⟩ starting at P, how fast does a scalar field φ change per unit arc length—and which directions produce extreme or zero change?",
+              "Given an arbitrary non-unit direction vector $\\mathbf{v} = \\langle v_x, v_y, v_z \\rangle$ starting at $P$, how fast does a scalar field $\\phi$ change per unit arc length—and which directions produce extreme or zero change?",
             labInteraction:
               "Enter any 2D or 3D formula, point P, and vector v (or snap to +∇f, -∇f, or orthogonal tangent), watch v normalize to û, inspect the 3-step dot-product calculation, and view the 3D slice alongside the 2D projection & 1D ray slope curve.",
             symbolicFormalizationLatex:
@@ -1459,7 +1459,7 @@ export const VOL3_MULTIVARIABLE: VolumeMetadata = {
           slug: "surface-integrals-flux",
           title: "Surface Integrals & Flux",
           subtitle:
-            "Map parameter patch (u,v) onto 3D surface S with normal vector r_u × r_v to measure volumetric fluid and electric flux.",
+            "Map parameter patch $(u,v)$ onto 3D surface $S$ with normal vector $\\mathbf{r}_u \\times \\mathbf{r}_v$ to measure volumetric fluid and electric flux.",
           status: "published",
           estimatedMinutes: 35,
           prerequisites: ["3.2.4", "3.3.3"],
@@ -1502,7 +1502,7 @@ export const VOL3_MULTIVARIABLE: VolumeMetadata = {
               title: "3D Oriented Surface Normal & Vector Flux Inspector",
               componentKey: "SurfaceFluxLab",
               summary:
-                "Inspect local normal patches dS = (r_u × r_v) du dv inside 3D vector fields.",
+                "Inspect local normal patches $d\\mathbf{S} = (\\mathbf{r}_u \\times \\mathbf{r}_v)\\,du\\,dv$ inside 3D vector fields.",
               formulaLatex: "d\\mathbf{S} = (\\mathbf{r}_u \\times \\mathbf{r}_v)\\,du\\,dv",
               dimensionBadge: "3D",
             },

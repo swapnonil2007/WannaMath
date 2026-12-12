@@ -15,6 +15,7 @@ import {
   SITE_URL,
   absoluteUrl,
 } from "@/lib/seo/siteConfig";
+import { stripMathDelimiters } from "@/lib/mathText";
 
 const CREATOR_ID = `${SITE_URL}/#creator`;
 const ORGANIZATION_ID = `${SITE_URL}/#organization`;
@@ -154,7 +155,7 @@ export function buildRoadmapJsonLd(volumes: VolumeMetadata[]) {
         [
           { name: BRAND_DISPLAY_NAME, path: "/" },
           {
-            name: "6-Volume Textbook Architecture & Curriculum Matrix",
+            name: "All Topics — Curriculum Guide",
             path: "/roadmap",
           },
         ],
@@ -164,7 +165,7 @@ export function buildRoadmapJsonLd(volumes: VolumeMetadata[]) {
         "@type": "CollectionPage",
         "@id": `${roadmapUrl}#webpage`,
         url: roadmapUrl,
-        name: "6-Volume Engineering Mathematics Master Syllabus",
+        name: "All Engineering Mathematics Topics",
         description:
           "Complete 6-volume, 20-module, 85-chapter curriculum architecture covering single-variable calculus through multivariable calculus, linear algebra, ODEs, PDEs, complex transforms, and numerical methods.",
         isPartOf: { "@id": WEBSITE_ID },
@@ -237,7 +238,7 @@ export function buildHowToUseJsonLd() {
         url: pageUrl,
         name: "How to Use Wanna Math",
         description:
-          "Interactive orientation guide explaining the 6-Volume TOC and Statistics TOC drawers, live formula syntax, 3D WebGL orbit controls, Butterfly semantic color palette, and recommended learning tracks.",
+          "Interactive orientation guide explaining how to browse Engineering Math, Statistics, and Formula Sheets, type live equations, orbit 3D WebGL viewports, read the Butterfly color palette, and pick starting tracks.",
         isPartOf: { "@id": WEBSITE_ID },
         inLanguage: "en-US",
         isAccessibleForFree: true,
@@ -246,8 +247,8 @@ export function buildHowToUseJsonLd() {
           {
             "@type": "HowToStep",
             position: 1,
-            name: "Choose 6-Volume TOC or Statistics TOC",
-            text: "Open either table-of-contents drawer in the navbar or explore the full Syllabus Matrix.",
+            name: "Choose Engineering Math, Statistics, or Formula Sheets",
+            text: "Open Engineering Math or Statistics in the top navigation bar, jump into Formula Sheets, or browse All Topics.",
           },
           {
             "@type": "HowToStep",
@@ -421,7 +422,7 @@ export function buildModuleJsonLd(volume: VolumeMetadata, mod: ModuleMetadata) {
             path: `/${volume.slug}`,
           },
           {
-            name: `Module ${mod.numberLabel}: ${mod.title}`,
+            name: `Module ${mod.numberLabel}: ${stripMathDelimiters(mod.title)}`,
             path: `/${volume.slug}/${mod.slug}`,
           },
         ],
@@ -431,8 +432,8 @@ export function buildModuleJsonLd(volume: VolumeMetadata, mod: ModuleMetadata) {
         "@type": ["CollectionPage", "LearningResource"],
         "@id": `${moduleUrl}#module`,
         url: moduleUrl,
-        name: `Module ${mod.numberLabel}: ${mod.title}`,
-        description: mod.description,
+        name: `Module ${mod.numberLabel}: ${stripMathDelimiters(mod.title)}`,
+        description: stripMathDelimiters(mod.description),
         inLanguage: "en-US",
         isAccessibleForFree: true,
         educationalLevel: "Undergraduate Engineering",
@@ -447,8 +448,8 @@ export function buildModuleJsonLd(volume: VolumeMetadata, mod: ModuleMetadata) {
         hasPart: mod.chapters.map((chapter, idx) => ({
           "@type": "LearningResource",
           position: idx + 1,
-          name: `${chapter.id} ${chapter.title}`,
-          description: chapter.subtitle,
+          name: `${chapter.id} ${stripMathDelimiters(chapter.title)}`,
+          description: stripMathDelimiters(chapter.subtitle),
           timeRequired: `PT${chapter.estimatedMinutes}M`,
           url: absoluteUrl(`/${volume.slug}/${mod.slug}/${chapter.slug}`),
         })),
@@ -460,7 +461,10 @@ export function buildModuleJsonLd(volume: VolumeMetadata, mod: ModuleMetadata) {
 export function buildChapterJsonLd(resolved: ResolvedChapterContext) {
   const { volume, module: mod, chapter, route } = resolved;
   const chapterUrl = absoluteUrl(route);
-  const fullDescription = [chapter.subtitle, chapter.engineeringContext]
+  const cleanTitle = stripMathDelimiters(chapter.title);
+  const cleanModTitle = stripMathDelimiters(mod.title);
+  const cleanSubtitle = stripMathDelimiters(chapter.subtitle);
+  const fullDescription = [cleanSubtitle, chapter.engineeringContext]
     .filter(Boolean)
     .join(" ");
 
@@ -477,11 +481,11 @@ export function buildChapterJsonLd(resolved: ResolvedChapterContext) {
             path: `/${volume.slug}`,
           },
           {
-            name: `Module ${mod.numberLabel}: ${mod.title}`,
+            name: `Module ${mod.numberLabel}: ${cleanModTitle}`,
             path: `/${volume.slug}/${mod.slug}`,
           },
           {
-            name: `${chapter.id} ${chapter.title}`,
+            name: `${chapter.id} ${cleanTitle}`,
             path: route,
           },
         ],
@@ -492,12 +496,14 @@ export function buildChapterJsonLd(resolved: ResolvedChapterContext) {
         "@id": `${chapterUrl}#chapter`,
         url: chapterUrl,
         mainEntityOfPage: chapterUrl,
-        headline: `${chapter.id}: ${chapter.title}`,
-        name: chapter.title,
+        headline: `${chapter.id}: ${cleanTitle}`,
+        name: cleanTitle,
         description: fullDescription,
         ...(chapter.pedagogicalRhythm
           ? {
-              abstract: `${chapter.pedagogicalRhythm.question} ${chapter.pedagogicalRhythm.edgeCasesAndBridge}`,
+              abstract: stripMathDelimiters(
+                `${chapter.pedagogicalRhythm.question} ${chapter.pedagogicalRhythm.edgeCasesAndBridge}`
+              ),
             }
           : {}),
         image: absoluteUrl("/opengraph-image"),
@@ -514,24 +520,24 @@ export function buildChapterJsonLd(resolved: ResolvedChapterContext) {
         timeRequired: `PT${chapter.estimatedMinutes}M`,
         keywords: [
           volume.title,
-          mod.title,
-          chapter.title,
-          ...chapter.labs.map((lab) => lab.title),
+          cleanModTitle,
+          cleanTitle,
+          ...chapter.labs.map((lab) => stripMathDelimiters(lab.title)),
         ],
-        teaches: [chapter.title, mod.title],
+        teaches: [cleanTitle, cleanModTitle],
         author: { "@id": CREATOR_ID },
         publisher: { "@id": ORGANIZATION_ID },
         isPartOf: {
           "@type": "LearningResource",
-          name: `Module ${mod.numberLabel}: ${mod.title}`,
+          name: `Module ${mod.numberLabel}: ${cleanModTitle}`,
           url: absoluteUrl(`/${volume.slug}/${mod.slug}`),
         },
         ...(chapter.labs.length > 0
           ? {
               hasPart: chapter.labs.map((lab) => ({
                 "@type": ["WebApplication", "LearningResource"],
-                name: lab.title,
-                description: lab.summary,
+                name: stripMathDelimiters(lab.title),
+                description: stripMathDelimiters(lab.summary),
                 applicationCategory: "EducationalApplication",
                 operatingSystem: "Any",
                 browserRequirements:

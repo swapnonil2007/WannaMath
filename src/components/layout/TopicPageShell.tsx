@@ -7,7 +7,6 @@ import {
   Cpu,
   FileText,
   Layers,
-  BookOpen,
   Clock,
   CheckCircle2,
   GitBranch,
@@ -47,7 +46,7 @@ export function TopicPageShell({
   const accentInk = getAdaptiveAccentInk(accentHex);
 
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-10">
+    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-7">
       {/* 4-Tier Textbook Breadcrumb & Module Chapter Switcher Bar */}
       <div className="flex flex-wrap lg:flex-nowrap items-center justify-between gap-4 border-b border-[var(--border-subtle)] pb-4">
         <nav
@@ -72,11 +71,11 @@ export function TopicPageShell({
             href={`/${volume.slug}/${mod.slug}`}
             className="hover:text-[var(--text-primary)] transition-colors"
           >
-            Mod. {mod.numberLabel}: {mod.title}
+            Mod. {mod.numberLabel}: <MathRichText text={mod.title} />
           </Link>
           <ChevronRight className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
           <span className="text-[var(--text-primary)] font-semibold">
-            Ch. {chapter.id}: {chapter.title}
+            Ch. {chapter.id}: <MathRichText text={chapter.title} />
           </span>
         </nav>
 
@@ -138,7 +137,9 @@ export function TopicPageShell({
                 aria-hidden="true"
               />
               <span className="font-tabular-mono text-[var(--text-muted)]">{p.chapter.id}</span>
-              <span>{p.chapter.title}</span>
+              <span>
+                <MathRichText text={p.chapter.title} />
+              </span>
             </Link>
           ))
         )}
@@ -161,7 +162,7 @@ export function TopicPageShell({
                     className="w-3.5 h-3.5 text-[var(--math-ink-y)]"
                     aria-hidden="true"
                   />
-                  <span>Published Interactive Labs</span>
+                  <span>Interactive Labs</span>
                 </>
               ) : (
                 <>
@@ -169,7 +170,7 @@ export function TopicPageShell({
                     className="w-3.5 h-3.5 text-[var(--math-ink-diff)]"
                     aria-hidden="true"
                   />
-                  <span>Curriculum Syllabus Ready</span>
+                  <span>In Progress</span>
                 </>
               )}
             </span>
@@ -179,11 +180,11 @@ export function TopicPageShell({
           </div>
 
           <h1 className="font-math-serif text-3xl sm:text-4xl font-semibold text-[var(--text-primary)] tracking-tight leading-tight">
-            {chapter.title}
+            <MathRichText text={chapter.title} />
           </h1>
 
           <p className="font-math-serif text-lg text-[var(--text-secondary)] leading-relaxed">
-            {chapter.subtitle}
+            <MathRichText text={chapter.subtitle} />
           </p>
 
           {chapter.heroActionLinks && chapter.heroActionLinks.length > 0 && (
@@ -217,7 +218,7 @@ export function TopicPageShell({
                   className="w-3.5 h-3.5 text-[var(--math-ink-y)]"
                   aria-hidden="true"
                 />
-                <span>Engineering &amp; Physical Application Context</span>
+                <span>Where This Is Used</span>
               </div>
               <p className="text-sm text-[var(--text-secondary)] leading-relaxed">
                 {chapter.engineeringContext}
@@ -230,7 +231,7 @@ export function TopicPageShell({
         <div className="lg:col-span-5 border border-[var(--border-strong)] bg-[var(--bg-panel)] p-5 space-y-4">
           <div className="flex items-center justify-between border-b border-[var(--border-subtle)] pb-2.5">
             <span className="text-xs font-tabular-mono uppercase tracking-wider text-[var(--text-muted)]">
-              Governing Mathematical Formulation
+              Key Equations
             </span>
             <span
               className="w-3 h-3 inline-block border border-[var(--border-strong)]"
@@ -304,7 +305,7 @@ export function TopicPageShell({
                 aria-hidden="true"
               />
               <span className="text-xs font-tabular-mono uppercase tracking-wider text-[var(--math-ink-diff)]">
-                4-Step Pedagogical Chapter Rhythm • Geometric Intuition First
+                How This Chapter Works
               </span>
             </div>
             <span className="text-xs font-tabular-mono text-[var(--text-muted)]">
@@ -318,7 +319,7 @@ export function TopicPageShell({
                 STEP 1 • GEOMETRIC QUESTION
               </span>
               <p className="text-xs font-math-serif text-[var(--text-secondary)] leading-relaxed">
-                {chapter.pedagogicalRhythm.question}
+                <MathRichText text={chapter.pedagogicalRhythm.question} />
               </p>
             </div>
 
@@ -327,7 +328,7 @@ export function TopicPageShell({
                 STEP 2 • INTERACTIVE LAB EXPLORATION
               </span>
               <p className="text-xs font-math-serif text-[var(--text-secondary)] leading-relaxed">
-                {chapter.pedagogicalRhythm.labInteraction}
+                <MathRichText text={chapter.pedagogicalRhythm.labInteraction} />
               </p>
             </div>
 
@@ -347,7 +348,7 @@ export function TopicPageShell({
                 STEP 4 • EDGE CASES &amp; NEXT BRIDGE
               </span>
               <p className="text-xs font-math-serif text-[var(--text-secondary)] leading-relaxed">
-                {chapter.pedagogicalRhythm.edgeCasesAndBridge}
+                <MathRichText text={chapter.pedagogicalRhythm.edgeCasesAndBridge} />
               </p>
             </div>
           </div>
@@ -377,18 +378,16 @@ export function TopicPageShell({
               >
                 <div className="space-y-1">
                   <div className="flex items-center justify-between text-xs font-tabular-mono text-[var(--text-muted)]">
-                    <span>
-                      LAB {chapter.id}.{idx + 1} • {lab.componentKey}
-                    </span>
+                    <span>LAB {chapter.id}.{idx + 1}</span>
                     <span style={{ color: accentInk }}>
                       {lab.dimensionBadge ?? "2D + 3D"}
                     </span>
                   </div>
                   <h2 className="font-math-serif text-base font-semibold text-[var(--text-primary)] leading-snug">
-                    {lab.title}
+                    <MathRichText text={lab.title} />
                   </h2>
                   <p className="text-xs text-[var(--text-secondary)] leading-relaxed">
-                    {lab.summary}
+                    <MathRichText text={lab.summary} />
                   </p>
                 </div>
                 {lab.formulaLatex && (
@@ -404,62 +403,6 @@ export function TopicPageShell({
 
       {/* Main Interactive Workspace Slot */}
       {children}
-
-      {/* Detailed Laboratory & Section Breakdown */}
-      {chapter.labs.length > 0 && (
-        <section className="space-y-4">
-          <div className="flex items-center justify-between border-b border-[var(--border-subtle)] pb-2">
-            <h2 className="font-math-serif text-2xl font-semibold text-[var(--text-primary)] flex items-center gap-2.5">
-              <BookOpen
-                className="w-5 h-5"
-                style={{ color: accentInk }}
-                aria-hidden="true"
-              />
-              <span>Chapter {chapter.id} Laboratory Specifications</span>
-            </h2>
-            <span className="text-xs font-tabular-mono text-[var(--text-muted)]">
-              {chapter.labs.length} Interactive Lab(s)
-            </span>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-            {chapter.labs.map((lab, index) => (
-              <article
-                key={lab.id}
-                className="border border-[var(--border-subtle)] bg-[var(--bg-panel)] p-5 space-y-3 flex flex-col justify-between"
-              >
-                <div className="space-y-2">
-                  <div className="flex items-center justify-between">
-                    <span
-                      className="text-xs font-tabular-mono font-semibold px-2 py-0.5 border border-[var(--border-subtle)] bg-[var(--bg-canvas)]"
-                      style={{ color: accentInk }}
-                    >
-                      LAB {chapter.id}.{index + 1}
-                    </span>
-                    <span className="text-xs font-tabular-mono text-[var(--text-muted)]">
-                      Component: {lab.componentKey}
-                    </span>
-                  </div>
-
-                  <h3 className="font-math-serif text-xl font-semibold text-[var(--text-primary)]">
-                    {lab.title}
-                  </h3>
-
-                  <p className="font-math-serif text-sm text-[var(--text-secondary)] leading-relaxed">
-                    {lab.summary}
-                  </p>
-                </div>
-
-                {lab.formulaLatex && (
-                  <div className="p-3 bg-[var(--bg-canvas)] border border-[var(--border-subtle)] text-[var(--text-primary)] overflow-x-auto">
-                    <KaTeXMath math={lab.formulaLatex} block />
-                  </div>
-                )}
-              </article>
-            ))}
-          </div>
-        </section>
-      )}
 
       {/* Sequential Prev / Next Chapter Footer Navigation Across Modules & Volumes */}
       <nav
@@ -486,7 +429,7 @@ export function TopicPageShell({
                 {prev.volume.volumeNumber})
               </span>
               <span className="font-math-serif text-base font-semibold text-[var(--text-primary)]">
-                {prev.chapter.title}
+                <MathRichText text={prev.chapter.title} />
               </span>
             </div>
           </Link>
@@ -521,7 +464,7 @@ export function TopicPageShell({
                 {next.volume.volumeNumber})
               </span>
               <span className="font-math-serif text-base font-semibold text-[var(--text-primary)]">
-                {next.chapter.title}
+                <MathRichText text={next.chapter.title} />
               </span>
             </div>
             <ArrowRight

@@ -13,20 +13,14 @@ import {
 
 const INTERNAL_EXPLORE_LINKS = [
   { href: "/", label: "Home Overview" },
-  { href: "/roadmap", label: "Syllabus Matrix (65 Chapters)" },
+  { href: "/formulas", label: "Formula Sheets (20 Guides)" },
+  { href: "/statistics", label: "Statistics Volume (18 Chapters)" },
+  { href: "/roadmap", label: "All Topics (103 Chapters)" },
   { href: "/how-to-use", label: "How to Use Wanna Math" },
   { href: "/about", label: "About & Open Source" },
   {
     href: "/multivariable-calculus/integral-calculus/double-integrals",
     label: "Double Integrals Lab",
-  },
-  {
-    href: "/multivariable-calculus/integral-calculus/triple-integrals",
-    label: "Triple Integrals Lab",
-  },
-  {
-    href: "/multivariable-calculus/integral-calculus/coordinate-systems",
-    label: "Curvilinear Coordinates",
   },
   {
     href: "/multivariable-calculus/integral-calculus/jacobians",
@@ -79,10 +73,10 @@ export function Footer() {
             </Link>
 
             <p className="font-math-serif text-sm text-[var(--text-secondary)] leading-relaxed max-w-md">
-              Interactive 6-Volume Engineering Mathematics Textbook—bridging
+              Free interactive Engineering Math &amp; Statistics textbook—bridging
               symbolic <span className="font-tabular-mono text-xs">TeX</span>{" "}
-              equations, coordinate transformations, and synchronized 2D/3D
-              spatial geometry across 65 chapters and 82 labs.
+              equations, coordinate geometry, and synchronized 2D/3D labs across
+              85 Engineering Math chapters, 18 Statistics chapters, and 20 formula sheets.
             </p>
 
             {/* Developed by Field + Creator Social Links */}
@@ -142,7 +136,7 @@ export function Footer() {
             className="lg:col-span-3 space-y-3"
           >
             <h2 className="text-xs font-tabular-mono uppercase tracking-wider text-[var(--text-muted)]">
-              6-Volume Textbook Index
+              Engineering Math Volumes
             </h2>
             <ul className="space-y-1 text-sm">
               {volumes.map((v) => (
@@ -220,7 +214,7 @@ export function Footer() {
         {/* Bottom Legal / Status Row */}
         <div className="pt-6 border-t border-[var(--border-subtle)] flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs font-tabular-mono text-[var(--text-muted)]">
           <p>
-            Wanna Math v2.0 • 6 Volumes • 20 Modules • 65 Chapters • 82 Interactive Labs
+            Wanna Math • 6 Engineering Math Volumes + Statistics Volume • 103 Chapters • 122 Interactive Labs • 20 Formula Sheets
           </p>
           <p>
             Developed by{" "}
