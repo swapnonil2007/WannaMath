@@ -2,22 +2,27 @@ import React from "react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import {
+  ArrowDown,
   ArrowRight,
-  Box,
-  Compass,
-  Grid,
-  Layers,
+  BarChart3,
   BookOpen,
+  Compass,
+  FileText,
+  FunctionSquare,
+  Layers,
+  Map,
+  Sigma,
   Sparkles,
-  CheckCircle2,
-  Clock,
 } from "lucide-react";
 import {
-  MULTIVARIABLE_CALCULUS_TOPICS,
+  getAllVolumes,
+  getStatisticsVolume,
   getTextbookVolumes,
-} from "@/registry/curriculum";
+} from "@/registry/index";
+import { getAllFormulaSheets } from "@/lib/formulas";
 import { KaTeXMath } from "@/components/math/KaTeXMath";
-import { HeroIntegralPreviewLoader } from "@/components/visualizations/HeroIntegralPreviewLoader";
+import { MathRichText } from "@/components/math/MathRichText";
+import { MathAdventureDemoLoader } from "@/components/home/MathAdventureDemoLoader";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { buildHomeJsonLd } from "@/lib/seo/structuredData";
 import {
@@ -34,207 +39,574 @@ export const metadata: Metadata = buildPageMetadata({
   path: "/",
 });
 
-const TOPIC_ICON_MAP: Record<string, React.ReactNode> = {
-  "double-integrals": <Layers className="w-5 h-5" aria-hidden="true" />,
-  "triple-integrals": <Box className="w-5 h-5" aria-hidden="true" />,
-  "coordinate-systems": <Compass className="w-5 h-5" aria-hidden="true" />,
-  jacobians: <Grid className="w-5 h-5" aria-hidden="true" />,
-};
+const ADVENTURE_MAP_STOPS = [
+  {
+    number: "01",
+    title: "Limits — Sneaking up on 0/0",
+    note: "Slide left and right probes toward a missing hole or jump.",
+    href: "#adventure-limits",
+    accentHex: "#8D9FCE",
+  },
+  {
+    number: "02",
+    title: "Derivatives — Secant to Tangent",
+    note: "Shrink step h toward zero until two points snap into slope.",
+    href: "#adventure-derivatives",
+    accentHex: "#D35323",
+  },
+  {
+    number: "03",
+    title: "Integrals — Slices to Smooth Area",
+    note: "Refine discrete rectangles and watch approximation error drop.",
+    href: "#adventure-integrals",
+    accentHex: "#029091",
+  },
+  {
+    number: "04",
+    title: "Chance — Order From Randomness",
+    note: "Roll flat chaos and watch the Central Limit Bell emerge.",
+    href: "#adventure-statistics",
+    accentHex: "#D5658B",
+  },
+];
+
+const CHAPTER_RHYTHM_STEPS = [
+  {
+    step: "01",
+    title: "The Visual Question",
+    detail:
+      "Every chapter begins with one physical mystery in plain words—never a cold wall of axioms.",
+    accentHex: "#8D9FCE",
+  },
+  {
+    step: "02",
+    title: "Interactive Laboratory",
+    detail:
+      "Drag curves, animate limits, rotate 3D surfaces, or drop random samples right in your browser.",
+    accentHex: "#D35323",
+  },
+  {
+    step: "03",
+    title: "Step-by-Step Derivation",
+    detail:
+      "Connect what you just saw on screen to exact symbolic rules, edge cases, and worked proofs.",
+    accentHex: "#029091",
+  },
+  {
+    step: "04",
+    title: "Formula Quick Sheet",
+    detail:
+      "Jump straight to clean, verified formula sheets for rapid exam review and problem solving.",
+    accentHex: "#D5658B",
+  },
+];
+
+const STARTER_TRAILS = [
+  {
+    id: "calculus-scratch",
+    eyebrow: "TRACK 01 · BEGINNER FRIENDLY",
+    title: "Calculus From First Principles",
+    description:
+      "Start with zero calculus background: build intuition for limits, instantaneous change, area under curves, and infinite series.",
+    accentHex: "#8D9FCE",
+    icon: <FunctionSquare className="w-5 h-5" aria-hidden="true" />,
+    primaryHref: "/single-variable-calculus",
+    primaryLabel: "Open Volume I: Single-Variable",
+    links: [
+      {
+        label: "1.1.1 Limits (LHL & RHL)",
+        href: "/single-variable-calculus/limits-continuity/limits",
+      },
+      {
+        label: "1.2.1 Secant to Tangent",
+        href: "/single-variable-calculus/differential-calculus/secant-tangent-homotopy",
+      },
+      {
+        label: "1.3.1 Riemann Sums 1D",
+        href: "/single-variable-calculus/integral-calculus/riemann-sums-1d",
+      },
+      {
+        label: "1.4.2 Power Series Radii",
+        href: "/single-variable-calculus/infinite-series/power-series-convergence",
+      },
+    ],
+  },
+  {
+    id: "statistics-zero",
+    eyebrow: "TRACK 02 · DATA & INFERENCE",
+    title: "Statistics From Zero to Bayes & Regression",
+    description:
+      "See why medians beat means on outliers, flip probabilities with Bayes trees, trigger the Central Limit Theorem, and fit regression lines.",
+    accentHex: "#D5658B",
+    icon: <BarChart3 className="w-5 h-5" aria-hidden="true" />,
+    primaryHref: "/statistics",
+    primaryLabel: "Open Statistics Volume",
+    links: [
+      {
+        label: "S.1.1 Histograms & Density",
+        href: "/statistics/descriptive-statistics/data-types-histograms-eda",
+      },
+      {
+        label: "S.2.2 Bayes' Theorem",
+        href: "/statistics/probability-foundations-discrete/conditional-probability-bayes-theorem",
+      },
+      {
+        label: "S.3.2 Central Limit Theorem",
+        href: "/statistics/sampling-central-limit-theorem/law-of-large-numbers-central-limit-theorem",
+      },
+      {
+        label: "S.6.1 OLS & Anscombe Quartet",
+        href: "/statistics/regression-bayesian-advanced/correlation-ols-linear-regression",
+      },
+    ],
+  },
+  {
+    id: "visual-3d-flagships",
+    eyebrow: "TRACK 03 · ENGINEERING FLAGSHIPS",
+    title: "3D Geometry, Vectors & Vibrations",
+    description:
+      "Ready for higher dimensions? Slice 3D Riemann volumes, chase eigenvector directions, shake spring oscillators, and wind waves in Fourier space.",
+    accentHex: "#029091",
+    icon: <Compass className="w-5 h-5" aria-hidden="true" />,
+    primaryHref: "/multivariable-calculus",
+    primaryLabel: "Open Volume III: Multivariable",
+    links: [
+      {
+        label: "2.3.1 Eigenvectors & Eigenvalues",
+        href: "/linear-algebra/eigen-systems-svd/eigenvalues-eigenvectors",
+      },
+      {
+        label: "3.2.1 3D Double Integrals",
+        href: "/multivariable-calculus/integral-calculus/double-integrals",
+      },
+      {
+        label: "4.2.1 Damped Harmonic Oscillators",
+        href: "/differential-equations/second-order-oscillations/damped-harmonic-oscillators",
+      },
+      {
+        label: "5.4.2 Fourier Winding Transform",
+        href: "/transforms-complex-analysis/fourier-analysis/fourier-transform-spectra",
+      },
+    ],
+  },
+  {
+    id: "reference-shortcuts",
+    eyebrow: "TRACK 04 · QUICK LOOKUP & GUIDE",
+    title: "Formula Sheets & Full Topic Atlas",
+    description:
+      "Short on time before an exam or lab? Open curated formula sheets with color-coded identities or inspect all chapters on one map.",
+    accentHex: "#AAA36D",
+    icon: <FileText className="w-5 h-5" aria-hidden="true" />,
+    primaryHref: "/formulas",
+    primaryLabel: "Open All 20 Formula Sheets",
+    links: [
+      {
+        label: "Limits Formula Sheet",
+        href: "/formulas/limits",
+      },
+      {
+        label: "Derivatives Formula Sheet",
+        href: "/formulas/derivatives",
+      },
+      {
+        label: "Integrals Formula Sheet",
+        href: "/formulas/integrals",
+      },
+      {
+        label: "All 103 Topics Directory",
+        href: "/roadmap",
+      },
+    ],
+  },
+];
 
 export default function HomePage() {
   const volumes = getTextbookVolumes();
+  const statsVolume = getStatisticsVolume();
+  const allVolumes = getAllVolumes();
+  const formulaSheets = getAllFormulaSheets();
+
+  const totalChapters = allVolumes.reduce(
+    (sum, vol) =>
+      sum + vol.modules.reduce((mSum, m) => mSum + m.chapters.length, 0),
+    0
+  );
+  const totalLabs = allVolumes.reduce(
+    (sum, vol) =>
+      sum +
+      vol.modules.reduce(
+        (mSum, m) =>
+          mSum + m.chapters.reduce((cSum, ch) => cSum + ch.labs.length, 0),
+        0
+      ),
+    0
+  );
 
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-16">
+    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10 space-y-14">
       <JsonLd data={buildHomeJsonLd(volumes)} />
-      {/* Hero Section */}
-      <section className="space-y-8">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end">
-          <div className="lg:col-span-8 space-y-4">
+
+      {/* ================================================================== */}
+      {/* ACT 1: WELCOME HERO + 60-SECOND ADVENTURE ITINERARY                */}
+      {/* ================================================================== */}
+      <section className="space-y-6">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
+          {/* Left Hero Story */}
+          <div className="lg:col-span-7 space-y-5">
             <div className="inline-flex items-center gap-2 px-3 py-1 border border-[var(--border-strong)] bg-[var(--bg-panel)] text-xs font-tabular-mono text-[var(--text-secondary)]">
-              <Sparkles className="w-3.5 h-3.5 text-[var(--math-ink-diff)]" aria-hidden="true" />
+              <Sparkles
+                className="w-3.5 h-3.5 text-[var(--math-ink-diff)]"
+                aria-hidden="true"
+              />
               <span>
-                Free Interactive Engineering Math &amp; Statistics Textbook
+                100% Free Interactive Mathematics &amp; Statistics Textbook
               </span>
             </div>
 
-            <h1 className="font-math-serif text-4xl sm:text-5xl lg:text-6xl font-semibold text-[var(--text-primary)] tracking-tight leading-[1.08]">
-              See the geometry behind every integral, coordinate frame, and
-              transformation.
+            <h1 className="font-math-serif text-4xl sm:text-5xl font-semibold text-[var(--text-primary)] tracking-tight leading-[1.08]">
+              Don&apos;t just memorize math. Pull a slider and watch it click.
             </h1>
 
-            <p className="font-math-serif text-lg sm:text-xl text-[var(--text-secondary)] leading-relaxed max-w-3xl">
-              Traditional textbooks present engineering mathematics as static
-              algebraic formulas. <strong>wanna math</strong> pairs traditional{" "}
-              <KaTeXMath math="\TeX" /> typesetting with synchronized 2D domain
-              plots and 3D spatial viewports across structured{" "}
-              <strong>volumes, chapters, and hands-on interactive labs</strong>.
+            <p className="font-math-serif text-lg text-[var(--text-secondary)] leading-relaxed max-w-2xl">
+              Static pages hide why formulas work. <strong>wanna math</strong>{" "}
+              turns every theorem into a tactile playground pairing traditional{" "}
+              <KaTeXMath math="\TeX" /> typesetting with live 2D graphs, 3D
+              surfaces, and random experiments you control yourself.
+            </p>
+
+            {/* Primary CTAs */}
+            <div className="flex flex-wrap items-center gap-3 pt-1">
+              <a
+                href="#adventure-demo"
+                className="px-5 py-3 border border-[var(--border-strong)] bg-[#8D9FCE] text-[#1E1F22] font-sans font-semibold text-sm inline-flex items-center gap-2 hover:opacity-95 transition-opacity"
+              >
+                <span>Start the 60-Second Math Demo</span>
+                <ArrowDown className="w-4 h-4" aria-hidden="true" />
+              </a>
+
+              <Link
+                href="/roadmap"
+                className="px-5 py-3 border border-[var(--border-strong)] bg-[var(--bg-panel)] hover:bg-[var(--bg-panel-elevated)] text-[var(--text-primary)] font-sans font-medium text-sm inline-flex items-center gap-2 transition-colors"
+              >
+                <Map
+                  className="w-4 h-4 text-[var(--math-ink-z)]"
+                  aria-hidden="true"
+                />
+                <span>Browse All {totalChapters} Topics</span>
+              </Link>
+
+              <Link
+                href="/formulas"
+                className="px-4 py-3 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] hover:bg-[var(--bg-panel)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] font-sans text-sm inline-flex items-center gap-1.5 transition-colors"
+              >
+                <FileText className="w-4 h-4" aria-hidden="true" />
+                <span>{formulaSheets.length} Formula Sheets</span>
+              </Link>
+            </div>
+
+            {/* Live Site Scope Strip */}
+            <dl className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 pt-2">
+              <div className="border border-[var(--border-subtle)] bg-[var(--bg-panel)] px-3 py-2.5">
+                <dt className="text-[11px] font-tabular-mono uppercase text-[var(--text-muted)]">
+                  Volumes
+                </dt>
+                <dd className="text-lg font-tabular-mono font-semibold text-[var(--math-ink-x)]">
+                  {allVolumes.length} Complete
+                </dd>
+              </div>
+              <div className="border border-[var(--border-subtle)] bg-[var(--bg-panel)] px-3 py-2.5">
+                <dt className="text-[11px] font-tabular-mono uppercase text-[var(--text-muted)]">
+                  Chapters
+                </dt>
+                <dd className="text-lg font-tabular-mono font-semibold text-[var(--math-ink-y)]">
+                  {totalChapters} Lessons
+                </dd>
+              </div>
+              <div className="border border-[var(--border-subtle)] bg-[var(--bg-panel)] px-3 py-2.5">
+                <dt className="text-[11px] font-tabular-mono uppercase text-[var(--text-muted)]">
+                  Playgrounds
+                </dt>
+                <dd className="text-lg font-tabular-mono font-semibold text-[var(--math-ink-z)]">
+                  {totalLabs} Live Labs
+                </dd>
+              </div>
+              <div className="border border-[var(--border-subtle)] bg-[var(--bg-panel)] px-3 py-2.5">
+                <dt className="text-[11px] font-tabular-mono uppercase text-[var(--text-muted)]">
+                  Cheat Sheets
+                </dt>
+                <dd className="text-lg font-tabular-mono font-semibold text-[var(--math-ink-lower)]">
+                  {formulaSheets.length} Verified
+                </dd>
+              </div>
+            </dl>
+          </div>
+
+          {/* Right: 4-Stop Adventure Itinerary Card */}
+          <aside
+            aria-label="4-Stop Math Adventure Itinerary"
+            className="lg:col-span-5 border border-[var(--border-strong)] bg-[var(--bg-panel)] p-5 space-y-4"
+          >
+            <div className="flex items-center justify-between border-b border-[var(--border-subtle)] pb-3">
+              <div>
+                <span className="text-[11px] font-tabular-mono uppercase tracking-wider text-[var(--math-ink-z)] block">
+                  FIRST-TIME VISITOR TOUR
+                </span>
+                <h2 className="font-math-serif text-xl font-semibold text-[var(--text-primary)]">
+                  Your 60-Second Adventure Map
+                </h2>
+              </div>
+              <Compass
+                className="w-5 h-5 text-[var(--math-ink-x)]"
+                aria-hidden="true"
+              />
+            </div>
+
+            <ol className="space-y-2.5">
+              {ADVENTURE_MAP_STOPS.map((item) => (
+                <li key={item.number}>
+                  <a
+                    href={item.href}
+                    className="group border border-[var(--border-subtle)] bg-[var(--bg-canvas)] hover:border-[var(--border-strong)] p-3 flex items-start gap-3 transition-colors"
+                  >
+                    <span
+                      className="w-6 h-6 shrink-0 font-tabular-mono text-xs font-semibold flex items-center justify-center border border-[var(--border-subtle)] bg-[var(--bg-panel)]"
+                      style={{ color: getAdaptiveAccentInk(item.accentHex) }}
+                    >
+                      {item.number}
+                    </span>
+                    <div className="min-w-0 flex-1">
+                      <span className="text-sm font-sans font-semibold text-[var(--text-primary)] group-hover:underline underline-offset-4 block">
+                        {item.title}
+                      </span>
+                      <span className="text-xs font-math-serif text-[var(--text-secondary)] block">
+                        {item.note}
+                      </span>
+                    </div>
+                    <ArrowRight
+                      className="w-4 h-4 shrink-0 text-[var(--text-muted)] group-hover:text-[var(--text-primary)] mt-1"
+                      aria-hidden="true"
+                    />
+                  </a>
+                </li>
+              ))}
+            </ol>
+
+            <div className="pt-2 border-t border-[var(--border-subtle)] flex items-center justify-between gap-2 text-xs">
+              <span className="font-math-serif text-[var(--text-secondary)]">
+                Want a quick tour of the controls?
+              </span>
+              <Link
+                href="/how-to-use"
+                className="font-sans font-semibold text-[var(--math-ink-x)] hover:underline underline-offset-4 inline-flex items-center gap-1 shrink-0"
+              >
+                <span>How to Use Guide</span>
+                <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+              </Link>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      {/* ================================================================== */}
+      {/* ACT 2: LIVE INTERACTIVE 4-STOP ADVENTURE DEMO                      */}
+      {/* ================================================================== */}
+      <section
+        id="adventure-demo"
+        className="space-y-4 scroll-mt-20"
+        aria-label="Interactive 4-stop Wanna Math demo"
+      >
+        {/* Anchor targets so itinerary links can also jump & activate a tab */}
+        <div className="flex flex-wrap items-end justify-between gap-4 border-b border-[var(--border-subtle)] pb-3">
+          <div>
+            <span className="text-xs font-tabular-mono uppercase tracking-wider text-[var(--math-ink-sweep)] block">
+              HANDS-ON WALKTHROUGH · NO SIGN-UP REQUIRED
+            </span>
+            <h2 className="font-math-serif text-2xl sm:text-3xl font-semibold text-[var(--text-primary)] mt-1">
+              Take a 4-Stop Walk Through Wanna Math
+            </h2>
+          </div>
+          <p className="font-math-serif text-sm text-[var(--text-secondary)] max-w-md">
+            Try four essential ideas right here—then open any matching full chapter
+            laboratory with one click.
+          </p>
+        </div>
+
+        <span id="adventure-limits" className="sr-only" aria-hidden="true" />
+        <span id="adventure-derivatives" className="sr-only" aria-hidden="true" />
+        <span id="adventure-integrals" className="sr-only" aria-hidden="true" />
+        <span id="adventure-statistics" className="sr-only" aria-hidden="true" />
+
+        <MathAdventureDemoLoader />
+      </section>
+
+      {/* ================================================================== */}
+      {/* ACT 3: HOW CHAPTERS WORK + CURATED STARTER TRAILS                  */}
+      {/* ================================================================== */}
+      <section className="space-y-10 below-fold-section">
+        {/* 4-Step Chapter Method */}
+        <div className="border border-[var(--border-strong)] bg-[var(--bg-panel)] p-5 sm:p-6 space-y-5">
+          <div className="flex flex-wrap items-end justify-between gap-3 border-b border-[var(--border-subtle)] pb-3">
+            <div>
+              <span className="text-xs font-tabular-mono uppercase tracking-wider text-[var(--math-ink-y)] block">
+                OUR TEACHING LOOP
+              </span>
+              <h2 className="font-math-serif text-2xl sm:text-3xl font-semibold text-[var(--text-primary)] mt-0.5">
+                How Every Chapter Turns Symbols Into Intuition
+              </h2>
+            </div>
+            <Link
+              href="/how-to-use"
+              className="text-xs font-sans font-semibold text-[var(--math-ink-x)] hover:underline underline-offset-4 inline-flex items-center gap-1"
+            >
+              <span>See Interactive Controls &amp; Color Key</span>
+              <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+            </Link>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            {CHAPTER_RHYTHM_STEPS.map((item) => (
+              <div
+                key={item.step}
+                className="border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-4 space-y-2"
+              >
+                <span
+                  className="text-xs font-tabular-mono font-semibold inline-block px-2 py-0.5 border border-[var(--border-subtle)] bg-[var(--bg-panel)]"
+                  style={{ color: getAdaptiveAccentInk(item.accentHex) }}
+                >
+                  STEP {item.step}
+                </span>
+                <h3 className="font-math-serif text-lg font-semibold text-[var(--text-primary)]">
+                  {item.title}
+                </h3>
+                <p className="font-math-serif text-sm text-[var(--text-secondary)] leading-relaxed">
+                  {item.detail}
+                </p>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        {/* Curated Starter Trails */}
+        <div className="space-y-5">
+          <div className="flex flex-wrap items-end justify-between gap-4 border-b border-[var(--border-subtle)] pb-3">
+            <div>
+              <span className="text-xs font-tabular-mono uppercase tracking-wider text-[var(--math-ink-x)] block">
+                RECOMMENDED ROUTES
+              </span>
+              <h2 className="font-math-serif text-2xl sm:text-3xl font-semibold text-[var(--text-primary)] mt-0.5">
+                Where Would You Like to Go Next?
+              </h2>
+            </div>
+            <p className="font-math-serif text-sm text-[var(--text-secondary)]">
+              Jump straight into the trail that matches your goal today.
             </p>
           </div>
 
-          <div className="lg:col-span-4 flex flex-col sm:flex-row lg:flex-col gap-3">
-            <Link
-              href="/multivariable-calculus/integral-calculus/double-integrals"
-              className="px-5 py-3.5 border border-[var(--border-strong)] bg-[#8D9FCE] text-[#1E1F22] font-medium text-sm flex items-center justify-between hover:opacity-95 transition-opacity"
-            >
-              <span>Start Chapter 3.2.1: Double Integration</span>
-              <ArrowRight className="w-4 h-4" aria-hidden="true" />
-            </Link>
-
-            <Link
-              href="/multivariable-calculus"
-              className="px-5 py-3.5 border border-[var(--border-strong)] bg-[var(--bg-panel)] hover:bg-[var(--bg-panel-elevated)] text-[var(--text-primary)] font-medium text-sm flex items-center justify-between transition-colors"
-            >
-              <span>Explore Volume III: Multivariable &amp; Vector</span>
-              <BookOpen className="w-4 h-4 text-[var(--math-ink-z)]" aria-hidden="true" />
-            </Link>
-          </div>
-        </div>
-
-        {/* Interactive 2D/3D Synchronized Preview Widget */}
-        <HeroIntegralPreviewLoader />
-      </section>
-
-      {/* Section 2: Volume III, Module 3.2 Live Interactive Showcase (Integral Calculus) */}
-      <section className="space-y-6 below-fold-section">
-        <div className="flex flex-wrap items-end justify-between gap-4 border-b border-[var(--border-subtle)] pb-4">
-          <div>
-            <span className="text-xs font-tabular-mono uppercase tracking-wider text-[var(--math-ink-y)] block">
-              Volume III • Module 3.2 Live Showcase • Integral Calculus &amp; Special Functions
-            </span>
-            <h2 className="font-math-serif text-3xl font-semibold text-[var(--text-primary)] mt-1">
-              Integral Calculus (Chapters 3.2.1–3.2.6)
-            </h2>
-          </div>
-          <Link
-            href="/multivariable-calculus/integral-calculus"
-            className="text-sm font-tabular-mono text-[var(--text-secondary)] hover:text-[var(--text-primary)] flex items-center gap-1.5"
-          >
-            <span>Open Module 3.2: Integral Calculus</span>
-            <ArrowRight className="w-4 h-4" aria-hidden="true" />
-          </Link>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          {MULTIVARIABLE_CALCULUS_TOPICS.map((topic) => (
-            <article
-              key={topic.id}
-              className="border border-[var(--border-strong)] bg-[var(--bg-panel)] p-6 flex flex-col justify-between gap-5"
-            >
-              <div className="space-y-4">
-                {/* Top Metadata Row */}
-                <div className="flex items-center justify-between gap-2">
-                  <div className="flex items-center gap-2.5">
-                    <span
-                      className="w-9 h-9 flex items-center justify-center border border-[var(--border-strong)] bg-[var(--bg-canvas)]"
-                      style={{ color: getAdaptiveAccentInk(topic.accentHex) }}
-                    >
-                      {TOPIC_ICON_MAP[topic.id]}
-                    </span>
-                    <div>
-                      <span className="text-xs font-tabular-mono text-[var(--text-muted)] block">
-                        CHAPTER {topic.number} • VOL. III
-                      </span>
-                      <span
-                        className="text-xs font-tabular-mono font-semibold"
-                        style={{ color: getAdaptiveAccentInk(topic.accentHex) }}
-                      >
-                        {topic.dimensionBadge}
-                      </span>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+            {STARTER_TRAILS.map((trail) => {
+              const ink = getAdaptiveAccentInk(trail.accentHex);
+              return (
+                <article
+                  key={trail.id}
+                  className="border border-[var(--border-strong)] bg-[var(--bg-panel)] p-5 flex flex-col justify-between gap-4"
+                >
+                  <div className="space-y-3">
+                    <div className="flex items-start justify-between gap-3">
+                      <div className="flex items-center gap-2.5">
+                        <span
+                          className="w-9 h-9 flex items-center justify-center border border-[var(--border-strong)] bg-[var(--bg-canvas)] shrink-0"
+                          style={{ color: ink }}
+                        >
+                          {trail.icon}
+                        </span>
+                        <div>
+                          <span
+                            className="text-[11px] font-tabular-mono uppercase tracking-wider font-semibold block"
+                            style={{ color: ink }}
+                          >
+                            {trail.eyebrow}
+                          </span>
+                          <h3 className="font-math-serif text-xl font-semibold text-[var(--text-primary)]">
+                            {trail.title}
+                          </h3>
+                        </div>
+                      </div>
                     </div>
+
+                    <p className="font-math-serif text-sm text-[var(--text-secondary)] leading-relaxed">
+                      {trail.description}
+                    </p>
+
+                    <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-1">
+                      {trail.links.map((linkItem) => (
+                        <li key={linkItem.href}>
+                          <Link
+                            href={linkItem.href}
+                            className="border border-[var(--border-subtle)] bg-[var(--bg-canvas)] hover:bg-[var(--bg-panel-elevated)] px-2.5 py-2 text-xs font-sans text-[var(--text-primary)] flex items-center justify-between gap-1.5 transition-colors"
+                          >
+                            <span className="truncate">{linkItem.label}</span>
+                            <ArrowRight
+                              className="w-3 h-3 shrink-0 text-[var(--text-muted)]"
+                              aria-hidden="true"
+                            />
+                          </Link>
+                        </li>
+                      ))}
+                    </ul>
                   </div>
 
-                  <Link
-                    href={topic.route}
-                    className="px-3 py-1.5 border border-[var(--border-strong)] bg-[var(--bg-canvas)] hover:bg-[var(--bg-panel-elevated)] text-xs font-tabular-mono font-medium text-[var(--text-primary)] flex items-center gap-1.5 transition-colors"
-                  >
-                    <span>Open Chapter Labs</span>
-                    <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
-                  </Link>
-                </div>
-
-                {/* Title & Summary */}
-                <div className="space-y-2">
-                  <h3 className="font-math-serif text-2xl font-semibold text-[var(--text-primary)]">
+                  <div className="pt-3 border-t border-[var(--border-subtle)]">
                     <Link
-                      href={topic.route}
-                      className="hover:underline underline-offset-4"
+                      href={trail.primaryHref}
+                      className="text-xs font-sans font-semibold inline-flex items-center gap-1.5 hover:underline underline-offset-4"
+                      style={{ color: ink }}
                     >
-                      {topic.title}
+                      <span>{trail.primaryLabel}</span>
+                      <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
                     </Link>
-                  </h3>
-                  <p className="font-math-serif text-base text-[var(--text-secondary)] leading-relaxed">
-                    {topic.summary}
-                  </p>
-                </div>
-
-                {/* Signature KaTeX Equation Box */}
-                <div className="p-3.5 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] text-[var(--text-primary)] overflow-x-auto">
-                  <KaTeXMath math={topic.keyFormulaLatex} block />
-                </div>
-
-                {/* Subtopics List */}
-                <div className="space-y-1.5 pt-1">
-                  <span className="text-xs font-tabular-mono uppercase tracking-wider text-[var(--text-muted)] block">
-                    Interactive Sections &amp; Labs Included:
-                  </span>
-                  <ul className="space-y-1 text-sm text-[var(--text-secondary)]">
-                    {topic.subtopics.map((sub, i) => (
-                      <li key={sub.id} className="flex items-start gap-2">
-                        <span
-                          className="font-tabular-mono text-xs mt-0.5"
-                          style={{ color: getAdaptiveAccentInk(topic.accentHex) }}
-                        >
-                          {topic.number}.{i + 1}
-                        </span>
-                        <span>{sub.title}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              </div>
-
-              {/* Engineering Context Footer */}
-              <div className="pt-3 border-t border-[var(--border-subtle)] flex items-center justify-between text-xs text-[var(--text-muted)]">
-                <span className="truncate">{topic.engineeringContext}</span>
-              </div>
-            </article>
-          ))}
+                  </div>
+                </article>
+              );
+            })}
+          </div>
         </div>
       </section>
 
-      {/* Section 3: The Complete 6-Volume Engineering Mathematics Textbook Index */}
+      {/* ================================================================== */}
+      {/* ACT 4: COMPLETE INTERACTIVE LIBRARY (6 ENGINEERING VOLUMES + STATS)*/}
+      {/* ================================================================== */}
       <section className="space-y-6 below-fold-section">
-        <div className="flex flex-wrap items-end justify-between gap-4 border-b border-[var(--border-subtle)] pb-4">
+        <div className="flex flex-wrap items-end justify-between gap-4 border-b border-[var(--border-subtle)] pb-3">
           <div>
             <span className="text-xs font-tabular-mono uppercase tracking-wider text-[var(--math-ink-grid)] block">
-              4-Tier Pedagogical Taxonomy • Volume → Module → Chapter → Lab
+              COMPLETE LIBRARY · {totalChapters} CHAPTERS · {totalLabs} INTERACTIVE LABS
             </span>
-            <h2 className="font-math-serif text-3xl font-semibold text-[var(--text-primary)] mt-1">
-              The 6-Volume Engineering Mathematics Textbook
+            <h2 className="font-math-serif text-2xl sm:text-3xl font-semibold text-[var(--text-primary)] mt-1">
+              Explore Every Volume in Wanna Math
             </h2>
           </div>
           <Link
             href="/roadmap"
-            className="text-sm font-tabular-mono text-[var(--text-secondary)] hover:text-[var(--text-primary)] flex items-center gap-1.5"
+            className="text-sm font-sans font-semibold text-[var(--text-secondary)] hover:text-[var(--text-primary)] inline-flex items-center gap-1.5"
           >
-            <span>Explore Full 6-Volume Curriculum Matrix</span>
+            <span>Open Complete Topic Directory</span>
             <ArrowRight className="w-4 h-4" aria-hidden="true" />
           </Link>
         </div>
 
+        {/* 6 Engineering Math Volumes Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
           {volumes.map((vol) => {
-            const totalChapters = vol.modules.reduce(
+            const volChapters = vol.modules.reduce(
               (acc, m) => acc + m.chapters.length,
               0
             );
-            const publishedChapters = vol.modules.reduce(
+            const volLabs = vol.modules.reduce(
               (acc, m) =>
-                acc + m.chapters.filter((c) => c.status === "published").length,
+                acc + m.chapters.reduce((cAcc, c) => cAcc + c.labs.length, 0),
               0
             );
-            const isActive = publishedChapters > 0;
+            const ink = getAdaptiveAccentInk(vol.accentHex);
 
             return (
               <div
@@ -242,82 +614,61 @@ export default function HomePage() {
                 className="border border-[var(--border-subtle)] bg-[var(--bg-panel)] p-5 flex flex-col justify-between gap-4"
               >
                 <div className="space-y-3">
-                  <div className="flex items-center justify-between">
+                  <div className="flex items-center justify-between gap-2">
                     <span
                       className="text-xs font-tabular-mono font-semibold px-2 py-0.5 border border-[var(--border-subtle)] bg-[var(--bg-canvas)]"
-                      style={{ color: getAdaptiveAccentInk(vol.accentHex) }}
+                      style={{ color: ink }}
                     >
-                      VOLUME {vol.volumeNumber} • {vol.modules.length} MODULES
+                      VOLUME {vol.volumeNumber} · {vol.modules.length} MODULES
                     </span>
-                    <span className="text-xs font-tabular-mono flex items-center gap-1 text-[var(--text-muted)]">
-                      {isActive ? (
-                        <>
-                          <CheckCircle2
-                            className="w-3.5 h-3.5 text-[var(--math-ink-y)]"
-                            aria-hidden="true"
-                          />
-                          <span className="text-[var(--math-ink-y)]">
-                            {publishedChapters}/{totalChapters} Live
-                          </span>
-                        </>
-                      ) : (
-                        <>
-                          <Clock
-                            className="w-3.5 h-3.5 text-[var(--math-ink-grid)]"
-                            aria-hidden="true"
-                          />
-                          <span>{totalChapters} Chapters</span>
-                        </>
-                      )}
+                    <span className="text-xs font-tabular-mono text-[var(--text-muted)]">
+                      {volChapters} ch · {volLabs} labs
                     </span>
                   </div>
 
                   <h3 className="font-math-serif text-xl font-semibold text-[var(--text-primary)]">
                     <Link
                       href={`/${vol.slug}`}
-                      className="inline-block py-1 hover:underline underline-offset-4"
+                      className="hover:underline underline-offset-4"
                     >
                       {vol.title}
                     </Link>
                   </h3>
 
                   <p className="font-math-serif text-sm text-[var(--text-secondary)] leading-relaxed">
-                    {vol.description}
+                    <MathRichText text={vol.description} />
                   </p>
 
-                  {/* Module Pills */}
-                  <div className="space-y-1 pt-1">
-                    <span className="text-[11px] font-tabular-mono uppercase text-[var(--text-muted)] block">
-                      Modules in Volume {vol.volumeNumber}:
-                    </span>
-                    <ul className="space-y-1 text-xs text-[var(--text-secondary)]">
-                      {vol.modules.map((m) => (
-                        <li key={m.id} className="flex items-center justify-between gap-2">
-                          <Link
-                            href={`/${vol.slug}/${m.slug}`}
-                            className="inline-flex items-center min-h-[24px] py-0.5 hover:text-[var(--text-primary)] truncate"
+                  <ul className="space-y-1 pt-1 text-xs text-[var(--text-secondary)]">
+                    {vol.modules.map((m) => (
+                      <li
+                        key={m.id}
+                        className="flex items-center justify-between gap-2"
+                      >
+                        <Link
+                          href={`/${vol.slug}/${m.slug}`}
+                          className="inline-flex items-center min-h-[24px] py-0.5 hover:text-[var(--text-primary)] truncate"
+                        >
+                          <span
+                            className="font-tabular-mono mr-1.5"
+                            style={{ color: ink }}
                           >
-                            <span
-                              className="font-tabular-mono mr-1.5"
-                              style={{ color: getAdaptiveAccentInk(vol.accentHex) }}
-                            >
-                              {m.numberLabel}
-                            </span>
-                            {m.title}
-                          </Link>
-                          <span className="text-[10px] font-tabular-mono text-[var(--text-muted)] shrink-0 ml-2">
-                            {m.chapters.length} ch
+                            {m.numberLabel}
                           </span>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
+                          {m.title}
+                        </Link>
+                        <span className="text-[10px] font-tabular-mono text-[var(--text-muted)] shrink-0">
+                          {m.chapters.length} ch
+                        </span>
+                      </li>
+                    ))}
+                  </ul>
                 </div>
 
                 <div className="pt-3 border-t border-[var(--border-subtle)]">
                   <Link
                     href={`/${vol.slug}`}
-                    className="w-full px-3 py-2 border border-[var(--border-strong)] bg-[var(--bg-canvas)] hover:bg-[var(--bg-panel-elevated)] text-xs font-tabular-mono text-[var(--text-primary)] flex items-center justify-between transition-colors"
+                    className="w-full px-3 py-2 border border-[var(--border-strong)] bg-[var(--bg-canvas)] hover:bg-[var(--bg-panel-elevated)] text-xs font-sans font-medium text-[var(--text-primary)] flex items-center justify-between transition-colors"
                   >
                     <span>
                       Open Volume {vol.volumeNumber}: {vol.shortTitle ?? vol.title}
@@ -328,6 +679,119 @@ export default function HomePage() {
               </div>
             );
           })}
+        </div>
+
+        {/* Dedicated Companion Card: Interactive Statistics Volume */}
+        <div className="border border-[var(--border-strong)] bg-[var(--bg-panel)] p-5 sm:p-6 space-y-4">
+          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--border-subtle)] pb-3">
+            <div className="space-y-1">
+              <span className="text-xs font-tabular-mono uppercase tracking-wider font-semibold text-[var(--math-ink-lower)] block">
+                COMPANION STATISTICS VOLUME · {statsVolume.modules.length} MODULES · 18 INTERACTIVE LABS
+              </span>
+              <h3 className="font-math-serif text-2xl font-semibold text-[var(--text-primary)]">
+                <Link
+                  href={`/${statsVolume.slug}`}
+                  className="hover:underline underline-offset-4"
+                >
+                  {statsVolume.title}
+                </Link>
+              </h3>
+              <p className="font-math-serif text-sm text-[var(--text-secondary)] max-w-3xl">
+                <MathRichText text={statsVolume.description} />
+              </p>
+            </div>
+
+            <Link
+              href={`/${statsVolume.slug}`}
+              className="px-4 py-2.5 border border-[var(--border-strong)] bg-[#D5658B] text-[#1E1F22] font-sans font-semibold text-xs inline-flex items-center gap-1.5 hover:opacity-95 shrink-0"
+            >
+              <span>Explore Statistics Volume</span>
+              <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+            </Link>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5">
+            {statsVolume.modules.map((mod) => (
+              <Link
+                key={mod.id}
+                href={`/${statsVolume.slug}/${mod.slug}`}
+                className="border border-[var(--border-subtle)] bg-[var(--bg-canvas)] hover:bg-[var(--bg-panel-elevated)] px-3 py-2.5 flex items-center justify-between gap-2 text-xs transition-colors"
+              >
+                <span className="truncate text-[var(--text-primary)] font-sans font-medium">
+                  <span className="font-tabular-mono text-[var(--math-ink-lower)] mr-1.5">
+                    {mod.numberLabel}
+                  </span>
+                  {mod.title}
+                </span>
+                <span className="font-tabular-mono text-[11px] text-[var(--text-muted)] shrink-0">
+                  {mod.chapters.length} ch
+                </span>
+              </Link>
+            ))}
+          </div>
+        </div>
+
+        {/* Bottom Resource Interlink Strip */}
+        <div className="border border-[var(--border-subtle)] bg-[var(--bg-panel)] p-4 sm:p-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+          <Link
+            href="/formulas"
+            className="border border-[var(--border-subtle)] bg-[var(--bg-canvas)] hover:bg-[var(--bg-panel-elevated)] p-3 flex items-center justify-between gap-2 transition-colors"
+          >
+            <div>
+              <span className="text-xs font-sans font-semibold text-[var(--text-primary)] block">
+                Formula Sheets ({formulaSheets.length})
+              </span>
+              <span className="text-[11px] font-math-serif text-[var(--text-secondary)]">
+                Quick-reference equations
+              </span>
+            </div>
+            <Sigma className="w-4 h-4 text-[var(--math-ink-x)] shrink-0" aria-hidden="true" />
+          </Link>
+
+          <Link
+            href="/how-to-use"
+            className="border border-[var(--border-subtle)] bg-[var(--bg-canvas)] hover:bg-[var(--bg-panel-elevated)] p-3 flex items-center justify-between gap-2 transition-colors"
+          >
+            <div>
+              <span className="text-xs font-sans font-semibold text-[var(--text-primary)] block">
+                How to Use Wanna Math
+              </span>
+              <span className="text-[11px] font-math-serif text-[var(--text-secondary)]">
+                Syntax &amp; color guide
+              </span>
+            </div>
+            <BookOpen className="w-4 h-4 text-[var(--math-ink-y)] shrink-0" aria-hidden="true" />
+          </Link>
+
+          <Link
+            href="/roadmap"
+            className="border border-[var(--border-subtle)] bg-[var(--bg-canvas)] hover:bg-[var(--bg-panel-elevated)] p-3 flex items-center justify-between gap-2 transition-colors"
+          >
+            <div>
+              <span className="text-xs font-sans font-semibold text-[var(--text-primary)] block">
+                All Topics ({totalChapters})
+              </span>
+              <span className="text-[11px] font-math-serif text-[var(--text-secondary)]">
+                Full curriculum map
+              </span>
+            </div>
+            <Layers className="w-4 h-4 text-[var(--math-ink-z)] shrink-0" aria-hidden="true" />
+          </Link>
+
+          <Link
+            href="/about"
+            className="border border-[var(--border-subtle)] bg-[var(--bg-canvas)] hover:bg-[var(--bg-panel-elevated)] p-3 flex items-center justify-between gap-2 transition-colors"
+          >
+            <div>
+              <span className="text-xs font-sans font-semibold text-[var(--text-primary)] block">
+                About Wanna Math
+              </span>
+              <span className="text-[11px] font-math-serif text-[var(--text-secondary)]">
+                Author &amp; mission
+              </span>
+            </div>
+            <ArrowRight className="w-4 h-4 text-[var(--text-muted)] shrink-0" aria-hidden="true" />
+          </Link>
         </div>
       </section>
     </div>
