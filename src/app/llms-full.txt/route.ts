@@ -3,7 +3,6 @@ import {
   BRAND_DISPLAY_NAME,
   BRAND_TAGLINE,
   CREATOR,
-  REPO_URL,
   SITE_DESCRIPTION,
   SITE_NAME,
   SITE_URL,
@@ -33,7 +32,6 @@ export function GET() {
     `- **All Topics:** ${absoluteUrl("/roadmap")}`,
     `- **Coverage:** ${volumes.length} Volumes, ${totalModules} Modules, ${totalChapters} Chapters, ${totalLabs} Interactive Labs`,
     `- **Author:** ${CREATOR.name} (${CREATOR.affiliation}) — ${CREATOR.githubUrl}`,
-    `- **Repository:** ${REPO_URL}`,
     "",
   ];
 

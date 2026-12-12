@@ -5,12 +5,13 @@ import Image from "next/image";
 import {
   ChevronRight,
   ExternalLink,
+  FileText,
   GitBranch,
   Globe,
   Map,
   Compass,
   Clock,
-  Users,
+  Layers,
 } from "lucide-react";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { buildAboutJsonLd } from "@/lib/seo/structuredData";
@@ -19,7 +20,7 @@ import { buildPageMetadata } from "@/lib/seo/siteConfig";
 export const metadata: Metadata = buildPageMetadata({
   title: "About",
   description:
-    "About wanna math — an open-source interactive 6-volume engineering mathematics resource created by Swapnonil Nath (IIT Kharagpur) to make math intuitive and time-efficient.",
+    "About wanna math — an interactive engineering mathematics and statistics learning platform created by Swapnonil Nath (IIT Kharagpur) to make math intuitive and time-efficient.",
   path: "/about",
 });
 
@@ -43,23 +44,23 @@ export default function AboutPage() {
       <section className="space-y-6">
         <div className="max-w-3xl space-y-3">
           <span className="px-2.5 py-1 border border-[var(--border-strong)] bg-[var(--bg-panel)] text-xs font-tabular-mono text-[var(--math-ink-grid)] inline-block">
-            OPEN-SOURCE PROJECT • VOLUMES I–VI
+            INTERACTIVE TEXTBOOK • VOLUMES I–VI &amp; STATISTICS
           </span>
           <h1 className="font-math-serif text-4xl sm:text-5xl font-semibold text-[var(--text-primary)]">
             About wanna math
           </h1>
           <p className="font-math-serif text-lg text-[var(--text-secondary)] leading-relaxed">
-            <strong>wanna math</strong> is an open-source, interactive
-            engineering mathematics textbook organized across six core volumes —
-            spanning 85 chapters and 104 synchronized 2D/3D laboratories (plus
-            20 verified formula reference sheets and an 18-chapter Statistics
-            Volume) from single-variable calculus through multivariable vector
-            calculus, linear algebra, differential equations, complex transforms,
-            and numerical methods.
+            <strong>wanna math</strong> is an interactive engineering
+            mathematics and statistics learning platform organized across six
+            core volumes — spanning 85 chapters and 104 synchronized 2D/3D
+            laboratories (plus 20 verified formula reference sheets and an
+            18-chapter Statistics Volume) from single-variable calculus through
+            multivariable vector calculus, linear algebra, differential
+            equations, complex transforms, and numerical methods.
           </p>
         </div>
 
-        {/* Mission & Open Source Goal */}
+        {/* Mission & Pedagogy */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
           <article className="border border-[var(--border-strong)] bg-[var(--bg-panel)] p-5 space-y-2.5">
             <div className="flex items-center gap-2 text-xs font-tabular-mono text-[var(--math-ink-x)]">
@@ -93,42 +94,39 @@ export default function AboutPage() {
 
           <article className="border border-[var(--border-strong)] bg-[var(--bg-panel)] p-5 space-y-2.5">
             <div className="flex items-center gap-2 text-xs font-tabular-mono text-[var(--math-ink-z)]">
-              <Users className="w-4 h-4 shrink-0" aria-hidden="true" />
-              <span>03. OPEN COLLABORATION</span>
+              <Layers className="w-4 h-4 shrink-0" aria-hidden="true" />
+              <span>03. STRUCTURED MASTERY</span>
             </div>
             <h2 className="font-math-serif text-xl font-semibold text-[var(--text-primary)]">
-              Open Source by Intent
+              Built for Deep Understanding
             </h2>
             <p className="font-math-serif text-sm text-[var(--text-secondary)] leading-relaxed">
-              The project is intentionally open source so students, educators,
-              and developers can inspect the math, suggest improvements, or
-              contribute new interactive labs and explanations.
+              Every topic follows a structured flow from a plain-English
+              question and interactive experiment to step-by-step derivations and
+              verified formula quick sheets.
             </p>
           </article>
         </div>
 
-        {/* Open Source Contribute Bar */}
+        {/* Explore Curriculum Bar */}
         <div className="border border-[var(--border-subtle)] bg-[var(--bg-panel)] p-5 flex flex-wrap items-center justify-between gap-4">
           <div className="space-y-1 max-w-2xl">
             <h2 className="font-math-serif text-lg font-semibold text-[var(--text-primary)]">
-              Explore the Syllabus or Contribute on GitHub
+              Explore the Complete Curriculum &amp; Formula Library
             </h2>
             <p className="font-math-serif text-sm text-[var(--text-secondary)]">
-              Every chapter, visualization primitive, and syllabus registry
-              manifest is open for inspection, bug fixes, and pull requests.
+              Jump directly to verified reference sheets or browse every
+              volume, module, and interactive playground across the full syllabus.
             </p>
           </div>
           <div className="flex flex-wrap items-center gap-3">
-            <a
-              href="https://github.com/swapnonil2007/WannaMath"
-              target="_blank"
-              rel="noopener noreferrer"
+            <Link
+              href="/formulas"
               className="min-h-[38px] px-4 py-2 border border-[var(--border-strong)] bg-[var(--bg-canvas)] hover:bg-[var(--bg-panel-elevated)] text-xs font-tabular-mono font-medium text-[var(--text-primary)] flex items-center gap-2 transition-colors"
             >
-              <GitBranch className="w-3.5 h-3.5 text-[var(--math-ink-z)]" aria-hidden="true" />
-              <span>GitHub Repository</span>
-              <ExternalLink className="w-3 h-3 text-[var(--text-muted)]" aria-hidden="true" />
-            </a>
+              <FileText className="w-3.5 h-3.5 text-[var(--math-ink-z)]" aria-hidden="true" />
+              <span>Formula Sheets</span>
+            </Link>
             <Link
               href="/roadmap"
               className="min-h-[38px] px-4 py-2 border border-[var(--border-strong)] bg-[var(--bg-canvas)] hover:bg-[var(--bg-panel-elevated)] text-xs font-tabular-mono font-medium text-[var(--text-primary)] flex items-center gap-2 transition-colors"
@@ -194,11 +192,11 @@ export default function AboutPage() {
                   </strong>
                   . I started building <strong>wanna math</strong> to connect
                   standard engineering coursework with direct visual intuition
-                  and keep a straightforward, open resource useful for students
+                  and build a straightforward, intuitive visual platform useful for students
                   and engineers.
                 </p>
                 <p>
-                  Outside coursework and open-source math tools, I am a
+                  Outside coursework and building interactive math tools, I am a
                   co-founder at{" "}
                   <a
                     href="https://spotmybusiness.in"

@@ -1,4 +1,4 @@
-# Developer Setup, Contributing & Deployment Guide
+# Internal Development & Deployment Guide
 
 This guide covers running **wanna math** (`WannaMath`) locally, configuring environment variables, adding new chapters or laboratories without breaking design or accessibility invariants, and deploying to production.
 
@@ -11,9 +11,8 @@ This guide covers running **wanna math** (`WannaMath`) locally, configuring envi
 
 ### Commands
 ```bash
-# 1. Clone the repository
-git clone https://github.com/swapnonil2007/WannaMath.git
-cd WannaMath
+# 1. Open the workspace root
+cd Integral_vis
 
 # 2. Install dependencies
 npm install
@@ -79,14 +78,14 @@ For full step-by-step instructions and curriculum templates, also see [`archive/
 Per [`AGENTS.md`](../AGENTS.md):
 1. Verify clean typechecking and static generation after changes (`npx tsc --noEmit` and `npm run build`).
 2. Update milestone records in [`archive/01_CURRENT_STATUS.md`](../archive/01_CURRENT_STATUS.md) and [`archive/01_GLOBAL_STATUS.md`](../archive/01_GLOBAL_STATUS.md) when shipping significant curriculum or platform changes.
-3. Commit cleanly on `main` and push to `origin/main`.
+3. Commit cleanly on `proprietary` and push to `origin/proprietary`.
 
 ---
 
 ## 5. Production Deployment Checklist
 
 1. Set `NEXT_PUBLIC_SITE_URL` in your hosting provider (e.g., Vercel) if deploying to a custom domain other than `https://wannamath.vercel.app`.
-2. Deploy from branch `main`.
+2. Deploy from branch `proprietary`.
 3. Verify live HTTP responses on the deployed origin for:
    - `/robots.txt`
    - `/sitemap.xml`

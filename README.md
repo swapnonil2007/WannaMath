@@ -2,7 +2,9 @@
 
 > **Math ain't scary (not anymore)** — Interactive Engineering Mathematics Playground (`v2.0`)
 
-An open-source, interactive **6-Volume Engineering Mathematics Textbook & Visualization Platform** built to make university-level mathematics intuitive, visual, and fast to grasp for students and engineers. Every chapter pairs traditional $\KaTeX$ symbolic notation with synchronized 2D SVG plots and 3D WebGL viewports inside a structured **Volume → Module → Chapter → Lab** architecture across **`113` statically generated routes**.
+A proprietary, interactive **Engineering Mathematics & Statistics Textbook & Visualization Platform** built to make university-level mathematics intuitive, visual, and fast to grasp for students and engineers. Every chapter pairs traditional $\KaTeX$ symbolic notation with synchronized 2D SVG plots and 3D WebGL viewports inside a structured **Volume → Module → Chapter → Lab** architecture.
+
+**License:** Proprietary — All Rights Reserved.
 
 ---
 
@@ -14,7 +16,7 @@ An open-source, interactive **6-Volume Engineering Mathematics Textbook & Visual
 | **[`docs/CURRICULUM_CATALOG.md`](./docs/CURRICULUM_CATALOG.md)** | Complete index of all **6 Volumes, 20 Modules, 65 Chapters, and 82 Interactive Labs** with canonical URLs, study estimates, and component keys |
 | **[`docs/VISUALIZATION_AND_MATH_ENGINE.md`](./docs/VISUALIZATION_AND_MATH_ENGINE.md)** | Butterfly palette tokens, zero-gradient flat design, Light/Dark WCAG AA adaptive inks (`--math-ink-*`), tree-shaken `mathjs/number` compiler, and shared 2D/3D primitives |
 | **[`docs/SEO_GEO_PERFORMANCE.md`](./docs/SEO_GEO_PERFORMANCE.md)** | Technical SEO (`sitemap.xml`, `robots.txt`, OG/Twitter, PWA icons), GEO (`/llms.txt`, `/llms-full.txt`, Schema.org JSON-LD `@graph`), CWV/CLS engineering, & Lighthouse/AST verification benchmarks |
-| **[`docs/CONTRIBUTING_AND_DEPLOYMENT.md`](./docs/CONTRIBUTING_AND_DEPLOYMENT.md)** | Local setup, environment variables (`NEXT_PUBLIC_SITE_URL`), chapter/lab authoring workflow, accessibility/design rules, and Vercel production deployment checklist |
+| **[`docs/DEVELOPMENT_AND_DEPLOYMENT.md`](./docs/DEVELOPMENT_AND_DEPLOYMENT.md)** | Local setup, environment variables (`NEXT_PUBLIC_SITE_URL`), chapter/lab authoring workflow, accessibility/design rules, and Vercel production deployment checklist |
 
 *(Internal architectural rules and historical milestone logs remain preserved in [`AGENTS.md`](./AGENTS.md) and [`archive/`](./archive/).)*
 
@@ -59,18 +61,18 @@ An open-source, interactive **6-Volume Engineering Mathematics Textbook & Visual
 ## Project Structure
 
 ```text
-├── docs/                                   # GitHub engineering & curriculum documentation
+├── docs/                                   # Engineering & curriculum documentation
 │   ├── ARCHITECTURE.md                     # 4-tier routing, SSG registry, shell & code-splitting
-│   ├── CURRICULUM_CATALOG.md               # Complete 6-Vol, 20-Mod, 65-Ch, 82-Lab directory
+│   ├── CURRICULUM_CATALOG.md               # Complete curriculum directory
 │   ├── VISUALIZATION_AND_MATH_ENGINE.md    # Butterfly palette, light-dark inks, mathParser & primitives
 │   ├── SEO_GEO_PERFORMANCE.md              # SEO/GEO endpoints, JSON-LD, CWV/CLS & Lighthouse results
-│   └── CONTRIBUTING_AND_DEPLOYMENT.md      # Local dev, adding topics, env vars & deployment checklist
+│   └── DEVELOPMENT_AND_DEPLOYMENT.md       # Local dev, adding topics, env vars & deployment checklist
 ├── src/
 │   ├── app/
 │   │   ├── [volume]/[module]/[chapter]/    # 4-tier Volume → Module → Chapter dispatcher
 │   │   ├── calculus/                       # Permanent-redirected v1.0 static fallback routes
-│   │   ├── roadmap/                        # Master 6-Volume Syllabus Matrix (/roadmap)
-│   │   ├── about/                          # Project mission, open-source overview & creator bio (/about)
+│   │   ├── roadmap/                        # Master All-Topics Curriculum Matrix (/roadmap)
+│   │   ├── about/                          # Project mission, platform overview & creator bio (/about)
 │   │   ├── llms.txt/ & llms-full.txt/      # Static machine-readable GEO textbook feeds
 │   │   ├── opengraph-image.tsx             # Satori 1200×630 OpenGraph social card (+ twitter-image.tsx)
 │   │   ├── pwa-icon/[size]/                # Static 192×192 & 512×512 PNG app icons
@@ -108,9 +110,8 @@ An open-source, interactive **6-Volume Engineering Mathematics Textbook & Visual
 ## Quick Start
 
 ```bash
-# 1. Clone the repository
-git clone https://github.com/swapnonil2007/WannaMath.git
-cd WannaMath
+# 1. Enter workspace root
+cd Integral_vis
 
 # 2. Install dependencies
 npm install
@@ -131,9 +132,9 @@ NEXT_PUBLIC_SITE_URL=https://your-domain.com
 
 ---
 
-## Contributing
+## Ownership & License
 
-Contributions, bug fixes, visual polish, and new interactive laboratories are welcome. Before submitting a PR, read [`docs/CONTRIBUTING_AND_DEPLOYMENT.md`](./docs/CONTRIBUTING_AND_DEPLOYMENT.md) and [`AGENTS.md`](./AGENTS.md) to verify color-token, zero-gradient, accessibility (`aria-label` / `role="math"` / `role="img"`), and `CLS` standards.
+All rights reserved. **Wanna Math** (`wanna math`) is proprietary software created and owned by **Swapnonil Nath**. Unauthorized redistribution, commercial relicensing, or public mirroring of this branch's codebase is prohibited. Internal updates should follow [`docs/DEVELOPMENT_AND_DEPLOYMENT.md`](./docs/DEVELOPMENT_AND_DEPLOYMENT.md) and [`AGENTS.md`](./AGENTS.md) to verify color-token, zero-gradient, accessibility (`aria-label` / `role="math"` / `role="img"`), and `CLS` standards.
 
 ---
 

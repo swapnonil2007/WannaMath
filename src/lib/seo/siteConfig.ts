@@ -19,10 +19,6 @@ export const SITE_TITLE_DEFAULT =
 export const SITE_DESCRIPTION =
   "Explore single-variable calculus, linear algebra, multivariable and vector calculus, differential equations, complex transforms, and numerical methods through synchronized 2D and 3D interactive visualizations.";
 
-export const REPO_URL = "https://github.com/swapnonil2007/WannaMath";
-export const REPO_ISSUES_URL =
-  "https://github.com/swapnonil2007/WannaMath/issues";
-
 export const CREATOR = {
   name: "Swapnonil Nath",
   affiliation: "IIT Kharagpur",

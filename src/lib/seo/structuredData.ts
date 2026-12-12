@@ -8,7 +8,6 @@ import {
   BRAND_DISPLAY_NAME,
   BRAND_TAGLINE,
   CREATOR,
-  REPO_URL,
   SITE_DESCRIPTION,
   SITE_NAME,
   SITE_TITLE_DEFAULT,
@@ -56,7 +55,7 @@ function getOrganizationNode() {
       height: 512,
     },
     founder: { "@id": CREATOR_ID },
-    sameAs: [REPO_URL, CREATOR.githubUrl],
+    sameAs: [CREATOR.githubUrl, CREATOR.linkedinUrl, CREATOR.websiteUrl],
   };
 }
 
@@ -209,7 +208,7 @@ export function buildAboutJsonLd() {
         url: aboutUrl,
         name: "About wanna math",
         description:
-          "About wanna math — an open-source interactive 6-volume engineering mathematics resource created by Swapnonil Nath (IIT Kharagpur) to make math intuitive and time-efficient.",
+          "About wanna math — an interactive engineering mathematics and statistics learning platform created by Swapnonil Nath (IIT Kharagpur) to make math intuitive and time-efficient.",
         isPartOf: { "@id": WEBSITE_ID },
         inLanguage: "en-US",
         mainEntity: getCreatorNode(true),

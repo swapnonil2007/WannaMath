@@ -7,8 +7,6 @@ import {
   BRAND_DISPLAY_NAME,
   BRAND_TAGLINE,
   CREATOR,
-  REPO_ISSUES_URL,
-  REPO_URL,
 } from "@/lib/seo/siteConfig";
 
 const INTERNAL_EXPLORE_LINKS = [
@@ -17,7 +15,7 @@ const INTERNAL_EXPLORE_LINKS = [
   { href: "/statistics", label: "Statistics Volume (18 Chapters)" },
   { href: "/roadmap", label: "All Topics (103 Chapters)" },
   { href: "/how-to-use", label: "How to Use Wanna Math" },
-  { href: "/about", label: "About & Open Source" },
+  { href: "/about", label: "About Wanna Math" },
   {
     href: "/multivariable-calculus/integral-calculus/double-integrals",
     label: "Double Integrals Lab",
@@ -29,10 +27,9 @@ const INTERNAL_EXPLORE_LINKS = [
 ] as const;
 
 const EXTERNAL_RESOURCE_LINKS = [
-  { href: REPO_URL, label: "WannaMath on GitHub" },
-  { href: REPO_ISSUES_URL, label: "Issues & Contribute" },
   { href: "https://katex.org/", label: "KaTeX Typesetting" },
   { href: "https://threejs.org/", label: "Three.js WebGL Engine" },
+  { href: "https://nextjs.org/", label: "Next.js Platform" },
 ] as const;
 
 export function Footer() {
@@ -182,13 +179,13 @@ export function Footer() {
             </ul>
           </nav>
 
-          {/* Col 4: External Links — Open Source & Stack */}
+          {/* Col 4: External Technology Links */}
           <nav
-            aria-label="External resources and source code"
+            aria-label="External technology links"
             className="sm:col-span-2 lg:col-span-2 space-y-3"
           >
             <h2 className="text-xs font-tabular-mono uppercase tracking-wider text-[var(--text-muted)]">
-              Project &amp; External
+              Technology &amp; Stack
             </h2>
             <ul className="space-y-1 text-sm">
               {EXTERNAL_RESOURCE_LINKS.map((item) => (
@@ -226,7 +223,7 @@ export function Footer() {
             >
               {CREATOR.name}
             </a>{" "}
-            • Open-Source Engineering Math
+            • All Rights Reserved
           </p>
         </div>
       </div>
