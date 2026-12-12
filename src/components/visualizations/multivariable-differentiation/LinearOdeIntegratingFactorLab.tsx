@@ -261,7 +261,7 @@ export function LinearOdeIntegratingFactorLab() {
       {
         id: "p",
         label: "Coefficient Function P(x)",
-        shortLabel: "P(x)",
+        shortLabel: "Coefficient P(x)",
         value: pExpr,
         onChange: (v) => {
           setPExpr(v);
@@ -274,7 +274,7 @@ export function LinearOdeIntegratingFactorLab() {
       {
         id: "q",
         label: "Forcing Function Q(x)",
-        shortLabel: "Q(x)",
+        shortLabel: "Forcing Term Q(x)",
         value: qExpr,
         onChange: (v) => {
           setQExpr(v);

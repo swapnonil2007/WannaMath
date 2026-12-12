@@ -261,7 +261,7 @@ export function WronskianPhaseAreaLab() {
       {
         id: "y1",
         label: "First Solution y₁(x)",
-        shortLabel: "y₁(x)",
+        shortLabel: "First Solution y₁",
         value: y1Expr,
         onChange: (val) => {
           setY1Expr(val);
@@ -274,7 +274,7 @@ export function WronskianPhaseAreaLab() {
       {
         id: "y2",
         label: "Second Solution y₂(x)",
-        shortLabel: "y₂(x)",
+        shortLabel: "Second Solution y₂",
         value: y2Expr,
         onChange: (val) => {
           setY2Expr(val);

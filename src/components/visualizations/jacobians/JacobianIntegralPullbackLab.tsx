@@ -427,7 +427,7 @@ export function JacobianIntegralPullbackLab() {
       {
         id: "fExpr",
         label: "Integrand f(x, y)",
-        shortLabel: "f(x, y)",
+        shortLabel: "Integrand",
         value: fExpr,
         onChange: (val) => {
           setFExpr(val);
@@ -446,7 +446,7 @@ export function JacobianIntegralPullbackLab() {
       {
         id: "xExpr",
         label: "Forward Mapping x(u, v)",
-        shortLabel: "x(u, v)",
+        shortLabel: "x-Mapping",
         value: xExpr,
         onChange: (val) => {
           setXExpr(val);
@@ -465,7 +465,7 @@ export function JacobianIntegralPullbackLab() {
       {
         id: "yExpr",
         label: "Forward Mapping y(u, v)",
-        shortLabel: "y(u, v)",
+        shortLabel: "y-Mapping",
         value: yExpr,
         onChange: (val) => {
           setYExpr(val);
@@ -483,8 +483,8 @@ export function JacobianIntegralPullbackLab() {
       },
       {
         id: "uMin",
-        label: "Outer Lower Limit u_min",
-        shortLabel: "u_min",
+        label: "Outer Lower Limit (u)",
+        shortLabel: "Outer Lower (u)",
         value: uMinExpr,
         onChange: (val) => {
           setUMinExpr(val);
@@ -497,8 +497,8 @@ export function JacobianIntegralPullbackLab() {
       },
       {
         id: "uMax",
-        label: "Outer Upper Limit u_max",
-        shortLabel: "u_max",
+        label: "Outer Upper Limit (u)",
+        shortLabel: "Outer Upper (u)",
         value: uMaxExpr,
         onChange: (val) => {
           setUMaxExpr(val);
@@ -511,8 +511,8 @@ export function JacobianIntegralPullbackLab() {
       },
       {
         id: "vMin",
-        label: "Inner Lower Limit v_min(u)",
-        shortLabel: "v_min(u)",
+        label: "Inner Lower Limit v₁(u)",
+        shortLabel: "Inner Lower (v)",
         value: vMinExpr,
         onChange: (val) => {
           setVMinExpr(val);
@@ -525,8 +525,8 @@ export function JacobianIntegralPullbackLab() {
       },
       {
         id: "vMax",
-        label: "Inner Upper Limit v_max(u)",
-        shortLabel: "v_max(u)",
+        label: "Inner Upper Limit v₂(u)",
+        shortLabel: "Inner Upper (v)",
         value: vMaxExpr,
         onChange: (val) => {
           setVMaxExpr(val);

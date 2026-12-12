@@ -408,7 +408,7 @@ export function DivergenceTheoremLab() {
               {
                 id: "p",
                 label: "x-Component P(x, y, z)",
-                shortLabel: "P(x,y,z)",
+                shortLabel: "x-Component (P)",
                 value: pExpr,
                 onChange: (val) => {
                   setActivePresetId("custom");
@@ -421,7 +421,7 @@ export function DivergenceTheoremLab() {
               {
                 id: "q",
                 label: "y-Component Q(x, y, z)",
-                shortLabel: "Q(x,y,z)",
+                shortLabel: "y-Component (Q)",
                 value: qExpr,
                 onChange: (val) => {
                   setActivePresetId("custom");
@@ -434,7 +434,7 @@ export function DivergenceTheoremLab() {
               {
                 id: "r",
                 label: "z-Component R(x, y, z)",
-                shortLabel: "R(x,y,z)",
+                shortLabel: "z-Component (R)",
                 value: rExpr,
                 onChange: (val) => {
                   setActivePresetId("custom");

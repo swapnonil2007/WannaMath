@@ -430,7 +430,7 @@ export function TripleVoxelDensityLab() {
       {
         id: "density",
         label: "3D Density ρ(x, y, z)",
-        shortLabel: "ρ(x,y,z)",
+        shortLabel: "Density",
         value: densityExpr,
         onChange: (val) => {
           setDensityId("custom");
@@ -452,7 +452,7 @@ export function TripleVoxelDensityLab() {
       {
         id: "xMin",
         label: "Outer Lower Limit a",
-        shortLabel: "a",
+        shortLabel: "Outer Lower",
         value: xMinExpr,
         onChange: (val) => {
           setSolidId("custom");
@@ -466,7 +466,7 @@ export function TripleVoxelDensityLab() {
       {
         id: "xMax",
         label: "Outer Upper Limit b",
-        shortLabel: "b",
+        shortLabel: "Outer Upper",
         value: xMaxExpr,
         onChange: (val) => {
           setSolidId("custom");
@@ -480,7 +480,7 @@ export function TripleVoxelDensityLab() {
       {
         id: "yMin",
         label: "Middle Lower Curve g₁(x)",
-        shortLabel: "g₁(x)",
+        shortLabel: "Middle Lower",
         value: yMinExpr,
         onChange: (val) => {
           setSolidId("custom");
@@ -494,7 +494,7 @@ export function TripleVoxelDensityLab() {
       {
         id: "yMax",
         label: "Middle Upper Curve g₂(x)",
-        shortLabel: "g₂(x)",
+        shortLabel: "Middle Upper",
         value: yMaxExpr,
         onChange: (val) => {
           setSolidId("custom");
@@ -508,7 +508,7 @@ export function TripleVoxelDensityLab() {
       {
         id: "zMin",
         label: "Inner Lower Surface u₁(x,y)",
-        shortLabel: "u₁(x,y)",
+        shortLabel: "Inner Lower",
         value: zMinExpr,
         onChange: (val) => {
           setSolidId("custom");
@@ -522,7 +522,7 @@ export function TripleVoxelDensityLab() {
       {
         id: "zMax",
         label: "Inner Upper Surface u₂(x,y)",
-        shortLabel: "u₂(x,y)",
+        shortLabel: "Inner Upper",
         value: zMaxExpr,
         onChange: (val) => {
           setSolidId("custom");

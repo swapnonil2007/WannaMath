@@ -286,7 +286,7 @@ export function PolarCoordinateAreaLab() {
       {
         id: "integrand",
         label: "Polar Integrand f(r, θ)",
-        shortLabel: "f(r, θ)",
+        shortLabel: "Integrand",
         value: integrandExpr,
         onChange: (val) => {
           setPresetId("custom");
@@ -308,7 +308,7 @@ export function PolarCoordinateAreaLab() {
       {
         id: "thetaMin",
         label: "Outer Lower Angle α",
-        shortLabel: "α",
+        shortLabel: "Outer Lower Angle",
         value: thetaMinExpr,
         onChange: (val) => {
           setPresetId("custom");
@@ -322,7 +322,7 @@ export function PolarCoordinateAreaLab() {
       {
         id: "thetaMax",
         label: "Outer Upper Angle β",
-        shortLabel: "β",
+        shortLabel: "Outer Upper Angle",
         value: thetaMaxExpr,
         onChange: (val) => {
           setPresetId("custom");
@@ -336,7 +336,7 @@ export function PolarCoordinateAreaLab() {
       {
         id: "rMin",
         label: "Inner Radial Curve r₁(θ)",
-        shortLabel: "r₁(θ)",
+        shortLabel: "Inner Lower Radius",
         value: rMinExpr,
         onChange: (val) => {
           setPresetId("custom");
@@ -350,7 +350,7 @@ export function PolarCoordinateAreaLab() {
       {
         id: "rMax",
         label: "Outer Radial Curve r₂(θ)",
-        shortLabel: "r₂(θ)",
+        shortLabel: "Inner Upper Radius",
         value: rMaxExpr,
         onChange: (val) => {
           setPresetId("custom");

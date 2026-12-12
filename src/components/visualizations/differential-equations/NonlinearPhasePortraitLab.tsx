@@ -308,7 +308,7 @@ export function NonlinearPhasePortraitLab() {
       {
         id: "f",
         label: "x-Dynamics f(x, y)",
-        shortLabel: "dx/dt",
+        shortLabel: "x-Rate (dx/dt)",
         value: fExpr,
         onChange: (v) => {
           setFExpr(v);
@@ -321,7 +321,7 @@ export function NonlinearPhasePortraitLab() {
       {
         id: "g",
         label: "y-Dynamics g(x, y)",
-        shortLabel: "dy/dt",
+        shortLabel: "y-Rate (dy/dt)",
         value: gExpr,
         onChange: (v) => {
           setGExpr(v);

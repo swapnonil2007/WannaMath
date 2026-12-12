@@ -283,7 +283,7 @@ export function DivCurlProbeLab() {
               {
                 id: "p",
                 label: "x-Component P(x, y, z)",
-                shortLabel: "P(x,y,z)",
+                shortLabel: "x-Component (P)",
                 value: pExpr,
                 onChange: (val) => {
                   setPExpr(val);
@@ -296,7 +296,7 @@ export function DivCurlProbeLab() {
               {
                 id: "q",
                 label: "y-Component Q(x, y, z)",
-                shortLabel: "Q(x,y,z)",
+                shortLabel: "y-Component (Q)",
                 value: qExpr,
                 onChange: (val) => {
                   setQExpr(val);
@@ -309,7 +309,7 @@ export function DivCurlProbeLab() {
               {
                 id: "r",
                 label: "z-Component R(x, y, z)",
-                shortLabel: "R(x,y,z)",
+                shortLabel: "z-Component (R)",
                 value: rExpr,
                 onChange: (val) => {
                   setRExpr(val);

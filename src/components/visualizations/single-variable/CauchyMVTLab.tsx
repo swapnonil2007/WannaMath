@@ -401,7 +401,7 @@ export function CauchyMVTLab() {
       {
         id: "f",
         label: "Vertical component f(t)",
-        shortLabel: "f(t)",
+        shortLabel: "Vertical f(t)",
         value: fExpr,
         onChange: (val) => {
           setFExpr(val);
@@ -415,7 +415,7 @@ export function CauchyMVTLab() {
       {
         id: "g",
         label: "Horizontal component g(t)",
-        shortLabel: "g(t)",
+        shortLabel: "Horizontal g(t)",
         value: gExpr,
         onChange: (val) => {
           setGExpr(val);

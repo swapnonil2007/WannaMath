@@ -459,7 +459,7 @@ export function OneSidedLimitsExplorerLab() {
         {
           id: "fx",
           label: "Function f(x)",
-          shortLabel: "f(x)",
+          shortLabel: "Function",
           value: expr,
           onChange: (val) => {
             setExpr(val);
@@ -476,7 +476,7 @@ export function OneSidedLimitsExplorerLab() {
       {
         id: "left",
         label: "Left branch (x < a)",
-        shortLabel: "f₋(x) (x < a)",
+        shortLabel: "Left Branch (x < a)",
         value: leftExpr,
         onChange: (val) => {
           setLeftExpr(val);
@@ -490,7 +490,7 @@ export function OneSidedLimitsExplorerLab() {
       {
         id: "right",
         label: "Right branch (x ≥ a)",
-        shortLabel: "f₊(x) (x ≥ a)",
+        shortLabel: "Right Branch (x ≥ a)",
         value: rightExpr,
         onChange: (val) => {
           setRightExpr(val);

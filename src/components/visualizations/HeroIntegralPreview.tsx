@@ -427,7 +427,7 @@ export function HeroIntegralPreview() {
       {
         id: "integrand",
         label: "Integrand Surface z = f(x, y)",
-        shortLabel: "f(x, y)",
+        shortLabel: "Integrand",
         value: exprStr,
         onChange: setExprStr,
         allowedVars: ["x", "y"],
@@ -442,7 +442,7 @@ export function HeroIntegralPreview() {
         {
           id: "xMin",
           label: "Outer Lower Limit a",
-          shortLabel: "a",
+          shortLabel: "Outer Lower",
           value: xMinStr,
           onChange: (v) => {
             setActivePresetId("custom");
@@ -456,7 +456,7 @@ export function HeroIntegralPreview() {
         {
           id: "xMax",
           label: "Outer Upper Limit b",
-          shortLabel: "b",
+          shortLabel: "Outer Upper",
           value: xMaxStr,
           onChange: (v) => {
             setActivePresetId("custom");
@@ -470,7 +470,7 @@ export function HeroIntegralPreview() {
         {
           id: "yMinOfX",
           label: "Inner Lower Curve g₁(x)",
-          shortLabel: "g₁(x)",
+          shortLabel: "Inner Lower",
           value: yMinOfXStr,
           onChange: (v) => {
             setActivePresetId("custom");
@@ -484,7 +484,7 @@ export function HeroIntegralPreview() {
         {
           id: "yMaxOfX",
           label: "Inner Upper Curve g₂(x)",
-          shortLabel: "g₂(x)",
+          shortLabel: "Inner Upper",
           value: yMaxOfXStr,
           onChange: (v) => {
             setActivePresetId("custom");
@@ -502,7 +502,7 @@ export function HeroIntegralPreview() {
       {
         id: "yMin",
         label: "Outer Lower Limit c",
-        shortLabel: "c",
+        shortLabel: "Outer Lower",
         value: yMinStr,
         onChange: (v) => {
           setActivePresetId("custom");
@@ -516,7 +516,7 @@ export function HeroIntegralPreview() {
       {
         id: "yMax",
         label: "Outer Upper Limit d",
-        shortLabel: "d",
+        shortLabel: "Outer Upper",
         value: yMaxStr,
         onChange: (v) => {
           setActivePresetId("custom");
@@ -530,7 +530,7 @@ export function HeroIntegralPreview() {
       {
         id: "xMinOfY",
         label: "Inner Lower Curve h₁(y)",
-        shortLabel: "h₁(y)",
+        shortLabel: "Inner Lower",
         value: xMinOfYStr,
         onChange: (v) => {
           setActivePresetId("custom");
@@ -544,7 +544,7 @@ export function HeroIntegralPreview() {
       {
         id: "xMaxOfY",
         label: "Inner Upper Curve h₂(y)",
-        shortLabel: "h₂(y)",
+        shortLabel: "Inner Upper",
         value: xMaxOfYStr,
         onChange: (v) => {
           setActivePresetId("custom");

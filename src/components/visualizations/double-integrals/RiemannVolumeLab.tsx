@@ -593,7 +593,7 @@ export function RiemannVolumeLab() {
       {
         id: "surface",
         label: "Surface z = f(x, y)",
-        shortLabel: "f(x, y)",
+        shortLabel: "Integrand",
         value: surfaceExpr,
         onChange: (val) => {
           setSurfaceId("custom");
@@ -607,7 +607,7 @@ export function RiemannVolumeLab() {
       {
         id: "xMin",
         label: "Outer Lower Limit a",
-        shortLabel: "a",
+        shortLabel: "Outer Lower",
         value: xMinExpr,
         onChange: (val) => {
           setDomainShape("custom");
@@ -621,7 +621,7 @@ export function RiemannVolumeLab() {
       {
         id: "xMax",
         label: "Outer Upper Limit b",
-        shortLabel: "b",
+        shortLabel: "Outer Upper",
         value: xMaxExpr,
         onChange: (val) => {
           setDomainShape("custom");
@@ -635,7 +635,7 @@ export function RiemannVolumeLab() {
       {
         id: "yMin",
         label: "Inner Lower Curve g₁(x)",
-        shortLabel: "g₁(x)",
+        shortLabel: "Inner Lower",
         value: yMinExpr,
         onChange: (val) => {
           setDomainShape("custom");
@@ -649,7 +649,7 @@ export function RiemannVolumeLab() {
       {
         id: "yMax",
         label: "Inner Upper Curve g₂(x)",
-        shortLabel: "g₂(x)",
+        shortLabel: "Inner Upper",
         value: yMaxExpr,
         onChange: (val) => {
           setDomainShape("custom");

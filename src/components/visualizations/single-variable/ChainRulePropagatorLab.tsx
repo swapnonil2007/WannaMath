@@ -153,7 +153,7 @@ export function ChainRulePropagatorLab() {
       {
         id: "g",
         label: "Inner Map u = g(x)",
-        shortLabel: "u = g(x)",
+        shortLabel: "Inner Function g(x)",
         value: gExpr,
         onChange: (val) => {
           setGExpr(val);
@@ -166,7 +166,7 @@ export function ChainRulePropagatorLab() {
       {
         id: "f",
         label: "Outer Map y = f(u)",
-        shortLabel: "y = f(u)",
+        shortLabel: "Outer Function f(u)",
         value: fExpr,
         onChange: (val) => {
           setFExpr(val);

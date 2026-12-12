@@ -879,7 +879,7 @@ export function IteratedOrderChangeLab() {
       {
         id: "integrand",
         label: "Integrand f(x, y)",
-        shortLabel: "f(x, y)",
+        shortLabel: "Integrand",
         value: integrandExpr,
         onChange: setIntegrandExpr,
         allowedVars: ["x", "y"],
@@ -894,7 +894,7 @@ export function IteratedOrderChangeLab() {
         {
           id: "xLower",
           label: "Outer Lower Limit a",
-          shortLabel: "a",
+          shortLabel: "Outer Lower",
           value: xLowerExpr,
           onChange: setXLowerExpr,
           allowedVars: [],
@@ -905,7 +905,7 @@ export function IteratedOrderChangeLab() {
         {
           id: "xUpper",
           label: "Outer Upper Limit b",
-          shortLabel: "b",
+          shortLabel: "Outer Upper",
           value: xUpperExpr,
           onChange: setXUpperExpr,
           allowedVars: [],
@@ -915,8 +915,8 @@ export function IteratedOrderChangeLab() {
         },
         {
           id: "yMin",
-          label: "Entry Curve y_min(x)",
-          shortLabel: "y_min(x)",
+          label: "Inner Lower Curve y₁(x)",
+          shortLabel: "Inner Lower",
           value: yMinExpr,
           onChange: setYMinExpr,
           allowedVars: ["x"],
@@ -926,8 +926,8 @@ export function IteratedOrderChangeLab() {
         },
         {
           id: "yMax",
-          label: "Exit Curve y_max(x)",
-          shortLabel: "y_max(x)",
+          label: "Inner Upper Curve y₂(x)",
+          shortLabel: "Inner Upper",
           value: yMaxExpr,
           onChange: setYMaxExpr,
           allowedVars: ["x"],
@@ -942,7 +942,7 @@ export function IteratedOrderChangeLab() {
       {
         id: "yLower",
         label: "Outer Lower Limit c",
-        shortLabel: "c",
+        shortLabel: "Outer Lower",
         value: yLowerExpr,
         onChange: setYLowerExpr,
         allowedVars: [],
@@ -953,7 +953,7 @@ export function IteratedOrderChangeLab() {
       {
         id: "yUpper",
         label: "Outer Upper Limit d",
-        shortLabel: "d",
+        shortLabel: "Outer Upper",
         value: yUpperExpr,
         onChange: setYUpperExpr,
         allowedVars: [],
@@ -963,8 +963,8 @@ export function IteratedOrderChangeLab() {
       },
       {
         id: "xMin",
-        label: "Entry Curve x_min(y)",
-        shortLabel: "x_min(y)",
+        label: "Inner Lower Curve x₁(y)",
+        shortLabel: "Inner Lower",
         value: xMinExpr,
         onChange: setXMinExpr,
         allowedVars: ["y"],
@@ -974,8 +974,8 @@ export function IteratedOrderChangeLab() {
       },
       {
         id: "xMax",
-        label: "Exit Curve x_max(y)",
-        shortLabel: "x_max(y)",
+        label: "Inner Upper Curve x₂(y)",
+        shortLabel: "Inner Upper",
         value: xMaxExpr,
         onChange: setXMaxExpr,
         allowedVars: ["y"],

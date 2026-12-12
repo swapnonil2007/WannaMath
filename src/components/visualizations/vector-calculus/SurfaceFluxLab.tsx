@@ -247,7 +247,7 @@ export function SurfaceFluxLab() {
               {
                 id: "z",
                 label: "Surface Height z = g(x, y)",
-                shortLabel: "z = g(x,y)",
+                shortLabel: "Surface Height",
                 value: zExpr,
                 onChange: (val) => {
                   setZExpr(val);
@@ -260,7 +260,7 @@ export function SurfaceFluxLab() {
               {
                 id: "p",
                 label: "x-Component P(x, y, z)",
-                shortLabel: "P(x,y,z)",
+                shortLabel: "x-Component (P)",
                 value: pExpr,
                 onChange: (val) => {
                   setPExpr(val);
@@ -273,7 +273,7 @@ export function SurfaceFluxLab() {
               {
                 id: "q",
                 label: "y-Component Q(x, y, z)",
-                shortLabel: "Q(x,y,z)",
+                shortLabel: "y-Component (Q)",
                 value: qExpr,
                 onChange: (val) => {
                   setQExpr(val);
@@ -286,7 +286,7 @@ export function SurfaceFluxLab() {
               {
                 id: "r",
                 label: "z-Component R(x, y, z)",
-                shortLabel: "R(x,y,z)",
+                shortLabel: "z-Component (R)",
                 value: rExpr,
                 onChange: (val) => {
                   setRExpr(val);

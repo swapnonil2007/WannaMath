@@ -491,7 +491,7 @@ export function VectorFieldStreamlineExplorerLab() {
             {
               id: "p",
               label: "x-Component P(x, y, z)",
-              shortLabel: "P(x,y,z)",
+              shortLabel: "x-Component (P)",
               value: pExpr,
               allowedVars: ["x", "y", "z"],
               prefixLatex: "P =",
@@ -504,7 +504,7 @@ export function VectorFieldStreamlineExplorerLab() {
             {
               id: "q",
               label: "y-Component Q(x, y, z)",
-              shortLabel: "Q(x,y,z)",
+              shortLabel: "y-Component (Q)",
               value: qExpr,
               allowedVars: ["x", "y", "z"],
               prefixLatex: "Q =",
@@ -517,7 +517,7 @@ export function VectorFieldStreamlineExplorerLab() {
             {
               id: "r",
               label: "z-Component R(x, y, z)",
-              shortLabel: "R(x,y,z)",
+              shortLabel: "z-Component (R)",
               value: rExpr,
               allowedVars: ["x", "y", "z"],
               prefixLatex: "R =",

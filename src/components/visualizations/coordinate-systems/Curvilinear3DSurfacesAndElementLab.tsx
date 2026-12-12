@@ -1052,7 +1052,7 @@ export function Curvilinear3DSurfacesAndElementLab() {
       {
         id: "integrand",
         label: `Integrand f(${varSpec.allowedIntegrandVars.slice(0, 3).join(", ")})`,
-        shortLabel: "f",
+        shortLabel: "Integrand",
         value: integrandExpr,
         onChange: (v) => {
           setPresetId("custom");
@@ -1065,8 +1065,8 @@ export function Curvilinear3DSurfacesAndElementLab() {
       },
       {
         id: "outerMin",
-        label: `Outer Lower Limit (${varSpec.outerVar}_min)`,
-        shortLabel: `${varSpec.outerVar}_min`,
+        label: `Outer Lower Limit (${varSpec.outerVar})`,
+        shortLabel: "Outer Lower",
         value: outerMinExpr,
         onChange: (v) => {
           setPresetId("custom");
@@ -1079,8 +1079,8 @@ export function Curvilinear3DSurfacesAndElementLab() {
       },
       {
         id: "outerMax",
-        label: `Outer Upper Limit (${varSpec.outerVar}_max)`,
-        shortLabel: `${varSpec.outerVar}_max`,
+        label: `Outer Upper Limit (${varSpec.outerVar})`,
+        shortLabel: "Outer Upper",
         value: outerMaxExpr,
         onChange: (v) => {
           setPresetId("custom");
@@ -1093,8 +1093,8 @@ export function Curvilinear3DSurfacesAndElementLab() {
       },
       {
         id: "midMin",
-        label: `Middle Lower Limit (${varSpec.midVar}_1)`,
-        shortLabel: `${varSpec.midVar}_1`,
+        label: `Middle Lower Limit (${varSpec.midVar})`,
+        shortLabel: "Middle Lower",
         value: midMinExpr,
         onChange: (v) => {
           setPresetId("custom");
@@ -1107,8 +1107,8 @@ export function Curvilinear3DSurfacesAndElementLab() {
       },
       {
         id: "midMax",
-        label: `Middle Upper Limit (${varSpec.midVar}_2)`,
-        shortLabel: `${varSpec.midVar}_2`,
+        label: `Middle Upper Limit (${varSpec.midVar})`,
+        shortLabel: "Middle Upper",
         value: midMaxExpr,
         onChange: (v) => {
           setPresetId("custom");
@@ -1121,8 +1121,8 @@ export function Curvilinear3DSurfacesAndElementLab() {
       },
       {
         id: "innerMin",
-        label: `Inner Lower Surface (${varSpec.innerVar}_1)`,
-        shortLabel: `${varSpec.innerVar}_1`,
+        label: `Inner Lower Surface (${varSpec.innerVar})`,
+        shortLabel: "Inner Lower",
         value: innerMinExpr,
         onChange: (v) => {
           setPresetId("custom");
@@ -1135,8 +1135,8 @@ export function Curvilinear3DSurfacesAndElementLab() {
       },
       {
         id: "innerMax",
-        label: `Inner Upper Surface (${varSpec.innerVar}_2)`,
-        shortLabel: `${varSpec.innerVar}_2`,
+        label: `Inner Upper Surface (${varSpec.innerVar})`,
+        shortLabel: "Inner Upper",
         value: innerMaxExpr,
         onChange: (v) => {
           setPresetId("custom");

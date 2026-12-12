@@ -310,7 +310,7 @@ export function LineIntegralWorkLab() {
               {
                 id: "p",
                 label: "Force Field P(x, y)",
-                shortLabel: "P(x,y)",
+                shortLabel: "x-Component (P)",
                 value: pExpr,
                 onChange: (val) => {
                   setPExpr(val);
@@ -323,7 +323,7 @@ export function LineIntegralWorkLab() {
               {
                 id: "q",
                 label: "Force Field Q(x, y)",
-                shortLabel: "Q(x,y)",
+                shortLabel: "y-Component (Q)",
                 value: qExpr,
                 onChange: (val) => {
                   setQExpr(val);

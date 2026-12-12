@@ -234,8 +234,8 @@ export function UnifiedMathFormulaBar({
               !compileMathExpression(fieldDraft, field.allowedVars).valid;
             const fAccent = field.accentHex ?? "#8D9FCE";
             const compactVal =
-              fieldDraft.length > 16
-                ? `${fieldDraft.slice(0, 14)}…`
+              fieldDraft.length > 14
+                ? `${fieldDraft.slice(0, 12)}…`
                 : fieldDraft;
 
             return (
@@ -267,7 +267,7 @@ export function UnifiedMathFormulaBar({
                 />
                 <span>{field.shortLabel ?? field.label}</span>
                 {fields.length > 1 && (
-                  <code className="text-[10px] font-tabular-mono text-[var(--text-muted)] hidden sm:inline">
+                  <code className="text-[10px] font-tabular-mono text-[var(--text-muted)] border-l border-[var(--border-subtle)] pl-1.5 hidden sm:inline">
                     {compactVal}
                   </code>
                 )}

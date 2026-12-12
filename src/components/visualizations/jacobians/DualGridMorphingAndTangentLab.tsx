@@ -502,7 +502,7 @@ export function DualGridMorphingAndTangentLab() {
       {
         id: "xExpr",
         label: "Mapping x(u, v)",
-        shortLabel: "x(u, v)",
+        shortLabel: "x-Mapping",
         value: xExpr,
         onChange: (val) => {
           setXExpr(val);
@@ -522,7 +522,7 @@ export function DualGridMorphingAndTangentLab() {
       {
         id: "yExpr",
         label: "Mapping y(u, v)",
-        shortLabel: "y(u, v)",
+        shortLabel: "y-Mapping",
         value: yExpr,
         onChange: (val) => {
           setYExpr(val);
@@ -542,7 +542,7 @@ export function DualGridMorphingAndTangentLab() {
       {
         id: "uMin",
         label: "Lower u Bound",
-        shortLabel: "u_min",
+        shortLabel: "u Lower",
         value: uMinExpr,
         onChange: (val) => {
           setUMinExpr(val);
@@ -556,7 +556,7 @@ export function DualGridMorphingAndTangentLab() {
       {
         id: "uMax",
         label: "Upper u Bound",
-        shortLabel: "u_max",
+        shortLabel: "u Upper",
         value: uMaxExpr,
         onChange: (val) => {
           setUMaxExpr(val);
@@ -570,7 +570,7 @@ export function DualGridMorphingAndTangentLab() {
       {
         id: "vMin",
         label: "Lower v Bound",
-        shortLabel: "v_min",
+        shortLabel: "v Lower",
         value: vMinExpr,
         onChange: (val) => {
           setVMinExpr(val);
@@ -584,7 +584,7 @@ export function DualGridMorphingAndTangentLab() {
       {
         id: "vMax",
         label: "Upper v Bound",
-        shortLabel: "v_max",
+        shortLabel: "v Upper",
         value: vMaxExpr,
         onChange: (val) => {
           setVMaxExpr(val);

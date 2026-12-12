@@ -162,7 +162,7 @@ export function HowToUseInteractiveDemo() {
       {
         id: "fx",
         label: "Function f(x)",
-        shortLabel: "f(x)",
+        shortLabel: "Function",
         value: expr,
         onChange: setExpr,
         allowedVars: ["x"],
@@ -173,7 +173,7 @@ export function HowToUseInteractiveDemo() {
       {
         id: "a",
         label: "Lower Limit a",
-        shortLabel: "Lower a",
+        shortLabel: "Lower Limit",
         value: lowerExpr,
         onChange: setLowerExpr,
         allowedVars: [],
@@ -190,7 +190,7 @@ export function HowToUseInteractiveDemo() {
       {
         id: "b",
         label: "Upper Limit b",
-        shortLabel: "Upper b",
+        shortLabel: "Upper Limit",
         value: upperExpr,
         onChange: setUpperExpr,
         allowedVars: [],

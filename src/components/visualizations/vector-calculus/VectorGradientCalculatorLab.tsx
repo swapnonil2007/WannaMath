@@ -549,7 +549,7 @@ export function VectorGradientCalculatorLab() {
                   {
                     id: "f2d",
                     label: "Scalar Function f(x, y)",
-                    shortLabel: "f(x,y)",
+                    shortLabel: "2D Function f(x,y)",
                     value: expr2d,
                     onChange: (val) => {
                       setExpr2d(val);
@@ -564,7 +564,7 @@ export function VectorGradientCalculatorLab() {
                   {
                     id: "phi3d",
                     label: "3D Scalar Potential φ(x, y, z)",
-                    shortLabel: "φ(x,y,z)",
+                    shortLabel: "3D Potential φ(x,y,z)",
                     value: expr3d,
                     onChange: (val) => {
                       setExpr3d(val);

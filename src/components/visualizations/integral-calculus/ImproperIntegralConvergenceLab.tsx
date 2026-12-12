@@ -312,7 +312,7 @@ export function ImproperIntegralConvergenceLab() {
       {
         id: "f",
         label: "Integrand f(x)",
-        shortLabel: "f(x)",
+        shortLabel: "Integrand",
         value: effectiveFExpr,
         onChange: (val) => {
           setFExpr(val);
@@ -326,7 +326,7 @@ export function ImproperIntegralConvergenceLab() {
       {
         id: "g",
         label: "Comparison Envelope g(x)",
-        shortLabel: "g(x)",
+        shortLabel: "Comparison Envelope",
         value: gExpr,
         onChange: (val) => {
           setGExpr(val);
