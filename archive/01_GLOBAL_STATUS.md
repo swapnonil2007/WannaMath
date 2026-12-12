@@ -1,6 +1,6 @@
 # 01 — Global 6-Volume Curriculum & Build Status (`wanna math` v2.0)
 
-> **Last Updated:** 2026-11-29 — All 6 Core Volumes 100% Published (`85` Chapters, `104` Labs) + `20` Formula Reference Sheets (`/formulas` across all 7 Volumes I–VI & S) + **Statistics Volume (`Volume S`, `/statistics`) 100% Published (`18/18` Chapters, `18` Labs; `103` Chapters & `122` Labs Textbook-Wide) + Pass A & Pass B Parity 100% Complete across all 7/7 Volumes (`103/103` chapters with `heroIntro`, `heroActionLinks`, `VolXWrittenLessons` & full lab a11y)**
+> **Last Updated:** 2026-12-13 — All 6 Core Volumes 100% Published (`85` Chapters, `104` Labs) + `20` Formula Reference Sheets (`/formulas` across all 7 Volumes I–VI & S) + **Statistics Volume (`Volume S`, `/statistics`) 100% Published (`18/18` Chapters, `18` Labs; `103` Chapters & `122` Labs Textbook-Wide) + Pass A & Pass B Parity 100% Complete + Pre-Launch Humanization & UX Polish (Phases 1–6) Complete**
 > **Active Branch:** `main` (`https://github.com/swapnonil2007/WannaMath.git`)
 > **Master Architecture Plan:** [`archive/00_MASTER_TEXTBOOK_PLAN.md`](./00_MASTER_TEXTBOOK_PLAN.md)
 
@@ -16,7 +16,7 @@
 | **Volume IV: Differential Equations & Dynamical Systems** | `/differential-equations` | `#D35323` (Persimmon) | 4 | 13 | **`published` (13/13 Published — 13 Labs + `Vol4WrittenLessons` + 2 Formula Sheets Live)** |
 | **Volume V: Transforms & Complex Analysis** | `/transforms-complex-analysis` | `#D5658B` (Dusty Rose) | 4 | 10 | **`published` (10/10 Published — 11 Labs + `Vol5WrittenLessons` [10/10] + 2 Formula Sheets Live)** |
 | **Volume VI: Probability, Statistics & Numerical Methods** | `/probability-numerical-methods` | `#AAA36D` (Olive Gold) | 2 | 7 | **`published` (7/7 Published — 9 Labs + `Vol6WrittenLessons` [7/7] + 2 Formula Sheets Live)** |
-| **Statistics Volume (`Volume S`): Statistics & Inference** *(Separate `Statistics TOC`)* | `/statistics` | `#D5658B` (Dusty Rose) | 6 | 18 | **`published` (18/18 Published — 18 Labs + `VolSWrittenLessons` + 3 Formula Sheets Live)** |
+| **Statistics Volume (`Volume S`): Statistics & Inference** *(Separate `Statistics` drawer)* | `/statistics` | `#D5658B` (Dusty Rose) | 6 | 18 | **`published` (18/18 Published — 18 Labs + `VolSWrittenLessons` + 3 Formula Sheets Live)** |
 
 ---
 
