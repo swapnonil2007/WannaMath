@@ -4,7 +4,10 @@ import React, { useMemo, useState } from "react";
 import * as THREE from "three";
 import { Compass, Layers, Sparkles, RotateCcw } from "lucide-react";
 import { KaTeXMath } from "@/components/math/KaTeXMath";
-import { MathExpressionInput } from "@/components/math/MathExpressionInput";
+import {
+  UnifiedMathFormulaBar,
+  type MathFormulaField,
+} from "@/components/math/UnifiedMathFormulaBar";
 import { compileMathExpression } from "@/lib/mathParser";
 import {
   ThreeOrbitViewport,
@@ -419,8 +422,8 @@ export function VectorGradientCalculatorLab() {
       className="border border-[var(--border-strong)] bg-[var(--bg-panel)]"
     >
       {/* Header & Dimension Mode Toggle */}
-      <div className="border-b border-[var(--border-subtle)] px-6 py-4 flex flex-wrap items-center justify-between gap-3 bg-[var(--bg-elevated)]">
-        <div className="space-y-1">
+      <div className="border-b border-[var(--border-subtle)] px-4 py-3 flex flex-wrap items-center justify-between gap-2.5 bg-[var(--bg-elevated)]">
+        <div className="space-y-0.5">
           <div className="flex flex-wrap items-center gap-2">
             <span className="px-2 py-0.5 text-[11px] font-tabular-mono uppercase tracking-wider border border-[var(--math-ink-sweep)] text-[var(--math-ink-sweep)] bg-[var(--bg-canvas)]">
               LAB 3.3.1 • GRADIENT CALCULATOR &amp; NORMAL VISUALIZER
@@ -435,7 +438,7 @@ export function VectorGradientCalculatorLab() {
                 : activePreset3d.label}
             </span>
           </div>
-          <h2 className="font-math-serif text-xl sm:text-2xl font-semibold text-[var(--text-primary)]">
+          <h2 className="font-math-serif text-lg sm:text-xl font-semibold text-[var(--text-primary)]">
             Compute &amp; Visualize <KaTeXMath math="\nabla \phi(P)" /> for Any 2D or 3D Scalar Field
           </h2>
         </div>
@@ -446,7 +449,7 @@ export function VectorGradientCalculatorLab() {
             type="button"
             aria-pressed={dimMode === "2d"}
             onClick={() => setDimMode("2d")}
-            className={`px-3 py-1.5 text-xs font-tabular-mono transition-colors ${
+            className={`px-2.5 py-1 text-xs font-tabular-mono transition-colors ${
               dimMode === "2d"
                 ? "bg-[#9E360E] text-[#FFFBE4] font-semibold"
                 : "text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
@@ -458,7 +461,7 @@ export function VectorGradientCalculatorLab() {
             type="button"
             aria-pressed={dimMode === "3d"}
             onClick={() => setDimMode("3d")}
-            className={`px-3 py-1.5 text-xs font-tabular-mono border-l border-[var(--border-subtle)] transition-colors ${
+            className={`px-2.5 py-1 text-xs font-tabular-mono border-l border-[var(--border-subtle)] transition-colors ${
               dimMode === "3d"
                 ? "bg-[#016869] text-[#FFFBE4] font-semibold"
                 : "text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
@@ -470,9 +473,9 @@ export function VectorGradientCalculatorLab() {
       </div>
 
       {/* Presets, Custom Function Input & Point Coordinates */}
-      <div className="border-b border-[var(--border-subtle)] px-6 py-4 bg-[var(--bg-canvas)] space-y-4">
+      <div className="border-b border-[var(--border-subtle)] px-4 py-3 bg-[var(--bg-canvas)] space-y-3">
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <div className="flex flex-wrap gap-1.5">
+          <div className="flex flex-wrap gap-1">
             {dimMode === "2d"
               ? PRESETS_2D.map((p) => {
                   const active = !isCustom2d && p.id === preset2dId;
@@ -482,7 +485,7 @@ export function VectorGradientCalculatorLab() {
                       type="button"
                       aria-pressed={active}
                       onClick={() => selectPreset2d(p)}
-                      className={`px-2.5 py-1 text-xs font-tabular-mono border transition-colors ${
+                      className={`px-2 py-0.5 text-[11px] font-tabular-mono border transition-colors ${
                         active
                           ? "border-[var(--math-ink-sweep)] bg-[#D35323]/15 text-[var(--text-primary)] font-semibold"
                           : "border-[var(--border-subtle)] bg-[var(--bg-panel)] text-[var(--text-secondary)] hover:border-[var(--border-strong)]"
@@ -500,7 +503,7 @@ export function VectorGradientCalculatorLab() {
                       type="button"
                       aria-pressed={active}
                       onClick={() => selectPreset3d(p)}
-                      className={`px-2.5 py-1 text-xs font-tabular-mono border transition-colors ${
+                      className={`px-2 py-0.5 text-[11px] font-tabular-mono border transition-colors ${
                         active
                           ? "border-[var(--math-ink-z)] bg-[#029091]/15 text-[var(--text-primary)] font-semibold"
                           : "border-[var(--border-subtle)] bg-[var(--bg-panel)] text-[var(--text-secondary)] hover:border-[var(--border-strong)]"
@@ -511,48 +514,72 @@ export function VectorGradientCalculatorLab() {
                   );
                 })}
           </div>
-
-          <button
-            type="button"
-            onClick={() =>
-              dimMode === "2d"
-                ? selectPreset2d(activePreset2d)
-                : selectPreset3d(activePreset3d)
-            }
-            className="px-2.5 py-1 text-xs font-tabular-mono border border-[var(--border-subtle)] bg-[var(--bg-panel)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] flex items-center gap-1"
-          >
-            <RotateCcw className="w-3 h-3" aria-hidden="true" />
-            <span>Reset Preset</span>
-          </button>
         </div>
 
-        {/* Function Input */}
-        {dimMode === "2d" ? (
-          <MathExpressionInput
-            label="Scalar Function f(x, y):"
-            prefixLatex="f(x,y) ="
-            value={expr2d}
-            onChange={(val) => {
-              setExpr2d(val);
-              setIsCustom2d(true);
-            }}
-            allowedVars={["x", "y"]}
-          />
-        ) : (
-          <MathExpressionInput
-            label="3D Scalar Point Function φ(x, y, z):"
-            prefixLatex="\phi(x,y,z) ="
-            value={expr3d}
-            onChange={(val) => {
-              setExpr3d(val);
-              setIsCustom3d(true);
-            }}
-            allowedVars={["x", "y", "z"]}
-          />
-        )}
+        {/* Unified Scalar Potential Formula Bar */}
+        <UnifiedMathFormulaBar
+          compact
+          assembledLabel={
+            dimMode === "2d"
+              ? "Assembled 2D Scalar Field & Point"
+              : "Assembled 3D Potential & Point"
+          }
+          assembledLatex={
+            dimMode === "2d"
+              ? `f(x,y) = ${compiled2d.tex}, \\quad P(${fmtSigned(parsedP2.x)},\\; ${fmtSigned(parsedP2.y)})`
+              : `\\phi(x,y,z) = ${compiled3d.tex}, \\quad P(${fmtSigned(parsedP3.x)},\\; ${fmtSigned(parsedP3.y)},\\; ${fmtSigned(parsedP3.z)})`
+          }
+          headerActionSlot={
+            <button
+              type="button"
+              onClick={() =>
+                dimMode === "2d"
+                  ? selectPreset2d(activePreset2d)
+                  : selectPreset3d(activePreset3d)
+              }
+              className="px-2 py-0.5 text-[11px] font-tabular-mono border border-[var(--border-subtle)] bg-[var(--bg-panel)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] flex items-center gap-1 cursor-pointer"
+            >
+              <RotateCcw className="w-3 h-3" aria-hidden="true" />
+              <span>Reset Preset</span>
+            </button>
+          }
+          fields={
+            (dimMode === "2d"
+              ? [
+                  {
+                    id: "f2d",
+                    label: "Scalar Function f(x, y)",
+                    shortLabel: "f(x,y)",
+                    value: expr2d,
+                    onChange: (val) => {
+                      setExpr2d(val);
+                      setIsCustom2d(true);
+                    },
+                    allowedVars: ["x", "y"],
+                    prefixLatex: "f(x,y) =",
+                    accentHex: "#D35323",
+                  },
+                ]
+              : [
+                  {
+                    id: "phi3d",
+                    label: "3D Scalar Potential φ(x, y, z)",
+                    shortLabel: "φ(x,y,z)",
+                    value: expr3d,
+                    onChange: (val) => {
+                      setExpr3d(val);
+                      setIsCustom3d(true);
+                    },
+                    allowedVars: ["x", "y", "z"],
+                    prefixLatex: "\\phi(x,y,z) =",
+                    accentHex: "#029091",
+                  },
+                ]) satisfies MathFormulaField[]
+          }
+        />
 
         {/* Evaluation Point Input Bar */}
-        <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-1">
+        <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
           <label className="block space-y-1">
             <span className="text-[11px] font-tabular-mono uppercase tracking-wider text-[var(--math-ink-x)] block">
               Point <KaTeXMath math="x_0" />
@@ -628,9 +655,9 @@ export function VectorGradientCalculatorLab() {
       {/* Main Split View: 3D Stage + 2D Contour Map */}
       <div className="grid grid-cols-1 lg:grid-cols-12">
         {/* Left: 3D Viewport */}
-        <div className="lg:col-span-7 border-b lg:border-b-0 lg:border-r border-[var(--border-subtle)] p-5 space-y-4 bg-[var(--bg-canvas)]">
+        <div className="lg:col-span-7 border-b lg:border-b-0 lg:border-r border-[var(--border-subtle)] p-4 space-y-3.5 bg-[var(--bg-canvas)]">
           <ThreeOrbitViewport
-            heightClassName="h-[390px] sm:h-[430px]"
+            heightClassName="h-[340px]"
             cameraPosition={
               dimMode === "2d"
                 ? [bounds2d.cx + 3.4, 2.7, bounds2d.cy + 3.4]
@@ -913,7 +940,7 @@ export function VectorGradientCalculatorLab() {
           />
 
           {/* Worked Gradient Breakdown Box */}
-          <div className="p-4 border border-[var(--border-subtle)] bg-[var(--bg-panel)] space-y-3">
+          <div className="p-3 border border-[var(--border-subtle)] bg-[var(--bg-panel)] space-y-2.5">
             <div className="flex items-center justify-between gap-2">
               <span className="text-xs font-tabular-mono uppercase tracking-wider text-[var(--math-ink-sweep)] font-semibold flex items-center gap-1.5">
                 <Sparkles className="w-3.5 h-3.5" aria-hidden="true" />
@@ -1011,8 +1038,8 @@ export function VectorGradientCalculatorLab() {
         </div>
 
         {/* Right: Synchronized 2D Contour Plot + Readouts */}
-        <div className="lg:col-span-5 p-5 space-y-4 bg-[var(--bg-panel)] flex flex-col justify-between">
-          <div className="space-y-4">
+        <div className="lg:col-span-5 p-4 space-y-3.5 bg-[var(--bg-panel)] flex flex-col justify-between">
+          <div className="space-y-3">
             <div className="flex items-center justify-between">
               <span className="text-xs font-tabular-mono uppercase tracking-wider text-[var(--text-secondary)] flex items-center gap-1.5">
                 <Compass className="w-3.5 h-3.5 text-[var(--math-ink-sweep)]" aria-hidden="true" />
@@ -1037,6 +1064,7 @@ export function VectorGradientCalculatorLab() {
                   : [bounds3d.yMin, bounds3d.yMax]
               }
               height={290}
+              className="w-full h-[290px] border border-[var(--border-subtle)] bg-[var(--bg-panel)] select-none"
               ariaLabel="2D contour plot and orthogonal gradient vector"
               onSelectPoint={(wx, wy) => {
                 if (dimMode === "2d") {
@@ -1222,7 +1250,7 @@ export function VectorGradientCalculatorLab() {
           </div>
 
           {/* Preset Analytical Formula & Pedagogical Note */}
-          <div className="p-4 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] space-y-2">
+          <div className="p-3 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] space-y-1.5">
             <div className="flex items-center gap-1.5 text-xs font-tabular-mono text-[var(--math-ink-z)] uppercase tracking-wider">
               <Layers className="w-3.5 h-3.5" aria-hidden="true" />
               <span>Geometric Interpretation</span>

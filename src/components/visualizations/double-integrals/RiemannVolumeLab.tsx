@@ -5,7 +5,10 @@ import * as THREE from "three";
 import { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js";
 import { Box, Eye, Grid, RotateCcw } from "lucide-react";
 import { KaTeXMath } from "@/components/math/KaTeXMath";
-import { MathExpressionInput } from "@/components/math/MathExpressionInput";
+import {
+  UnifiedMathFormulaBar,
+  type MathFormulaField,
+} from "@/components/math/UnifiedMathFormulaBar";
 import { compileMathExpression } from "@/lib/mathParser";
 import {
   createDemandDrivenRenderLoop,
@@ -333,7 +336,7 @@ export function RiemannVolumeLab() {
     if (!container) return;
 
     const width = container.clientWidth || 560;
-    const height = container.clientHeight || 400;
+    const height = container.clientHeight || 350;
 
     const scene = new THREE.Scene();
     scene.background = new THREE.Color("#1E1F22");
@@ -400,7 +403,7 @@ export function RiemannVolumeLab() {
     const handleResize = () => {
       if (!container) return;
       const w = container.clientWidth || 560;
-      const h = container.clientHeight || 400;
+      const h = container.clientHeight || 350;
       camera.aspect = w / h;
       camera.updateProjectionMatrix();
       renderer.setSize(w, h);
@@ -585,13 +588,93 @@ export function RiemannVolumeLab() {
     };
   }, [partitionData.xMax, partitionData.yBoxMax, xRange, evalYBounds]);
 
+  const formulaFields = useMemo<MathFormulaField[]>(
+    () => [
+      {
+        id: "surface",
+        label: "Surface z = f(x, y)",
+        shortLabel: "f(x, y)",
+        value: surfaceExpr,
+        onChange: (val) => {
+          setSurfaceId("custom");
+          setSurfaceExpr(val);
+        },
+        allowedVars: ["x", "y"],
+        prefixLatex: "f(x,y) =",
+        placeholder: "sqrt(1 - (x^2 + y^2))",
+        accentHex: "#8D9FCE",
+      },
+      {
+        id: "xMin",
+        label: "Outer Lower Limit a",
+        shortLabel: "a",
+        value: xMinExpr,
+        onChange: (val) => {
+          setDomainShape("custom");
+          setXMinExpr(val);
+        },
+        allowedVars: [],
+        prefixLatex: "a =",
+        placeholder: "0",
+        accentHex: "#8D9FCE",
+      },
+      {
+        id: "xMax",
+        label: "Outer Upper Limit b",
+        shortLabel: "b",
+        value: xMaxExpr,
+        onChange: (val) => {
+          setDomainShape("custom");
+          setXMaxExpr(val);
+        },
+        allowedVars: [],
+        prefixLatex: "b =",
+        placeholder: "1.4",
+        accentHex: "#8D9FCE",
+      },
+      {
+        id: "yMin",
+        label: "Inner Lower Curve g₁(x)",
+        shortLabel: "g₁(x)",
+        value: yMinExpr,
+        onChange: (val) => {
+          setDomainShape("custom");
+          setYMinExpr(val);
+        },
+        allowedVars: ["x"],
+        prefixLatex: "g_1(x) =",
+        placeholder: "0",
+        accentHex: "#D5658B",
+      },
+      {
+        id: "yMax",
+        label: "Inner Upper Curve g₂(x)",
+        shortLabel: "g₂(x)",
+        value: yMaxExpr,
+        onChange: (val) => {
+          setDomainShape("custom");
+          setYMaxExpr(val);
+        },
+        allowedVars: ["x"],
+        prefixLatex: "g_2(x) =",
+        placeholder: "sqrt(1 - x^2)",
+        accentHex: "#B95869",
+      },
+    ],
+    [surfaceExpr, xMinExpr, xMaxExpr, yMinExpr, yMaxExpr]
+  );
+
+  const assembledIntegralLatex = `\\int_{\\textcolor{#8D9FCE}{${compiledXMin.tex}}}^{\\textcolor{#8D9FCE}{${compiledXMax.tex}}}\\!\\int_{\\textcolor{#D5658B}{${compiledYMin.tex}}}^{\\textcolor{#B95869}{${compiledYMax.tex}}} \\left(${compiledSurface.tex}\\right)\\,dy\\,dx \\approx \\textcolor{#FBEAA4}{${partitionData.riemannSum.toFixed(
+    4
+  )}}`;
+
   return (
     <section
       id="riemann-volume"
-      className="border border-[var(--border-strong)] bg-[var(--bg-panel)] p-5 sm:p-6 space-y-6 scroll-mt-24"
+      className="border border-[var(--border-strong)] bg-[var(--bg-panel)] p-4 space-y-3.5 scroll-mt-24"
     >
       {/* Lab Header */}
-      <div className="flex flex-wrap items-start justify-between gap-4 border-b border-[var(--border-subtle)] pb-4">
+      <div className="flex flex-wrap items-start justify-between gap-3 border-b border-[var(--border-subtle)] pb-3">
         <div className="space-y-1">
           <div className="flex items-center gap-2 text-xs font-tabular-mono uppercase tracking-wider text-[var(--math-ink-x)]">
             <Box className="w-4 h-4" aria-hidden="true" />
@@ -638,13 +721,13 @@ export function RiemannVolumeLab() {
       </div>
 
       {/* Top Controls Bar: Surface Preset, Domain Shape, Sample Rule */}
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
         {/* 1. Surface Selector */}
-        <div className="border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-3.5 space-y-2">
-          <span className="text-xs font-tabular-mono uppercase tracking-wider text-[var(--text-muted)] block">
+        <div className="border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-2.5 space-y-1.5">
+          <span className="text-[11px] font-tabular-mono uppercase tracking-wider text-[var(--text-muted)] block">
             1. Integrand Surface Presets
           </span>
-          <div className="grid grid-cols-2 gap-1.5">
+          <div className="grid grid-cols-2 gap-1">
             {SURFACE_PRESETS.map((preset) => (
               <button
                 key={preset.id}
@@ -654,7 +737,7 @@ export function RiemannVolumeLab() {
                   setSurfaceId(preset.id);
                   setSurfaceExpr(preset.expr);
                 }}
-                className={`px-2.5 py-1.5 text-xs font-medium text-left border transition-colors cursor-pointer ${
+                className={`px-2 py-1 text-xs font-medium text-left border transition-colors cursor-pointer ${
                   surfaceId === preset.id
                     ? "border-[var(--border-strong)] bg-[var(--bg-panel-elevated)] text-[var(--text-primary)] font-semibold"
                     : "border-[var(--border-subtle)] bg-[var(--bg-panel)] text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
@@ -667,11 +750,11 @@ export function RiemannVolumeLab() {
         </div>
 
         {/* 2. Domain Shape Selector */}
-        <div className="border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-3.5 space-y-2">
-          <span className="text-xs font-tabular-mono uppercase tracking-wider text-[var(--text-muted)] block">
+        <div className="border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-2.5 space-y-1.5">
+          <span className="text-[11px] font-tabular-mono uppercase tracking-wider text-[var(--text-muted)] block">
             2. Base Region R Presets
           </span>
-          <div className="grid grid-cols-2 gap-1.5">
+          <div className="grid grid-cols-2 gap-1">
             {DOMAIN_PRESETS.map((d) => (
               <button
                 key={d.id}
@@ -684,7 +767,7 @@ export function RiemannVolumeLab() {
                   setYMinExpr(d.yMinExpr);
                   setYMaxExpr(d.yMaxExpr);
                 }}
-                className={`px-2.5 py-1.5 text-xs font-medium text-left border transition-colors cursor-pointer ${
+                className={`px-2 py-1 text-xs font-medium text-left border transition-colors cursor-pointer ${
                   domainShape === d.id
                     ? "border-[var(--border-strong)] bg-[var(--bg-panel-elevated)] text-[var(--text-primary)] font-semibold"
                     : "border-[var(--border-subtle)] bg-[var(--bg-panel)] text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
@@ -694,18 +777,18 @@ export function RiemannVolumeLab() {
               </button>
             ))}
           </div>
-          <p className="text-xs text-[var(--text-muted)] font-tabular-mono pt-1">
+          <p className="text-[11px] text-[var(--text-muted)] font-tabular-mono">
             Active Columns: {partitionData.activeCount} / {nx * ny} cells
           </p>
         </div>
 
         {/* 3. Sample Point Rule & Surface Overlay Toggle */}
-        <div className="border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-3.5 space-y-2 flex flex-col justify-between">
-          <div className="space-y-2">
-            <span className="text-xs font-tabular-mono uppercase tracking-wider text-[var(--text-muted)] block">
+        <div className="border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-2.5 space-y-1.5 flex flex-col justify-between">
+          <div className="space-y-1.5">
+            <span className="text-[11px] font-tabular-mono uppercase tracking-wider text-[var(--text-muted)] block">
               3. Sample Point (xᵢ*, yⱼ*) &amp; Mesh
             </span>
-            <div className="grid grid-cols-3 gap-1.5">
+            <div className="grid grid-cols-3 gap-1">
               {(
                 [
                   { id: "midpoint", label: "Midpoint" },
@@ -718,7 +801,7 @@ export function RiemannVolumeLab() {
                   type="button"
                   aria-pressed={sampleRule === r.id}
                   onClick={() => setSampleRule(r.id)}
-                  className={`px-2 py-1.5 text-xs font-medium border transition-colors cursor-pointer ${
+                  className={`px-2 py-1 text-xs font-medium border transition-colors cursor-pointer ${
                     sampleRule === r.id
                       ? "border-[var(--border-strong)] bg-[var(--bg-panel-elevated)] text-[var(--text-primary)] font-semibold"
                       : "border-[var(--border-subtle)] bg-[var(--bg-panel)] text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
@@ -734,7 +817,7 @@ export function RiemannVolumeLab() {
             type="button"
             aria-pressed={showSmoothSurface}
             onClick={() => setShowSmoothSurface((v) => !v)}
-            className="w-full px-3 py-1.5 border border-[var(--border-strong)] bg-[var(--bg-panel)] hover:bg-[var(--bg-panel-elevated)] text-xs font-tabular-mono text-[var(--text-primary)] flex items-center justify-center gap-2 cursor-pointer"
+            className="w-full px-2.5 py-1 border border-[var(--border-strong)] bg-[var(--bg-panel)] hover:bg-[var(--bg-panel-elevated)] text-xs font-tabular-mono text-[var(--text-primary)] flex items-center justify-center gap-2 cursor-pointer"
           >
             <Eye className="w-3.5 h-3.5 text-[var(--math-ink-x)]" aria-hidden="true" />
             <span>
@@ -746,85 +829,26 @@ export function RiemannVolumeLab() {
         </div>
       </div>
 
-      {/* Custom Math Typing Widgets for Surface f(x, y) and All 4 Region Limits */}
-      <div className="space-y-3 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-4">
-        <MathExpressionInput
-          label="Custom Surface Equation z = f(x, y):"
-          value={surfaceExpr}
-          onChange={(val) => {
-            setSurfaceId("custom");
-            setSurfaceExpr(val);
-          }}
-          allowedVars={["x", "y"]}
-          prefixLatex="f(x,y) ="
-          placeholder="sqrt(1 - (x^2 + y^2))"
-          accentHex="#8D9FCE"
-        />
-
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 pt-1">
-          <MathExpressionInput
-            label="Outer Lower Limit x_min (a):"
-            value={xMinExpr}
-            onChange={(val) => {
-              setDomainShape("custom");
-              setXMinExpr(val);
-            }}
-            allowedVars={[]}
-            prefixLatex="a ="
-            placeholder="0"
-            accentHex="#8D9FCE"
-          />
-          <MathExpressionInput
-            label="Outer Upper Limit x_max (b):"
-            value={xMaxExpr}
-            onChange={(val) => {
-              setDomainShape("custom");
-              setXMaxExpr(val);
-            }}
-            allowedVars={[]}
-            prefixLatex="b ="
-            placeholder="1.4"
-            accentHex="#8D9FCE"
-          />
-          <MathExpressionInput
-            label="Inner Lower Curve y_min(x) = g₁(x):"
-            value={yMinExpr}
-            onChange={(val) => {
-              setDomainShape("custom");
-              setYMinExpr(val);
-            }}
-            allowedVars={["x"]}
-            prefixLatex="g_1(x) ="
-            placeholder="0"
-            accentHex="#D5658B"
-          />
-          <MathExpressionInput
-            label="Inner Upper Curve y_max(x) = g₂(x):"
-            value={yMaxExpr}
-            onChange={(val) => {
-              setDomainShape("custom");
-              setYMaxExpr(val);
-            }}
-            allowedVars={["x"]}
-            prefixLatex="g_2(x) ="
-            placeholder="sqrt(1 - x^2)"
-            accentHex="#B95869"
-          />
-        </div>
-      </div>
+      {/* Unified Single-Box Formula Composer for Surface f(x, y) and All 4 Region Limits */}
+      <UnifiedMathFormulaBar
+        fields={formulaFields}
+        assembledLatex={assembledIntegralLatex}
+        assembledLabel={`Riemann Sum S(${nx}×${ny}) ≈ ${partitionData.riemannSum.toFixed(4)}`}
+        compact
+      />
 
       {/* Main Split Workspace: Left 3D WebGL + Right 2D Interactive Partition Grid */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 items-stretch">
         {/* Left: 3D WebGL Riemann Prism Viewport */}
         <figure className="lg:col-span-7 border border-[var(--border-subtle)] bg-[#1E1F22] flex flex-col justify-between relative">
-          <div className="absolute top-3 left-3 z-10 px-2.5 py-1 bg-[#25272C] border border-[#383B43] text-[11px] font-tabular-mono text-[#FFFBE4] flex items-center gap-3">
+          <div className="absolute top-2.5 left-2.5 z-10 px-2.5 py-1 bg-[#25272C] border border-[#383B43] text-[11px] font-tabular-mono text-[#FFFBE4] flex items-center gap-3">
             <span>3D Riemann Columns (Drag to Orbit)</span>
             <span className="text-[#8D9FCE]">x</span>
             <span className="text-[#96B898]">y</span>
             <span className="text-[#28B7B8]">z</span>
           </div>
 
-          <div ref={mountRef} className="w-full h-[400px] cursor-grab" />
+          <div ref={mountRef} className="w-full h-[350px] cursor-grab" />
 
           <figcaption className="px-3.5 py-2.5 border-t border-[#383B43] bg-[#25272C] flex flex-wrap items-center justify-between gap-2 text-xs font-tabular-mono text-[#CCC8B8]">
             <span>
@@ -849,11 +873,11 @@ export function RiemannVolumeLab() {
           </figcaption>
         </figure>
 
-        {/* Right: 2D Partition Grid + Subdivision Sliders + Inspected Cell Formula */}
-        <div className="lg:col-span-5 flex flex-col justify-between gap-4">
+        {/* Right: 2D Partition Grid + Subdivision Sliders + Engineering Note */}
+        <div className="lg:col-span-5 flex flex-col justify-between gap-3">
           {/* Interactive 2D Partition Grid (Click any cell to inspect) */}
-          <figure className="border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-3.5 flex flex-col items-center">
-            <div className="w-full flex items-center justify-between text-xs font-tabular-mono text-[var(--text-muted)] mb-2">
+          <figure className="border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-3 flex flex-col items-center">
+            <div className="w-full flex items-center justify-between text-xs font-tabular-mono text-[var(--text-muted)] mb-1.5">
               <span className="flex items-center gap-1.5">
                 <Grid className="w-3.5 h-3.5 text-[var(--math-ink-z)]" aria-hidden="true" />
                 <span>2D Partition Grid (Click Cell to Inspect)</span>
@@ -865,7 +889,7 @@ export function RiemannVolumeLab() {
 
             <svg
               viewBox="0 0 210 200"
-              className="w-full max-w-[245px] h-auto select-none"
+              className="w-full max-w-[215px] h-auto select-none"
               role="img"
               aria-label="Interactive 2D partition grid of the integration domain R"
             >
@@ -962,7 +986,7 @@ export function RiemannVolumeLab() {
           </figure>
 
           {/* Subdivision Sliders Nx and Ny */}
-          <div className="border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-3.5 space-y-3">
+          <div className="border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-3 space-y-2">
             <div className="flex items-center justify-between text-xs font-tabular-mono">
               <span className="text-[var(--text-muted)] uppercase">
                 Mesh Resolution Controls
@@ -1017,21 +1041,10 @@ export function RiemannVolumeLab() {
             </div>
           </div>
 
-          {/* Live Riemann Formula Card */}
-          <div className="border border-[var(--border-strong)] bg-[var(--bg-canvas)] p-3.5 space-y-1.5">
-            <span className="text-[11px] font-tabular-mono uppercase tracking-wider text-[var(--text-muted)] block">
-              Double Integral &amp; Riemann Sum Approximation
-            </span>
-            <KaTeXMath
-              block
-              math={`\\int_{\\textcolor{#8D9FCE}{${compiledXMin.tex}}}^{\\textcolor{#8D9FCE}{${compiledXMax.tex}}} \\int_{\\textcolor{#D5658B}{${compiledYMin.tex}}}^{\\textcolor{#B95869}{${compiledYMax.tex}}} \\left(${compiledSurface.tex}\\right)\\,dy\\,dx \\approx S_{${nx},${ny}} = \\textcolor{#FBEAA4}{${partitionData.riemannSum.toFixed(
-                4
-              )}}`}
-            />
-            <p className="text-xs text-[var(--text-secondary)] font-math-serif">
-              {activeEngineeringNote}
-            </p>
-          </div>
+          {/* Engineering Context Note */}
+          <p className="border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-3 py-2 text-xs text-[var(--text-secondary)] font-math-serif">
+            {activeEngineeringNote}
+          </p>
         </div>
       </div>
     </section>

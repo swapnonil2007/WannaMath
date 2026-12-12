@@ -3,7 +3,10 @@
 import React, { useState, useMemo } from "react";
 import { Grid, Repeat } from "lucide-react";
 import { KaTeXMath } from "@/components/math/KaTeXMath";
-import { MathExpressionInput } from "@/components/math/MathExpressionInput";
+import {
+  UnifiedMathFormulaBar,
+  type MathFormulaField,
+} from "@/components/math/UnifiedMathFormulaBar";
 import { compileMathExpression } from "@/lib/mathParser";
 import {
   SvgCoordinatePlane2D,
@@ -188,8 +191,8 @@ export function GreensTheoremLab() {
       className="border border-[var(--border-strong)] bg-[var(--bg-panel)]"
     >
       {/* Header */}
-      <div className="border-b border-[var(--border-subtle)] px-6 py-4 flex flex-wrap items-center justify-between gap-3 bg-[var(--bg-elevated)]">
-        <div className="space-y-1">
+      <div className="border-b border-[var(--border-subtle)] px-4 py-3 flex flex-wrap items-center justify-between gap-2.5 bg-[var(--bg-elevated)]">
+        <div className="space-y-0.5">
           <div className="flex items-center gap-2">
             <span className="px-2 py-0.5 text-[11px] font-tabular-mono uppercase tracking-wider border border-[var(--math-ink-y)] text-[var(--math-ink-y)] bg-[var(--bg-canvas)]">
               LAB 3.3.5 • GREEN&apos;S THEOREM &amp; CURL CANCELLATION GRID
@@ -198,12 +201,12 @@ export function GreensTheoremLab() {
               {isCustom ? "Custom Field" : activePreset.badge}
             </span>
           </div>
-          <h2 className="font-math-serif text-xl sm:text-2xl font-semibold text-[var(--text-primary)]">
+          <h2 className="font-math-serif text-lg sm:text-xl font-semibold text-[var(--text-primary)]">
             Boundary Circulation <KaTeXMath math="\oint_{\partial D} (P\,dx + Q\,dy)" /> = Interior Curl <KaTeXMath math="\iint_D (\partial_x Q - \partial_y P)\,dA" />
           </h2>
         </div>
 
-        <div className="flex flex-wrap gap-1.5">
+        <div className="flex flex-wrap gap-1">
           {GREEN_PRESETS.map((p) => {
             const active = !isCustom && p.id === presetId;
             return (
@@ -212,7 +215,7 @@ export function GreensTheoremLab() {
                 type="button"
                 aria-pressed={active}
                 onClick={() => handleSelectPreset(p)}
-                className={`px-2.5 py-1 text-xs font-tabular-mono border transition-colors ${
+                className={`px-2 py-0.5 text-[11px] font-tabular-mono border transition-colors ${
                   active
                     ? "border-[var(--math-ink-y)] bg-[#96B898]/15 text-[var(--text-primary)] font-semibold"
                     : "border-[var(--border-subtle)] bg-[var(--bg-canvas)] text-[var(--text-secondary)] hover:border-[var(--border-strong)]"
@@ -225,36 +228,49 @@ export function GreensTheoremLab() {
         </div>
       </div>
 
-      {/* Custom P & Q Inputs */}
-      <div className="border-b border-[var(--border-subtle)] px-6 py-4 bg-[var(--bg-canvas)] grid grid-cols-1 md:grid-cols-2 gap-4">
-        <MathExpressionInput
-          label="Field Component P(x, y):"
-          prefixLatex="P(x,y) ="
-          value={pExpr}
-          onChange={(val) => {
-            setPExpr(val);
-            setIsCustom(true);
-          }}
-          allowedVars={["x", "y"]}
+      {/* Unified 2D Field Formula Bar */}
+      <div className="border-b border-[var(--border-subtle)] px-4 py-3 bg-[var(--bg-canvas)]">
+        <UnifiedMathFormulaBar
           compact
-        />
-        <MathExpressionInput
-          label="Field Component Q(x, y):"
-          prefixLatex="Q(x,y) ="
-          value={qExpr}
-          onChange={(val) => {
-            setQExpr(val);
-            setIsCustom(true);
-          }}
-          allowedVars={["x", "y"]}
-          compact
+          assembledLabel="Assembled 2D Vector Field"
+          assembledLatex={`\\mathbf{F}(x,y) = \\langle ${compiledP.tex},\\; ${compiledQ.tex} \\rangle`}
+          fields={
+            [
+              {
+                id: "p",
+                label: "Field Component P(x, y)",
+                shortLabel: "P(x,y)",
+                value: pExpr,
+                onChange: (val) => {
+                  setPExpr(val);
+                  setIsCustom(true);
+                },
+                allowedVars: ["x", "y"],
+                prefixLatex: "P(x,y) =",
+                accentHex: "#8D9FCE",
+              },
+              {
+                id: "q",
+                label: "Field Component Q(x, y)",
+                shortLabel: "Q(x,y)",
+                value: qExpr,
+                onChange: (val) => {
+                  setQExpr(val);
+                  setIsCustom(true);
+                },
+                allowedVars: ["x", "y"],
+                prefixLatex: "Q(x,y) =",
+                accentHex: "#96B898",
+              },
+            ] satisfies MathFormulaField[]
+          }
         />
       </div>
 
       {/* Main Content Grid */}
       <div className="grid grid-cols-1 lg:grid-cols-12">
         {/* Left: Interactive Cancellation Grid SVG */}
-        <div className="lg:col-span-7 border-b lg:border-b-0 lg:border-r border-[var(--border-subtle)] p-5 space-y-4 bg-[var(--bg-canvas)]">
+        <div className="lg:col-span-7 border-b lg:border-b-0 lg:border-r border-[var(--border-subtle)] p-4 space-y-3.5 bg-[var(--bg-canvas)]">
           <div className="flex items-center justify-between text-xs font-tabular-mono">
             <span className="text-[var(--math-ink-y)] flex items-center gap-1.5">
               <Grid className="w-3.5 h-3.5" aria-hidden="true" />
@@ -268,9 +284,9 @@ export function GreensTheoremLab() {
           <SvgCoordinatePlane2D
             xRange={[-1.8, 2.0]}
             yRange={[-1.8, 2.0]}
-            height={360}
+            height={300}
             ariaLabel="Green's Theorem N by N Curl Cancellation Grid"
-            className="w-full h-80 border border-[var(--border-subtle)] bg-[var(--bg-panel)] select-none"
+            className="w-full h-[300px] border border-[var(--border-subtle)] bg-[var(--bg-panel)] select-none"
           >
             {({ toSvgX, toSvgY }) => (
               <g>
@@ -334,7 +350,7 @@ export function GreensTheoremLab() {
           </SvgCoordinatePlane2D>
 
           {/* Symbolic Verification Card */}
-          <div className="p-4 border border-[var(--border-subtle)] bg-[var(--bg-panel)] space-y-2">
+          <div className="p-3 border border-[var(--border-subtle)] bg-[var(--bg-panel)] space-y-1.5">
             <div className="overflow-x-auto py-1">
               <KaTeXMath
                 math={`\\underbrace{\\oint_{\\partial D} (P\\,dx + Q\\,dy)}_{\\color{#D35323}{\\text{Boundary} = ${greenStats.boundaryCirculation.toFixed(4)}}} \\;=\\; \\underbrace{\\iint_{D} \\left(\\frac{\\partial Q}{\\partial x} - \\frac{\\partial P}{\\partial y}\\right)dA}_{\\color{#029091}{\\text{Interior Curl} = ${greenStats.interiorDoubleIntegral.toFixed(4)}}}`}
@@ -348,8 +364,8 @@ export function GreensTheoremLab() {
         </div>
 
         {/* Right: Controls & Edge-by-Edge Breakdown */}
-        <div className="lg:col-span-5 p-5 space-y-4 bg-[var(--bg-panel)]">
-          <div className="p-4 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] space-y-4">
+        <div className="lg:col-span-5 p-4 space-y-3.5 bg-[var(--bg-panel)]">
+          <div className="p-3 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] space-y-3">
             <div className="space-y-1">
               <div className="flex justify-between text-xs font-tabular-mono text-[var(--math-ink-diff)]">
                 <span>Subdivision Resolution N × N</span>
@@ -392,7 +408,7 @@ export function GreensTheoremLab() {
           </div>
 
           {/* 4-Edge Boundary Line Integral Breakdown */}
-          <div className="p-4 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] space-y-2.5">
+          <div className="p-3 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] space-y-2">
             <div className="flex items-center gap-1.5 text-xs font-tabular-mono text-[var(--math-ink-sweep)]">
               <Repeat className="w-3.5 h-3.5" aria-hidden="true" />
               <span>BOUNDARY EDGE-BY-EDGE CONTRIBUTION (CCW)</span>

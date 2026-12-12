@@ -3,7 +3,10 @@
 import React, { useState, useMemo, useEffect } from "react";
 import { Play, Pause, RotateCcw, Sparkles } from "lucide-react";
 import { KaTeXMath } from "@/components/math/KaTeXMath";
-import { MathExpressionInput } from "@/components/math/MathExpressionInput";
+import {
+  UnifiedMathFormulaBar,
+  type MathFormulaField,
+} from "@/components/math/UnifiedMathFormulaBar";
 import { compileMathExpression } from "@/lib/mathParser";
 import { SvgCoordinatePlane2D } from "@/components/visualizations/primitives/core2d";
 
@@ -253,58 +256,62 @@ export function WronskianPhaseAreaLab() {
       )
       .join(" ");
 
+  const formulaFields: MathFormulaField[] = useMemo(
+    () => [
+      {
+        id: "y1",
+        label: "First Solution y₁(x)",
+        shortLabel: "y₁(x)",
+        value: y1Expr,
+        onChange: (val) => {
+          setY1Expr(val);
+          setIsCustom(true);
+        },
+        allowedVars: ["x"],
+        prefixLatex: "y_1(x) =",
+        accentHex: "#8D9FCE",
+      },
+      {
+        id: "y2",
+        label: "Second Solution y₂(x)",
+        shortLabel: "y₂(x)",
+        value: y2Expr,
+        onChange: (val) => {
+          setY2Expr(val);
+          setIsCustom(true);
+        },
+        allowedVars: ["x"],
+        prefixLatex: "y_2(x) =",
+        accentHex: "#96B898",
+      },
+    ],
+    [y1Expr, y2Expr]
+  );
+
+  const assembledLatex = useMemo(
+    () =>
+      `W(x) = \\begin{vmatrix} ${compiledY1.tex} & ${compiledY2.tex} \\\\ y_1'(x) & y_2'(x) \\end{vmatrix}`,
+    [compiledY1.tex, compiledY2.tex]
+  );
+
   return (
-    <section className="border border-[var(--border-strong)] bg-[var(--bg-panel)] p-6 space-y-6">
-      <div className="flex flex-wrap items-start justify-between gap-4 border-b border-[var(--border-subtle)] pb-4">
-        <div className="space-y-1 max-w-3xl">
-          <div className="flex items-center gap-2 text-xs font-tabular-mono uppercase tracking-wider text-[var(--math-ink-y)]">
-            <span>Lab 3.1.10A</span>
-            <span>•</span>
-            <span>Wronskian &amp; Linear Independence</span>
-          </div>
-          <h2 className="text-xl font-serif font-semibold text-[var(--text-primary)]">
+    <section className="border border-[var(--border-strong)] bg-[var(--bg-panel)] p-4 space-y-3.5">
+      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border-subtle)] pb-2.5">
+        <div className="flex flex-wrap items-baseline gap-2">
+          <span className="text-[11px] font-tabular-mono uppercase tracking-wider text-[var(--math-ink-y)] font-semibold">
+            Lab 3.1.10A
+          </span>
+          <h2 className="text-base sm:text-lg font-serif font-semibold text-[var(--text-primary)]">
             Wronskian Determinant as Signed Phase-Plane Parallelogram Area
           </h2>
-          <p className="text-sm text-[var(--text-secondary)] font-serif">
-            Two functions <KaTeXMath math="y_1(x)" /> and <KaTeXMath math="y_2(x)" />{" "}
-            form state vectors{" "}
-            <KaTeXMath math="\mathbf{Y}_k(x) = (y_k(x),\, y_k'(x))" /> in the{" "}
-            <KaTeXMath math="(y, y')" /> phase plane. Their determinant{" "}
-            <KaTeXMath math="W(x) = y_1 y_2' - y_2 y_1'" /> equals the signed area
-            spanned by <KaTeXMath math="\mathbf{Y}_1" /> and{" "}
-            <KaTeXMath math="\mathbf{Y}_2" />.
-          </p>
         </div>
-
-        <div className="flex items-center gap-2">
-          <button
-            type="button"
-            aria-pressed={isPlaying}
-            onClick={() => setIsPlaying((p) => !p)}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-sans border border-[var(--border-strong)] bg-[var(--bg-canvas)] text-[var(--text-primary)] hover:border-[var(--math-ink-y)]"
-          >
-            {isPlaying ? (
-              <>
-                <Pause className="w-3.5 h-3.5 text-[var(--math-ink-sweep)]" aria-hidden="true" /> Pause Sweep
-              </>
-            ) : (
-              <>
-                <Play className="w-3.5 h-3.5 text-[var(--math-ink-y)]" aria-hidden="true" /> Animate x₀
-              </>
-            )}
-          </button>
-          <button
-            type="button"
-            onClick={() => handleSelectPreset(preset)}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-sans border border-[var(--border-subtle)] bg-[var(--bg-canvas)] text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
-          >
-            <RotateCcw className="w-3.5 h-3.5" aria-hidden="true" /> Reset
-          </button>
-        </div>
+        <span className="text-[11px] font-tabular-mono text-[var(--text-muted)]">
+          W(x) = y₁y₂&apos; − y₂y₁&apos;
+        </span>
       </div>
 
       {/* Presets */}
-      <div className="flex flex-wrap gap-2">
+      <div className="flex flex-wrap gap-1.5">
         {WRONSKIAN_PRESETS.map((p) => {
           const active = !isCustom && p.id === preset.id;
           return (
@@ -313,7 +320,7 @@ export function WronskianPhaseAreaLab() {
               type="button"
               aria-pressed={active}
               onClick={() => handleSelectPreset(p)}
-              className={`px-3 py-1.5 text-xs font-sans border transition-colors ${
+              className={`px-2.5 py-1 text-xs font-sans border transition-colors cursor-pointer ${
                 active
                   ? "border-[var(--math-ink-y)] bg-[var(--bg-canvas)] text-[var(--math-ink-y)] font-medium"
                   : "border-[var(--border-subtle)] bg-[var(--bg-canvas)] text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
@@ -325,35 +332,54 @@ export function WronskianPhaseAreaLab() {
         })}
       </div>
 
-      {/* Custom Function Inputs & Probe Scrubber */}
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-4 p-4 border border-[var(--border-subtle)] bg-[var(--bg-canvas)]">
-        <MathExpressionInput
-          label="First Solution y₁(x)"
-          prefixLatex="y_1(x) ="
-          value={y1Expr}
-          onChange={(val) => {
-            setY1Expr(val);
-            setIsCustom(true);
-          }}
-          allowedVars={["x"]}
-        />
-        <MathExpressionInput
-          label="Second Solution y₂(x)"
-          prefixLatex="y_2(x) ="
-          value={y2Expr}
-          onChange={(val) => {
-            setY2Expr(val);
-            setIsCustom(true);
-          }}
-          allowedVars={["x"]}
-        />
-        <div className="space-y-2">
-          <div className="flex items-center justify-between text-xs font-sans">
+      {/* Unified Formula Bar */}
+      <UnifiedMathFormulaBar
+        compact
+        fields={formulaFields}
+        assembledLatex={assembledLatex}
+        assembledLabel="Wronskian Basis"
+      />
+
+      {/* Studio Toolbar directly above Dual Viewports */}
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-3 items-center px-3 py-2 border border-[var(--border-subtle)] bg-[var(--bg-canvas)]">
+        <div className="lg:col-span-4 flex flex-wrap items-center gap-2">
+          <button
+            type="button"
+            aria-pressed={isPlaying}
+            onClick={() => setIsPlaying((p) => !p)}
+            className="inline-flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-sans border border-[var(--border-strong)] bg-[var(--bg-panel)] text-[var(--text-primary)] hover:border-[var(--math-ink-y)] cursor-pointer"
+          >
+            {isPlaying ? (
+              <>
+                <Pause className="w-3.5 h-3.5 text-[var(--math-ink-sweep)]" aria-hidden="true" />
+                <span>Pause Sweep</span>
+              </>
+            ) : (
+              <>
+                <Play className="w-3.5 h-3.5 text-[var(--math-ink-y)]" aria-hidden="true" />
+                <span>Animate x₀</span>
+              </>
+            )}
+          </button>
+          <button
+            type="button"
+            onClick={() => handleSelectPreset(preset)}
+            className="inline-flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-sans border border-[var(--border-subtle)] bg-[var(--bg-panel)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] cursor-pointer"
+          >
+            <RotateCcw className="w-3.5 h-3.5" aria-hidden="true" />
+            <span>Reset</span>
+          </button>
+        </div>
+
+        <div className="lg:col-span-8 space-y-0.5">
+          <div className="flex items-center justify-between text-[11px] font-sans">
             <span className="text-[var(--text-secondary)]">
-              Evaluation Point <KaTeXMath math="x_0" />
+              Evaluation Point <KaTeXMath math="x_0" />{" "}
+              <span className="text-[var(--text-muted)]">(or click left plot)</span>
             </span>
             <span className="font-tabular-mono font-semibold text-[var(--math-ink-sweep)]">
-              x₀ = {x0.toFixed(2)}
+              x₀ = {x0.toFixed(2)} • W(x₀) ={" "}
+              {Number.isFinite(probe.wVal) ? probe.wVal.toFixed(3) : "NaN"}
             </span>
           </div>
           <input
@@ -369,17 +395,13 @@ export function WronskianPhaseAreaLab() {
             aria-label="Evaluation point x0"
             className="w-full accent-[#D35323]"
           />
-          <p className="text-[11px] text-[var(--text-secondary)] font-sans">
-            Click anywhere on the left time-domain plot or drag <KaTeXMath math="x_0" />{" "}
-            to watch the phase parallelogram evolve.
-          </p>
         </div>
       </div>
 
       {/* Synchronized Dual Viewports */}
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
         {/* Left: Functions & W(x) vs x */}
-        <div className="space-y-2">
+        <div className="space-y-1.5">
           <div className="flex items-center justify-between text-xs font-sans">
             <span className="font-medium text-[var(--text-primary)]">
               1. Time Domain: <KaTeXMath math="y_1(x),\, y_2(x)" /> &amp;{" "}
@@ -394,7 +416,7 @@ export function WronskianPhaseAreaLab() {
             xRange={preset.xRange}
             yRange={preset.yRange}
             width={460}
-            height={310}
+            height={280}
             xLabel="x"
             yLabel="value"
             xColor="#8D9FCE"
@@ -404,7 +426,7 @@ export function WronskianPhaseAreaLab() {
               setIsPlaying(false);
               setX0(Number(wx.toFixed(2)));
             }}
-            className="w-full h-72 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] select-none"
+            className="w-full h-[270px] border border-[var(--border-subtle)] bg-[var(--bg-canvas)] select-none"
           >
             {({ toSvgX, toSvgY }) => {
               const probeX = toSvgX(x0);
@@ -459,7 +481,7 @@ export function WronskianPhaseAreaLab() {
                     x1={probeX}
                     y1={32}
                     x2={probeX}
-                    y2={310 - 32}
+                    y2={280 - 32}
                     stroke="#FBEAA4"
                     strokeWidth={1.5}
                     strokeDasharray="4 3"
@@ -503,20 +525,20 @@ export function WronskianPhaseAreaLab() {
 
           <div className="flex flex-wrap items-center gap-4 text-xs font-sans text-[var(--text-secondary)]">
             <span className="inline-flex items-center gap-1.5">
-              <span className="w-3 h-0.5 bg-[#8D9FCE] inline-block" /> y₁(x)
+              <span className="w-3 h-0.5 bg-[#8D9FCE] inline-block" aria-hidden="true" /> y₁(x)
             </span>
             <span className="inline-flex items-center gap-1.5">
-              <span className="w-3 h-0.5 border-t-2 border-dashed border-[var(--math-ink-y)] inline-block" />{" "}
+              <span className="w-3 h-0.5 border-t-2 border-dashed border-[var(--math-ink-y)] inline-block" aria-hidden="true" />{" "}
               y₂(x)
             </span>
             <span className="inline-flex items-center gap-1.5">
-              <span className="w-3 h-0.5 bg-[#D35323] inline-block" /> W(x)
+              <span className="w-3 h-0.5 bg-[#D35323] inline-block" aria-hidden="true" /> W(x)
             </span>
           </div>
         </div>
 
         {/* Right: Phase Plane (y, y') Parallelogram */}
-        <div className="space-y-2">
+        <div className="space-y-1.5">
           <div className="flex items-center justify-between text-xs font-sans">
             <span className="font-medium text-[var(--text-primary)]">
               2. Phase Plane <KaTeXMath math="(y, y')" /> Parallelogram at{" "}
@@ -537,13 +559,13 @@ export function WronskianPhaseAreaLab() {
             xRange={preset.phaseRange}
             yRange={preset.phaseRange}
             width={460}
-            height={310}
+            height={280}
             xLabel="y"
             yLabel="y'"
             xColor="#8D9FCE"
             yColor="#96B898"
             ariaLabel="Phase plane parallelogram spanned by state vectors Y1 and Y2"
-            className="w-full h-72 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] select-none"
+            className="w-full h-[270px] border border-[var(--border-subtle)] bg-[var(--bg-canvas)] select-none"
           >
             {({ toSvgX, toSvgY }) => {
               const ox = toSvgX(0);
@@ -699,8 +721,8 @@ export function WronskianPhaseAreaLab() {
       </div>
 
       {/* Live Wronskian Matrix & Abel's Identity Readout */}
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-        <div className="p-4 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] space-y-2">
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-3.5">
+        <div className="p-3 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] space-y-1.5">
           <div className="flex items-center gap-1.5 text-xs font-tabular-mono uppercase text-[var(--math-ink-x)]">
             <Sparkles className="w-3.5 h-3.5" aria-hidden="true" /> Live Determinant Matrix
           </div>
@@ -722,7 +744,7 @@ export function WronskianPhaseAreaLab() {
           </div>
         </div>
 
-        <div className="p-4 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] space-y-2">
+        <div className="p-3 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] space-y-1.5">
           <span className="text-xs font-tabular-mono uppercase text-[var(--math-ink-sweep)] block">
             Independence Verdict
           </span>
@@ -738,7 +760,7 @@ export function WronskianPhaseAreaLab() {
           </p>
         </div>
 
-        <div className="p-4 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] space-y-2">
+        <div className="p-3 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] space-y-1.5">
           <span className="text-xs font-tabular-mono uppercase text-[var(--math-ink-y)] block">
             Abel&apos;s Identity Check
           </span>
@@ -763,7 +785,7 @@ export function WronskianPhaseAreaLab() {
       </div>
 
       {!isCustom && (
-        <div className="p-3.5 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] text-xs text-[var(--text-secondary)] font-serif">
+        <div className="px-3 py-2 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] text-xs text-[var(--text-secondary)] font-serif">
           <strong className="text-[var(--text-primary)] font-sans">
             Geometric Insight:
           </strong>{" "}

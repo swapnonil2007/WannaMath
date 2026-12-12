@@ -3,7 +3,10 @@
 import React, { useState, useMemo, useEffect } from "react";
 import { RotateCcw, Play, Pause, Maximize2 } from "lucide-react";
 import { KaTeXMath } from "@/components/math/KaTeXMath";
-import { MathExpressionInput } from "@/components/math/MathExpressionInput";
+import {
+  UnifiedMathFormulaBar,
+  type MathFormulaField,
+} from "@/components/math/UnifiedMathFormulaBar";
 import { compileMathExpression } from "@/lib/mathParser";
 import { computeJacobian2D } from "@/components/visualizations/primitives/core2d";
 
@@ -494,13 +497,117 @@ export function DualGridMorphingAndTangentLab() {
     );
   };
 
+  const formulaFields = useMemo<MathFormulaField[]>(
+    () => [
+      {
+        id: "xExpr",
+        label: "Mapping x(u, v)",
+        shortLabel: "x(u, v)",
+        value: xExpr,
+        onChange: (val) => {
+          setXExpr(val);
+          setIsCustomTransform(true);
+        },
+        allowedVars: ["u", "v"],
+        prefixLatex: "x(u,v) =",
+        placeholder: "u * cos(v)",
+        accentHex: "#8D9FCE",
+        quickTokens: [
+          { label: "u·cos(v)", insert: "u*cos(v)" },
+          { label: "u² - v²", insert: "u^2 - v^2" },
+          { label: "u + 0.5v", insert: "u + 0.5*v" },
+          { label: "sin()", insert: "sin()" },
+        ],
+      },
+      {
+        id: "yExpr",
+        label: "Mapping y(u, v)",
+        shortLabel: "y(u, v)",
+        value: yExpr,
+        onChange: (val) => {
+          setYExpr(val);
+          setIsCustomTransform(true);
+        },
+        allowedVars: ["u", "v"],
+        prefixLatex: "y(u,v) =",
+        placeholder: "u * sin(v)",
+        accentHex: "#96B898",
+        quickTokens: [
+          { label: "u·sin(v)", insert: "u*sin(v)" },
+          { label: "u·v", insert: "u*v" },
+          { label: "v - 0.5u", insert: "v - 0.5*u" },
+          { label: "cos()", insert: "cos()" },
+        ],
+      },
+      {
+        id: "uMin",
+        label: "Lower u Bound",
+        shortLabel: "u_min",
+        value: uMinExpr,
+        onChange: (val) => {
+          setUMinExpr(val);
+          setIsCustomTransform(true);
+        },
+        allowedVars: [],
+        prefixLatex: "u_{\\min} =",
+        placeholder: "0.4",
+        accentHex: "#8D9FCE",
+      },
+      {
+        id: "uMax",
+        label: "Upper u Bound",
+        shortLabel: "u_max",
+        value: uMaxExpr,
+        onChange: (val) => {
+          setUMaxExpr(val);
+          setIsCustomTransform(true);
+        },
+        allowedVars: [],
+        prefixLatex: "u_{\\max} =",
+        placeholder: "1.8",
+        accentHex: "#8D9FCE",
+      },
+      {
+        id: "vMin",
+        label: "Lower v Bound",
+        shortLabel: "v_min",
+        value: vMinExpr,
+        onChange: (val) => {
+          setVMinExpr(val);
+          setIsCustomTransform(true);
+        },
+        allowedVars: [],
+        prefixLatex: "v_{\\min} =",
+        placeholder: "0",
+        accentHex: "#96B898",
+      },
+      {
+        id: "vMax",
+        label: "Upper v Bound",
+        shortLabel: "v_max",
+        value: vMaxExpr,
+        onChange: (val) => {
+          setVMaxExpr(val);
+          setIsCustomTransform(true);
+        },
+        allowedVars: [],
+        prefixLatex: "v_{\\max} =",
+        placeholder: "pi/2",
+        accentHex: "#96B898",
+      },
+    ],
+    [xExpr, yExpr, uMinExpr, uMaxExpr, vMinExpr, vMaxExpr]
+  );
+
+  const assembledMappingLatex = `T(u,v) = \\left\\langle ${compiledX.tex},\\; ${compiledY.tex} \\right\\rangle,\\quad R_{uv} = [${compiledUMin.tex}, ${compiledUMax.tex}] \\times [${compiledVMin.tex}, ${compiledVMax.tex}]`;
+
   return (
     <section
       id="dual-grid-morphing"
-      className="scroll-mt-24 border border-[var(--border-strong)] bg-[var(--bg-panel)] p-6 space-y-6"
+      className="scroll-mt-24 border border-[var(--border-strong)] bg-[var(--bg-panel)] p-4 space-y-3.5"
     >
       {/* Header */}
-      <div className="flex flex-wrap items-start justify-between gap-4 border-b border-[var(--border-subtle)] pb-4">
+      <div className="flex flex-wrap items-start justify-between gap-3 border-b border-[var(--border-subtle)] pb-3">
         <div className="space-y-1">
           <div className="flex items-center gap-2">
             <span className="px-2 py-0.5 text-xs font-tabular-mono bg-[var(--bg-canvas)] border border-[var(--border-subtle)] text-[var(--math-ink-sweep)]">
@@ -521,8 +628,8 @@ export function DualGridMorphingAndTangentLab() {
       </div>
 
       {/* Preset Selector */}
-      <div className="space-y-3">
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5">
+      <div className="space-y-2.5">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2">
           {TRANSFORM_PRESETS.map((p) => {
             const active = !isCustomTransform && p.id === presetId;
             return (
@@ -531,7 +638,7 @@ export function DualGridMorphingAndTangentLab() {
                 type="button"
                 onClick={() => handleSelectPreset(p)}
                 aria-pressed={active}
-                className={`p-3 border text-left transition-colors flex flex-col justify-between gap-1.5 ${
+                className={`p-2.5 border text-left transition-colors flex flex-col justify-between gap-1 cursor-pointer ${
                   active
                     ? "border-[var(--math-ink-sweep)] bg-[var(--bg-canvas)]"
                     : "border-[var(--border-subtle)] bg-[var(--bg-canvas)] opacity-80 hover:opacity-100"
@@ -550,162 +657,72 @@ export function DualGridMorphingAndTangentLab() {
           })}
         </div>
 
-        {/* Custom Transformation Equations & Parameter Domain Bounds */}
-        <div className="border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-3.5 space-y-3">
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-            <MathExpressionInput
-              label="Custom Coordinate Mapping x(u, v)"
-              allowedVars={["u", "v"]}
-              value={xExpr}
-              onChange={(val) => {
-                setXExpr(val);
-                setIsCustomTransform(true);
-              }}
-              prefixLatex="x(u,v) ="
-              placeholder="e.g. u * cos(v)"
-              quickTokens={[
-                { label: "u·cos(v)", insert: "u*cos(v)" },
-                { label: "u² - v²", insert: "u^2 - v^2" },
-                { label: "u + 0.5v", insert: "u + 0.5*v" },
-                { label: "sin()", insert: "sin(" },
-              ]}
-            />
-            <MathExpressionInput
-              label="Custom Coordinate Mapping y(u, v)"
-              allowedVars={["u", "v"]}
-              value={yExpr}
-              onChange={(val) => {
-                setYExpr(val);
-                setIsCustomTransform(true);
-              }}
-              prefixLatex="y(u,v) ="
-              placeholder="e.g. u * sin(v)"
-              quickTokens={[
-                { label: "u·sin(v)", insert: "u*sin(v)" },
-                { label: "u·v", insert: "u*v" },
-                { label: "v - 0.5u", insert: "v - 0.5*u" },
-                { label: "cos()", insert: "cos(" },
-              ]}
-            />
-          </div>
-
-          <div className="border-t border-[var(--border-subtle)] pt-3 space-y-2">
-            <span className="text-[11px] font-tabular-mono uppercase tracking-wider text-[var(--math-ink-y)] block">
-              Define Parameter Domain Rectangle R_uv = [u_min, u_max] × [v_min, v_max]:
-            </span>
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
-              <MathExpressionInput
-                label="Lower u Bound"
-                allowedVars={[]}
-                value={uMinExpr}
-                onChange={(val) => {
-                  setUMinExpr(val);
-                  setIsCustomTransform(true);
-                }}
-                prefixLatex="u_{\min} ="
-                placeholder="0.4"
-                compact
-              />
-              <MathExpressionInput
-                label="Upper u Bound"
-                allowedVars={[]}
-                value={uMaxExpr}
-                onChange={(val) => {
-                  setUMaxExpr(val);
-                  setIsCustomTransform(true);
-                }}
-                prefixLatex="u_{\max} ="
-                placeholder="1.8"
-                compact
-              />
-              <MathExpressionInput
-                label="Lower v Bound"
-                allowedVars={[]}
-                value={vMinExpr}
-                onChange={(val) => {
-                  setVMinExpr(val);
-                  setIsCustomTransform(true);
-                }}
-                prefixLatex="v_{\min} ="
-                placeholder="0"
-                compact
-              />
-              <MathExpressionInput
-                label="Upper v Bound"
-                allowedVars={[]}
-                value={vMaxExpr}
-                onChange={(val) => {
-                  setVMaxExpr(val);
-                  setIsCustomTransform(true);
-                }}
-                prefixLatex="v_{\max} ="
-                placeholder="pi/2"
-                compact
-              />
-            </div>
-          </div>
-        </div>
-      </div>
-
-      {/* Continuous Homotopy Morph Bar */}
-      <div className="border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-4 flex flex-col md:flex-row items-stretch md:items-center justify-between gap-4">
-        <div className="space-y-1">
-          <span className="text-xs font-tabular-mono uppercase tracking-wider text-[var(--math-ink-sweep)] block">
-            Continuous Grid Homotopy Morphing Slider t ∈ [0, 1]
-          </span>
-          <div className="text-xs text-[var(--text-secondary)]">
-            <KaTeXMath math="T_t(u,v) = (1 - t)\,(u,v) + t\,\big(x(u,v),\; y(u,v)\big)" />
-          </div>
-        </div>
-
-        <div className="flex items-center gap-3 flex-1 max-w-md">
-          <button
-            type="button"
-            aria-pressed={isPlayingMorph}
-            onClick={() => {
-              if (morphT >= 0.99) setMorphT(0);
-              setIsPlayingMorph((prev) => !prev);
-            }}
-            className="px-3 py-1.5 border border-[var(--math-ink-sweep)] bg-[var(--bg-panel)] text-xs font-tabular-mono text-[var(--math-ink-sweep)] flex items-center gap-1.5 shrink-0"
-          >
-            {isPlayingMorph ? (
-              <>
-                <Pause className="w-3.5 h-3.5" aria-hidden="true" />
-                <span>Pause</span>
-              </>
-            ) : (
-              <>
-                <Play className="w-3.5 h-3.5" aria-hidden="true" />
-                <span>Animate Morph</span>
-              </>
-            )}
-          </button>
-
-          <input
-            type="range"
-            min={0}
-            max={1}
-            step={0.01}
-            value={morphT}
-            onChange={(e) => {
-              setIsPlayingMorph(false);
-              setMorphT(parseFloat(e.target.value));
-            }}
-            aria-label="Continuous homotopy morphing factor t"
-            className="w-full accent-[#D35323]"
-          />
-
-          <span className="text-xs font-tabular-mono font-semibold text-[var(--math-ink-diff)] w-16 text-right">
-            t = {morphT.toFixed(2)}
-          </span>
-        </div>
+        {/* Unified Single-Box Formula Composer for T(u,v) & Parameter Domain R_uv */}
+        <UnifiedMathFormulaBar
+          fields={formulaFields}
+          assembledLatex={assembledMappingLatex}
+          assembledLabel={`Transformation T(u,v) • det J = ${localJacobian.detJ.toFixed(3)}`}
+          compact
+        />
       </div>
 
       {/* Main Dual-Viewport Comparison Grid */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-        {/* Left & Center: Side-by-Side (u,v) Parameter Space & (x,y) Physical Space (7 cols) */}
-        <div className="lg:col-span-7 space-y-4">
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
+        {/* Left & Center: Homotopy Morph Bar + Side-by-Side (u,v) & (x,y) Canvases (7 cols) */}
+        <div className="lg:col-span-7 space-y-3">
+          {/* Continuous Homotopy Morph Bar co-located directly above the 2D Canvases */}
+          <div className="border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-3 py-2 flex flex-wrap items-center justify-between gap-2.5">
+            <div className="text-[11px] font-tabular-mono text-[var(--math-ink-sweep)] flex items-center gap-2">
+              <span className="uppercase tracking-wider">Morph</span>
+              <span className="text-[var(--text-secondary)]">
+                <KaTeXMath math="T_t(u,v)" />
+              </span>
+            </div>
+
+            <div className="flex items-center gap-2.5 flex-1 min-w-[200px]">
+              <button
+                type="button"
+                aria-pressed={isPlayingMorph}
+                onClick={() => {
+                  if (morphT >= 0.99) setMorphT(0);
+                  setIsPlayingMorph((prev) => !prev);
+                }}
+                className="px-2.5 py-1 border border-[var(--math-ink-sweep)] bg-[var(--bg-panel)] text-xs font-tabular-mono text-[var(--math-ink-sweep)] flex items-center gap-1.5 shrink-0 cursor-pointer"
+              >
+                {isPlayingMorph ? (
+                  <>
+                    <Pause className="w-3.5 h-3.5" aria-hidden="true" />
+                    <span>Pause</span>
+                  </>
+                ) : (
+                  <>
+                    <Play className="w-3.5 h-3.5" aria-hidden="true" />
+                    <span>Animate</span>
+                  </>
+                )}
+              </button>
+
+              <input
+                type="range"
+                min={0}
+                max={1}
+                step={0.01}
+                value={morphT}
+                onChange={(e) => {
+                  setIsPlayingMorph(false);
+                  setMorphT(parseFloat(e.target.value));
+                }}
+                aria-label="Continuous homotopy morphing factor t"
+                className="w-full accent-[#D35323] cursor-pointer"
+              />
+
+              <span className="text-xs font-tabular-mono font-semibold text-[var(--math-ink-diff)] w-14 text-right shrink-0">
+                t = {morphT.toFixed(2)}
+              </span>
+            </div>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
             {/* Viewport 1: (u, v) Parameter Space */}
             <div className="border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-3.5 space-y-2">
               <div className="flex items-center justify-between">
@@ -1030,9 +1047,9 @@ export function DualGridMorphingAndTangentLab() {
         </div>
 
         {/* Right Column: Patch Sliders & Live Jacobian Matrix Readout (5 cols) */}
-        <div className="lg:col-span-5 space-y-4">
+        <div className="lg:col-span-5 space-y-3">
           {/* Patch Position & Step Size Controls */}
-          <div className="border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-4 space-y-3">
+          <div className="border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-3 space-y-2.5">
             <div className="flex items-center justify-between border-b border-[var(--border-subtle)] pb-2">
               <span className="text-xs font-tabular-mono uppercase tracking-wider text-[var(--text-muted)]">
                 Local Patch Position (u₀, v₀) &amp; Size (Δu, Δv)
@@ -1119,7 +1136,7 @@ export function DualGridMorphingAndTangentLab() {
           </div>
 
           {/* Live Jacobian Matrix & Determinant Evaluation */}
-          <div className="border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-4 space-y-3">
+          <div className="border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-3 space-y-2.5">
             <div className="flex items-center justify-between">
               <span className="text-xs font-tabular-mono uppercase tracking-wider text-[var(--math-ink-sweep)]">
                 Live Jacobian Matrix J(u₀, v₀) at t = {morphT.toFixed(2)}

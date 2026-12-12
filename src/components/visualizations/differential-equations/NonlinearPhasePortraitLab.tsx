@@ -3,7 +3,10 @@
 import React, { useState, useMemo } from "react";
 import { Crosshair, Activity, Eye, ShieldAlert } from "lucide-react";
 import { KaTeXMath } from "@/components/math/KaTeXMath";
-import { MathExpressionInput } from "@/components/math/MathExpressionInput";
+import {
+  UnifiedMathFormulaBar,
+  type MathFormulaField,
+} from "@/components/math/UnifiedMathFormulaBar";
 import { compileMathExpression } from "@/lib/mathParser";
 import {
   SvgCoordinatePlane2D,
@@ -300,45 +303,65 @@ export function NonlinearPhasePortraitLab() {
     };
   }, [compiledF, compiledG, xRange, yRange, showNullclines, seed, isCustom, activePreset]);
 
+  const formulaFields: MathFormulaField[] = useMemo(
+    () => [
+      {
+        id: "f",
+        label: "x-Dynamics f(x, y)",
+        shortLabel: "dx/dt",
+        value: fExpr,
+        onChange: (v) => {
+          setFExpr(v);
+          setIsCustom(true);
+        },
+        allowedVars: ["x", "y"],
+        prefixLatex: "\\frac{dx}{dt} =",
+        accentHex: "#8D9FCE",
+      },
+      {
+        id: "g",
+        label: "y-Dynamics g(x, y)",
+        shortLabel: "dy/dt",
+        value: gExpr,
+        onChange: (v) => {
+          setGExpr(v);
+          setIsCustom(true);
+        },
+        allowedVars: ["x", "y"],
+        prefixLatex: "\\frac{dy}{dt} =",
+        accentHex: "#96B898",
+      },
+    ],
+    [fExpr, gExpr]
+  );
+
+  const assembledLatex = useMemo(
+    () => `\\dot{x} = ${compiledF.tex}, \\qquad \\dot{y} = ${compiledG.tex}`,
+    [compiledF.tex, compiledG.tex]
+  );
+
   return (
     <section
       id="nullcline-limit-cycle-lab"
-      className="border border-[var(--border-strong)] bg-[var(--bg-panel)] p-6 space-y-6"
+      className="border border-[var(--border-strong)] bg-[var(--bg-panel)] p-4 space-y-3.5"
     >
-      {/* Header */}
-      <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b border-[var(--border-subtle)] pb-4">
-        <div className="space-y-1">
-          <span className="text-xs font-tabular-mono uppercase tracking-wider text-[var(--math-ink-sweep)] block">
-            Laboratory 4.3.2.1 • Nullcline Intersections, Limit Cycles &amp; Hartman–Grobman Linearization
+      {/* Compact Header */}
+      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border-subtle)] pb-2.5">
+        <div className="flex flex-wrap items-baseline gap-2">
+          <span className="text-[11px] font-tabular-mono uppercase tracking-wider text-[var(--math-ink-sweep)] font-semibold">
+            Lab 4.3.2.1
           </span>
-          <h2 className="font-math-serif text-2xl font-semibold text-[var(--text-primary)]">
+          <h2 className="font-math-serif text-base sm:text-lg font-semibold text-[var(--text-primary)]">
             Nonlinear Phase Portraits, Nullclines &amp; Jacobian Equilibrium Inspector
           </h2>
-          <p className="text-sm font-math-serif text-[var(--text-secondary)]">
-            Click anywhere to launch trajectories across nullclines{" "}
-            <KaTeXMath math="f(x,y)=0" /> and <KaTeXMath math="g(x,y)=0" />, inspect Van der Pol
-            limit cycles, and linearize the nearest equilibrium via{" "}
-            <KaTeXMath math="J(x^*, y^*)" />.
-          </p>
         </div>
-
-        <button
-          type="button"
-          aria-pressed={showNullclines}
-          onClick={() => setShowNullclines((v) => !v)}
-          className={`px-3 py-1.5 text-xs font-tabular-mono border transition-colors flex items-center gap-1.5 shrink-0 ${
-            showNullclines
-              ? "border-[var(--math-ink-x)] bg-[#8D9FCE]/15 text-[var(--text-primary)]"
-              : "border-[var(--border-subtle)] bg-[var(--bg-canvas)] text-[var(--text-muted)]"
-          }`}
-        >
-          <Eye className="w-3.5 h-3.5" aria-hidden="true" />
-          <span>{showNullclines ? "Nullclines: VISIBLE" : "Nullclines: HIDDEN"}</span>
-        </button>
+        <span className="text-[11px] font-tabular-mono text-[var(--text-muted)]">
+          Click plane to seed ({seed[0].toFixed(2)}, {seed[1].toFixed(2)})
+        </span>
       </div>
 
       {/* Presets */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2">
         {NONLINEAR_PRESETS.map((p) => {
           const selected = !isCustom && presetId === p.id;
           return (
@@ -347,16 +370,16 @@ export function NonlinearPhasePortraitLab() {
               type="button"
               aria-pressed={selected}
               onClick={() => handleSelectPreset(p)}
-              className={`p-3 border text-left transition-colors ${
+              className={`px-2.5 py-2 border text-left transition-colors cursor-pointer ${
                 selected
                   ? "border-[var(--math-ink-sweep)] bg-[var(--bg-canvas)]"
-                  : "border-[var(--border-subtle)] bg-[var(--bg-canvas)]/60 hover:border-[var(--border-strong)]"
+                  : "border-[var(--border-subtle)] bg-[var(--bg-canvas)] hover:border-[var(--border-strong)]"
               }`}
             >
-              <span className="text-[11px] font-tabular-mono text-[var(--math-ink-sweep)] font-semibold block mb-1">
+              <span className="text-[10px] font-tabular-mono text-[var(--math-ink-sweep)] font-semibold block">
                 {p.badge}
               </span>
-              <div className="text-xs font-math-serif text-[var(--text-primary)] leading-snug">
+              <div className="text-xs font-math-serif text-[var(--text-primary)] leading-snug truncate">
                 {p.name}
               </div>
             </button>
@@ -364,34 +387,33 @@ export function NonlinearPhasePortraitLab() {
         })}
       </div>
 
-      {/* Custom ODE System Inputs */}
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-        <MathExpressionInput
-          label="x-Dynamics f(x, y)"
-          prefixLatex="\frac{dx}{dt} ="
-          value={fExpr}
-          allowedVars={["x", "y"]}
-          onChange={(v) => {
-            setFExpr(v);
-            setIsCustom(true);
-          }}
-        />
-        <MathExpressionInput
-          label="y-Dynamics g(x, y)"
-          prefixLatex="\frac{dy}{dt} ="
-          value={gExpr}
-          allowedVars={["x", "y"]}
-          onChange={(v) => {
-            setGExpr(v);
-            setIsCustom(true);
-          }}
-        />
-      </div>
+      {/* Unified Formula Bar */}
+      <UnifiedMathFormulaBar
+        compact
+        fields={formulaFields}
+        assembledLatex={assembledLatex}
+        assembledLabel="Autonomous System"
+        headerActionSlot={
+          <button
+            type="button"
+            aria-pressed={showNullclines}
+            onClick={() => setShowNullclines((v) => !v)}
+            className={`px-2.5 py-1 text-xs font-tabular-mono border transition-colors flex items-center gap-1.5 cursor-pointer ${
+              showNullclines
+                ? "border-[var(--math-ink-x)] bg-[#8D9FCE]/15 text-[var(--text-primary)] font-semibold"
+                : "border-[var(--border-subtle)] bg-[var(--bg-panel)] text-[var(--text-muted)]"
+            }`}
+          >
+            <Eye className="w-3.5 h-3.5" aria-hidden="true" />
+            <span>{showNullclines ? "Nullclines: ON" : "Nullclines: OFF"}</span>
+          </button>
+        }
+      />
 
       {/* Twin Layout: Phase Portrait + Time Series & Jacobian Inspector */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
         {/* Left: Nonlinear Phase Portrait + Nullclines */}
-        <div className="lg:col-span-6 space-y-3">
+        <div className="lg:col-span-6 space-y-2">
           <div className="flex items-center justify-between text-xs font-tabular-mono text-[var(--text-muted)]">
             <span className="flex items-center gap-1.5 text-[var(--math-ink-sweep)]">
               <Crosshair className="w-3.5 h-3.5" aria-hidden="true" />
@@ -408,12 +430,12 @@ export function NonlinearPhasePortraitLab() {
             xLabel="x"
             yLabel="y"
             width={440}
-            height={380}
+            height={340}
             ariaLabel="Nonlinear phase portrait with marching squares nullclines and RK4 trajectories"
             onSelectPoint={(sx, sy) =>
               setSeed([Number(sx.toFixed(2)), Number(sy.toFixed(2))])
             }
-            className="w-full h-[380px] border border-[var(--border-subtle)] bg-[var(--bg-canvas)] cursor-crosshair select-none"
+            className="w-full h-[340px] border border-[var(--border-subtle)] bg-[var(--bg-canvas)] cursor-crosshair select-none"
           >
             {({ toSvgX, toSvgY }) => {
               const pathStr = (pts: { x: number; y: number }[]) =>
@@ -530,22 +552,22 @@ export function NonlinearPhasePortraitLab() {
 
           <div className="flex flex-wrap gap-4 text-[11px] font-tabular-mono text-[var(--text-secondary)]">
             <span className="flex items-center gap-1.5">
-              <span className="w-3 h-1 bg-[#D35323] inline-block" />
+              <span className="w-3 h-1 bg-[#D35323] inline-block" aria-hidden="true" />
               <span>Forward Trajectory</span>
             </span>
             <span className="flex items-center gap-1.5">
-              <span className="w-3 h-1 bg-[#8D9FCE] inline-block" />
+              <span className="w-3 h-1 bg-[#8D9FCE] inline-block" aria-hidden="true" />
               <span>x-Nullcline (x&apos;=0)</span>
             </span>
             <span className="flex items-center gap-1.5">
-              <span className="w-3 h-1 bg-[#96B898] inline-block" />
+              <span className="w-3 h-1 bg-[#96B898] inline-block" aria-hidden="true" />
               <span>y-Nullcline (y&apos;=0)</span>
             </span>
           </div>
         </div>
 
         {/* Right: Coupled Time Series + Jacobian Linearization Card */}
-        <div className="lg:col-span-6 space-y-4">
+        <div className="lg:col-span-6 space-y-3">
           {/* Coupled Time Waveform */}
           <div className="space-y-1.5">
             <div className="flex items-center justify-between text-xs font-tabular-mono text-[var(--text-muted)]">

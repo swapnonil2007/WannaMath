@@ -3,7 +3,10 @@
 import React, { useState, useMemo } from "react";
 import { RotateCcw } from "lucide-react";
 import { KaTeXMath } from "@/components/math/KaTeXMath";
-import { MathExpressionInput } from "@/components/math/MathExpressionInput";
+import {
+  UnifiedMathFormulaBar,
+  type MathFormulaField,
+} from "@/components/math/UnifiedMathFormulaBar";
 import { compileMathExpression } from "@/lib/mathParser";
 import { SvgCoordinatePlane2D } from "@/components/visualizations/primitives/core2d";
 
@@ -145,38 +148,62 @@ export function ChainRulePropagatorLab() {
       })
       .join(" ");
 
+  const formulaFields: MathFormulaField[] = useMemo(
+    () => [
+      {
+        id: "g",
+        label: "Inner Map u = g(x)",
+        shortLabel: "u = g(x)",
+        value: gExpr,
+        onChange: (val) => {
+          setGExpr(val);
+          setIsCustom(true);
+        },
+        allowedVars: ["x"],
+        prefixLatex: "g(x) =",
+        accentHex: "#8D9FCE",
+      },
+      {
+        id: "f",
+        label: "Outer Map y = f(u)",
+        shortLabel: "y = f(u)",
+        value: fExpr,
+        onChange: (val) => {
+          setFExpr(val);
+          setIsCustom(true);
+        },
+        allowedVars: ["u"],
+        prefixLatex: "f(u) =",
+        accentHex: "#029091",
+      },
+    ],
+    [gExpr, fExpr]
+  );
+
+  const assembledLatex = useMemo(
+    () =>
+      `y = f(g(x)) \\quad \\big|\\quad u = ${compiledG.tex},\\; y = ${compiledF.tex}`,
+    [compiledG.tex, compiledF.tex]
+  );
+
   return (
-    <section className="border border-[var(--border-strong)] bg-[var(--bg-panel)] p-6 space-y-6">
-      <div className="flex flex-wrap items-start justify-between gap-4 border-b border-[var(--border-subtle)] pb-4">
-        <div className="space-y-1 max-w-3xl">
-          <div className="flex items-center gap-2 text-xs font-tabular-mono uppercase tracking-wider text-[var(--math-ink-y)]">
-            <span>Lab 1.2.3A</span>
-            <span>•</span>
-            <span>Chain Rule &amp; Composite Gearboxes</span>
-          </div>
-          <h2 className="text-xl font-serif font-semibold text-[var(--text-primary)]">
+    <section className="border border-[var(--border-strong)] bg-[var(--bg-panel)] p-4 space-y-3.5">
+      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border-subtle)] pb-2.5">
+        <div className="flex flex-wrap items-baseline gap-2">
+          <span className="text-[11px] font-tabular-mono uppercase tracking-wider text-[var(--math-ink-y)] font-semibold">
+            Lab 1.2.3A
+          </span>
+          <h2 className="text-base sm:text-lg font-serif font-semibold text-[var(--text-primary)]">
             Three-Axis Composite Function Rate Propagator
           </h2>
-          <p className="text-sm text-[var(--text-secondary)] font-serif">
-            Trace how a small perturbation <KaTeXMath math="\Delta x" /> amplifies
-            through <KaTeXMath math="u = g(x)" /> with gear ratio{" "}
-            <KaTeXMath math="du/dx" />, and then through{" "}
-            <KaTeXMath math="y = f(u)" /> with gear ratio{" "}
-            <KaTeXMath math="dy/du" />.
-          </p>
         </div>
-
-        <button
-          type="button"
-          onClick={() => handleSelectPreset(preset)}
-          className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-sans border border-[var(--border-subtle)] bg-[var(--bg-canvas)] text-[var(--text-secondary)]"
-        >
-          <RotateCcw className="w-3.5 h-3.5" aria-hidden="true" /> Reset
-        </button>
+        <span className="text-[11px] font-tabular-mono text-[var(--text-muted)]">
+          dy/dx = (dy/du)·(du/dx)
+        </span>
       </div>
 
       {/* Presets */}
-      <div className="flex flex-wrap gap-2">
+      <div className="flex flex-wrap gap-1.5">
         {CHAIN_PRESETS.map((p) => {
           const active = !isCustom && p.id === preset.id;
           return (
@@ -185,7 +212,7 @@ export function ChainRulePropagatorLab() {
               type="button"
               aria-pressed={active}
               onClick={() => handleSelectPreset(p)}
-              className={`px-3 py-1.5 text-xs font-sans border transition-colors ${
+              className={`px-2.5 py-1 text-xs font-sans border transition-colors cursor-pointer ${
                 active
                   ? "border-[var(--math-ink-y)] bg-[var(--bg-canvas)] text-[var(--math-ink-y)] font-medium"
                   : "border-[var(--border-subtle)] bg-[var(--bg-canvas)] text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
@@ -197,32 +224,34 @@ export function ChainRulePropagatorLab() {
         })}
       </div>
 
-      {/* Custom Expressions & Sliders */}
-      <div className="grid grid-cols-1 lg:grid-cols-4 gap-4 p-4 border border-[var(--border-subtle)] bg-[var(--bg-canvas)]">
-        <MathExpressionInput
-          label="Inner Map u = g(x)"
-          prefixLatex="g(x) ="
-          value={gExpr}
-          onChange={(val) => {
-            setGExpr(val);
-            setIsCustom(true);
-          }}
-          allowedVars={["x"]}
-        />
-        <MathExpressionInput
-          label="Outer Map y = f(u)"
-          prefixLatex="f(u) ="
-          value={fExpr}
-          onChange={(val) => {
-            setFExpr(val);
-            setIsCustom(true);
-          }}
-          allowedVars={["u"]}
-        />
-        <div className="space-y-1">
-          <div className="flex justify-between text-xs font-sans">
+      {/* Unified Formula Bar */}
+      <UnifiedMathFormulaBar
+        compact
+        fields={formulaFields}
+        assembledLatex={assembledLatex}
+        assembledLabel="Composite Chain"
+      />
+
+      {/* Studio Toolbar: Reset + Sliders + Live Multiplication Readout */}
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-3 items-center px-3 py-2 border border-[var(--border-subtle)] bg-[var(--bg-canvas)]">
+        <div className="lg:col-span-3 flex items-center gap-2">
+          <button
+            type="button"
+            onClick={() => handleSelectPreset(preset)}
+            className="inline-flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-sans border border-[var(--border-subtle)] bg-[var(--bg-panel)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] cursor-pointer"
+          >
+            <RotateCcw className="w-3.5 h-3.5" aria-hidden="true" />
+            <span>Reset</span>
+          </button>
+          <span className="text-[11px] font-tabular-mono text-[var(--text-muted)]">
+            Δx → du → dy
+          </span>
+        </div>
+
+        <div className="lg:col-span-4 space-y-0.5">
+          <div className="flex justify-between text-[11px] font-sans">
             <span className="text-[var(--text-secondary)]">Input Probe x₀</span>
-            <span className="font-tabular-mono text-[var(--math-ink-x)]">
+            <span className="font-tabular-mono text-[var(--math-ink-x)] font-semibold">
               x₀ = {x0.toFixed(2)}
             </span>
           </div>
@@ -237,10 +266,11 @@ export function ChainRulePropagatorLab() {
             className="w-full accent-[#8D9FCE]"
           />
         </div>
-        <div className="space-y-1">
-          <div className="flex justify-between text-xs font-sans">
+
+        <div className="lg:col-span-5 space-y-0.5">
+          <div className="flex justify-between text-[11px] font-sans">
             <span className="text-[var(--text-secondary)]">Input Pulse Δx</span>
-            <span className="font-tabular-mono text-[var(--math-ink-sweep)]">
+            <span className="font-tabular-mono text-[var(--math-ink-sweep)] font-semibold">
               Δx = {dxStep.toFixed(2)}
             </span>
           </div>
@@ -258,7 +288,7 @@ export function ChainRulePropagatorLab() {
       </div>
 
       {/* Rate Multiplication Pipeline Readout */}
-      <div className="p-4 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] flex flex-wrap items-center justify-between gap-4">
+      <div className="px-3 py-2 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] flex flex-wrap items-center justify-between gap-3">
         <div className="text-xs overflow-x-auto">
           <KaTeXMath
             math={`\\underbrace{\\frac{dy}{dx}}_{${model.compPrime.toFixed(
@@ -268,7 +298,7 @@ export function ChainRulePropagatorLab() {
             )}} \\cdot \\underbrace{\\frac{du}{dx}}_{${model.gPrime.toFixed(3)}}`}
           />
         </div>
-        <div className="flex flex-wrap gap-4 text-xs font-tabular-mono">
+        <div className="flex flex-wrap gap-3 text-xs font-tabular-mono">
           <span>
             Δx = <strong className="text-[var(--math-ink-x)]">{dxStep.toFixed(3)}</strong>
           </span>
@@ -284,9 +314,9 @@ export function ChainRulePropagatorLab() {
       </div>
 
       {/* 3 Synchronized Stages */}
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-5">
+      <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
         {/* Stage 1: u = g(x) */}
-        <div className="space-y-2">
+        <div className="space-y-1.5">
           <span className="text-xs font-sans font-medium text-[var(--text-primary)] block">
             1. Inner Stage <KaTeXMath math="u = g(x)" />
           </span>
@@ -294,14 +324,14 @@ export function ChainRulePropagatorLab() {
             xRange={preset.xRange}
             yRange={preset.uRange}
             width={360}
-            height={250}
+            height={230}
             xLabel="x"
             yLabel="u"
             xColor="#8D9FCE"
             yColor="#96B898"
             ariaLabel="Inner stage u = g(x)"
             onSelectPoint={(wx) => setX0(Number(wx.toFixed(2)))}
-            className="w-full h-60 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] select-none"
+            className="w-full h-56 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] select-none"
           >
             {({ toSvgX, toSvgY }) => (
               <>
@@ -345,7 +375,7 @@ export function ChainRulePropagatorLab() {
         </div>
 
         {/* Stage 2: y = f(u) */}
-        <div className="space-y-2">
+        <div className="space-y-1.5">
           <span className="text-xs font-sans font-medium text-[var(--text-primary)] block">
             2. Outer Stage <KaTeXMath math="y = f(u)" />
           </span>
@@ -353,13 +383,13 @@ export function ChainRulePropagatorLab() {
             xRange={preset.uRange}
             yRange={preset.yRange}
             width={360}
-            height={250}
+            height={230}
             xLabel="u"
             yLabel="y"
             xColor="#96B898"
             yColor="#D35323"
             ariaLabel="Outer stage y = f(u)"
-            className="w-full h-60 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] select-none"
+            className="w-full h-56 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] select-none"
           >
             {({ toSvgX, toSvgY }) => (
               <>
@@ -403,7 +433,7 @@ export function ChainRulePropagatorLab() {
         </div>
 
         {/* Stage 3: Composite y = f(g(x)) */}
-        <div className="space-y-2">
+        <div className="space-y-1.5">
           <span className="text-xs font-sans font-medium text-[var(--text-primary)] block">
             3. Composite <KaTeXMath math="y = (f \circ g)(x)" />
           </span>
@@ -411,13 +441,13 @@ export function ChainRulePropagatorLab() {
             xRange={preset.xRange}
             yRange={preset.yRange}
             width={360}
-            height={250}
+            height={230}
             xLabel="x"
             yLabel="y"
             xColor="#8D9FCE"
             yColor="#D35323"
             ariaLabel="Composite function f(g(x))"
-            className="w-full h-60 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] select-none"
+            className="w-full h-56 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] select-none"
           >
             {({ toSvgX, toSvgY }) => (
               <>
@@ -464,7 +494,7 @@ export function ChainRulePropagatorLab() {
       </div>
 
       {!isCustom && (
-        <div className="p-3.5 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] text-xs text-[var(--text-secondary)] font-serif">
+        <div className="px-3 py-2 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] text-xs text-[var(--text-secondary)] font-serif">
           <strong className="text-[var(--text-primary)] font-sans">
             Gearbox Note:
           </strong>{" "}

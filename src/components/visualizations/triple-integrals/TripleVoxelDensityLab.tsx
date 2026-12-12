@@ -5,7 +5,10 @@ import * as THREE from "three";
 import { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js";
 import { Cpu, Grid, RotateCcw } from "lucide-react";
 import { KaTeXMath } from "@/components/math/KaTeXMath";
-import { MathExpressionInput } from "@/components/math/MathExpressionInput";
+import {
+  UnifiedMathFormulaBar,
+  type MathFormulaField,
+} from "@/components/math/UnifiedMathFormulaBar";
 import { compileMathExpression } from "@/lib/mathParser";
 import {
   createDemandDrivenRenderLoop,
@@ -262,7 +265,7 @@ export function TripleVoxelDensityLab() {
     if (!container) return;
 
     const width = container.clientWidth || 560;
-    const height = container.clientHeight || 390;
+    const height = container.clientHeight || 350;
 
     const scene = new THREE.Scene();
     scene.background = new THREE.Color("#1E1F22");
@@ -325,7 +328,7 @@ export function TripleVoxelDensityLab() {
     const handleResize = () => {
       if (!container) return;
       const w = container.clientWidth || 560;
-      const h = container.clientHeight || 390;
+      const h = container.clientHeight || 350;
       camera.aspect = w / h;
       camera.updateProjectionMatrix();
       renderer.setSize(w, h);
@@ -422,10 +425,126 @@ export function TripleVoxelDensityLab() {
     renderLoopRef.current?.requestRender(2);
   }, [voxelData]);
 
+  const formulaFields = useMemo<MathFormulaField[]>(
+    () => [
+      {
+        id: "density",
+        label: "3D Density ρ(x, y, z)",
+        shortLabel: "ρ(x,y,z)",
+        value: densityExpr,
+        onChange: (val) => {
+          setDensityId("custom");
+          setDensityExpr(val);
+        },
+        allowedVars: ["x", "y", "z"],
+        prefixLatex: "\\rho(x,y,z) =",
+        placeholder: "2.2 - 1.3*z",
+        accentHex: "#D5658B",
+        quickTokens: [
+          { label: "x²", insert: "x^2" },
+          { label: "y²", insert: "y^2" },
+          { label: "z²", insert: "z^2" },
+          { label: "x*y*z", insert: "x*y*z" },
+          { label: "exp()", insert: "exp()" },
+          { label: "cos()", insert: "cos()" },
+        ],
+      },
+      {
+        id: "xMin",
+        label: "Outer Lower Limit a",
+        shortLabel: "a",
+        value: xMinExpr,
+        onChange: (val) => {
+          setSolidId("custom");
+          setXMinExpr(val);
+        },
+        allowedVars: [],
+        prefixLatex: "a =",
+        placeholder: "0",
+        accentHex: "#8D9FCE",
+      },
+      {
+        id: "xMax",
+        label: "Outer Upper Limit b",
+        shortLabel: "b",
+        value: xMaxExpr,
+        onChange: (val) => {
+          setSolidId("custom");
+          setXMaxExpr(val);
+        },
+        allowedVars: [],
+        prefixLatex: "b =",
+        placeholder: "1.25",
+        accentHex: "#8D9FCE",
+      },
+      {
+        id: "yMin",
+        label: "Middle Lower Curve g₁(x)",
+        shortLabel: "g₁(x)",
+        value: yMinExpr,
+        onChange: (val) => {
+          setSolidId("custom");
+          setYMinExpr(val);
+        },
+        allowedVars: ["x"],
+        prefixLatex: "g_1(x) =",
+        placeholder: "0",
+        accentHex: "#96B898",
+      },
+      {
+        id: "yMax",
+        label: "Middle Upper Curve g₂(x)",
+        shortLabel: "g₂(x)",
+        value: yMaxExpr,
+        onChange: (val) => {
+          setSolidId("custom");
+          setYMaxExpr(val);
+        },
+        allowedVars: ["x"],
+        prefixLatex: "g_2(x) =",
+        placeholder: "sqrt(1.5625 - x^2)",
+        accentHex: "#96B898",
+      },
+      {
+        id: "zMin",
+        label: "Inner Lower Surface u₁(x,y)",
+        shortLabel: "u₁(x,y)",
+        value: zMinExpr,
+        onChange: (val) => {
+          setSolidId("custom");
+          setZMinExpr(val);
+        },
+        allowedVars: ["x", "y"],
+        prefixLatex: "u_1(x,y) =",
+        placeholder: "0",
+        accentHex: "#D5658B",
+      },
+      {
+        id: "zMax",
+        label: "Inner Upper Surface u₂(x,y)",
+        shortLabel: "u₂(x,y)",
+        value: zMaxExpr,
+        onChange: (val) => {
+          setSolidId("custom");
+          setZMaxExpr(val);
+        },
+        allowedVars: ["x", "y"],
+        prefixLatex: "u_2(x,y) =",
+        placeholder: "sqrt(1.5625 - x^2 - y^2)",
+        accentHex: "#029091",
+      },
+    ],
+    [densityExpr, xMinExpr, xMaxExpr, yMinExpr, yMaxExpr, zMinExpr, zMaxExpr]
+  );
+
+  const assembledMassLatex = `M = \\int_{\\textcolor{#8D9FCE}{${compiledXMin.tex}}}^{\\textcolor{#8D9FCE}{${compiledXMax.tex}}}\\!\\int_{\\textcolor{#96B898}{${compiledYMin.tex}}}^{\\textcolor{#96B898}{${compiledYMax.tex}}}\\!\\int_{\\textcolor{#D5658B}{${compiledZMin.tex}}}^{\\textcolor{#029091}{${compiledZMax.tex}}} \\left(${compiledDensity.tex}\\right)\\,dz\\,dy\\,dx \\approx \\textcolor{#D5658B}{${voxelData.totalMass.toFixed(
+    4
+  )}}`;
+
   return (
-    <section className="border border-[var(--border-strong)] bg-[var(--bg-panel)] p-5 sm:p-6 space-y-6">
+    <section className="border border-[var(--border-strong)] bg-[var(--bg-panel)] p-4 space-y-3.5">
       {/* Header */}
-      <div className="flex flex-wrap items-start justify-between gap-4 border-b border-[var(--border-subtle)] pb-4">
+      <div className="flex flex-wrap items-start justify-between gap-3 border-b border-[var(--border-subtle)] pb-3">
         <div className="space-y-1">
           <div className="flex items-center gap-2 text-xs font-tabular-mono uppercase tracking-wider text-[var(--math-ink-y)]">
             <Grid className="w-4 h-4" aria-hidden="true" />
@@ -476,123 +595,26 @@ export function TripleVoxelDensityLab() {
         </div>
       </div>
 
-      {/* Custom Math Typing Widgets for Density ρ(x,y,z) and All 6 3D Region Limits */}
-      <div className="border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-4 space-y-3">
-        <MathExpressionInput
-          label="1. Custom 3D Scalar Density Function ρ(x, y, z):"
-          value={densityExpr}
-          onChange={(val) => {
-            setDensityId("custom");
-            setDensityExpr(val);
-          }}
-          allowedVars={["x", "y", "z"]}
-          prefixLatex="\rho(x,y,z) ="
-          placeholder="2.2 - 1.3*z"
-          accentHex="#D5658B"
-          quickTokens={[
-            { label: "x²", insert: "x^2" },
-            { label: "y²", insert: "y^2" },
-            { label: "z²", insert: "z^2" },
-            { label: "x*y*z", insert: "x*y*z" },
-            { label: "exp()", insert: "exp()" },
-            { label: "cos()", insert: "cos()" },
-          ]}
-        />
-
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 pt-1">
-          <MathExpressionInput
-            label="2. Outer Lower Limit x_min (a):"
-            value={xMinExpr}
-            onChange={(val) => {
-              setSolidId("custom");
-              setXMinExpr(val);
-            }}
-            allowedVars={[]}
-            prefixLatex="a ="
-            placeholder="0"
-            accentHex="#8D9FCE"
-            compact
-          />
-          <MathExpressionInput
-            label="3. Outer Upper Limit x_max (b):"
-            value={xMaxExpr}
-            onChange={(val) => {
-              setSolidId("custom");
-              setXMaxExpr(val);
-            }}
-            allowedVars={[]}
-            prefixLatex="b ="
-            placeholder="1.25"
-            accentHex="#8D9FCE"
-            compact
-          />
-          <MathExpressionInput
-            label="4. Middle Lower Curve y_min(x) = g₁(x):"
-            value={yMinExpr}
-            onChange={(val) => {
-              setSolidId("custom");
-              setYMinExpr(val);
-            }}
-            allowedVars={["x"]}
-            prefixLatex="g_1(x) ="
-            placeholder="0"
-            accentHex="#96B898"
-            compact
-          />
-          <MathExpressionInput
-            label="5. Middle Upper Curve y_max(x) = g₂(x):"
-            value={yMaxExpr}
-            onChange={(val) => {
-              setSolidId("custom");
-              setYMaxExpr(val);
-            }}
-            allowedVars={["x"]}
-            prefixLatex="g_2(x) ="
-            placeholder="sqrt(1.5625 - x^2)"
-            accentHex="#96B898"
-            compact
-          />
-          <MathExpressionInput
-            label="6. Inner Lower Surface z_min(x,y) = u₁(x,y):"
-            value={zMinExpr}
-            onChange={(val) => {
-              setSolidId("custom");
-              setZMinExpr(val);
-            }}
-            allowedVars={["x", "y"]}
-            prefixLatex="u_1(x,y) ="
-            placeholder="0"
-            accentHex="#D5658B"
-            compact
-          />
-          <MathExpressionInput
-            label="7. Inner Upper Surface z_max(x,y) = u₂(x,y):"
-            value={zMaxExpr}
-            onChange={(val) => {
-              setSolidId("custom");
-              setZMaxExpr(val);
-            }}
-            allowedVars={["x", "y"]}
-            prefixLatex="u_2(x,y) ="
-            placeholder="sqrt(1.5625 - x^2 - y^2)"
-            accentHex="#029091"
-            compact
-          />
-        </div>
-      </div>
+      {/* Unified Single-Box Formula Composer for Density ρ(x,y,z) and All 6 3D Region Limits */}
+      <UnifiedMathFormulaBar
+        fields={formulaFields}
+        assembledLatex={assembledMassLatex}
+        assembledLabel={`Total Mass M ≈ ${voxelData.totalMass.toFixed(4)}`}
+        compact
+      />
 
       {/* Main Split Workspace */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 items-stretch">
         {/* Left: 3D Voxel & Center of Mass Viewport */}
         <figure className="lg:col-span-7 border border-[var(--border-subtle)] bg-[#1E1F22] flex flex-col justify-between relative">
-          <div className="absolute top-3 left-3 z-10 px-2.5 py-1 bg-[#25272C] border border-[#383B43] text-[11px] font-tabular-mono text-[#FFFBE4] flex items-center gap-3">
+          <div className="absolute top-2.5 left-2.5 z-10 px-2.5 py-1 bg-[#25272C] border border-[#383B43] text-[11px] font-tabular-mono text-[#FFFBE4] flex items-center gap-3">
             <span>3D Voxel Lattice ΔV = Δx Δy Δz</span>
             <span className="text-[#FBEAA4]">● Center of Mass</span>
           </div>
 
-          <div ref={mountRef} className="w-full h-[390px] cursor-grab" />
+          <div ref={mountRef} className="w-full h-[350px] cursor-grab" />
 
-          <figcaption className="px-3.5 py-2.5 border-t border-[#383B43] bg-[#25272C] flex flex-wrap items-center justify-between gap-2 text-xs font-tabular-mono text-[#CCC8B8]">
+          <figcaption className="px-3.5 py-2 border-t border-[#383B43] bg-[#25272C] flex flex-wrap items-center justify-between gap-2 text-xs font-tabular-mono text-[#CCC8B8]">
             <span>Active Voxels: {voxelData.activeCount}</span>
             <span className="flex items-center gap-3">
               <span className="text-[#8D9FCE]">■ Low ρ</span>
@@ -602,15 +624,15 @@ export function TripleVoxelDensityLab() {
           </figcaption>
         </figure>
 
-        {/* Right: Controls & Equations */}
-        <div className="lg:col-span-5 flex flex-col justify-between gap-4">
+        {/* Right: Controls & Engineering Context */}
+        <div className="lg:col-span-5 flex flex-col justify-between gap-3">
           {/* Solid & Density Selectors */}
-          <div className="border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-3.5 space-y-3">
-            <div className="space-y-1.5">
-              <span className="text-xs font-tabular-mono uppercase text-[var(--text-muted)] block">
+          <div className="border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-3 space-y-2">
+            <div className="space-y-1">
+              <span className="text-[11px] font-tabular-mono uppercase text-[var(--text-muted)] block">
                 1. 3D Solid Domain Presets
               </span>
-              <div className="grid grid-cols-3 gap-1.5">
+              <div className="grid grid-cols-3 gap-1">
                 {SOLID_REGION_PRESETS.map((s) => (
                   <button
                     key={s.id}
@@ -625,7 +647,7 @@ export function TripleVoxelDensityLab() {
                       setZMinExpr(s.zMinExpr);
                       setZMaxExpr(s.zMaxExpr);
                     }}
-                    className={`px-2 py-1.5 text-xs font-medium border transition-colors cursor-pointer ${
+                    className={`px-2 py-1 text-xs font-medium border transition-colors cursor-pointer ${
                       solidId === s.id
                         ? "border-[var(--border-strong)] bg-[var(--bg-panel-elevated)] text-[var(--text-primary)] font-semibold"
                         : "border-[var(--border-subtle)] bg-[var(--bg-panel)] text-[var(--text-secondary)]"
@@ -637,11 +659,11 @@ export function TripleVoxelDensityLab() {
               </div>
             </div>
 
-            <div className="space-y-1.5 pt-1">
-              <span className="text-xs font-tabular-mono uppercase text-[var(--text-muted)] block">
+            <div className="space-y-1 pt-0.5">
+              <span className="text-[11px] font-tabular-mono uppercase text-[var(--text-muted)] block">
                 2. Scalar Density Presets ρ(x, y, z)
               </span>
-              <div className="grid grid-cols-2 gap-1.5">
+              <div className="grid grid-cols-2 gap-1">
                 {DENSITY_PRESETS.map((d) => (
                   <button
                     key={d.id}
@@ -651,7 +673,7 @@ export function TripleVoxelDensityLab() {
                       setDensityId(d.id);
                       setDensityExpr(d.expr);
                     }}
-                    className={`px-2.5 py-1.5 text-xs font-medium text-left border transition-colors cursor-pointer ${
+                    className={`px-2 py-1 text-xs font-medium text-left border transition-colors cursor-pointer ${
                       densityId === d.id
                         ? "border-[var(--border-strong)] bg-[var(--bg-panel-elevated)] text-[var(--text-primary)] font-semibold"
                         : "border-[var(--border-subtle)] bg-[var(--bg-panel)] text-[var(--text-secondary)]"
@@ -665,7 +687,7 @@ export function TripleVoxelDensityLab() {
           </div>
 
           {/* Voxel Resolution & Z-Cutaway Sliders */}
-          <div className="border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-3.5 space-y-3">
+          <div className="border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-3 space-y-2">
             <div className="flex items-center justify-between text-xs font-tabular-mono">
               <span className="uppercase text-[var(--text-muted)]">
                 Voxel Mesh &amp; Cutaway Inspector
@@ -724,18 +746,12 @@ export function TripleVoxelDensityLab() {
             </div>
           </div>
 
-          {/* Engineering Context & Formula */}
-          <div className="border border-[var(--border-strong)] bg-[var(--bg-canvas)] p-3.5 space-y-2">
+          {/* Engineering Context */}
+          <div className="border border-[var(--border-strong)] bg-[var(--bg-canvas)] p-3 space-y-1">
             <div className="flex items-center gap-1.5 text-xs font-tabular-mono text-[var(--math-ink-y)]">
               <Cpu className="w-3.5 h-3.5" aria-hidden="true" />
               <span>Physical Meaning of the Triple Integral</span>
             </div>
-            <KaTeXMath
-              block
-              math={`M = \\int_{\\textcolor{#8D9FCE}{${compiledXMin.tex}}}^{\\textcolor{#8D9FCE}{${compiledXMax.tex}}} \\int_{\\textcolor{#96B898}{${compiledYMin.tex}}}^{\\textcolor{#96B898}{${compiledYMax.tex}}} \\int_{\\textcolor{#D5658B}{${compiledZMin.tex}}}^{\\textcolor{#029091}{${compiledZMax.tex}}} \\left(${compiledDensity.tex}\\right)\\,dz\\,dy\\,dx \\approx \\textcolor{#D5658B}{${voxelData.totalMass.toFixed(
-                4
-              )}}`}
-            />
             <p className="text-xs font-math-serif text-[var(--text-secondary)] leading-relaxed">
               {activeEngineeringContext}
             </p>

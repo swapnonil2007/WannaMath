@@ -3,8 +3,10 @@
 import React, { useCallback, useEffect, useMemo, useState } from "react";
 import dynamic from "next/dynamic";
 import { RotateCcw, ArrowLeftRight, Play, Pause } from "lucide-react";
-import { KaTeXMath } from "@/components/math/KaTeXMath";
-import { MathExpressionInput } from "@/components/math/MathExpressionInput";
+import {
+  UnifiedMathFormulaBar,
+  type MathFormulaField,
+} from "@/components/math/UnifiedMathFormulaBar";
 import { compileMathExpression } from "@/lib/mathParser";
 
 const HeroIntegral3DViewport = dynamic(
@@ -420,10 +422,166 @@ export function HeroIntegralPreview() {
     };
   }, [order, xRange, yRange, evalYBounds, evalXBounds, slicePos]);
 
+  const formulaFields = useMemo<MathFormulaField[]>(() => {
+    const base: MathFormulaField[] = [
+      {
+        id: "integrand",
+        label: "Integrand Surface z = f(x, y)",
+        shortLabel: "f(x, y)",
+        value: exprStr,
+        onChange: setExprStr,
+        allowedVars: ["x", "y"],
+        prefixLatex: "f(x,y) =",
+        placeholder: "sqrt(1 - (x^2 + y^2))",
+        accentHex: "#8D9FCE",
+      },
+    ];
+    if (order === "dydx") {
+      return [
+        ...base,
+        {
+          id: "xMin",
+          label: "Outer Lower Limit a",
+          shortLabel: "a",
+          value: xMinStr,
+          onChange: (v) => {
+            setActivePresetId("custom");
+            setXMinStr(v);
+          },
+          allowedVars: [],
+          prefixLatex: "a =",
+          placeholder: "0",
+          accentHex: "#8D9FCE",
+        },
+        {
+          id: "xMax",
+          label: "Outer Upper Limit b",
+          shortLabel: "b",
+          value: xMaxStr,
+          onChange: (v) => {
+            setActivePresetId("custom");
+            setXMaxStr(v);
+          },
+          allowedVars: [],
+          prefixLatex: "b =",
+          placeholder: "1",
+          accentHex: "#8D9FCE",
+        },
+        {
+          id: "yMinOfX",
+          label: "Inner Lower Curve g₁(x)",
+          shortLabel: "g₁(x)",
+          value: yMinOfXStr,
+          onChange: (v) => {
+            setActivePresetId("custom");
+            setYMinOfXStr(v);
+          },
+          allowedVars: ["x"],
+          prefixLatex: "g_1(x) =",
+          placeholder: "x^2",
+          accentHex: "#D5658B",
+        },
+        {
+          id: "yMaxOfX",
+          label: "Inner Upper Curve g₂(x)",
+          shortLabel: "g₂(x)",
+          value: yMaxOfXStr,
+          onChange: (v) => {
+            setActivePresetId("custom");
+            setYMaxOfXStr(v);
+          },
+          allowedVars: ["x"],
+          prefixLatex: "g_2(x) =",
+          placeholder: "sqrt(1 - x^2)",
+          accentHex: "#B95869",
+        },
+      ];
+    }
+    return [
+      ...base,
+      {
+        id: "yMin",
+        label: "Outer Lower Limit c",
+        shortLabel: "c",
+        value: yMinStr,
+        onChange: (v) => {
+          setActivePresetId("custom");
+          setYMinStr(v);
+        },
+        allowedVars: [],
+        prefixLatex: "c =",
+        placeholder: "0",
+        accentHex: "#96B898",
+      },
+      {
+        id: "yMax",
+        label: "Outer Upper Limit d",
+        shortLabel: "d",
+        value: yMaxStr,
+        onChange: (v) => {
+          setActivePresetId("custom");
+          setYMaxStr(v);
+        },
+        allowedVars: [],
+        prefixLatex: "d =",
+        placeholder: "1",
+        accentHex: "#96B898",
+      },
+      {
+        id: "xMinOfY",
+        label: "Inner Lower Curve h₁(y)",
+        shortLabel: "h₁(y)",
+        value: xMinOfYStr,
+        onChange: (v) => {
+          setActivePresetId("custom");
+          setXMinOfYStr(v);
+        },
+        allowedVars: ["y"],
+        prefixLatex: "h_1(y) =",
+        placeholder: "0",
+        accentHex: "#8D9FCE",
+      },
+      {
+        id: "xMaxOfY",
+        label: "Inner Upper Curve h₂(y)",
+        shortLabel: "h₂(y)",
+        value: xMaxOfYStr,
+        onChange: (v) => {
+          setActivePresetId("custom");
+          setXMaxOfYStr(v);
+        },
+        allowedVars: ["y"],
+        prefixLatex: "h_2(y) =",
+        placeholder: "sqrt(1 - y^2)",
+        accentHex: "#D5658B",
+      },
+    ];
+  }, [
+    order,
+    exprStr,
+    xMinStr,
+    xMaxStr,
+    yMinOfXStr,
+    yMaxOfXStr,
+    yMinStr,
+    yMaxStr,
+    xMinOfYStr,
+    xMaxOfYStr,
+  ]);
+
+  const assembledHeroLatex =
+    order === "dydx"
+      ? `\\int_{\\textcolor{#8D9FCE}{${compiledXMin.tex}}}^{\\textcolor{#8D9FCE}{${compiledXMax.tex}}}\\!\\int_{\\textcolor{#D5658B}{${compiledYMinOfX.tex}}}^{\\textcolor{#B95869}{${compiledYMaxOfX.tex}}} \\left(${compiledFn.tex}\\right)\\,\\textcolor{#D35323}{dy}\\,\\textcolor{#8D9FCE}{dx} \\approx ${totalVolume.toFixed(
+          4
+        )}`
+      : `\\int_{\\textcolor{#96B898}{${compiledYMin.tex}}}^{\\textcolor{#96B898}{${compiledYMax.tex}}}\\!\\int_{\\textcolor{#8D9FCE}{${compiledXMinOfY.tex}}}^{\\textcolor{#D5658B}{${compiledXMaxOfY.tex}}} \\left(${compiledFn.tex}\\right)\\,\\textcolor{#D35323}{dx}\\,\\textcolor{#96B898}{dy} \\approx ${totalVolume.toFixed(
+          4
+        )}`;
+
   return (
-    <div className="border border-[var(--border-strong)] bg-[var(--bg-panel)] p-4 sm:p-6 space-y-5">
+    <div className="border border-[var(--border-strong)] bg-[var(--bg-panel)] p-4 space-y-3.5">
       {/* Header Bar */}
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--border-subtle)] pb-3">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--border-subtle)] pb-2.5">
         <div>
           <span className="text-xs font-tabular-mono uppercase tracking-wider text-[var(--math-ink-x)] block">
             Interactive Live Preview • Custom Equation, Region &amp; Fubini Slicing
@@ -436,6 +594,7 @@ export function HeroIntegralPreview() {
         <div className="flex items-center gap-2">
           <button
             type="button"
+            aria-pressed={order === "dxdy"}
             onClick={() =>
               setOrder((prev) => (prev === "dydx" ? "dxdy" : "dydx"))
             }
@@ -450,53 +609,25 @@ export function HeroIntegralPreview() {
               {order === "dydx" ? "Type I (dy dx)" : "Type II (dx dy)"}
             </span>
           </button>
-
-          <button
-            type="button"
-            aria-pressed={isPlaying}
-            onClick={() => setIsPlaying((p) => !p)}
-            className="px-3 py-1.5 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] hover:border-[var(--border-strong)] text-xs font-tabular-mono text-[var(--text-primary)] flex items-center gap-1.5 cursor-pointer"
-          >
-            {isPlaying ? (
-              <>
-                <Pause className="w-3.5 h-3.5 text-[var(--math-ink-diff)]" aria-hidden="true" />
-                <span>Pause Sweep</span>
-              </>
-            ) : (
-              <>
-                <Play className="w-3.5 h-3.5 text-[var(--math-ink-y)]" aria-hidden="true" />
-                <span>Sweep Slice</span>
-              </>
-            )}
-          </button>
         </div>
       </div>
 
-      {/* Custom Math Expression Input Bar for Integrand */}
-      <MathExpressionInput
-        label="1. Type Any Custom Integrand Surface z = f(x, y):"
-        value={exprStr}
-        onChange={setExprStr}
-        allowedVars={["x", "y"]}
-        prefixLatex="f(x,y) ="
-        placeholder="sqrt(1 - (x^2 + y^2))"
-        accentHex="#8D9FCE"
-      />
-
-      {/* Custom Integration Region & Limits Editor */}
-      <div className="border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-3.5 space-y-3">
-        <div className="flex flex-wrap items-center justify-between gap-2">
-          <span className="text-xs font-tabular-mono uppercase tracking-wider text-[var(--text-primary)] font-semibold">
-            2. Define Integration Region R &amp; Integral Limits (
-            {order === "dydx" ? "Type I: dy dx" : "Type II: dx dy"}):
-          </span>
-          <div className="flex flex-wrap items-center gap-1.5">
+      {/* Unified Single-Box Formula Composer with Region Presets in Header Slot */}
+      <UnifiedMathFormulaBar
+        fields={formulaFields}
+        assembledLatex={assembledHeroLatex}
+        assembledLabel={`${
+          order === "dydx" ? "Type I (dy dx)" : "Type II (dx dy)"
+        } • Volume V ≈ ${totalVolume.toFixed(4)}`}
+        headerActionSlot={
+          <div className="flex flex-wrap items-center gap-1">
             {HERO_REGION_PRESETS.map((preset) => (
               <button
                 key={preset.id}
                 type="button"
+                aria-pressed={activePresetId === preset.id}
                 onClick={() => handleApplyRegionPreset(preset)}
-                className={`px-2 py-1 text-[11px] font-tabular-mono border transition-colors cursor-pointer ${
+                className={`px-2 py-0.5 text-[10px] font-tabular-mono border transition-colors cursor-pointer ${
                   activePresetId === preset.id
                     ? "border-[var(--border-strong)] bg-[var(--bg-panel-elevated)] text-[var(--text-primary)] font-semibold"
                     : "border-[var(--border-subtle)] bg-[var(--bg-panel)] text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
@@ -506,118 +637,15 @@ export function HeroIntegralPreview() {
               </button>
             ))}
           </div>
-        </div>
+        }
+        compact
+      />
 
-        {order === "dydx" ? (
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
-            <MathExpressionInput
-              label="Outer Lower Limit x_min (a):"
-              value={xMinStr}
-              onChange={(v) => {
-                setActivePresetId("custom");
-                setXMinStr(v);
-              }}
-              allowedVars={[]}
-              prefixLatex="a ="
-              placeholder="0"
-              accentHex="#8D9FCE"
-            />
-            <MathExpressionInput
-              label="Outer Upper Limit x_max (b):"
-              value={xMaxStr}
-              onChange={(v) => {
-                setActivePresetId("custom");
-                setXMaxStr(v);
-              }}
-              allowedVars={[]}
-              prefixLatex="b ="
-              placeholder="1"
-              accentHex="#8D9FCE"
-            />
-            <MathExpressionInput
-              label="Inner Lower Curve y_min(x):"
-              value={yMinOfXStr}
-              onChange={(v) => {
-                setActivePresetId("custom");
-                setYMinOfXStr(v);
-              }}
-              allowedVars={["x"]}
-              prefixLatex="g_1(x) ="
-              placeholder="x^2"
-              accentHex="#D5658B"
-            />
-            <MathExpressionInput
-              label="Inner Upper Curve y_max(x):"
-              value={yMaxOfXStr}
-              onChange={(v) => {
-                setActivePresetId("custom");
-                setYMaxOfXStr(v);
-              }}
-              allowedVars={["x"]}
-              prefixLatex="g_2(x) ="
-              placeholder="sqrt(1 - x^2)"
-              accentHex="#B95869"
-            />
-          </div>
-        ) : (
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
-            <MathExpressionInput
-              label="Outer Lower Limit y_min (c):"
-              value={yMinStr}
-              onChange={(v) => {
-                setActivePresetId("custom");
-                setYMinStr(v);
-              }}
-              allowedVars={[]}
-              prefixLatex="c ="
-              placeholder="0"
-              accentHex="#96B898"
-            />
-            <MathExpressionInput
-              label="Outer Upper Limit y_max (d):"
-              value={yMaxStr}
-              onChange={(v) => {
-                setActivePresetId("custom");
-                setYMaxStr(v);
-              }}
-              allowedVars={[]}
-              prefixLatex="d ="
-              placeholder="1"
-              accentHex="#96B898"
-            />
-            <MathExpressionInput
-              label="Inner Lower Curve x_min(y):"
-              value={xMinOfYStr}
-              onChange={(v) => {
-                setActivePresetId("custom");
-                setXMinOfYStr(v);
-              }}
-              allowedVars={["y"]}
-              prefixLatex="h_1(y) ="
-              placeholder="0"
-              accentHex="#8D9FCE"
-            />
-            <MathExpressionInput
-              label="Inner Upper Curve x_max(y):"
-              value={xMaxOfYStr}
-              onChange={(v) => {
-                setActivePresetId("custom");
-                setXMaxOfYStr(v);
-              }}
-              allowedVars={["y"]}
-              prefixLatex="h_2(y) ="
-              placeholder="sqrt(1 - y^2)"
-              accentHex="#D5658B"
-            />
-          </div>
-        )}
-      </div>
-
-      {/* Main Split Viewports: Left 3D WebGL + Right 2D Domain & Live KaTeX */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
+      {/* Main Split Viewports: Left 3D WebGL + Right 2D Domain & Slider */}
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 items-stretch">
         {/* 3D WebGL Stage */}
-        <div className="lg:col-span-7 flex flex-col justify-between border border-[var(--border-subtle)] bg-[#1E1F22] relative min-h-[360px]">
-          <div className="absolute top-3 left-3 z-10 px-2.5 py-1 bg-[#25272C] border border-[#383B43] text-[11px] font-tabular-mono text-[#FFFBE4] flex items-center gap-3">
+        <div className="lg:col-span-7 flex flex-col justify-between border border-[var(--border-subtle)] bg-[#1E1F22] relative min-h-[350px]">
+          <div className="absolute top-2.5 left-2.5 z-10 px-2.5 py-1 bg-[#25272C] border border-[#383B43] text-[11px] font-tabular-mono text-[#FFFBE4] flex items-center gap-3">
             <span>3D Viewport (Drag to Orbit)</span>
             <span className="text-[#8D9FCE]">x</span>
             <span className="text-[#96B898]">y</span>
@@ -627,7 +655,7 @@ export function HeroIntegralPreview() {
           <div
             onPointerEnter={triggerWebglInit}
             onTouchStart={triggerWebglInit}
-            className="w-full h-[360px] cursor-grab relative"
+            className="w-full h-[350px] cursor-grab relative"
           >
             {initWebgl ? (
               <HeroIntegral3DViewport
@@ -670,8 +698,8 @@ export function HeroIntegralPreview() {
           </div>
         </div>
 
-        {/* Right: 2D Domain SVG + Slider + Color-Linked Formula */}
-        <div className="lg:col-span-5 flex flex-col justify-between gap-4">
+        {/* Right: 2D Domain SVG + Co-located Sweep/Slider */}
+        <div className="lg:col-span-5 flex flex-col justify-between gap-3">
           {/* 2D Domain xy-plane View */}
           <div className="border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-3 flex flex-col items-center">
             <div className="w-full flex items-center justify-between text-xs font-tabular-mono text-[var(--text-muted)] mb-1">
@@ -685,7 +713,7 @@ export function HeroIntegralPreview() {
 
             <svg
               viewBox="0 0 210 200"
-              className="w-full max-w-[230px] h-auto"
+              className="w-full max-w-[235px] h-auto"
               role="img"
               aria-label="2D region of integration in the xy-plane"
             >
@@ -801,29 +829,49 @@ export function HeroIntegralPreview() {
             </svg>
           </div>
 
-          {/* Slice Position Scrubber */}
+          {/* Slice Position Scrubber + Play/Pause co-located beside 3D & 2D canvases */}
           <div className="border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-3 space-y-2">
-            <div className="flex items-center justify-between text-xs font-tabular-mono">
+            <div className="flex items-center justify-between gap-2 text-xs font-tabular-mono">
               <label
                 htmlFor="hero-slice-slider"
                 className="text-[var(--text-secondary)]"
               >
                 {order === "dydx"
-                  ? `Outer Slice Position x₀ ∈ [${outerRange[0].toFixed(2)}, ${outerRange[1].toFixed(2)}]`
-                  : `Outer Slice Position y₀ ∈ [${outerRange[0].toFixed(2)}, ${outerRange[1].toFixed(2)}]`}
+                  ? `Slice x₀ = ${slicePos.toFixed(2)} ∈ [${outerRange[0].toFixed(2)}, ${outerRange[1].toFixed(2)}]`
+                  : `Slice y₀ = ${slicePos.toFixed(2)} ∈ [${outerRange[0].toFixed(2)}, ${outerRange[1].toFixed(2)}]`}
               </label>
-              <button
-                type="button"
-                onClick={() => {
-                  setIsPlaying(false);
-                  setSliceNorm(0.55);
-                }}
-                className="text-[var(--text-muted)] hover:text-[var(--text-primary)] inline-flex items-center gap-1 cursor-pointer"
-                title="Reset slider"
-              >
-                <RotateCcw className="w-3 h-3" aria-hidden="true" />
-                <span>Reset</span>
-              </button>
+              <div className="flex items-center gap-1.5">
+                <button
+                  type="button"
+                  aria-pressed={isPlaying}
+                  onClick={() => setIsPlaying((p) => !p)}
+                  className="px-2 py-0.5 border border-[var(--border-subtle)] bg-[var(--bg-panel)] hover:border-[var(--border-strong)] text-xs font-tabular-mono text-[var(--text-primary)] inline-flex items-center gap-1 cursor-pointer"
+                >
+                  {isPlaying ? (
+                    <>
+                      <Pause className="w-3 h-3 text-[var(--math-ink-diff)]" aria-hidden="true" />
+                      <span>Pause</span>
+                    </>
+                  ) : (
+                    <>
+                      <Play className="w-3 h-3 text-[var(--math-ink-y)]" aria-hidden="true" />
+                      <span>Sweep</span>
+                    </>
+                  )}
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setIsPlaying(false);
+                    setSliceNorm(0.55);
+                  }}
+                  className="text-[var(--text-muted)] hover:text-[var(--text-primary)] inline-flex items-center gap-1 cursor-pointer px-1.5 py-0.5"
+                  title="Reset slider"
+                >
+                  <RotateCcw className="w-3 h-3" aria-hidden="true" />
+                  <span>Reset</span>
+                </button>
+              </div>
             </div>
             <input
               id="hero-slice-slider"
@@ -838,30 +886,6 @@ export function HeroIntegralPreview() {
               }}
               className="w-full cursor-pointer"
             />
-          </div>
-
-          {/* Live Color-Coded KaTeX Iterated Integral */}
-          <div className="border border-[var(--border-strong)] bg-[var(--bg-canvas)] p-3">
-            <div className="text-[11px] font-tabular-mono uppercase tracking-wider text-[var(--text-muted)] mb-1">
-              {order === "dydx"
-                ? "Type I Formulation (Vertical Strips dy dx)"
-                : "Type II Formulation (Horizontal Strips dx dy)"}
-            </div>
-            {order === "dydx" ? (
-              <KaTeXMath
-                block
-                math={`\\int_{\\textcolor{#8D9FCE}{${compiledXMin.tex}}}^{\\textcolor{#8D9FCE}{${compiledXMax.tex}}} \\left[ \\int_{\\textcolor{#D5658B}{${compiledYMinOfX.tex}}}^{\\textcolor{#B95869}{${compiledYMaxOfX.tex}}} \\left(${compiledFn.tex}\\right)\\,\\textcolor{#D35323}{dy} \\right] \\textcolor{#8D9FCE}{dx} \\approx ${totalVolume.toFixed(
-                  4
-                )}`}
-              />
-            ) : (
-              <KaTeXMath
-                block
-                math={`\\int_{\\textcolor{#96B898}{${compiledYMin.tex}}}^{\\textcolor{#96B898}{${compiledYMax.tex}}} \\left[ \\int_{\\textcolor{#8D9FCE}{${compiledXMinOfY.tex}}}^{\\textcolor{#D5658B}{${compiledXMaxOfY.tex}}} \\left(${compiledFn.tex}\\right)\\,\\textcolor{#D35323}{dx} \\right] \\textcolor{#96B898}{dy} \\approx ${totalVolume.toFixed(
-                  4
-                )}`}
-              />
-            )}
           </div>
         </div>
       </div>

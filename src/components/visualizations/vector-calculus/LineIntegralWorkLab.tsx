@@ -4,7 +4,10 @@ import React, { useState, useMemo } from "react";
 import * as THREE from "three";
 import { Route, ShieldCheck, AlertTriangle } from "lucide-react";
 import { KaTeXMath } from "@/components/math/KaTeXMath";
-import { MathExpressionInput } from "@/components/math/MathExpressionInput";
+import {
+  UnifiedMathFormulaBar,
+  type MathFormulaField,
+} from "@/components/math/UnifiedMathFormulaBar";
 import { compileMathExpression } from "@/lib/mathParser";
 import {
   ThreeOrbitViewport,
@@ -245,8 +248,8 @@ export function LineIntegralWorkLab() {
       className="border border-[var(--border-strong)] bg-[var(--bg-panel)]"
     >
       {/* Header */}
-      <div className="border-b border-[var(--border-subtle)] px-6 py-4 flex flex-wrap items-center justify-between gap-3 bg-[var(--bg-elevated)]">
-        <div className="space-y-1">
+      <div className="border-b border-[var(--border-subtle)] px-4 py-3 flex flex-wrap items-center justify-between gap-2.5 bg-[var(--bg-elevated)]">
+        <div className="space-y-0.5">
           <div className="flex items-center gap-2">
             <span className="px-2 py-0.5 text-[11px] font-tabular-mono uppercase tracking-wider border border-[var(--math-ink-x)] text-[var(--math-ink-x)] bg-[var(--bg-canvas)]">
               LAB 3.3.4 • LINE INTEGRAL WORK &amp; PATH INDEPENDENCE
@@ -269,12 +272,12 @@ export function LineIntegralWorkLab() {
               )}
             </span>
           </div>
-          <h2 className="font-math-serif text-xl sm:text-2xl font-semibold text-[var(--text-primary)]">
+          <h2 className="font-math-serif text-lg sm:text-xl font-semibold text-[var(--text-primary)]">
             Tangential Work Accumulation <KaTeXMath math="W = \int_C \mathbf{F} \cdot d\mathbf{r}" />
           </h2>
         </div>
 
-        <div className="flex flex-wrap gap-1.5">
+        <div className="flex flex-wrap gap-1">
           {LINE_FIELD_PRESETS.map((p) => {
             const active = !isCustom && p.id === presetId;
             return (
@@ -283,7 +286,7 @@ export function LineIntegralWorkLab() {
                 type="button"
                 aria-pressed={active}
                 onClick={() => handleSelectPreset(p)}
-                className={`px-2.5 py-1 text-xs font-tabular-mono border transition-colors ${
+                className={`px-2 py-0.5 text-[11px] font-tabular-mono border transition-colors ${
                   active
                     ? "border-[var(--math-ink-x)] bg-[#8D9FCE]/15 text-[var(--text-primary)] font-semibold"
                     : "border-[var(--border-subtle)] bg-[var(--bg-canvas)] text-[var(--text-secondary)] hover:border-[var(--border-strong)]"
@@ -296,38 +299,51 @@ export function LineIntegralWorkLab() {
         </div>
       </div>
 
-      {/* Custom Field Inputs */}
-      <div className="border-b border-[var(--border-subtle)] px-6 py-4 bg-[var(--bg-canvas)] grid grid-cols-1 md:grid-cols-2 gap-4">
-        <MathExpressionInput
-          label="Force Field P(x, y):"
-          prefixLatex="P(x,y) ="
-          value={pExpr}
-          onChange={(val) => {
-            setPExpr(val);
-            setIsCustom(true);
-          }}
-          allowedVars={["x", "y"]}
+      {/* Unified 2D Force Field Formula Bar */}
+      <div className="border-b border-[var(--border-subtle)] px-4 py-3 bg-[var(--bg-canvas)]">
+        <UnifiedMathFormulaBar
           compact
-        />
-        <MathExpressionInput
-          label="Force Field Q(x, y):"
-          prefixLatex="Q(x,y) ="
-          value={qExpr}
-          onChange={(val) => {
-            setQExpr(val);
-            setIsCustom(true);
-          }}
-          allowedVars={["x", "y"]}
-          compact
+          assembledLabel="Assembled 2D Force Field"
+          assembledLatex={`\\mathbf{F}(x,y) = \\langle ${compiledP.tex},\\; ${compiledQ.tex} \\rangle`}
+          fields={
+            [
+              {
+                id: "p",
+                label: "Force Field P(x, y)",
+                shortLabel: "P(x,y)",
+                value: pExpr,
+                onChange: (val) => {
+                  setPExpr(val);
+                  setIsCustom(true);
+                },
+                allowedVars: ["x", "y"],
+                prefixLatex: "P(x,y) =",
+                accentHex: "#8D9FCE",
+              },
+              {
+                id: "q",
+                label: "Force Field Q(x, y)",
+                shortLabel: "Q(x,y)",
+                value: qExpr,
+                onChange: (val) => {
+                  setQExpr(val);
+                  setIsCustom(true);
+                },
+                allowedVars: ["x", "y"],
+                prefixLatex: "Q(x,y) =",
+                accentHex: "#96B898",
+              },
+            ] satisfies MathFormulaField[]
+          }
         />
       </div>
 
       {/* Main Split Grid */}
       <div className="grid grid-cols-1 lg:grid-cols-12">
         {/* Left: 3D Curtain Height = F · T */}
-        <div className="lg:col-span-7 border-b lg:border-b-0 lg:border-r border-[var(--border-subtle)] p-5 space-y-4 bg-[var(--bg-canvas)]">
+        <div className="lg:col-span-7 border-b lg:border-b-0 lg:border-r border-[var(--border-subtle)] p-4 space-y-3.5 bg-[var(--bg-canvas)]">
           <ThreeOrbitViewport
-            heightClassName="h-[390px] sm:h-[430px]"
+            heightClassName="h-[340px]"
             cameraPosition={[3.2, 2.5, 3.2]}
             cameraTarget={[0, 0.25, 0]}
             titleBadge="3D Work Curtain (Height z = F · T Along Path C)"
@@ -443,7 +459,7 @@ export function LineIntegralWorkLab() {
           />
 
           {/* Symbolic Formulation */}
-          <div className="p-4 border border-[var(--border-subtle)] bg-[var(--bg-panel)] space-y-2">
+          <div className="p-3 border border-[var(--border-subtle)] bg-[var(--bg-panel)] space-y-1.5">
             <div className="flex items-center justify-between">
               <span className="text-[11px] font-tabular-mono uppercase tracking-wider text-[var(--text-muted)]">
                 LINE INTEGRAL &amp; FUNDAMENTAL THEOREM CHECK
@@ -469,7 +485,7 @@ export function LineIntegralWorkLab() {
         </div>
 
         {/* Right: 2D Path Deformer & Controls */}
-        <div className="lg:col-span-5 p-5 space-y-4 bg-[var(--bg-panel)]">
+        <div className="lg:col-span-5 p-4 space-y-3.5 bg-[var(--bg-panel)]">
           <div className="space-y-2">
             <div className="flex items-center justify-between">
               <span className="text-xs font-tabular-mono uppercase tracking-wider text-[var(--text-secondary)] flex items-center gap-1.5">
@@ -484,7 +500,8 @@ export function LineIntegralWorkLab() {
             <SvgCoordinatePlane2D
               xRange={[-2, 2]}
               yRange={[-2, 2]}
-              height={275}
+              height={290}
+              className="w-full h-[290px] border border-[var(--border-subtle)] bg-[var(--bg-panel)] select-none"
               ariaLabel="2D Line Integral Path Deformation and Tangent Projection Diagram"
             >
               {({ toSvgX, toSvgY }) => {
@@ -570,7 +587,7 @@ export function LineIntegralWorkLab() {
           </div>
 
           {/* Sliders */}
-          <div className="p-4 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] space-y-3">
+          <div className="p-3 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] space-y-2.5">
             <div className="space-y-1">
               <div className="flex justify-between text-xs font-tabular-mono text-[var(--math-ink-sweep)]">
                 <span>Path Deformation Bulge b</span>

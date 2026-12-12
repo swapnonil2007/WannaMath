@@ -13,7 +13,10 @@ import {
   RotateCcw,
 } from "lucide-react";
 import { KaTeXMath } from "@/components/math/KaTeXMath";
-import { MathExpressionInput } from "@/components/math/MathExpressionInput";
+import {
+  UnifiedMathFormulaBar,
+  type MathFormulaField,
+} from "@/components/math/UnifiedMathFormulaBar";
 import { compileMathExpression } from "@/lib/mathParser";
 import {
   createDemandDrivenRenderLoop,
@@ -448,7 +451,7 @@ export function Curvilinear3DSurfacesAndElementLab() {
     if (!container) return;
 
     const width = container.clientWidth || 560;
-    const height = container.clientHeight || 420;
+    const height = container.clientHeight || 350;
 
     const scene = new THREE.Scene();
     scene.background = new THREE.Color("#1E1F22");
@@ -523,7 +526,7 @@ export function Curvilinear3DSurfacesAndElementLab() {
     const handleResize = () => {
       if (!container) return;
       const w = container.clientWidth || 560;
-      const h = container.clientHeight || 420;
+      const h = container.clientHeight || 350;
       camera.aspect = w / h;
       camera.updateProjectionMatrix();
       renderer.setSize(w, h);
@@ -1044,13 +1047,126 @@ export function Curvilinear3DSurfacesAndElementLab() {
     );
   }, [presetId]);
 
+  const formulaFields = useMemo<MathFormulaField[]>(
+    () => [
+      {
+        id: "integrand",
+        label: `Integrand f(${varSpec.allowedIntegrandVars.slice(0, 3).join(", ")})`,
+        shortLabel: "f",
+        value: integrandExpr,
+        onChange: (v) => {
+          setPresetId("custom");
+          setIntegrandExpr(v);
+        },
+        allowedVars: varSpec.allowedIntegrandVars,
+        prefixLatex: "f =",
+        placeholder: "1",
+        accentHex: "#8D9FCE",
+      },
+      {
+        id: "outerMin",
+        label: `Outer Lower Limit (${varSpec.outerVar}_min)`,
+        shortLabel: `${varSpec.outerVar}_min`,
+        value: outerMinExpr,
+        onChange: (v) => {
+          setPresetId("custom");
+          setOuterMinExpr(v);
+        },
+        allowedVars: [],
+        prefixLatex: `${varSpec.outerTex}_{\\min} =`,
+        placeholder: "0",
+        accentHex: "#8D9FCE",
+      },
+      {
+        id: "outerMax",
+        label: `Outer Upper Limit (${varSpec.outerVar}_max)`,
+        shortLabel: `${varSpec.outerVar}_max`,
+        value: outerMaxExpr,
+        onChange: (v) => {
+          setPresetId("custom");
+          setOuterMaxExpr(v);
+        },
+        allowedVars: [],
+        prefixLatex: `${varSpec.outerTex}_{\\max} =`,
+        placeholder: "pi/2",
+        accentHex: "#8D9FCE",
+      },
+      {
+        id: "midMin",
+        label: `Middle Lower Limit (${varSpec.midVar}_1)`,
+        shortLabel: `${varSpec.midVar}_1`,
+        value: midMinExpr,
+        onChange: (v) => {
+          setPresetId("custom");
+          setMidMinExpr(v);
+        },
+        allowedVars: [varSpec.outerVar],
+        prefixLatex: `${varSpec.midTex}_1 =`,
+        placeholder: "0",
+        accentHex: "#96B898",
+      },
+      {
+        id: "midMax",
+        label: `Middle Upper Limit (${varSpec.midVar}_2)`,
+        shortLabel: `${varSpec.midVar}_2`,
+        value: midMaxExpr,
+        onChange: (v) => {
+          setPresetId("custom");
+          setMidMaxExpr(v);
+        },
+        allowedVars: [varSpec.outerVar],
+        prefixLatex: `${varSpec.midTex}_2 =`,
+        placeholder: "pi/3",
+        accentHex: "#96B898",
+      },
+      {
+        id: "innerMin",
+        label: `Inner Lower Surface (${varSpec.innerVar}_1)`,
+        shortLabel: `${varSpec.innerVar}_1`,
+        value: innerMinExpr,
+        onChange: (v) => {
+          setPresetId("custom");
+          setInnerMinExpr(v);
+        },
+        allowedVars: [varSpec.outerVar, varSpec.midVar],
+        prefixLatex: `${varSpec.innerTex}_1 =`,
+        placeholder: "0",
+        accentHex: "#D5658B",
+      },
+      {
+        id: "innerMax",
+        label: `Inner Upper Surface (${varSpec.innerVar}_2)`,
+        shortLabel: `${varSpec.innerVar}_2`,
+        value: innerMaxExpr,
+        onChange: (v) => {
+          setPresetId("custom");
+          setInnerMaxExpr(v);
+        },
+        allowedVars: [varSpec.outerVar, varSpec.midVar],
+        prefixLatex: `${varSpec.innerTex}_2 =`,
+        placeholder: "1.3",
+        accentHex: "#B95869",
+      },
+    ],
+    [
+      integrandExpr,
+      outerMinExpr,
+      outerMaxExpr,
+      midMinExpr,
+      midMaxExpr,
+      innerMinExpr,
+      innerMaxExpr,
+      varSpec,
+    ]
+  );
+
   return (
     <section
       id="3d-coordinate-surfaces"
-      className="border border-[var(--border-strong)] bg-[var(--bg-panel)] p-5 sm:p-6 space-y-6 scroll-mt-24"
+      className="border border-[var(--border-strong)] bg-[var(--bg-panel)] p-4 space-y-3.5 scroll-mt-24"
     >
       {/* Header & 3-System Selector */}
-      <div className="flex flex-wrap items-start justify-between gap-4 border-b border-[var(--border-subtle)] pb-4">
+      <div className="flex flex-wrap items-start justify-between gap-3 border-b border-[var(--border-subtle)] pb-3">
         <div className="space-y-1">
           <div className="flex items-center gap-2 text-xs font-tabular-mono uppercase tracking-wider text-[var(--math-ink-z)]">
             <Layers className="w-4 h-4" aria-hidden="true" />
@@ -1120,9 +1236,9 @@ export function Curvilinear3DSurfacesAndElementLab() {
       </div>
 
       {/* Bidirectional Live Coordinate Readout Bar Across All 3 Systems */}
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-2.5">
         <div
-          className={`p-3 border font-tabular-mono text-xs ${
+          className={`p-2.5 border font-tabular-mono text-xs ${
             system === "cartesian"
               ? "border-[var(--math-ink-x)] bg-[var(--bg-panel-elevated)]"
               : "border-[var(--border-subtle)] bg-[var(--bg-canvas)]"
@@ -1137,7 +1253,7 @@ export function Curvilinear3DSurfacesAndElementLab() {
         </div>
 
         <div
-          className={`p-3 border font-tabular-mono text-xs ${
+          className={`p-2.5 border font-tabular-mono text-xs ${
             system === "cylindrical"
               ? "border-[var(--math-ink-y)] bg-[var(--bg-panel-elevated)]"
               : "border-[var(--border-subtle)] bg-[var(--bg-canvas)]"
@@ -1153,7 +1269,7 @@ export function Curvilinear3DSurfacesAndElementLab() {
         </div>
 
         <div
-          className={`p-3 border font-tabular-mono text-xs ${
+          className={`p-2.5 border font-tabular-mono text-xs ${
             system === "spherical"
               ? "border-[var(--math-ink-lower)] bg-[var(--bg-panel-elevated)]"
               : "border-[var(--border-subtle)] bg-[var(--bg-canvas)]"
@@ -1169,11 +1285,58 @@ export function Curvilinear3DSurfacesAndElementLab() {
         </div>
       </div>
 
+      {/* Compact 3D Region Presets + Unified Single-Box Formula Composer */}
+      <div className="space-y-2.5">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-1.5">
+          {REGION_PRESETS.map((p) => {
+            const active = p.id === presetId;
+            return (
+              <button
+                key={p.id}
+                type="button"
+                aria-pressed={active}
+                onClick={() => handleSelectPreset(p)}
+                className={`p-2 border text-left transition-colors cursor-pointer flex flex-col justify-between gap-0.5 ${
+                  active
+                    ? "border-[var(--border-strong)] bg-[var(--bg-panel-elevated)] text-[var(--text-primary)]"
+                    : "border-[var(--border-subtle)] bg-[var(--bg-canvas)] text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
+                }`}
+              >
+                <span className="text-[10px] font-tabular-mono uppercase text-[var(--math-ink-diff)]">
+                  {p.badge}
+                </span>
+                <span className="font-math-serif text-xs font-semibold leading-snug">
+                  {p.label}
+                </span>
+              </button>
+            );
+          })}
+        </div>
+
+        <UnifiedMathFormulaBar
+          fields={formulaFields}
+          assembledLatex={activeTripleIntegralLatex}
+          assembledLabel={`Curvilinear Triple Integral ∭ f dV ≈ ${evaluatedIntegral.toFixed(4)}`}
+          headerActionSlot={
+            <label className="flex items-center gap-1.5 text-[11px] font-tabular-mono text-[var(--math-ink-z)] cursor-pointer px-2 py-1 border border-[var(--border-subtle)] bg-[var(--bg-panel)]">
+              <input
+                type="checkbox"
+                checked={showCustomSolid}
+                onChange={(e) => setShowCustomSolid(e.target.checked)}
+              />
+              <Eye className="w-3 h-3" aria-hidden="true" />
+              <span>Region E in 3D</span>
+            </label>
+          }
+          compact
+        />
+      </div>
+
       {/* Main Split Workspace: Left 3D WebGL Stage + Right Coordinate Sliders & dV Magnifier */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 items-stretch">
         {/* Left: 3D WebGL Coordinate Surfaces, Basis Triad & dV Wedge */}
         <figure className="lg:col-span-7 border border-[var(--border-subtle)] bg-[#1E1F22] flex flex-col justify-between relative">
-          <div className="p-2.5 bg-[#25272C] border-b border-[#383B43] flex flex-wrap items-center justify-between gap-2 text-xs font-tabular-mono text-[#FFFBE4]">
+          <div className="p-2 bg-[#25272C] border-b border-[#383B43] flex flex-wrap items-center justify-between gap-2 text-xs font-tabular-mono text-[#FFFBE4]">
             <span>3D Intersecting Surfaces, Basis Triad &amp; dV Wedge</span>
             <button
               type="button"
@@ -1192,7 +1355,7 @@ export function Curvilinear3DSurfacesAndElementLab() {
             </button>
           </div>
 
-          <div ref={mountRef} className="w-full h-[410px] cursor-grab" />
+          <div ref={mountRef} className="w-full h-[350px] cursor-grab" />
 
           {/* Surface Visibility Toggles Bar */}
           <figcaption className="px-3.5 py-2.5 border-t border-[#383B43] bg-[#25272C] flex flex-wrap items-center justify-between gap-2 text-xs font-tabular-mono text-[#CCC8B8]">
@@ -1264,10 +1427,10 @@ export function Curvilinear3DSurfacesAndElementLab() {
         {/* Right: Coordinate Sliders + Differential Volume Element dV Inspector */}
         <div
           id="dv-volume-element"
-          className="lg:col-span-5 flex flex-col justify-between gap-4 scroll-mt-24"
+          className="lg:col-span-5 flex flex-col justify-between gap-3 scroll-mt-24"
         >
           {/* Point P Sliders in the Active Coordinate System */}
-          <div className="border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-3.5 space-y-3">
+          <div className="border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-3 space-y-2">
             <div className="flex items-center justify-between text-xs font-tabular-mono">
               <span className="uppercase text-[var(--text-muted)]">
                 1. Locate Point P in{" "}
@@ -1506,7 +1669,7 @@ export function Curvilinear3DSurfacesAndElementLab() {
           </div>
 
           {/* 3D Differential Volume Element dV Edge-Length Breakdown */}
-          <div className="border border-[var(--border-strong)] bg-[var(--bg-canvas)] p-3.5 space-y-2.5">
+          <div className="border border-[var(--border-strong)] bg-[var(--bg-canvas)] p-3 space-y-2">
             <div className="flex items-center justify-between text-xs font-tabular-mono">
               <span className="flex items-center gap-1.5 text-[var(--math-ink-diff)] font-semibold">
                 <Box className="w-3.5 h-3.5 text-[var(--math-ink-sweep)]" aria-hidden="true" />
@@ -1647,180 +1810,10 @@ export function Curvilinear3DSurfacesAndElementLab() {
         </div>
       </div>
 
-      {/* Custom 3D Curvilinear Region & Triple Integral Composer */}
-      <div className="border border-[var(--border-strong)] bg-[var(--bg-canvas)] p-4 sm:p-5 space-y-4">
-        <div className="flex flex-wrap items-center justify-between gap-2">
-          <div>
-            <span className="text-xs font-tabular-mono uppercase tracking-wider text-[var(--math-ink-z)] font-semibold block">
-              Custom 3D Curvilinear Region &amp; Triple Integral Evaluator
-            </span>
-            <p className="text-xs font-math-serif text-[var(--text-secondary)]">
-              Select a canonical 3D solid preset or edit the integrand and all 6
-              limits in{" "}
-              <strong>
-                {system === "cartesian"
-                  ? "Cartesian (x, y, z)"
-                  : system === "cylindrical"
-                  ? "Cylindrical (r, θ, z)"
-                  : "Spherical (ρ, φ, θ)"}
-              </strong>{" "}
-              coordinates to visualize the region in 3D and evaluate{" "}
-              <KaTeXMath math="\iiint_E f\,dV" />.
-            </p>
-          </div>
-
-          <label className="flex items-center gap-1.5 text-xs font-tabular-mono text-[var(--math-ink-z)] cursor-pointer">
-            <input
-              type="checkbox"
-              checked={showCustomSolid}
-              onChange={(e) => setShowCustomSolid(e.target.checked)}
-            />
-            <Eye className="w-3.5 h-3.5" aria-hidden="true" />
-            <span>Show Custom 3D Region E in Viewport</span>
-          </label>
-        </div>
-
-        {/* Preset Buttons */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2">
-          {REGION_PRESETS.map((p) => {
-            const active = p.id === presetId;
-            return (
-              <button
-                key={p.id}
-                type="button"
-                aria-pressed={active}
-                onClick={() => handleSelectPreset(p)}
-                className={`p-2.5 border text-left transition-colors cursor-pointer flex flex-col justify-between gap-1 ${
-                  active
-                    ? "border-[var(--border-strong)] bg-[var(--bg-panel-elevated)] text-[var(--text-primary)]"
-                    : "border-[var(--border-subtle)] bg-[var(--bg-panel)] text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
-                }`}
-              >
-                <span className="text-[10px] font-tabular-mono uppercase px-1.5 py-0.5 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] text-[var(--math-ink-diff)] w-fit">
-                  {p.badge}
-                </span>
-                <span className="font-math-serif text-xs font-semibold">
-                  {p.label}
-                </span>
-              </button>
-            );
-          })}
-        </div>
-
-        {/* Editable Integrand + All 6 Limits in the Active Coordinate System */}
-        <MathExpressionInput
-          label={`1. Custom Integrand f(${varSpec.allowedIntegrandVars
-            .slice(0, 3)
-            .join(", ")}):`}
-          value={integrandExpr}
-          onChange={(v) => {
-            setPresetId("custom");
-            setIntegrandExpr(v);
-          }}
-          allowedVars={varSpec.allowedIntegrandVars}
-          prefixLatex="f ="
-          placeholder="1"
-          accentHex="#8D9FCE"
-          compact
-        />
-
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
-          <MathExpressionInput
-            label={`2. Outer Lower Limit (${varSpec.outerVar}_min):`}
-            value={outerMinExpr}
-            onChange={(v) => {
-              setPresetId("custom");
-              setOuterMinExpr(v);
-            }}
-            allowedVars={[]}
-            prefixLatex={`${varSpec.outerTex}_{\\min} =`}
-            placeholder="0"
-            accentHex="#8D9FCE"
-            compact
-          />
-          <MathExpressionInput
-            label={`3. Outer Upper Limit (${varSpec.outerVar}_max):`}
-            value={outerMaxExpr}
-            onChange={(v) => {
-              setPresetId("custom");
-              setOuterMaxExpr(v);
-            }}
-            allowedVars={[]}
-            prefixLatex={`${varSpec.outerTex}_{\\max} =`}
-            placeholder="pi/2"
-            accentHex="#8D9FCE"
-            compact
-          />
-          <MathExpressionInput
-            label={`4. Middle Lower Limit (${varSpec.midVar}_min):`}
-            value={midMinExpr}
-            onChange={(v) => {
-              setPresetId("custom");
-              setMidMinExpr(v);
-            }}
-            allowedVars={[varSpec.outerVar]}
-            prefixLatex={`${varSpec.midTex}_1 =`}
-            placeholder="0"
-            accentHex="#96B898"
-            compact
-          />
-          <MathExpressionInput
-            label={`5. Middle Upper Limit (${varSpec.midVar}_max):`}
-            value={midMaxExpr}
-            onChange={(v) => {
-              setPresetId("custom");
-              setMidMaxExpr(v);
-            }}
-            allowedVars={[varSpec.outerVar]}
-            prefixLatex={`${varSpec.midTex}_2 =`}
-            placeholder="pi/3"
-            accentHex="#96B898"
-            compact
-          />
-          <MathExpressionInput
-            label={`6. Inner Lower Surface (${varSpec.innerVar}_min):`}
-            value={innerMinExpr}
-            onChange={(v) => {
-              setPresetId("custom");
-              setInnerMinExpr(v);
-            }}
-            allowedVars={[varSpec.outerVar, varSpec.midVar]}
-            prefixLatex={`${varSpec.innerTex}_1 =`}
-            placeholder="0"
-            accentHex="#D5658B"
-            compact
-          />
-          <MathExpressionInput
-            label={`7. Inner Upper Surface (${varSpec.innerVar}_max):`}
-            value={innerMaxExpr}
-            onChange={(v) => {
-              setPresetId("custom");
-              setInnerMaxExpr(v);
-            }}
-            allowedVars={[varSpec.outerVar, varSpec.midVar]}
-            prefixLatex={`${varSpec.innerTex}_2 =`}
-            placeholder="1.3"
-            accentHex="#B95869"
-            compact
-          />
-        </div>
-
-        {/* Live Evaluated Triple Integral Formula */}
-        <div className="p-3.5 border border-[var(--border-strong)] bg-[var(--bg-panel)] space-y-1.5">
-          <div className="flex flex-wrap items-center justify-between gap-2 text-xs font-tabular-mono">
-            <span className="uppercase text-[var(--text-muted)]">
-              Evaluated Curvilinear Triple Integral (with Volume Scaling Factor)
-            </span>
-            <span className="text-[var(--math-ink-diff)]">
-              ∭ f dV ≈ {evaluatedIntegral.toFixed(4)}
-            </span>
-          </div>
-          <KaTeXMath math={activeTripleIntegralLatex} block />
-          <p className="text-xs font-math-serif text-[var(--text-secondary)]">
-            {activePresetDescription}
-          </p>
-        </div>
-      </div>
+      {/* Active Preset Note */}
+      <p className="border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-3 py-2 text-xs font-math-serif text-[var(--text-secondary)]">
+        {activePresetDescription}
+      </p>
 
       {/* Pedagogical Derivation Accordion */}
       <div className="space-y-2.5">

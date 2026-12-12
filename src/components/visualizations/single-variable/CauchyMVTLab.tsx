@@ -10,7 +10,10 @@ import {
   RotateCcw,
 } from "lucide-react";
 import { KaTeXMath } from "@/components/math/KaTeXMath";
-import { MathExpressionInput } from "@/components/math/MathExpressionInput";
+import {
+  UnifiedMathFormulaBar,
+  type MathFormulaField,
+} from "@/components/math/UnifiedMathFormulaBar";
 import { MathRichText } from "@/components/math/MathRichText";
 import { SvgCoordinatePlane2D } from "@/components/visualizations/primitives/core2d";
 import { compileMathExpression } from "@/lib/mathParser";
@@ -391,36 +394,104 @@ export function CauchyMVTLab() {
   const sliderMax = !isCustom ? preset.sliderMax : 3.5;
 
   const width = 460;
-  const height = 310;
+  const height = 285;
+
+  const formulaFields: MathFormulaField[] = useMemo(
+    () => [
+      {
+        id: "f",
+        label: "Vertical component f(t)",
+        shortLabel: "f(t)",
+        value: fExpr,
+        onChange: (val) => {
+          setFExpr(val);
+          setIsCustom(true);
+        },
+        allowedVars: ["t"],
+        prefixLatex: "f(t) =",
+        accentHex: "#029091",
+        quickTokens: QUICK_TOKENS_T,
+      },
+      {
+        id: "g",
+        label: "Horizontal component g(t)",
+        shortLabel: "g(t)",
+        value: gExpr,
+        onChange: (val) => {
+          setGExpr(val);
+          setIsCustom(true);
+        },
+        allowedVars: ["t"],
+        prefixLatex: "g(t) =",
+        accentHex: "#96B898",
+        quickTokens: QUICK_TOKENS_T,
+      },
+    ],
+    [fExpr, gExpr]
+  );
+
+  const assembledLatex = useMemo(
+    () =>
+      `P(t) = \\left(${compiledG.tex},\\; ${compiledF.tex}\\right), \\quad t \\in [${boundA.toFixed(
+        2
+      )}, ${boundB.toFixed(2)}]`,
+    [compiledG.tex, compiledF.tex, boundA, boundB]
+  );
 
   return (
     <section
       id="cauchy-parametric-tangent"
-      className="scroll-mt-24 border border-[var(--border-strong)] bg-[var(--bg-panel)] p-6 space-y-6"
+      className="scroll-mt-24 border border-[var(--border-strong)] bg-[var(--bg-panel)] p-4 space-y-3.5"
     >
-      {/* Header */}
-      <div className="flex flex-wrap items-start justify-between gap-4 border-b border-[var(--border-subtle)] pb-4">
-        <div className="space-y-1 max-w-3xl">
-          <div className="flex items-center gap-2 text-xs font-tabular-mono uppercase tracking-wider text-[var(--math-ink-x)]">
-            <span>Lab 1.2.5c</span>
-            <span>•</span>
-            <span>Cauchy&apos;s Extended Mean Value Theorem</span>
-          </div>
-          <h2 className="text-xl font-math-serif font-semibold text-[var(--text-primary)]">
+      {/* Compact Header */}
+      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border-subtle)] pb-2.5">
+        <div className="flex flex-wrap items-baseline gap-2">
+          <span className="text-[11px] font-tabular-mono uppercase tracking-wider text-[var(--math-ink-x)] font-semibold">
+            Lab 1.2.5c
+          </span>
+          <h2 className="text-base sm:text-lg font-math-serif font-semibold text-[var(--text-primary)]">
             Cauchy&apos;s MVT Parametric Chord-Tangent &amp;{" "}
             <KaTeXMath math="c_f \neq c_g" /> Lab
           </h2>
-          <p className="text-sm text-[var(--text-secondary)] font-math-serif">
-            Plot <KaTeXMath math="P(t) = (g(t), f(t))" /> in the parametric plane
-            and sweep <KaTeXMath math="t_0 \in [a, b]" /> until the velocity
-            vector <KaTeXMath math="(g'(t_0), f'(t_0))" /> runs parallel to chord{" "}
-            <KaTeXMath math="\overline{AB}" />—while comparing{" "}
-            <KaTeXMath math="c_{\text{Cauchy}}" /> against separate Lagrange
-            points <KaTeXMath math="c_f, c_g" />.
-          </p>
         </div>
+        <span className="text-[11px] font-tabular-mono text-[var(--text-muted)]">
+          P(t) = (g(t), f(t))
+        </span>
+      </div>
 
-        <div className="flex flex-wrap items-center gap-2">
+      {/* Presets */}
+      <div className="flex flex-wrap gap-1.5">
+        {CAUCHY_PRESETS.map((p) => {
+          const active = !isCustom && p.id === preset.id;
+          return (
+            <button
+              key={p.id}
+              type="button"
+              aria-pressed={active}
+              onClick={() => handleSelectPreset(p)}
+              className={`px-2.5 py-1 text-xs font-sans border transition-colors cursor-pointer ${
+                active
+                  ? "border-[var(--math-ink-x)] bg-[var(--bg-canvas)] text-[var(--math-ink-x)] font-medium"
+                  : "border-[var(--border-subtle)] bg-[var(--bg-canvas)] text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
+              }`}
+            >
+              {p.label}
+            </button>
+          );
+        })}
+      </div>
+
+      {/* Unified Formula Bar */}
+      <UnifiedMathFormulaBar
+        compact
+        fields={formulaFields}
+        assembledLatex={assembledLatex}
+        assembledLabel="Parametric Curve P(t) = (g(t), f(t))"
+      />
+
+      {/* Studio Toolbar: Sweep/Snap/Reset + Sliders directly above viewports */}
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-3 items-center px-3 py-2 border border-[var(--border-subtle)] bg-[var(--bg-canvas)]">
+        <div className="lg:col-span-5 flex flex-wrap items-center gap-2">
           <button
             type="button"
             aria-pressed={isAnimating}
@@ -430,12 +501,12 @@ export function CauchyMVTLab() {
               }
               setIsAnimating((prev) => !prev);
             }}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-sans font-medium border border-[var(--math-ink-z)] bg-[var(--bg-canvas)] text-[var(--math-ink-z)] hover:bg-[var(--bg-panel-elevated)] cursor-pointer"
+            className="inline-flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-sans font-medium border border-[var(--math-ink-z)] bg-[var(--bg-panel)] text-[var(--math-ink-z)] hover:bg-[var(--bg-panel-elevated)] cursor-pointer"
           >
             {isAnimating ? (
               <>
                 <Pause className="w-3.5 h-3.5" aria-hidden="true" />
-                <span>Pause Sweep</span>
+                <span>Pause</span>
               </>
             ) : (
               <>
@@ -449,7 +520,7 @@ export function CauchyMVTLab() {
             type="button"
             onClick={handleSnapToCauchy}
             disabled={analysis.cauchyPoints.length === 0}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-sans font-medium border border-[var(--math-ink-diff)] bg-[var(--bg-canvas)] text-[var(--math-ink-diff)] disabled:opacity-40 cursor-pointer"
+            className="inline-flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-sans font-medium border border-[var(--math-ink-diff)] bg-[var(--bg-panel)] text-[var(--math-ink-diff)] disabled:opacity-40 cursor-pointer"
           >
             <Crosshair className="w-3.5 h-3.5" aria-hidden="true" />
             <span>Snap to c</span>
@@ -458,73 +529,19 @@ export function CauchyMVTLab() {
           <button
             type="button"
             onClick={() => handleSelectPreset(preset)}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-sans border border-[var(--border-subtle)] bg-[var(--bg-canvas)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] cursor-pointer"
+            className="inline-flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-sans border border-[var(--border-subtle)] bg-[var(--bg-panel)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] cursor-pointer"
           >
             <RotateCcw className="w-3.5 h-3.5" aria-hidden="true" />
             <span>Reset</span>
           </button>
         </div>
-      </div>
 
-      {/* Presets */}
-      <div className="flex flex-wrap gap-2">
-        {CAUCHY_PRESETS.map((p) => {
-          const active = !isCustom && p.id === preset.id;
-          return (
-            <button
-              key={p.id}
-              type="button"
-              aria-pressed={active}
-              onClick={() => handleSelectPreset(p)}
-              className={`px-3 py-1.5 text-xs font-sans border transition-colors cursor-pointer ${
-                active
-                  ? "border-[var(--math-ink-x)] bg-[var(--bg-canvas)] text-[var(--math-ink-x)] font-medium"
-                  : "border-[var(--border-subtle)] bg-[var(--bg-canvas)] text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
-              }`}
-            >
-              {p.label}
-            </button>
-          );
-        })}
-      </div>
-
-      {/* Custom Functions & Interval Controls */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 p-4 border border-[var(--border-subtle)] bg-[var(--bg-canvas)]">
-        <div className="lg:col-span-6 grid grid-cols-1 sm:grid-cols-2 gap-3">
-          <MathExpressionInput
-            label="Vertical component f(t)"
-            prefixLatex="f(t) ="
-            value={fExpr}
-            onChange={(val) => {
-              setFExpr(val);
-              setIsCustom(true);
-            }}
-            allowedVars={["t"]}
-            quickTokens={QUICK_TOKENS_T}
-            accentHex="#029091"
-            compact
-          />
-          <MathExpressionInput
-            label="Horizontal component g(t)"
-            prefixLatex="g(t) ="
-            value={gExpr}
-            onChange={(val) => {
-              setGExpr(val);
-              setIsCustom(true);
-            }}
-            allowedVars={["t"]}
-            quickTokens={QUICK_TOKENS_T}
-            accentHex="#96B898"
-            compact
-          />
-        </div>
-
-        <div className="lg:col-span-6 grid grid-cols-1 sm:grid-cols-3 gap-4 items-center">
-          <div className="space-y-1">
-            <div className="flex justify-between text-xs font-sans">
-              <span className="text-[var(--text-secondary)]">Left Bound a</span>
+        <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-3 gap-3 items-center">
+          <div className="space-y-0.5">
+            <div className="flex justify-between text-[11px] font-sans">
+              <span className="text-[var(--text-secondary)]">Left a</span>
               <span className="font-tabular-mono font-semibold text-[var(--math-ink-x)]">
-                a = {boundA.toFixed(2)}
+                {boundA.toFixed(2)}
               </span>
             </div>
             <input
@@ -544,11 +561,11 @@ export function CauchyMVTLab() {
             />
           </div>
 
-          <div className="space-y-1">
-            <div className="flex justify-between text-xs font-sans">
-              <span className="text-[var(--text-secondary)]">Right Bound b</span>
+          <div className="space-y-0.5">
+            <div className="flex justify-between text-[11px] font-sans">
+              <span className="text-[var(--text-secondary)]">Right b</span>
               <span className="font-tabular-mono font-semibold text-[var(--math-ink-y)]">
-                b = {boundB.toFixed(2)}
+                {boundB.toFixed(2)}
               </span>
             </div>
             <input
@@ -568,13 +585,13 @@ export function CauchyMVTLab() {
             />
           </div>
 
-          <div className="space-y-1">
-            <div className="flex justify-between text-xs font-sans">
+          <div className="space-y-0.5">
+            <div className="flex justify-between text-[11px] font-sans">
               <span className="text-[var(--text-secondary)]">
-                Parameter <KaTeXMath math="t_0" />
+                Probe <KaTeXMath math="t_0" />
               </span>
               <span className="font-tabular-mono font-semibold text-[var(--math-ink-sweep)]">
-                t₀ = {probeT0.toFixed(2)}
+                {probeT0.toFixed(2)}
               </span>
             </div>
             <input
@@ -594,73 +611,10 @@ export function CauchyMVTLab() {
         </div>
       </div>
 
-      {/* Ratio vs Cross-Multiplied Status Banner */}
-      <div
-        className={`p-3.5 border flex flex-wrap items-center justify-between gap-3 text-xs font-sans ${
-          analysis.gPrimeZeroDetected
-            ? "border-[var(--math-ink-sweep)] bg-[#D35323]/10"
-            : "border-[var(--math-ink-z)] bg-[#029091]/10"
-        }`}
-      >
-        <div className="flex items-start gap-2">
-          {analysis.gPrimeZeroDetected ? (
-            <AlertTriangle
-              className="w-4 h-4 text-[var(--math-ink-sweep)] shrink-0 mt-0.5"
-              aria-hidden="true"
-            />
-          ) : (
-            <CheckCircle2
-              className="w-4 h-4 text-[var(--math-ink-z)] shrink-0 mt-0.5"
-              aria-hidden="true"
-            />
-          )}
-          <span className="text-[var(--text-primary)] font-math-serif text-sm">
-            {analysis.gPrimeZeroDetected ? (
-              <>
-                <strong>Ratio Guard Triggered:</strong>{" "}
-                <KaTeXMath math="g'(t) = 0" /> or{" "}
-                <KaTeXMath math="g(b) = g(a)" /> occurs on{" "}
-                <KaTeXMath math="[a, b]" />—so division by{" "}
-                <KaTeXMath math="g'(c)" /> / <KaTeXMath math="\Delta g" /> can fail,
-                while the <strong>cross-multiplied form</strong> always holds!
-              </>
-            ) : (
-              <>
-                <strong>Ratio &amp; Cross-Multiplied Forms Both Valid:</strong>{" "}
-                <KaTeXMath math="g'(t) \neq 0" /> throughout{" "}
-                <KaTeXMath math="(a, b)" />, guaranteeing{" "}
-                <KaTeXMath math="g(b) \neq g(a)" /> by Rolle&apos;s Theorem.
-              </>
-            )}
-          </span>
-        </div>
-
-        <div className="flex flex-wrap gap-2 font-tabular-mono">
-          <span className="px-2 py-0.5 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] text-[var(--math-ink-diff)]">
-            c_Cauchy:{" "}
-            {analysis.cauchyPoints.length > 0
-              ? analysis.cauchyPoints.map((c) => c.toFixed(3)).join(", ")
-              : "None"}
-          </span>
-          <span className="px-2 py-0.5 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] text-[var(--math-ink-z)]">
-            c_f:{" "}
-            {analysis.lagrangeFPoints.length > 0
-              ? analysis.lagrangeFPoints.map((c) => c.toFixed(3)).join(", ")
-              : "None"}
-          </span>
-          <span className="px-2 py-0.5 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] text-[var(--math-ink-y)]">
-            c_g:{" "}
-            {analysis.lagrangeGPoints.length > 0
-              ? analysis.lagrangeGPoints.map((c) => c.toFixed(3)).join(", ")
-              : "None"}
-          </span>
-        </div>
-      </div>
-
       {/* Dual Synchronized 2D Viewports */}
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
         {/* Left: Parametric Plane (g(t), f(t)) */}
-        <div className="space-y-2">
+        <div className="space-y-1.5">
           <span className="text-xs font-tabular-mono text-[var(--text-primary)] block">
             1. Parametric Plane <KaTeXMath math="P(t) = (g(t), f(t))" /> &amp;
             Chord <KaTeXMath math="\overline{AB}" />
@@ -675,7 +629,7 @@ export function CauchyMVTLab() {
             xColor="var(--math-ink-y)"
             yColor="var(--math-ink-z)"
             ariaLabel="Parametric (g(t), f(t)) plane showing trajectory, endpoint chord AB, and live tangent velocity vector"
-            className="w-full h-76 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] select-none"
+            className="w-full h-[275px] border border-[var(--border-subtle)] bg-[var(--bg-canvas)] select-none"
           >
             {({ toSvgX, toSvgY }) => {
               const toPoly = (pts: [number, number][]) =>
@@ -831,7 +785,7 @@ export function CauchyMVTLab() {
         </div>
 
         {/* Right: Component Functions f(t) and g(t) vs t */}
-        <div className="space-y-2">
+        <div className="space-y-1.5">
           <span className="text-xs font-tabular-mono text-[var(--text-primary)] block">
             2. Component Functions vs. <KaTeXMath math="t" /> (Comparing{" "}
             <KaTeXMath math="c_f" />, <KaTeXMath math="c_g" /> &amp;{" "}
@@ -847,7 +801,7 @@ export function CauchyMVTLab() {
             xColor="var(--math-ink-x)"
             yColor="var(--math-ink-z)"
             ariaLabel="Component curves f(t) and g(t) showing vertical markers at Lagrange points c_f and c_g vs Cauchy shared point c"
-            className="w-full h-76 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] select-none"
+            className="w-full h-[275px] border border-[var(--border-subtle)] bg-[var(--bg-canvas)] select-none"
           >
             {({ toSvgX, toSvgY }) => {
               const toPoly = (pts: [number, number][]) =>
@@ -930,9 +884,69 @@ export function CauchyMVTLab() {
         </div>
       </div>
 
+      {/* Ratio vs Cross-Multiplied Status Banner */}
+      <div
+        className={`px-3 py-2 border flex flex-wrap items-center justify-between gap-2 text-xs font-sans ${
+          analysis.gPrimeZeroDetected
+            ? "border-[var(--math-ink-sweep)] bg-[#D35323]/10"
+            : "border-[var(--math-ink-z)] bg-[#029091]/10"
+        }`}
+      >
+        <div className="flex items-center gap-2">
+          {analysis.gPrimeZeroDetected ? (
+            <AlertTriangle
+              className="w-4 h-4 text-[var(--math-ink-sweep)] shrink-0"
+              aria-hidden="true"
+            />
+          ) : (
+            <CheckCircle2
+              className="w-4 h-4 text-[var(--math-ink-z)] shrink-0"
+              aria-hidden="true"
+            />
+          )}
+          <span className="text-[var(--text-primary)] font-math-serif text-xs sm:text-sm">
+            {analysis.gPrimeZeroDetected ? (
+              <>
+                <strong>Ratio Guard Triggered:</strong>{" "}
+                <KaTeXMath math="g'(t) = 0" /> or{" "}
+                <KaTeXMath math="g(b) = g(a)" /> occurs on{" "}
+                <KaTeXMath math="[a, b]" />—cross-multiplied form holds!
+              </>
+            ) : (
+              <>
+                <strong>Ratio &amp; Cross-Multiplied Valid:</strong>{" "}
+                <KaTeXMath math="g'(t) \neq 0" /> on{" "}
+                <KaTeXMath math="(a, b)" /> (<KaTeXMath math="g(b) \neq g(a)" />).
+              </>
+            )}
+          </span>
+        </div>
+
+        <div className="flex flex-wrap gap-2 font-tabular-mono">
+          <span className="px-2 py-0.5 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] text-[var(--math-ink-diff)]">
+            c_Cauchy:{" "}
+            {analysis.cauchyPoints.length > 0
+              ? analysis.cauchyPoints.map((c) => c.toFixed(3)).join(", ")
+              : "None"}
+          </span>
+          <span className="px-2 py-0.5 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] text-[var(--math-ink-z)]">
+            c_f:{" "}
+            {analysis.lagrangeFPoints.length > 0
+              ? analysis.lagrangeFPoints.map((c) => c.toFixed(3)).join(", ")
+              : "None"}
+          </span>
+          <span className="px-2 py-0.5 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] text-[var(--math-ink-y)]">
+            c_g:{" "}
+            {analysis.lagrangeGPoints.length > 0
+              ? analysis.lagrangeGPoints.map((c) => c.toFixed(3)).join(", ")
+              : "None"}
+          </span>
+        </div>
+      </div>
+
       {/* Side-by-Side Cross-Multiplied vs. Ratio Readout */}
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-4 font-tabular-mono text-xs">
-        <div className="p-4 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] space-y-1.5">
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5 font-tabular-mono text-xs">
+        <div className="p-3 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] space-y-1">
           <span className="text-[11px] uppercase tracking-wider text-[var(--math-ink-z)] block">
             Cross-Multiplied Form (Always Defined)
           </span>
@@ -968,7 +982,7 @@ export function CauchyMVTLab() {
           </div>
         </div>
 
-        <div className="p-4 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] space-y-1.5">
+        <div className="p-3 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] space-y-1">
           <span className="text-[11px] uppercase tracking-wider text-[var(--math-ink-x)] block">
             Ratio Form (Requires g&apos;(t) ≠ 0)
           </span>
@@ -1000,7 +1014,7 @@ export function CauchyMVTLab() {
 
       {/* Diagnostic Note */}
       {!isCustom && (
-        <div className="p-3.5 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] text-xs sm:text-sm text-[var(--text-secondary)] font-math-serif leading-relaxed">
+        <div className="px-3 py-2 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] text-xs text-[var(--text-secondary)] font-math-serif leading-relaxed">
           <strong className="text-[var(--text-primary)] font-sans mr-1.5">
             Theorem Diagnostic:
           </strong>

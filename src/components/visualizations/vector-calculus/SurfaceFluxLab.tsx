@@ -4,7 +4,10 @@ import React, { useState, useMemo } from "react";
 import * as THREE from "three";
 import { Compass, Layers } from "lucide-react";
 import { KaTeXMath } from "@/components/math/KaTeXMath";
-import { MathExpressionInput } from "@/components/math/MathExpressionInput";
+import {
+  UnifiedMathFormulaBar,
+  type MathFormulaField,
+} from "@/components/math/UnifiedMathFormulaBar";
 import { compileMathExpression } from "@/lib/mathParser";
 import {
   ThreeOrbitViewport,
@@ -196,8 +199,8 @@ export function SurfaceFluxLab() {
       className="border border-[var(--border-strong)] bg-[var(--bg-panel)]"
     >
       {/* Header */}
-      <div className="border-b border-[var(--border-subtle)] px-6 py-4 flex flex-wrap items-center justify-between gap-3 bg-[var(--bg-elevated)]">
-        <div className="space-y-1">
+      <div className="border-b border-[var(--border-subtle)] px-4 py-3 flex flex-wrap items-center justify-between gap-2.5 bg-[var(--bg-elevated)]">
+        <div className="space-y-0.5">
           <div className="flex items-center gap-2">
             <span className="px-2 py-0.5 text-[11px] font-tabular-mono uppercase tracking-wider border border-[var(--math-ink-z)] text-[var(--math-ink-z)] bg-[var(--bg-canvas)]">
               LAB 3.3.6 • ORIENTED SURFACE NORMAL &amp; VECTOR FLUX
@@ -206,12 +209,12 @@ export function SurfaceFluxLab() {
               {isCustom ? "Custom Surface & Field" : activePreset.badge}
             </span>
           </div>
-          <h2 className="font-math-serif text-xl sm:text-2xl font-semibold text-[var(--text-primary)]">
+          <h2 className="font-math-serif text-lg sm:text-xl font-semibold text-[var(--text-primary)]">
             Surface Flux <KaTeXMath math="\Phi = \iint_S \mathbf{F} \cdot \hat{\mathbf{n}}\,dS = \iint_{R_{xy}} \mathbf{F} \cdot (\mathbf{r}_x \times \mathbf{r}_y)\,dx\,dy" />
           </h2>
         </div>
 
-        <div className="flex flex-wrap gap-1.5">
+        <div className="flex flex-wrap gap-1">
           {FLUX_PRESETS.map((p) => {
             const active = !isCustom && p.id === presetId;
             return (
@@ -220,7 +223,7 @@ export function SurfaceFluxLab() {
                 type="button"
                 aria-pressed={active}
                 onClick={() => handleSelectPreset(p)}
-                className={`px-2.5 py-1 text-xs font-tabular-mono border transition-colors ${
+                className={`px-2 py-0.5 text-[11px] font-tabular-mono border transition-colors ${
                   active
                     ? "border-[var(--math-ink-z)] bg-[#029091]/15 text-[var(--text-primary)] font-semibold"
                     : "border-[var(--border-subtle)] bg-[var(--bg-canvas)] text-[var(--text-secondary)] hover:border-[var(--border-strong)]"
@@ -233,59 +236,76 @@ export function SurfaceFluxLab() {
         </div>
       </div>
 
-      {/* Custom Surface & Vector Field Inputs */}
-      <div className="border-b border-[var(--border-subtle)] px-6 py-4 bg-[var(--bg-canvas)] grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-3">
-        <MathExpressionInput
-          label="Surface z = g(x, y):"
-          prefixLatex="z ="
-          value={zExpr}
-          onChange={(val) => {
-            setZExpr(val);
-            setIsCustom(true);
-          }}
-          allowedVars={["x", "y"]}
+      {/* Unified Surface & Vector Field Formula Bar */}
+      <div className="border-b border-[var(--border-subtle)] px-4 py-3 bg-[var(--bg-canvas)]">
+        <UnifiedMathFormulaBar
           compact
-        />
-        <MathExpressionInput
-          label="Field P(x, y, z):"
-          prefixLatex="P ="
-          value={pExpr}
-          onChange={(val) => {
-            setPExpr(val);
-            setIsCustom(true);
-          }}
-          allowedVars={["x", "y", "z"]}
-          compact
-        />
-        <MathExpressionInput
-          label="Field Q(x, y, z):"
-          prefixLatex="Q ="
-          value={qExpr}
-          onChange={(val) => {
-            setQExpr(val);
-            setIsCustom(true);
-          }}
-          allowedVars={["x", "y", "z"]}
-          compact
-        />
-        <MathExpressionInput
-          label="Field R(x, y, z):"
-          prefixLatex="R ="
-          value={rExpr}
-          onChange={(val) => {
-            setRExpr(val);
-            setIsCustom(true);
-          }}
-          allowedVars={["x", "y", "z"]}
-          compact
+          assembledLabel="Assembled Vector Field & Canopy"
+          assembledLatex={`\\mathbf{F}(x,y,z) = \\langle ${compiledP.tex},\\; ${compiledQ.tex},\\; ${compiledR.tex} \\rangle, \\quad z = ${compiledZ.tex}`}
+          fields={
+            [
+              {
+                id: "z",
+                label: "Surface Height z = g(x, y)",
+                shortLabel: "z = g(x,y)",
+                value: zExpr,
+                onChange: (val) => {
+                  setZExpr(val);
+                  setIsCustom(true);
+                },
+                allowedVars: ["x", "y"],
+                prefixLatex: "z =",
+                accentHex: "#D35323",
+              },
+              {
+                id: "p",
+                label: "x-Component P(x, y, z)",
+                shortLabel: "P(x,y,z)",
+                value: pExpr,
+                onChange: (val) => {
+                  setPExpr(val);
+                  setIsCustom(true);
+                },
+                allowedVars: ["x", "y", "z"],
+                prefixLatex: "P =",
+                accentHex: "#8D9FCE",
+              },
+              {
+                id: "q",
+                label: "y-Component Q(x, y, z)",
+                shortLabel: "Q(x,y,z)",
+                value: qExpr,
+                onChange: (val) => {
+                  setQExpr(val);
+                  setIsCustom(true);
+                },
+                allowedVars: ["x", "y", "z"],
+                prefixLatex: "Q =",
+                accentHex: "#96B898",
+              },
+              {
+                id: "r",
+                label: "z-Component R(x, y, z)",
+                shortLabel: "R(x,y,z)",
+                value: rExpr,
+                onChange: (val) => {
+                  setRExpr(val);
+                  setIsCustom(true);
+                },
+                allowedVars: ["x", "y", "z"],
+                prefixLatex: "R =",
+                accentHex: "#029091",
+              },
+            ] satisfies MathFormulaField[]
+          }
         />
       </div>
 
       {/* Main Split View */}
       <div className="grid grid-cols-1 lg:grid-cols-12">
-        <div className="lg:col-span-7 border-b lg:border-b-0 lg:border-r border-[var(--border-subtle)] p-5 space-y-4 bg-[var(--bg-canvas)]">
+        <div className="lg:col-span-7 border-b lg:border-b-0 lg:border-r border-[var(--border-subtle)] p-4 space-y-3.5 bg-[var(--bg-canvas)]">
           <ThreeOrbitViewport
-            heightClassName="h-[390px] sm:h-[430px]"
+            heightClassName="h-[340px]"
             cameraPosition={[3.3, 2.6, 3.3]}
             cameraTarget={[0, 0.4, 0]}
             titleBadge="3D Oriented Canopy S, Normal Vectors n (#FBEAA4) & Flow F (#D35323)"
@@ -388,7 +408,7 @@ export function SurfaceFluxLab() {
             }}
           />
 
-          <div className="p-4 border border-[var(--border-subtle)] bg-[var(--bg-panel)] space-y-2">
+          <div className="p-3 border border-[var(--border-subtle)] bg-[var(--bg-panel)] space-y-1.5">
             <div className="overflow-x-auto py-1">
               <KaTeXMath
                 math={`\\Phi = \\iint_S \\mathbf{F}\\cdot \\hat{\\mathbf{n}}\\,dS = \\color{#D35323}{${fluxAnalysis.totalFlux.toFixed(4)}}, \\qquad \\text{Area}(S) = \\color{#029091}{${fluxAnalysis.surfaceArea.toFixed(4)}}`}
@@ -404,8 +424,8 @@ export function SurfaceFluxLab() {
         </div>
 
         {/* Right: Orientation, Domain & Probe Controls */}
-        <div className="lg:col-span-5 p-5 space-y-4 bg-[var(--bg-panel)]">
-          <div className="p-4 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] space-y-4">
+        <div className="lg:col-span-5 p-4 space-y-3.5 bg-[var(--bg-panel)]">
+          <div className="p-3 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] space-y-3">
             <div className="flex items-center justify-between">
               <span className="text-xs font-tabular-mono uppercase tracking-wider text-[var(--text-secondary)] flex items-center gap-1.5">
                 <Compass className="w-3.5 h-3.5 text-[var(--math-ink-diff)]" aria-hidden="true" />
@@ -479,7 +499,7 @@ export function SurfaceFluxLab() {
           </div>
 
           {/* Local Probe Readouts */}
-          <div className="p-4 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] space-y-2.5">
+          <div className="p-3 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] space-y-2">
             <div className="flex items-center gap-1.5 text-xs font-tabular-mono text-[var(--math-ink-z)]">
               <Layers className="w-3.5 h-3.5" aria-hidden="true" />
               <span>LOCAL PATCH INSPECTION AT ({safeProbeX.toFixed(2)}, {safeProbeY.toFixed(2)})</span>

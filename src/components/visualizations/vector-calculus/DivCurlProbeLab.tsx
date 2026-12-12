@@ -4,7 +4,10 @@ import React, { useState, useMemo } from "react";
 import * as THREE from "three";
 import { Compass, Wind, RotateCw } from "lucide-react";
 import { KaTeXMath } from "@/components/math/KaTeXMath";
-import { MathExpressionInput } from "@/components/math/MathExpressionInput";
+import {
+  UnifiedMathFormulaBar,
+  type MathFormulaField,
+} from "@/components/math/UnifiedMathFormulaBar";
 import { compileMathExpression } from "@/lib/mathParser";
 import {
   ThreeOrbitViewport,
@@ -232,8 +235,8 @@ export function DivCurlProbeLab() {
       className="border border-[var(--border-strong)] bg-[var(--bg-panel)]"
     >
       {/* Header */}
-      <div className="border-b border-[var(--border-subtle)] px-6 py-4 flex flex-wrap items-center justify-between gap-3 bg-[var(--bg-elevated)]">
-        <div className="space-y-1">
+      <div className="border-b border-[var(--border-subtle)] px-4 py-3 flex flex-wrap items-center justify-between gap-2.5 bg-[var(--bg-elevated)]">
+        <div className="space-y-0.5">
           <div className="flex items-center gap-2">
             <span className="px-2 py-0.5 text-[11px] font-tabular-mono uppercase tracking-wider border border-[var(--math-ink-z)] text-[var(--math-ink-z)] bg-[var(--bg-canvas)]">
               LAB 3.3.3 • DIVERGENCE FLUX BOX &amp; CURL PADDLEWHEEL PROBE
@@ -242,12 +245,12 @@ export function DivCurlProbeLab() {
               {isCustom ? "Custom 3D Vector Field" : activePreset.badge}
             </span>
           </div>
-          <h2 className="font-math-serif text-xl sm:text-2xl font-semibold text-[var(--text-primary)]">
+          <h2 className="font-math-serif text-lg sm:text-xl font-semibold text-[var(--text-primary)]">
             Local Expansion <KaTeXMath math="\nabla \cdot \mathbf{F}" /> &amp; Microscopic Vorticity <KaTeXMath math="\nabla \times \mathbf{F}" />
           </h2>
         </div>
 
-        <div className="flex flex-wrap gap-1.5">
+        <div className="flex flex-wrap gap-1">
           {FIELD_PRESETS.map((p) => {
             const active = !isCustom && p.id === presetId;
             return (
@@ -256,7 +259,7 @@ export function DivCurlProbeLab() {
                 type="button"
                 aria-pressed={active}
                 onClick={() => handleSelectPreset(p)}
-                className={`px-2.5 py-1 text-xs font-tabular-mono border transition-colors ${
+                className={`px-2 py-0.5 text-[11px] font-tabular-mono border transition-colors ${
                   active
                     ? "border-[var(--math-ink-z)] bg-[#029091]/15 text-[var(--text-primary)] font-semibold"
                     : "border-[var(--border-subtle)] bg-[var(--bg-canvas)] text-[var(--text-secondary)] hover:border-[var(--border-strong)]"
@@ -269,49 +272,64 @@ export function DivCurlProbeLab() {
         </div>
       </div>
 
-      {/* Custom Vector Field Components P, Q, R */}
-      <div className="border-b border-[var(--border-subtle)] px-6 py-4 bg-[var(--bg-canvas)] grid grid-cols-1 md:grid-cols-3 gap-4">
-        <MathExpressionInput
-          label="x-Component P(x, y, z):"
-          prefixLatex="P(x,y,z) ="
-          value={pExpr}
-          onChange={(val) => {
-            setPExpr(val);
-            setIsCustom(true);
-          }}
-          allowedVars={["x", "y", "z"]}
+      {/* Unified Vector Field Formula Bar */}
+      <div className="border-b border-[var(--border-subtle)] px-4 py-3 bg-[var(--bg-canvas)]">
+        <UnifiedMathFormulaBar
           compact
-        />
-        <MathExpressionInput
-          label="y-Component Q(x, y, z):"
-          prefixLatex="Q(x,y,z) ="
-          value={qExpr}
-          onChange={(val) => {
-            setQExpr(val);
-            setIsCustom(true);
-          }}
-          allowedVars={["x", "y", "z"]}
-          compact
-        />
-        <MathExpressionInput
-          label="z-Component R(x, y, z):"
-          prefixLatex="R(x,y,z) ="
-          value={rExpr}
-          onChange={(val) => {
-            setRExpr(val);
-            setIsCustom(true);
-          }}
-          allowedVars={["x", "y", "z"]}
-          compact
+          assembledLabel="Assembled 3D Vector Field"
+          assembledLatex={`\\mathbf{F}(x,y,z) = \\langle ${compiledP.tex},\\; ${compiledQ.tex},\\; ${compiledR.tex} \\rangle`}
+          fields={
+            [
+              {
+                id: "p",
+                label: "x-Component P(x, y, z)",
+                shortLabel: "P(x,y,z)",
+                value: pExpr,
+                onChange: (val) => {
+                  setPExpr(val);
+                  setIsCustom(true);
+                },
+                allowedVars: ["x", "y", "z"],
+                prefixLatex: "P =",
+                accentHex: "#8D9FCE",
+              },
+              {
+                id: "q",
+                label: "y-Component Q(x, y, z)",
+                shortLabel: "Q(x,y,z)",
+                value: qExpr,
+                onChange: (val) => {
+                  setQExpr(val);
+                  setIsCustom(true);
+                },
+                allowedVars: ["x", "y", "z"],
+                prefixLatex: "Q =",
+                accentHex: "#96B898",
+              },
+              {
+                id: "r",
+                label: "z-Component R(x, y, z)",
+                shortLabel: "R(x,y,z)",
+                value: rExpr,
+                onChange: (val) => {
+                  setRExpr(val);
+                  setIsCustom(true);
+                },
+                allowedVars: ["x", "y", "z"],
+                prefixLatex: "R =",
+                accentHex: "#029091",
+              },
+            ] satisfies MathFormulaField[]
+          }
         />
       </div>
 
       {/* Main Split Grid */}
       <div className="grid grid-cols-1 lg:grid-cols-12">
         {/* Left: 3D Vector Field & Curl Vector Viewport */}
-        <div className="lg:col-span-7 border-b lg:border-b-0 lg:border-r border-[var(--border-subtle)] p-5 space-y-4 bg-[var(--bg-canvas)]">
+        <div className="lg:col-span-7 border-b lg:border-b-0 lg:border-r border-[var(--border-subtle)] p-4 space-y-3.5 bg-[var(--bg-canvas)]">
           <ThreeOrbitViewport
-            heightClassName="h-[390px] sm:h-[430px]"
+            heightClassName="h-[340px]"
             cameraPosition={[3.4, 2.7, 3.4]}
             cameraTarget={[0, 0.2, 0]}
             titleBadge="3D Vector Field F(x,y,z), Flux Cube & Local Curl Vector ∇×F"
@@ -411,7 +429,7 @@ export function DivCurlProbeLab() {
           />
 
           {/* Symbolic Formalization Card */}
-          <div className="p-4 border border-[var(--border-subtle)] bg-[var(--bg-panel)] space-y-2">
+          <div className="p-3 border border-[var(--border-subtle)] bg-[var(--bg-panel)] space-y-1.5">
             <div className="flex items-center justify-between">
               <span className="text-[11px] font-tabular-mono uppercase tracking-wider text-[var(--text-muted)]">
                 LOCAL DIVERGENCE &amp; CURL EVALUATION
@@ -435,7 +453,7 @@ export function DivCurlProbeLab() {
         </div>
 
         {/* Right: 2D Cross-Section Plane + Flux Box & Paddlewheel */}
-        <div className="lg:col-span-5 p-5 space-y-4 bg-[var(--bg-panel)]">
+        <div className="lg:col-span-5 p-4 space-y-3.5 bg-[var(--bg-panel)]">
           <div className="space-y-2">
             <div className="flex items-center justify-between">
               <span className="text-xs font-tabular-mono uppercase tracking-wider text-[var(--text-secondary)] flex items-center gap-1.5">
@@ -450,7 +468,8 @@ export function DivCurlProbeLab() {
             <SvgCoordinatePlane2D
               xRange={[bounds.xMin, bounds.xMax]}
               yRange={[bounds.yMin, bounds.yMax]}
-              height={275}
+              height={290}
+              className="w-full h-[290px] border border-[var(--border-subtle)] bg-[var(--bg-panel)] select-none"
               ariaLabel="2D Vector Field Cross-Section with Flux Box and Paddlewheel Probe"
               onSelectPoint={(wx, wy) => {
                 setProbeX(wx);
@@ -533,7 +552,7 @@ export function DivCurlProbeLab() {
           </div>
 
           {/* Probe Controls */}
-          <div className="p-4 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] space-y-3">
+          <div className="p-3 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] space-y-2.5">
             <div className="grid grid-cols-3 gap-3">
               <div className="space-y-1">
                 <div className="flex justify-between text-[11px] font-tabular-mono text-[var(--math-ink-x)]">

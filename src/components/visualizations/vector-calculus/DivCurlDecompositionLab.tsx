@@ -4,7 +4,10 @@ import React, { useState, useMemo } from "react";
 import * as THREE from "three";
 import { Wind, RotateCw, ShieldCheck, Box } from "lucide-react";
 import { KaTeXMath } from "@/components/math/KaTeXMath";
-import { MathExpressionInput } from "@/components/math/MathExpressionInput";
+import {
+  UnifiedMathFormulaBar,
+  type MathFormulaField,
+} from "@/components/math/UnifiedMathFormulaBar";
 import { compileMathExpression } from "@/lib/mathParser";
 import {
   ThreeOrbitViewport,
@@ -358,17 +361,17 @@ export function DivCurlDecompositionLab() {
   return (
     <section
       id="div-curl-decomposition"
-      className="border border-[var(--border-strong)] bg-[var(--bg-panel)] p-6 space-y-6"
+      className="border border-[var(--border-strong)] bg-[var(--bg-panel)] p-4 space-y-3.5"
     >
       {/* Header */}
-      <div className="border-b border-[var(--border-subtle)] pb-4 space-y-1">
+      <div className="border-b border-[var(--border-subtle)] pb-3 space-y-1">
         <span className="text-xs font-tabular-mono uppercase tracking-wider text-[var(--math-ink-z)] block">
           Laboratory 3.3.3.3 • Component-Wise Divergence Budget, 3D Curl Axis &amp; Del Identities
         </span>
-        <h2 className="font-math-serif text-2xl font-semibold text-[var(--text-primary)]">
+        <h2 className="font-math-serif text-xl font-semibold text-[var(--text-primary)]">
           Flux-Per-Volume Decomposition, 3D Right-Hand Spin Axis &amp; Paradox Diagnostics
         </h2>
-        <p className="text-sm font-math-serif text-[var(--text-secondary)]">
+        <p className="text-xs sm:text-sm font-math-serif text-[var(--text-secondary)]">
           Inspect how <KaTeXMath math="\partial P/\partial x" />,{" "}
           <KaTeXMath math="\partial Q/\partial y" />, and{" "}
           <KaTeXMath math="\partial R/\partial z" /> compete or reinforce across opposite cube
@@ -378,7 +381,7 @@ export function DivCurlDecompositionLab() {
       </div>
 
       {/* Presets */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2.5">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2">
         {DIV_CURL_PRESETS.map((p) => {
           const selected = !isCustom && presetId === p.id;
           return (
@@ -387,13 +390,13 @@ export function DivCurlDecompositionLab() {
               type="button"
               aria-pressed={selected}
               onClick={() => handleSelectPreset(p)}
-              className={`p-3 border text-left transition-colors ${
+              className={`p-2 border text-left transition-colors ${
                 selected
                   ? "border-[var(--math-ink-z)] bg-[var(--bg-canvas)]"
                   : "border-[var(--border-subtle)] bg-[var(--bg-canvas)]/60 hover:border-[var(--border-strong)]"
               }`}
             >
-              <span className="text-[11px] font-tabular-mono text-[var(--math-ink-diff)] font-semibold block mb-1">
+              <span className="text-[10px] font-tabular-mono text-[var(--math-ink-diff)] font-semibold block mb-0.5">
                 {p.badge}
               </span>
               <div className="text-xs font-math-serif text-[var(--text-primary)] leading-snug">
@@ -404,46 +407,62 @@ export function DivCurlDecompositionLab() {
         })}
       </div>
 
-      {/* Field Inputs */}
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
-        <MathExpressionInput
-          label="P(x, y, z)"
-          prefixLatex="P ="
-          value={pExpr}
-          allowedVars={["x", "y", "z"]}
-          onChange={(v) => {
-            setPExpr(v);
-            setIsCustom(true);
-          }}
-        />
-        <MathExpressionInput
-          label="Q(x, y, z)"
-          prefixLatex="Q ="
-          value={qExpr}
-          allowedVars={["x", "y", "z"]}
-          onChange={(v) => {
-            setQExpr(v);
-            setIsCustom(true);
-          }}
-        />
-        <MathExpressionInput
-          label="R(x, y, z)"
-          prefixLatex="R ="
-          value={rExpr}
-          allowedVars={["x", "y", "z"]}
-          onChange={(v) => {
-            setRExpr(v);
-            setIsCustom(true);
-          }}
-        />
-      </div>
+      {/* Unified Vector Field Formula Bar */}
+      <UnifiedMathFormulaBar
+        compact
+        assembledLabel="Assembled 3D Vector Field"
+        assembledLatex={`\\mathbf{F}(x,y,z) = \\langle ${compiledP.tex},\\; ${compiledQ.tex},\\; ${compiledR.tex} \\rangle`}
+        fields={
+          [
+            {
+              id: "p",
+              label: "x-Component P(x, y, z)",
+              shortLabel: "P(x,y,z)",
+              value: pExpr,
+              allowedVars: ["x", "y", "z"],
+              prefixLatex: "P =",
+              accentHex: "#8D9FCE",
+              onChange: (v) => {
+                setPExpr(v);
+                setIsCustom(true);
+              },
+            },
+            {
+              id: "q",
+              label: "y-Component Q(x, y, z)",
+              shortLabel: "Q(x,y,z)",
+              value: qExpr,
+              allowedVars: ["x", "y", "z"],
+              prefixLatex: "Q =",
+              accentHex: "#96B898",
+              onChange: (v) => {
+                setQExpr(v);
+                setIsCustom(true);
+              },
+            },
+            {
+              id: "r",
+              label: "z-Component R(x, y, z)",
+              shortLabel: "R(x,y,z)",
+              value: rExpr,
+              allowedVars: ["x", "y", "z"],
+              prefixLatex: "R =",
+              accentHex: "#029091",
+              onChange: (v) => {
+                setRExpr(v);
+                setIsCustom(true);
+              },
+            },
+          ] satisfies MathFormulaField[]
+        }
+      />
 
       {/* Main Twin Panels */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
         {/* Left: 3D Cube + Tilted Curl Axis + Probe Controls */}
-        <div className="lg:col-span-6 space-y-4">
+        <div className="lg:col-span-6 space-y-3.5">
           <ThreeOrbitViewport
-            heightClassName="h-[360px]"
+            heightClassName="h-[340px]"
             cameraPosition={[3.3, 2.5, 3.3]}
             titleBadge="3D Control Cube & Right-Hand Curl Axis ω = ∇×F"
             onBuildScene={build3dScene}
@@ -470,7 +489,7 @@ export function DivCurlDecompositionLab() {
           </div>
 
           {/* 3D Probe Coordinate & Box Size Controls */}
-          <div className="p-4 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] space-y-3">
+          <div className="p-3 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] space-y-2.5">
             <div className="grid grid-cols-3 gap-3">
               <div className="space-y-1">
                 <div className="flex justify-between text-[11px] font-tabular-mono text-[var(--math-ink-x)]">
@@ -545,9 +564,9 @@ export function DivCurlDecompositionLab() {
         </div>
 
         {/* Right: Component-Wise Divergence & Curl Budgets + Identity Check */}
-        <div className="lg:col-span-6 space-y-4">
+        <div className="lg:col-span-6 space-y-3.5">
           {/* Insight Banner */}
-          <div className="p-4 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] space-y-2">
+          <div className="p-3 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] space-y-1.5">
             {!isCustom && (
               <div className="text-xs overflow-x-auto">
                 <KaTeXMath math={activePreset.formulaLatex} block />
@@ -561,7 +580,7 @@ export function DivCurlDecompositionLab() {
           </div>
 
           {/* 1. Divergence Budget Panel */}
-          <div className="p-4 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] space-y-3">
+          <div className="p-3 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] space-y-2.5">
             <div className="flex items-center justify-between border-b border-[var(--border-subtle)] pb-2">
               <span className="text-xs font-tabular-mono font-semibold text-[var(--math-ink-sweep)] flex items-center gap-1.5">
                 <Wind className="w-3.5 h-3.5" aria-hidden="true" />
@@ -607,7 +626,7 @@ export function DivCurlDecompositionLab() {
           </div>
 
           {/* 2. Full 3D Curl Components */}
-          <div className="p-4 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] space-y-3">
+          <div className="p-3 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] space-y-2.5">
             <div className="flex items-center justify-between border-b border-[var(--border-subtle)] pb-2">
               <span className="text-xs font-tabular-mono font-semibold text-[var(--math-ink-diff)] flex items-center gap-1.5">
                 <RotateCw className="w-3.5 h-3.5" aria-hidden="true" />

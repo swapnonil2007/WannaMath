@@ -3,7 +3,10 @@
 import React, { useMemo, useState } from "react";
 import { Compass, Maximize2, RotateCcw } from "lucide-react";
 import { KaTeXMath } from "@/components/math/KaTeXMath";
-import { MathExpressionInput } from "@/components/math/MathExpressionInput";
+import {
+  UnifiedMathFormulaBar,
+  type MathFormulaField,
+} from "@/components/math/UnifiedMathFormulaBar";
 import { compileMathExpression } from "@/lib/mathParser";
 
 interface PolarRegionPreset {
@@ -278,13 +281,101 @@ export function PolarCoordinateAreaLab() {
     );
   }, [presetId]);
 
+  const formulaFields = useMemo<MathFormulaField[]>(
+    () => [
+      {
+        id: "integrand",
+        label: "Polar Integrand f(r, θ)",
+        shortLabel: "f(r, θ)",
+        value: integrandExpr,
+        onChange: (val) => {
+          setPresetId("custom");
+          setIntegrandExpr(val);
+        },
+        allowedVars: ["r", "theta", "x", "y"],
+        prefixLatex: "f(r,\\theta) =",
+        placeholder: "1.5 - 0.5*r^2",
+        accentHex: "#8D9FCE",
+        quickTokens: [
+          { label: "r", insert: "r" },
+          { label: "r²", insert: "r^2" },
+          { label: "theta", insert: "theta" },
+          { label: "cos(theta)", insert: "cos(theta)" },
+          { label: "sin(theta)", insert: "sin(theta)" },
+          { label: "pi/2", insert: "pi/2" },
+        ],
+      },
+      {
+        id: "thetaMin",
+        label: "Outer Lower Angle α",
+        shortLabel: "α",
+        value: thetaMinExpr,
+        onChange: (val) => {
+          setPresetId("custom");
+          setThetaMinExpr(val);
+        },
+        allowedVars: [],
+        prefixLatex: "\\alpha =",
+        placeholder: "0",
+        accentHex: "#96B898",
+      },
+      {
+        id: "thetaMax",
+        label: "Outer Upper Angle β",
+        shortLabel: "β",
+        value: thetaMaxExpr,
+        onChange: (val) => {
+          setPresetId("custom");
+          setThetaMaxExpr(val);
+        },
+        allowedVars: [],
+        prefixLatex: "\\beta =",
+        placeholder: "pi/2",
+        accentHex: "#96B898",
+      },
+      {
+        id: "rMin",
+        label: "Inner Radial Curve r₁(θ)",
+        shortLabel: "r₁(θ)",
+        value: rMinExpr,
+        onChange: (val) => {
+          setPresetId("custom");
+          setRMinExpr(val);
+        },
+        allowedVars: ["theta"],
+        prefixLatex: "r_1(\\theta) =",
+        placeholder: "0",
+        accentHex: "#D5658B",
+      },
+      {
+        id: "rMax",
+        label: "Outer Radial Curve r₂(θ)",
+        shortLabel: "r₂(θ)",
+        value: rMaxExpr,
+        onChange: (val) => {
+          setPresetId("custom");
+          setRMaxExpr(val);
+        },
+        allowedVars: ["theta"],
+        prefixLatex: "r_2(\\theta) =",
+        placeholder: "0.7 + 0.45*cos(theta)",
+        accentHex: "#B95869",
+      },
+    ],
+    [integrandExpr, thetaMinExpr, thetaMaxExpr, rMinExpr, rMaxExpr]
+  );
+
+  const assembledPolarLatex = `\\int_{\\textcolor{#96B898}{${compiledThetaMin.tex}}}^{\\textcolor{#96B898}{${compiledThetaMax.tex}}}\\!\\int_{\\textcolor{#D5658B}{${compiledRMin.tex}}}^{\\textcolor{#B95869}{${compiledRMax.tex}}} \\left(${compiledIntegrand.tex}\\right)\\,\\textcolor{#FBEAA4}{r\\,dr\\,d\\theta} \\approx \\textcolor{#FBEAA4}{${polarIntegralValue.toFixed(
+    4
+  )}}`;
+
   return (
     <section
       id="2d-polar-cartesian"
-      className="border border-[var(--border-strong)] bg-[var(--bg-panel)] p-5 sm:p-6 space-y-6 scroll-mt-24"
+      className="border border-[var(--border-strong)] bg-[var(--bg-panel)] p-4 space-y-3.5 scroll-mt-24"
     >
       {/* Header */}
-      <div className="flex flex-wrap items-start justify-between gap-4 border-b border-[var(--border-subtle)] pb-4">
+      <div className="flex flex-wrap items-start justify-between gap-3 border-b border-[var(--border-subtle)] pb-3">
         <div className="space-y-1">
           <div className="flex items-center gap-2 text-xs font-tabular-mono uppercase tracking-wider text-[var(--math-ink-grid)]">
             <Compass className="w-4 h-4" aria-hidden="true" />
@@ -337,12 +428,11 @@ export function PolarCoordinateAreaLab() {
       </div>
 
       {/* Polar Region Presets */}
-      <div className="space-y-2">
-        <span className="text-xs font-tabular-mono uppercase tracking-wider text-[var(--text-muted)] block">
-          Select Polar Region Preset (or Type Any Custom Polar Equations &amp;
-          Limits Below):
+      <div className="space-y-1.5">
+        <span className="text-[11px] font-tabular-mono uppercase tracking-wider text-[var(--text-muted)] block">
+          Select Polar Region Preset (or Edit Any Polar Equation &amp; Limit Below):
         </span>
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-2">
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-1.5">
           {POLAR_PRESETS.map((p) => {
             const active = p.id === presetId;
             return (
@@ -351,7 +441,7 @@ export function PolarCoordinateAreaLab() {
                 type="button"
                 aria-pressed={active}
                 onClick={() => handleSelectPreset(p)}
-                className={`p-3 border text-left transition-colors cursor-pointer flex flex-col justify-between gap-1 ${
+                className={`p-2.5 border text-left transition-colors cursor-pointer flex flex-col justify-between gap-1 ${
                   active
                     ? "border-[var(--border-strong)] bg-[var(--bg-panel-elevated)] text-[var(--text-primary)]"
                     : "border-[var(--border-subtle)] bg-[var(--bg-canvas)] text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
@@ -360,7 +450,7 @@ export function PolarCoordinateAreaLab() {
                 <span className="text-[10px] font-tabular-mono uppercase px-1.5 py-0.5 border border-[var(--border-subtle)] bg-[var(--bg-panel)] text-[var(--math-ink-diff)] w-fit">
                   {p.badge}
                 </span>
-                <span className="font-math-serif text-sm font-semibold">
+                <span className="font-math-serif text-xs sm:text-sm font-semibold">
                   {p.label}
                 </span>
               </button>
@@ -369,89 +459,18 @@ export function PolarCoordinateAreaLab() {
         </div>
       </div>
 
-      {/* Custom Polar Math Typing Widgets: Integrand + All 4 Polar Integral Limits */}
-      <div className="border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-4 space-y-3">
-        <MathExpressionInput
-          label="1. Custom Polar Integrand f(r, θ):"
-          value={integrandExpr}
-          onChange={(val) => {
-            setPresetId("custom");
-            setIntegrandExpr(val);
-          }}
-          allowedVars={["r", "theta", "x", "y"]}
-          prefixLatex="f(r,\theta) ="
-          placeholder="1.5 - 0.5*r^2"
-          accentHex="#8D9FCE"
-          quickTokens={[
-            { label: "r", insert: "r" },
-            { label: "r²", insert: "r^2" },
-            { label: "theta", insert: "theta" },
-            { label: "cos(theta)", insert: "cos(theta)" },
-            { label: "sin(theta)", insert: "sin(theta)" },
-            { label: "pi/2", insert: "pi/2" },
-          ]}
-        />
-
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 pt-1">
-          <MathExpressionInput
-            label="2. Outer Angle Lower Limit θ_min (α):"
-            value={thetaMinExpr}
-            onChange={(val) => {
-              setPresetId("custom");
-              setThetaMinExpr(val);
-            }}
-            allowedVars={[]}
-            prefixLatex="\alpha ="
-            placeholder="0"
-            accentHex="#96B898"
-            compact
-          />
-          <MathExpressionInput
-            label="3. Outer Angle Upper Limit θ_max (β):"
-            value={thetaMaxExpr}
-            onChange={(val) => {
-              setPresetId("custom");
-              setThetaMaxExpr(val);
-            }}
-            allowedVars={[]}
-            prefixLatex="\beta ="
-            placeholder="pi/2"
-            accentHex="#96B898"
-            compact
-          />
-          <MathExpressionInput
-            label="4. Inner Radial Curve r_min(θ) = g₁(θ):"
-            value={rMinExpr}
-            onChange={(val) => {
-              setPresetId("custom");
-              setRMinExpr(val);
-            }}
-            allowedVars={["theta"]}
-            prefixLatex="r_1(\theta) ="
-            placeholder="0"
-            accentHex="#D5658B"
-            compact
-          />
-          <MathExpressionInput
-            label="5. Outer Radial Curve r_max(θ) = g₂(θ):"
-            value={rMaxExpr}
-            onChange={(val) => {
-              setPresetId("custom");
-              setRMaxExpr(val);
-            }}
-            allowedVars={["theta"]}
-            prefixLatex="r_2(\theta) ="
-            placeholder="0.7 + 0.45*cos(theta)"
-            accentHex="#B95869"
-            compact
-          />
-        </div>
-      </div>
+      {/* Unified Single-Box Formula Composer: Integrand + All 4 Polar Integral Limits */}
+      <UnifiedMathFormulaBar
+        fields={formulaFields}
+        assembledLatex={assembledPolarLatex}
+        assembledLabel={`Polar Integral ∬ f r dr dθ ≈ ${polarIntegralValue.toFixed(4)}`}
+        compact
+      />
 
       {/* Main Split Workspace: Left 2D Polar/Cartesian Radar Canvas + Right Zoomed Wedge Magnifier & Sliders */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 items-stretch">
         {/* Left: Interactive 2D Polar & Cartesian Coordinate Plane */}
-        <figure className="lg:col-span-7 border border-[var(--border-subtle)] bg-[#1E1F22] p-4 flex flex-col justify-between">
+        <figure className="lg:col-span-7 border border-[var(--border-subtle)] bg-[#1E1F22] p-3 flex flex-col justify-between">
           <div className="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-[#383B43] text-xs font-tabular-mono text-[#FFFBE4]">
             <span>2D Polar (r, θ) &amp; Cartesian (x, y) Coordinate Plane</span>
             <label className="flex items-center gap-1.5 cursor-pointer text-[#CCC8B8]">
@@ -464,10 +483,10 @@ export function PolarCoordinateAreaLab() {
             </label>
           </div>
 
-          <div className="flex items-center justify-center py-2">
+          <div className="flex items-center justify-center py-1.5">
             <svg
               viewBox="0 0 320 260"
-              className="w-full max-w-[440px] h-auto select-none"
+              className="w-full max-w-[390px] h-auto select-none"
               role="img"
               aria-label="Interactive 2D Polar and Cartesian coordinate plane with differential area wedge dA = r dr dtheta"
             >
@@ -689,10 +708,10 @@ export function PolarCoordinateAreaLab() {
           </figcaption>
         </figure>
 
-        {/* Right: Zoomed Wedge Inspector + Point/Wedge Sliders + Formula */}
-        <div className="lg:col-span-5 flex flex-col justify-between gap-4">
+        {/* Right: Zoomed Wedge Inspector + Point/Wedge Sliders + Note */}
+        <div className="lg:col-span-5 flex flex-col justify-between gap-3">
           {/* Zoomed Differential Wedge Magnifier Box */}
-          <div className="border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-3.5 space-y-2">
+          <div className="border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-3 space-y-2">
             <div className="flex items-center justify-between text-xs font-tabular-mono">
               <span className="flex items-center gap-1.5 text-[var(--math-ink-sweep)] font-semibold">
                 <Maximize2 className="w-3.5 h-3.5" aria-hidden="true" />
@@ -749,7 +768,7 @@ export function PolarCoordinateAreaLab() {
           </div>
 
           {/* Sliders for r, θ, Δr, Δθ */}
-          <div className="border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-3.5 space-y-2.5">
+          <div className="border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-3 space-y-2">
             <div className="flex items-center justify-between text-xs font-tabular-mono">
               <span className="uppercase text-[var(--text-muted)]">
                 Point P(r, θ) &amp; Wedge Controls
@@ -848,21 +867,10 @@ export function PolarCoordinateAreaLab() {
             </div>
           </div>
 
-          {/* Live Color-Linked Polar Double Integral Formula */}
-          <div className="border border-[var(--border-strong)] bg-[var(--bg-canvas)] p-3.5 space-y-1.5">
-            <span className="text-[11px] font-tabular-mono uppercase tracking-wider text-[var(--text-muted)] block">
-              Evaluated Polar Double Integral over Region R
-            </span>
-            <KaTeXMath
-              block
-              math={`\\int_{\\textcolor{#96B898}{${compiledThetaMin.tex}}}^{\\textcolor{#96B898}{${compiledThetaMax.tex}}} \\int_{\\textcolor{#D5658B}{${compiledRMin.tex}}}^{\\textcolor{#B95869}{${compiledRMax.tex}}} \\left(${compiledIntegrand.tex}\\right)\\,\\textcolor{#FBEAA4}{r\\,dr\\,d\\theta} \\approx \\textcolor{#FBEAA4}{${polarIntegralValue.toFixed(
-                4
-              )}}`}
-            />
-            <p className="text-xs font-math-serif text-[var(--text-secondary)]">
-              {activePresetNote}
-            </p>
-          </div>
+          {/* Preset Note */}
+          <p className="border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-3 py-2 text-xs font-math-serif text-[var(--text-secondary)]">
+            {activePresetNote}
+          </p>
         </div>
       </div>
     </section>

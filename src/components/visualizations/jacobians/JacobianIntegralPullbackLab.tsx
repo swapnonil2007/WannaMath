@@ -3,7 +3,10 @@
 import React, { useState, useMemo } from "react";
 import { Calculator, Layers } from "lucide-react";
 import { KaTeXMath } from "@/components/math/KaTeXMath";
-import { MathExpressionInput } from "@/components/math/MathExpressionInput";
+import {
+  UnifiedMathFormulaBar,
+  type MathFormulaField,
+} from "@/components/math/UnifiedMathFormulaBar";
 import { compileMathExpression } from "@/lib/mathParser";
 import { computeJacobian2D } from "@/components/visualizations/primitives/core2d";
 
@@ -419,13 +422,134 @@ export function JacobianIntegralPullbackLab() {
     return "#D35323"; // Area expansion (> 1)
   };
 
+  const formulaFields = useMemo<MathFormulaField[]>(
+    () => [
+      {
+        id: "fExpr",
+        label: "Integrand f(x, y)",
+        shortLabel: "f(x, y)",
+        value: fExpr,
+        onChange: (val) => {
+          setFExpr(val);
+          setIsCustom(true);
+        },
+        allowedVars: ["x", "y"],
+        prefixLatex: "f(x,y) =",
+        placeholder: "x^2 + y^2",
+        accentHex: "#8D9FCE",
+        quickTokens: [
+          { label: "1 (Area)", insert: "1" },
+          { label: "x² + y²", insert: "x^2 + y^2" },
+          { label: "x·y", insert: "x*y" },
+        ],
+      },
+      {
+        id: "xExpr",
+        label: "Forward Mapping x(u, v)",
+        shortLabel: "x(u, v)",
+        value: xExpr,
+        onChange: (val) => {
+          setXExpr(val);
+          setIsCustom(true);
+        },
+        allowedVars: ["u", "v"],
+        prefixLatex: "x(u,v) =",
+        placeholder: "2*u*cos(v)",
+        accentHex: "#8D9FCE",
+        quickTokens: [
+          { label: "u·cos(v)", insert: "u*cos(v)" },
+          { label: "0.5(u+v)", insert: "0.5*(u+v)" },
+          { label: "sqrt(u/v)", insert: "sqrt(u/v)" },
+        ],
+      },
+      {
+        id: "yExpr",
+        label: "Forward Mapping y(u, v)",
+        shortLabel: "y(u, v)",
+        value: yExpr,
+        onChange: (val) => {
+          setYExpr(val);
+          setIsCustom(true);
+        },
+        allowedVars: ["u", "v"],
+        prefixLatex: "y(u,v) =",
+        placeholder: "1.2*u*sin(v)",
+        accentHex: "#96B898",
+        quickTokens: [
+          { label: "u·sin(v)", insert: "u*sin(v)" },
+          { label: "0.5(u-v)", insert: "0.5*(u-v)" },
+          { label: "sqrt(u·v)", insert: "sqrt(u*v)" },
+        ],
+      },
+      {
+        id: "uMin",
+        label: "Outer Lower Limit u_min",
+        shortLabel: "u_min",
+        value: uMinExpr,
+        onChange: (val) => {
+          setUMinExpr(val);
+          setIsCustom(true);
+        },
+        allowedVars: [],
+        prefixLatex: "u_{\\min} =",
+        placeholder: "0",
+        accentHex: "#8D9FCE",
+      },
+      {
+        id: "uMax",
+        label: "Outer Upper Limit u_max",
+        shortLabel: "u_max",
+        value: uMaxExpr,
+        onChange: (val) => {
+          setUMaxExpr(val);
+          setIsCustom(true);
+        },
+        allowedVars: [],
+        prefixLatex: "u_{\\max} =",
+        placeholder: "2",
+        accentHex: "#8D9FCE",
+      },
+      {
+        id: "vMin",
+        label: "Inner Lower Limit v_min(u)",
+        shortLabel: "v_min(u)",
+        value: vMinExpr,
+        onChange: (val) => {
+          setVMinExpr(val);
+          setIsCustom(true);
+        },
+        allowedVars: ["u"],
+        prefixLatex: "v_{\\min}(u) =",
+        placeholder: "0",
+        accentHex: "#D5658B",
+      },
+      {
+        id: "vMax",
+        label: "Inner Upper Limit v_max(u)",
+        shortLabel: "v_max(u)",
+        value: vMaxExpr,
+        onChange: (val) => {
+          setVMaxExpr(val);
+          setIsCustom(true);
+        },
+        allowedVars: ["u"],
+        prefixLatex: "v_{\\max}(u) =",
+        placeholder: "2*pi",
+        accentHex: "#B95869",
+      },
+    ],
+    [fExpr, xExpr, yExpr, uMinExpr, uMaxExpr, vMinExpr, vMaxExpr]
+  );
+
+  const assembledPullbackLatex = `T(u,v)=\\left\\langle ${compiledX.tex},\\,${compiledY.tex}\\right\\rangle,\\; \\int_{${compiledUMin.tex}}^{${compiledUMax.tex}}\\!\\int_{${compiledVMin.tex}}^{${compiledVMax.tex}} \\left(${compiledF.tex}\\right)|\\det J|\\,dv\\,du`;
+
   return (
     <section
       id="jacobian-matrix-explorer"
-      className="scroll-mt-24 border border-[var(--border-strong)] bg-[var(--bg-panel)] p-6 space-y-6"
+      className="scroll-mt-24 border border-[var(--border-strong)] bg-[var(--bg-panel)] p-4 space-y-3.5"
     >
       {/* Header */}
-      <div className="flex flex-wrap items-start justify-between gap-4 border-b border-[var(--border-subtle)] pb-4">
+      <div className="flex flex-wrap items-start justify-between gap-3 border-b border-[var(--border-subtle)] pb-3">
         <div className="space-y-1">
           <div className="flex items-center gap-2">
             <span className="px-2 py-0.5 text-xs font-tabular-mono bg-[var(--bg-canvas)] border border-[var(--border-subtle)] text-[var(--math-ink-y)]">
@@ -446,7 +570,7 @@ export function JacobianIntegralPullbackLab() {
       </div>
 
       {/* Pullback Presets */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2">
         {PULLBACK_PRESETS.map((p) => {
           const active = !isCustom && p.id === presetId;
           return (
@@ -455,7 +579,7 @@ export function JacobianIntegralPullbackLab() {
               type="button"
               onClick={() => handleSelectPreset(p)}
               aria-pressed={active}
-              className={`p-3 border text-left transition-colors flex flex-col justify-between gap-1.5 ${
+              className={`p-2.5 border text-left transition-colors flex flex-col justify-between gap-1 cursor-pointer ${
                 active
                   ? "border-[var(--math-ink-y)] bg-[var(--bg-canvas)]"
                   : "border-[var(--border-subtle)] bg-[var(--bg-canvas)] opacity-80 hover:opacity-100"
@@ -472,128 +596,21 @@ export function JacobianIntegralPullbackLab() {
         })}
       </div>
 
-      {/* Custom Integrand, Mapping & Editable (u,v) Region Limits */}
-      <div className="border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-4 space-y-4">
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
-          <MathExpressionInput
-            label="Physical Integrand f(x, y)"
-            allowedVars={["x", "y"]}
-            value={fExpr}
-            onChange={(val) => {
-              setFExpr(val);
-              setIsCustom(true);
-            }}
-            prefixLatex="f(x,y) ="
-            placeholder="e.g. x^2 + y^2"
-            quickTokens={[
-              { label: "1 (Area)", insert: "1" },
-              { label: "x² + y²", insert: "x^2 + y^2" },
-              { label: "x·y", insert: "x*y" },
-            ]}
-          />
-          <MathExpressionInput
-            label="Forward Mapping x(u, v)"
-            allowedVars={["u", "v"]}
-            value={xExpr}
-            onChange={(val) => {
-              setXExpr(val);
-              setIsCustom(true);
-            }}
-            prefixLatex="x(u,v) ="
-            placeholder="e.g. 2*u*cos(v)"
-            quickTokens={[
-              { label: "u·cos(v)", insert: "u*cos(v)" },
-              { label: "0.5(u+v)", insert: "0.5*(u+v)" },
-              { label: "sqrt(u/v)", insert: "sqrt(u/v)" },
-            ]}
-          />
-          <MathExpressionInput
-            label="Forward Mapping y(u, v)"
-            allowedVars={["u", "v"]}
-            value={yExpr}
-            onChange={(val) => {
-              setYExpr(val);
-              setIsCustom(true);
-            }}
-            prefixLatex="y(u,v) ="
-            placeholder="e.g. 1.2*u*sin(v)"
-            quickTokens={[
-              { label: "u·sin(v)", insert: "u*sin(v)" },
-              { label: "0.5(u-v)", insert: "0.5*(u-v)" },
-              { label: "sqrt(u·v)", insert: "sqrt(u*v)" },
-            ]}
-          />
-        </div>
-
-        <div className="border-t border-[var(--border-subtle)] pt-3 space-y-2">
-          <div className="flex flex-wrap items-center justify-between gap-2">
-            <span className="text-[11px] font-tabular-mono uppercase tracking-wider text-[var(--math-ink-y)]">
-              Define Pulled-Back Integration Limits in (u, v) Space:
-            </span>
-            <span className="text-[11px] font-tabular-mono text-[var(--text-muted)]">
-              Inner bounds v_min(u), v_max(u) can be constants or functions of u
-            </span>
-          </div>
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
-            <MathExpressionInput
-              label="Outer Lower Limit u_min"
-              allowedVars={[]}
-              value={uMinExpr}
-              onChange={(val) => {
-                setUMinExpr(val);
-                setIsCustom(true);
-              }}
-              prefixLatex="u_{\min} ="
-              placeholder="0"
-              compact
-            />
-            <MathExpressionInput
-              label="Outer Upper Limit u_max"
-              allowedVars={[]}
-              value={uMaxExpr}
-              onChange={(val) => {
-                setUMaxExpr(val);
-                setIsCustom(true);
-              }}
-              prefixLatex="u_{\max} ="
-              placeholder="2"
-              compact
-            />
-            <MathExpressionInput
-              label="Inner Lower Limit v_min(u)"
-              allowedVars={["u"]}
-              value={vMinExpr}
-              onChange={(val) => {
-                setVMinExpr(val);
-                setIsCustom(true);
-              }}
-              prefixLatex="v_{\min}(u) ="
-              placeholder="0"
-              compact
-            />
-            <MathExpressionInput
-              label="Inner Upper Limit v_max(u)"
-              allowedVars={["u"]}
-              value={vMaxExpr}
-              onChange={(val) => {
-                setVMaxExpr(val);
-                setIsCustom(true);
-              }}
-              prefixLatex="v_{\max}(u) ="
-              placeholder="2*pi"
-              compact
-            />
-          </div>
-        </div>
-      </div>
+      {/* Unified Single-Box Formula Composer for Integrand, Mapping & (u,v) Region Limits */}
+      <UnifiedMathFormulaBar
+        fields={formulaFields}
+        assembledLatex={assembledPullbackLatex}
+        assembledLabel={`Pullback Integral ≈ ${pullbackEvaluation.integralWithJacobian.toFixed(4)}`}
+        compact
+      />
 
       {/* Visual Pullback Comparison + Live Integral Readout */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
         {/* Left: Pulled-Back (u,v) Region vs Physical (x,y) Region (7 cols) */}
-        <div className="lg:col-span-7 space-y-3">
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div className="lg:col-span-7 space-y-2.5">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
             {/* Pulled-Back Region R_uv */}
-            <div className="border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-3.5 space-y-2">
+            <div className="border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-3 space-y-1.5">
               <div className="flex items-center justify-between">
                 <span className="text-xs font-tabular-mono font-semibold text-[var(--math-ink-y)]">
                   PULLED-BACK DOMAIN R_uv
@@ -643,7 +660,7 @@ export function JacobianIntegralPullbackLab() {
             </div>
 
             {/* Physical Region R_xy = T(R_uv) */}
-            <div className="border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-3.5 space-y-2">
+            <div className="border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-3 space-y-1.5">
               <div className="flex items-center justify-between">
                 <span className="text-xs font-tabular-mono font-semibold text-[var(--math-ink-sweep)]">
                   PHYSICAL DOMAIN R_xy = T(R_uv)
@@ -716,7 +733,7 @@ export function JacobianIntegralPullbackLab() {
 
         {/* Right: Integral Pullback Formula & Numerical Comparison (5 cols) */}
         <div className="lg:col-span-5 space-y-3">
-          <div className="border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-4 space-y-3">
+          <div className="border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-3 space-y-2.5">
             <div className="flex items-center gap-2">
               <Calculator className="w-4 h-4 text-[var(--math-ink-y)]" aria-hidden="true" />
               <span className="text-xs font-tabular-mono uppercase tracking-wider text-[var(--math-ink-y)]">

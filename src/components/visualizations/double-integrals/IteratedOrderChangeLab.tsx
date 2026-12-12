@@ -13,7 +13,10 @@ import {
   Split,
 } from "lucide-react";
 import { KaTeXMath } from "@/components/math/KaTeXMath";
-import { MathExpressionInput } from "@/components/math/MathExpressionInput";
+import {
+  UnifiedMathFormulaBar,
+  type MathFormulaField,
+} from "@/components/math/UnifiedMathFormulaBar";
 import { compileMathExpression } from "@/lib/mathParser";
 import {
   createDemandDrivenRenderLoop,
@@ -416,7 +419,7 @@ export function IteratedOrderChangeLab() {
     if (!container) return;
 
     const width = container.clientWidth || 560;
-    const height = container.clientHeight || 400;
+    const height = container.clientHeight || 350;
 
     const scene = new THREE.Scene();
     scene.background = new THREE.Color("#1E1F22");
@@ -491,7 +494,7 @@ export function IteratedOrderChangeLab() {
     const handleResize = () => {
       if (!container) return;
       const w = container.clientWidth || 560;
-      const h = container.clientHeight || 400;
+      const h = container.clientHeight || 350;
       camera.aspect = w / h;
       camera.updateProjectionMatrix();
       renderer.setSize(w, h);
@@ -871,13 +874,140 @@ export function IteratedOrderChangeLab() {
 
   const typeIIDynamicLatex = `\\int_{\\textcolor{#96B898}{${compiledYLower.tex}}}^{\\textcolor{#96B898}{${compiledYUpper.tex}}} \\int_{\\textcolor{#D5658B}{${compiledXMin.tex}}}^{\\textcolor{#B95869}{${compiledXMax.tex}}} \\left(${compiledIntegrand.tex}\\right)\\,\\textcolor{#D35323}{dx}\\,\\textcolor{#96B898}{dy}`;
 
+  const formulaFields = useMemo<MathFormulaField[]>(() => {
+    const base: MathFormulaField[] = [
+      {
+        id: "integrand",
+        label: "Integrand f(x, y)",
+        shortLabel: "f(x, y)",
+        value: integrandExpr,
+        onChange: setIntegrandExpr,
+        allowedVars: ["x", "y"],
+        prefixLatex: "f(x,y) =",
+        placeholder: "sqrt(1 - (x^2 + y^2))",
+        accentHex: "#8D9FCE",
+      },
+    ];
+    if (order === "dydx") {
+      return [
+        ...base,
+        {
+          id: "xLower",
+          label: "Outer Lower Limit a",
+          shortLabel: "a",
+          value: xLowerExpr,
+          onChange: setXLowerExpr,
+          allowedVars: [],
+          prefixLatex: "a =",
+          placeholder: "0",
+          accentHex: "#8D9FCE",
+        },
+        {
+          id: "xUpper",
+          label: "Outer Upper Limit b",
+          shortLabel: "b",
+          value: xUpperExpr,
+          onChange: setXUpperExpr,
+          allowedVars: [],
+          prefixLatex: "b =",
+          placeholder: "1",
+          accentHex: "#8D9FCE",
+        },
+        {
+          id: "yMin",
+          label: "Entry Curve y_min(x)",
+          shortLabel: "y_min(x)",
+          value: yMinExpr,
+          onChange: setYMinExpr,
+          allowedVars: ["x"],
+          prefixLatex: "y_{\\min}(x) =",
+          placeholder: "x^2",
+          accentHex: "#D5658B",
+        },
+        {
+          id: "yMax",
+          label: "Exit Curve y_max(x)",
+          shortLabel: "y_max(x)",
+          value: yMaxExpr,
+          onChange: setYMaxExpr,
+          allowedVars: ["x"],
+          prefixLatex: "y_{\\max}(x) =",
+          placeholder: "sqrt(1 - x^2)",
+          accentHex: "#B95869",
+        },
+      ];
+    }
+    return [
+      ...base,
+      {
+        id: "yLower",
+        label: "Outer Lower Limit c",
+        shortLabel: "c",
+        value: yLowerExpr,
+        onChange: setYLowerExpr,
+        allowedVars: [],
+        prefixLatex: "c =",
+        placeholder: "0",
+        accentHex: "#96B898",
+      },
+      {
+        id: "yUpper",
+        label: "Outer Upper Limit d",
+        shortLabel: "d",
+        value: yUpperExpr,
+        onChange: setYUpperExpr,
+        allowedVars: [],
+        prefixLatex: "d =",
+        placeholder: "1",
+        accentHex: "#96B898",
+      },
+      {
+        id: "xMin",
+        label: "Entry Curve x_min(y)",
+        shortLabel: "x_min(y)",
+        value: xMinExpr,
+        onChange: setXMinExpr,
+        allowedVars: ["y"],
+        prefixLatex: "x_{\\min}(y) =",
+        placeholder: "0",
+        accentHex: "#D5658B",
+      },
+      {
+        id: "xMax",
+        label: "Exit Curve x_max(y)",
+        shortLabel: "x_max(y)",
+        value: xMaxExpr,
+        onChange: setXMaxExpr,
+        allowedVars: ["y"],
+        prefixLatex: "x_{\\max}(y) =",
+        placeholder: "sqrt(1 - y^2)",
+        accentHex: "#B95869",
+      },
+    ];
+  }, [
+    order,
+    integrandExpr,
+    xLowerExpr,
+    xUpperExpr,
+    yMinExpr,
+    yMaxExpr,
+    yLowerExpr,
+    yUpperExpr,
+    xMinExpr,
+    xMaxExpr,
+  ]);
+
+  const assembledLatex = `${
+    order === "dydx" ? typeIDynamicLatex : typeIIDynamicLatex
+  } \\approx \\textcolor{#FBEAA4}{${totalIntegralValue.toFixed(4)}}`;
+
   return (
     <section
       id="iterated-slicing"
-      className="border border-[var(--border-strong)] bg-[var(--bg-panel)] p-5 sm:p-6 space-y-6 scroll-mt-24"
+      className="border border-[var(--border-strong)] bg-[var(--bg-panel)] p-4 space-y-3.5 scroll-mt-24"
     >
       {/* Header & Order Reversal Toggle */}
-      <div className="flex flex-wrap items-start justify-between gap-4 border-b border-[var(--border-subtle)] pb-4">
+      <div className="flex flex-wrap items-start justify-between gap-3 border-b border-[var(--border-subtle)] pb-3">
         <div className="space-y-1">
           <div className="flex items-center gap-2 text-xs font-tabular-mono uppercase tracking-wider text-[var(--math-ink-sweep)]">
             <Layers className="w-4 h-4" aria-hidden="true" />
@@ -917,11 +1047,11 @@ export function IteratedOrderChangeLab() {
       </div>
 
       {/* 5 Domain & Integral Presets Selector */}
-      <div id="limits-of-integration" className="space-y-2 scroll-mt-24">
-        <span className="text-xs font-tabular-mono uppercase tracking-wider text-[var(--text-muted)] block">
+      <div id="limits-of-integration" className="space-y-1.5 scroll-mt-24">
+        <span className="text-[11px] font-tabular-mono uppercase tracking-wider text-[var(--text-muted)] block">
           Select Integration Domain Preset (or Edit Any Equation &amp; Limit Below):
         </span>
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-1.5">
           {PRESETS.map((item) => {
             const active = item.id === presetId;
             return (
@@ -930,7 +1060,7 @@ export function IteratedOrderChangeLab() {
                 type="button"
                 aria-pressed={active}
                 onClick={() => handleSelectPreset(item)}
-                className={`p-3 border text-left transition-colors cursor-pointer flex flex-col justify-between gap-1.5 ${
+                className={`p-2.5 border text-left transition-colors cursor-pointer flex flex-col justify-between gap-1 ${
                   active
                     ? "border-[var(--border-strong)] bg-[var(--bg-panel-elevated)] text-[var(--text-primary)]"
                     : "border-[var(--border-subtle)] bg-[var(--bg-canvas)] text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
@@ -939,7 +1069,7 @@ export function IteratedOrderChangeLab() {
                 <span className="text-[10px] font-tabular-mono uppercase px-1.5 py-0.5 border border-[var(--border-subtle)] bg-[var(--bg-panel)] text-[var(--math-ink-diff)] w-fit">
                   {item.badge}
                 </span>
-                <span className="font-math-serif text-sm font-semibold leading-snug">
+                <span className="font-math-serif text-xs sm:text-sm font-semibold leading-snug">
                   {item.shortLabel}
                 </span>
               </button>
@@ -948,98 +1078,15 @@ export function IteratedOrderChangeLab() {
         </div>
       </div>
 
-      {/* Custom Math Typing Composer for Integrand & All 4 Active Integral Limits */}
-      <div className="space-y-3 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-4">
-        <MathExpressionInput
-          label="1. Integrand Function f(x, y):"
-          value={integrandExpr}
-          onChange={setIntegrandExpr}
-          allowedVars={["x", "y"]}
-          prefixLatex="f(x,y) ="
-          placeholder="sqrt(1 - (x^2 + y^2))"
-          accentHex="#8D9FCE"
-        />
-
-        {order === "dydx" ? (
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 pt-1">
-            <MathExpressionInput
-              label="2. Outer Lower Limit x_min (a):"
-              value={xLowerExpr}
-              onChange={setXLowerExpr}
-              allowedVars={[]}
-              prefixLatex="a ="
-              placeholder="0"
-              accentHex="#8D9FCE"
-            />
-            <MathExpressionInput
-              label="3. Outer Upper Limit x_max (b):"
-              value={xUpperExpr}
-              onChange={setXUpperExpr}
-              allowedVars={[]}
-              prefixLatex="b ="
-              placeholder="1"
-              accentHex="#8D9FCE"
-            />
-            <MathExpressionInput
-              label="4. Inner Lower Entry Curve y = g₁(x):"
-              value={yMinExpr}
-              onChange={setYMinExpr}
-              allowedVars={["x"]}
-              prefixLatex="y_{\min}(x) ="
-              placeholder="x^2"
-              accentHex="#D5658B"
-            />
-            <MathExpressionInput
-              label="5. Inner Upper Exit Curve y = g₂(x):"
-              value={yMaxExpr}
-              onChange={setYMaxExpr}
-              allowedVars={["x"]}
-              prefixLatex="y_{\max}(x) ="
-              placeholder="sqrt(1 - x^2)"
-              accentHex="#B95869"
-            />
-          </div>
-        ) : (
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 pt-1">
-            <MathExpressionInput
-              label="2. Outer Lower Limit y_min (c):"
-              value={yLowerExpr}
-              onChange={setYLowerExpr}
-              allowedVars={[]}
-              prefixLatex="c ="
-              placeholder="0"
-              accentHex="#96B898"
-            />
-            <MathExpressionInput
-              label="3. Outer Upper Limit y_max (d):"
-              value={yUpperExpr}
-              onChange={setYUpperExpr}
-              allowedVars={[]}
-              prefixLatex="d ="
-              placeholder="1"
-              accentHex="#96B898"
-            />
-            <MathExpressionInput
-              label="4. Inner Left Entry Curve x = h₁(y):"
-              value={xMinExpr}
-              onChange={setXMinExpr}
-              allowedVars={["y"]}
-              prefixLatex="x_{\min}(y) ="
-              placeholder="0"
-              accentHex="#D5658B"
-            />
-            <MathExpressionInput
-              label="5. Inner Right Exit Curve x = h₂(y):"
-              value={xMaxExpr}
-              onChange={setXMaxExpr}
-              allowedVars={["y"]}
-              prefixLatex="x_{\max}(y) ="
-              placeholder="sqrt(1 - y^2)"
-              accentHex="#B95869"
-            />
-          </div>
-        )}
-      </div>
+      {/* Unified Single-Box Formula Composer for Integrand & Active Integral Limits */}
+      <UnifiedMathFormulaBar
+        fields={formulaFields}
+        assembledLatex={assembledLatex}
+        assembledLabel={`${
+          order === "dydx" ? "Type I (dy dx)" : "Type II (dx dy)"
+        } • ∬ f dA ≈ ${totalIntegralValue.toFixed(4)}`}
+        compact
+      />
 
       {/* Split-Boundary Alert Banner when Preset 5 is in dy dx mode */}
       {preset.typeI.requiresSplit && order === "dydx" && (
@@ -1062,17 +1109,17 @@ export function IteratedOrderChangeLab() {
       )}
 
       {/* Main Synchronized 3D + 2D Viewports */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 items-stretch">
         {/* Left: 3D Curtain & Accumulated Volume Viewport */}
         <figure className="lg:col-span-7 border border-[var(--border-subtle)] bg-[#1E1F22] flex flex-col justify-between relative">
-          <div className="absolute top-3 left-3 z-10 px-2.5 py-1 bg-[#25272C] border border-[#383B43] text-[11px] font-tabular-mono text-[#FFFBE4] flex items-center gap-3">
+          <div className="absolute top-2.5 left-2.5 z-10 px-2.5 py-1 bg-[#25272C] border border-[#383B43] text-[11px] font-tabular-mono text-[#FFFBE4] flex items-center gap-3">
             <span>3D Cross-Sectional Curtain &amp; Volume</span>
             <span className="text-[#8D9FCE]">x</span>
             <span className="text-[#96B898]">y</span>
             <span className="text-[#28B7B8]">z</span>
           </div>
 
-          <div ref={mountRef} className="w-full h-[400px] cursor-grab" />
+          <div ref={mountRef} className="w-full h-[350px] cursor-grab" />
 
           <figcaption className="px-3.5 py-2.5 border-t border-[#383B43] bg-[#25272C] flex flex-wrap items-center justify-between gap-2 text-xs font-tabular-mono text-[#CCC8B8]">
             <span>
@@ -1099,10 +1146,10 @@ export function IteratedOrderChangeLab() {
         </figure>
 
         {/* Right: 2D Entry/Exit Ray Diagram + Controls */}
-        <div className="lg:col-span-5 flex flex-col justify-between gap-4">
+        <div className="lg:col-span-5 flex flex-col justify-between gap-3">
           {/* 2D Domain Entry/Exit SVG */}
-          <figure className="border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-3.5 flex flex-col items-center">
-            <div className="w-full flex items-center justify-between text-xs font-tabular-mono mb-2">
+          <figure className="border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-3 flex flex-col items-center">
+            <div className="w-full flex items-center justify-between text-xs font-tabular-mono mb-1.5">
               <span className="text-[var(--text-muted)]">
                 2D Domain R &amp; Entry/Exit Bounds
               </span>
@@ -1115,7 +1162,7 @@ export function IteratedOrderChangeLab() {
 
             <svg
               viewBox="0 0 215 195"
-              className="w-full max-w-[250px] h-auto"
+              className="w-full max-w-[225px] h-auto"
               role="img"
               aria-label={`2D integration region for ${preset.title}`}
             >
@@ -1249,7 +1296,7 @@ export function IteratedOrderChangeLab() {
           </figure>
 
           {/* Slice Scrubber & Accumulated Volume Toggle */}
-          <div className="border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-3.5 space-y-3">
+          <div className="border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-3 space-y-2">
             <div className="flex items-center justify-between text-xs font-tabular-mono">
               <label
                 htmlFor="order-lab-slider"

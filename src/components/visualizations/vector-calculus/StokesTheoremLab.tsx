@@ -4,7 +4,10 @@ import React, { useMemo, useState } from "react";
 import * as THREE from "three";
 import { AlertTriangle, CheckCircle2, Sparkles } from "lucide-react";
 import { KaTeXMath } from "@/components/math/KaTeXMath";
-import { MathExpressionInput } from "@/components/math/MathExpressionInput";
+import {
+  UnifiedMathFormulaBar,
+  type MathFormulaField,
+} from "@/components/math/UnifiedMathFormulaBar";
 import { compileMathExpression } from "@/lib/mathParser";
 import {
   ThreeOrbitViewport,
@@ -289,19 +292,19 @@ export function StokesTheoremLab() {
       className="border border-[var(--border-strong)] bg-[var(--bg-panel)]"
     >
       {/* Header */}
-      <div className="border-b border-[var(--border-subtle)] px-6 py-4 flex flex-wrap items-center justify-between gap-3 bg-[var(--bg-elevated)]">
-        <div className="space-y-1">
+      <div className="border-b border-[var(--border-subtle)] px-4 py-3 flex flex-wrap items-center justify-between gap-2.5 bg-[var(--bg-elevated)]">
+        <div className="space-y-0.5">
           <span className="px-2 py-0.5 text-[11px] font-tabular-mono uppercase tracking-wider border border-[var(--math-ink-sweep)] text-[var(--math-ink-sweep)] bg-[var(--bg-canvas)] inline-block">
             LAB 3.3.7A • STOKES&apos; THEOREM &amp; SURFACE INVARIANCE
           </span>
-          <h2 className="font-math-serif text-xl sm:text-2xl font-semibold text-[var(--text-primary)]">
+          <h2 className="font-math-serif text-lg sm:text-xl font-semibold text-[var(--text-primary)]">
             Boundary Circulation vs. Spanning-Cap Curl Flux:{" "}
             <KaTeXMath math="\iint_S (\nabla\times\mathbf{F})\cdot d\mathbf{S} = \oint_{\partial S}\mathbf{F}\cdot d\mathbf{r}" />
           </h2>
         </div>
 
         {/* Presets */}
-        <div className="flex flex-wrap gap-1.5">
+        <div className="flex flex-wrap gap-1">
           {STOKES_PRESETS.map((preset) => {
             const active = activePresetId === preset.id;
             return (
@@ -310,7 +313,7 @@ export function StokesTheoremLab() {
                 type="button"
                 aria-pressed={active}
                 onClick={() => handleApplyPreset(preset)}
-                className={`px-2.5 py-1.5 text-xs font-tabular-mono border transition-colors cursor-pointer ${
+                className={`px-2 py-1 text-[11px] font-tabular-mono border transition-colors cursor-pointer ${
                   active
                     ? preset.isSingularity
                       ? "border-[var(--math-ink-upper)] bg-[var(--bg-canvas)] text-[var(--math-ink-upper)] font-semibold"
@@ -325,45 +328,60 @@ export function StokesTheoremLab() {
         </div>
       </div>
 
-      {/* Custom 3D Field Inputs */}
-      <div className="border-b border-[var(--border-subtle)] px-6 py-4 bg-[var(--bg-canvas)] grid grid-cols-1 md:grid-cols-3 gap-4">
-        <MathExpressionInput
-          label="x-Component P(x, y, z):"
-          prefixLatex="P ="
-          value={pExpr}
-          onChange={(val) => {
-            setActivePresetId("custom");
-            setPExpr(val);
-          }}
-          allowedVars={["x", "y", "z"]}
+      {/* Unified 3D Field Formula Bar */}
+      <div className="border-b border-[var(--border-subtle)] px-4 py-3 bg-[var(--bg-canvas)]">
+        <UnifiedMathFormulaBar
           compact
-        />
-        <MathExpressionInput
-          label="y-Component Q(x, y, z):"
-          prefixLatex="Q ="
-          value={qExpr}
-          onChange={(val) => {
-            setActivePresetId("custom");
-            setQExpr(val);
-          }}
-          allowedVars={["x", "y", "z"]}
-          compact
-        />
-        <MathExpressionInput
-          label="z-Component R(x, y, z):"
-          prefixLatex="R ="
-          value={rExpr}
-          onChange={(val) => {
-            setActivePresetId("custom");
-            setRExpr(val);
-          }}
-          allowedVars={["x", "y", "z"]}
-          compact
+          assembledLabel="Assembled 3D Vector Field"
+          assembledLatex={`\\mathbf{F}(x,y,z) = \\langle ${compiledP.tex},\\; ${compiledQ.tex},\\; ${compiledR.tex} \\rangle`}
+          fields={
+            [
+              {
+                id: "p",
+                label: "x-Component P(x, y, z)",
+                shortLabel: "P(x,y,z)",
+                value: pExpr,
+                onChange: (val) => {
+                  setActivePresetId("custom");
+                  setPExpr(val);
+                },
+                allowedVars: ["x", "y", "z"],
+                prefixLatex: "P =",
+                accentHex: "#8D9FCE",
+              },
+              {
+                id: "q",
+                label: "y-Component Q(x, y, z)",
+                shortLabel: "Q(x,y,z)",
+                value: qExpr,
+                onChange: (val) => {
+                  setActivePresetId("custom");
+                  setQExpr(val);
+                },
+                allowedVars: ["x", "y", "z"],
+                prefixLatex: "Q =",
+                accentHex: "#96B898",
+              },
+              {
+                id: "r",
+                label: "z-Component R(x, y, z)",
+                shortLabel: "R(x,y,z)",
+                value: rExpr,
+                onChange: (val) => {
+                  setActivePresetId("custom");
+                  setRExpr(val);
+                },
+                allowedVars: ["x", "y", "z"],
+                prefixLatex: "R =",
+                accentHex: "#029091",
+              },
+            ] satisfies MathFormulaField[]
+          }
         />
       </div>
 
       {/* Cap Family Selector Bar */}
-      <div className="border-b border-[var(--border-subtle)] px-6 py-3 bg-[var(--bg-panel)] flex flex-wrap items-center justify-between gap-3">
+      <div className="border-b border-[var(--border-subtle)] px-4 py-2.5 bg-[var(--bg-panel)] flex flex-wrap items-center justify-between gap-2.5">
         <div className="flex flex-wrap items-center gap-2">
           <span className="text-xs font-tabular-mono uppercase tracking-wider text-[var(--text-muted)] mr-1">
             Spanning Cap S (Same Rim ∂S):
@@ -412,9 +430,9 @@ export function StokesTheoremLab() {
       {/* Main Split View */}
       <div className="grid grid-cols-1 lg:grid-cols-12">
         {/* Left: 3D Orbit Viewport */}
-        <div className="lg:col-span-7 border-b lg:border-b-0 lg:border-r border-[var(--border-subtle)] p-5 space-y-4 bg-[var(--bg-canvas)]">
+        <div className="lg:col-span-7 border-b lg:border-b-0 lg:border-r border-[var(--border-subtle)] p-4 space-y-3.5 bg-[var(--bg-canvas)]">
           <ThreeOrbitViewport
-            heightClassName="h-[390px] sm:h-[430px]"
+            heightClassName="h-[340px]"
             cameraPosition={[3.4, 2.7, 3.4]}
             cameraTarget={[0, 0.35, 0]}
             titleBadge="3D Spanning Cap S Anchored to Oriented Rim ∂S"
@@ -539,8 +557,8 @@ export function StokesTheoremLab() {
         </div>
 
         {/* Right: Controls & Surface-Invariance Verification */}
-        <div className="lg:col-span-5 p-6 space-y-5 flex flex-col justify-between">
-          <div className="space-y-4">
+        <div className="lg:col-span-5 p-4 space-y-3.5 flex flex-col justify-between">
+          <div className="space-y-3.5">
             <h3 className="font-math-serif text-lg font-semibold text-[var(--text-primary)] flex items-center gap-2">
               <Sparkles
                 className="w-4 h-4 text-[var(--math-ink-sweep)]"
@@ -580,7 +598,7 @@ export function StokesTheoremLab() {
             )}
 
             {/* Sliders */}
-            <div className="space-y-3 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-4">
+            <div className="space-y-2.5 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-3">
               <div className="space-y-1">
                 <div className="flex justify-between text-xs font-tabular-mono">
                   <span className="text-[var(--text-secondary)]">

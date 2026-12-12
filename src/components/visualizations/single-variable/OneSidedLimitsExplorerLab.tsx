@@ -10,7 +10,10 @@ import {
   XCircle,
 } from "lucide-react";
 import { KaTeXMath } from "@/components/math/KaTeXMath";
-import { MathExpressionInput } from "@/components/math/MathExpressionInput";
+import {
+  UnifiedMathFormulaBar,
+  type MathFormulaField,
+} from "@/components/math/UnifiedMathFormulaBar";
 import { MathRichText } from "@/components/math/MathRichText";
 import { SvgCoordinatePlane2D } from "@/components/visualizations/primitives/core2d";
 import { compileMathExpression } from "@/lib/mathParser";
@@ -18,6 +21,7 @@ import { compileMathExpression } from "@/lib/mathParser";
 interface OneSidedPreset {
   id: string;
   label: string;
+  shortLabel: string;
   piecewise: boolean;
   expr: string;
   leftExpr: string;
@@ -32,6 +36,7 @@ const ONE_SIDED_PRESETS: OneSidedPreset[] = [
   {
     id: "removable-pdf",
     label: "Removable Hole: (x² + 4x − 12)/(x² − 2x) at a = 2",
+    shortLabel: "Hole (x²+4x−12)/(x²−2x)",
     piecewise: false,
     expr: "(x^2 + 4*x - 12)/(x^2 - 2*x)",
     leftExpr: "(x^2 + 4*x - 12)/(x^2 - 2*x)",
@@ -44,6 +49,7 @@ const ONE_SIDED_PRESETS: OneSidedPreset[] = [
   {
     id: "piecewise-pdf",
     label: "Piecewise Jump: x²+5 | 1−3x at a = −2",
+    shortLabel: "Piecewise x²+5 | 1−3x",
     piecewise: true,
     expr: "x^2 + 5",
     leftExpr: "x^2 + 5",
@@ -56,6 +62,7 @@ const ONE_SIDED_PRESETS: OneSidedPreset[] = [
   {
     id: "abs-step",
     label: "Step Discontinuity: |x − 1|/(x − 1) at a = 1",
+    shortLabel: "Step |x−1|/(x−1)",
     piecewise: false,
     expr: "abs(x - 1)/(x - 1)",
     leftExpr: "-1",
@@ -68,6 +75,7 @@ const ONE_SIDED_PRESETS: OneSidedPreset[] = [
   {
     id: "pole-opposite",
     label: "Opposite Pole: 1/(x − 1) at a = 1",
+    shortLabel: "Opposite Pole 1/(x−1)",
     piecewise: false,
     expr: "1/(x - 1)",
     leftExpr: "1/(x - 1)",
@@ -80,6 +88,7 @@ const ONE_SIDED_PRESETS: OneSidedPreset[] = [
   {
     id: "pole-same",
     label: "Same-Sign Pole: 1/(x − 1)² at a = 1",
+    shortLabel: "Same Pole 1/(x−1)²",
     piecewise: false,
     expr: "1/((x - 1)^2)",
     leftExpr: "1/((x - 1)^2)",
@@ -92,6 +101,7 @@ const ONE_SIDED_PRESETS: OneSidedPreset[] = [
   {
     id: "sinc-hole",
     label: "Fundamental Sinc: sin(x)/x at a = 0",
+    shortLabel: "Sinc sin(x)/x",
     piecewise: false,
     expr: "sin(x)/x",
     leftExpr: "sin(x)/x",
@@ -104,6 +114,7 @@ const ONE_SIDED_PRESETS: OneSidedPreset[] = [
   {
     id: "oscillating",
     label: "Oscillation Trap: sin(6/x) at a = 0",
+    shortLabel: "Oscillation sin(6/x)",
     piecewise: false,
     expr: "sin(6/x)",
     leftExpr: "sin(6/x)",
@@ -440,39 +451,138 @@ export function OneSidedLimitsExplorerLab() {
   }, [plotBounds, evalLeft, evalRight, evalAtA, targetA, stepH]);
 
   const width = 580;
-  const height = 340;
+  const height = 300;
+
+  const formulaFields: MathFormulaField[] = useMemo(() => {
+    if (!piecewiseMode) {
+      return [
+        {
+          id: "fx",
+          label: "Function f(x)",
+          shortLabel: "f(x)",
+          value: expr,
+          onChange: (val) => {
+            setExpr(val);
+            setIsCustom(true);
+          },
+          allowedVars: ["x"],
+          prefixLatex: "f(x) =",
+          accentHex: "#8D9FCE",
+          quickTokens: QUICK_TOKENS_X,
+        },
+      ];
+    }
+    return [
+      {
+        id: "left",
+        label: "Left branch (x < a)",
+        shortLabel: "f₋(x) (x < a)",
+        value: leftExpr,
+        onChange: (val) => {
+          setLeftExpr(val);
+          setIsCustom(true);
+        },
+        allowedVars: ["x"],
+        prefixLatex: "f_-(x) =",
+        accentHex: "#8D9FCE",
+        quickTokens: QUICK_TOKENS_X,
+      },
+      {
+        id: "right",
+        label: "Right branch (x ≥ a)",
+        shortLabel: "f₊(x) (x ≥ a)",
+        value: rightExpr,
+        onChange: (val) => {
+          setRightExpr(val);
+          setIsCustom(true);
+        },
+        allowedVars: ["x"],
+        prefixLatex: "f_+(x) =",
+        accentHex: "#96B898",
+        quickTokens: QUICK_TOKENS_X,
+      },
+    ];
+  }, [piecewiseMode, expr, leftExpr, rightExpr]);
+
+  const assembledLatex = useMemo(() => {
+    if (!piecewiseMode) {
+      return `f(x) = ${compiledSingle.tex}`;
+    }
+    const aStr = targetA.toFixed(1);
+    return `f(x) = \\begin{cases} ${compiledLeft.tex}, & x < ${aStr} \\\\ ${compiledRight.tex}, & x \\ge ${aStr} \\end{cases}`;
+  }, [piecewiseMode, compiledSingle.tex, compiledLeft.tex, compiledRight.tex, targetA]);
 
   return (
     <section
       id="one-sided-limits-lhl-rhl"
-      className="scroll-mt-24 border border-[var(--border-strong)] bg-[var(--bg-panel)] p-6 space-y-6"
+      className="scroll-mt-24 border border-[var(--border-strong)] bg-[var(--bg-panel)] p-4 space-y-3"
     >
-      {/* Lab Header */}
-      <div className="flex flex-wrap items-start justify-between gap-4 border-b border-[var(--border-subtle)] pb-4">
-        <div className="space-y-1 max-w-3xl">
-          <div className="flex items-center gap-2 text-xs font-tabular-mono uppercase tracking-wider text-[var(--math-ink-x)]">
-            <span>Lab 1.1.1A</span>
-            <span>•</span>
-            <span>Left-Hand (LHL) vs. Right-Hand (RHL) Limits</span>
-          </div>
-          <h2 className="text-xl font-math-serif font-semibold text-[var(--text-primary)]">
-            Interactive Left-Hand &amp; Right-Hand Limit Approach Explorer
+      {/* Compact 1-Row Lab Header */}
+      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border-subtle)] pb-2.5">
+        <div className="flex flex-wrap items-baseline gap-2">
+          <span className="text-[11px] font-tabular-mono uppercase tracking-wider text-[var(--math-ink-x)] font-semibold">
+            Lab 1.1.1A
+          </span>
+          <h2 className="text-base sm:text-lg font-math-serif font-semibold text-[var(--text-primary)]">
+            Left-Hand (<KaTeXMath math="x_L = a - h" />) vs. Right-Hand (<KaTeXMath math="x_R = a + h" />) Limit Studio
           </h2>
-          <p className="text-sm text-[var(--text-secondary)] font-math-serif">
-            Slide <KaTeXMath math="h \to 0^+" /> (or press Animate) to walk{" "}
-            <span className="text-[var(--math-ink-x)] font-semibold">
-              <KaTeXMath math="x_L = a - h" /> (LHL)
-            </span>{" "}
-            and{" "}
-            <span className="text-[var(--math-ink-y)] font-semibold">
-              <KaTeXMath math="x_R = a + h" /> (RHL)
-            </span>{" "}
-            simultaneously toward <KaTeXMath math="x = a" /> and test whether
-            both sides meet at one finite height.
-          </p>
         </div>
+        <span className="text-[11px] font-tabular-mono text-[var(--text-muted)]">
+          LHL &amp; RHL Simultaneous Approach
+        </span>
+      </div>
 
-        <div className="flex flex-wrap items-center gap-2">
+      {/* Compact Preset Strip */}
+      <div className="flex flex-wrap gap-1.5">
+        {ONE_SIDED_PRESETS.map((p) => {
+          const active = !isCustom && p.id === preset.id;
+          return (
+            <button
+              key={p.id}
+              type="button"
+              aria-pressed={active}
+              onClick={() => handleSelectPreset(p)}
+              title={p.label}
+              className={`px-2.5 py-1 text-xs font-sans border transition-colors cursor-pointer ${
+                active
+                  ? "border-[var(--math-ink-x)] bg-[var(--bg-canvas)] text-[var(--math-ink-x)] font-semibold"
+                  : "border-[var(--border-subtle)] bg-[var(--bg-canvas)] text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
+              }`}
+            >
+              {p.shortLabel}
+            </button>
+          );
+        })}
+      </div>
+
+      {/* Unified Formula Bar with Piecewise Mode Toggle */}
+      <UnifiedMathFormulaBar
+        compact
+        fields={formulaFields}
+        assembledLatex={assembledLatex}
+        assembledLabel={piecewiseMode ? "Piecewise Function" : "Active Function"}
+        headerActionSlot={
+          <button
+            type="button"
+            onClick={() => {
+              setPiecewiseMode((prev) => !prev);
+              setIsCustom(true);
+            }}
+            aria-pressed={piecewiseMode}
+            className={`px-2.5 py-1 text-xs font-tabular-mono border cursor-pointer transition-colors ${
+              piecewiseMode
+                ? "border-[var(--math-ink-y)] bg-[var(--bg-panel)] text-[var(--math-ink-y)] font-semibold"
+                : "border-[var(--border-subtle)] bg-[var(--bg-panel)] text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
+            }`}
+          >
+            {piecewiseMode ? "Piecewise: ON (f₋ / f₊)" : "Piecewise Mode (f₋ / f₊)"}
+          </button>
+        }
+      />
+
+      {/* Tight Horizontal Studio Toolbar directly above Plot + Table */}
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-3 items-center px-3 py-2 border border-[var(--border-subtle)] bg-[var(--bg-canvas)]">
+        <div className="lg:col-span-4 flex flex-wrap items-center gap-2">
           <button
             type="button"
             aria-pressed={isAnimating}
@@ -482,7 +592,7 @@ export function OneSidedLimitsExplorerLab() {
               }
               setIsAnimating((prev) => !prev);
             }}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-sans font-medium border border-[var(--math-ink-z)] bg-[var(--bg-canvas)] text-[var(--math-ink-z)] hover:bg-[var(--bg-panel-elevated)] cursor-pointer"
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-sans font-medium border border-[var(--math-ink-z)] bg-[var(--bg-panel)] text-[var(--math-ink-z)] hover:bg-[var(--bg-panel-elevated)] cursor-pointer"
           >
             {isAnimating ? (
               <>
@@ -500,220 +610,68 @@ export function OneSidedLimitsExplorerLab() {
           <button
             type="button"
             onClick={() => handleSelectPreset(preset)}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-sans border border-[var(--border-subtle)] bg-[var(--bg-canvas)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] cursor-pointer"
+            className="inline-flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-sans border border-[var(--border-subtle)] bg-[var(--bg-panel)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] cursor-pointer"
           >
             <RotateCcw className="w-3.5 h-3.5" aria-hidden="true" />
             <span>Reset</span>
           </button>
         </div>
-      </div>
 
-      {/* Presets */}
-      <div className="flex flex-wrap gap-2">
-        {ONE_SIDED_PRESETS.map((p) => {
-          const active = !isCustom && p.id === preset.id;
-          return (
-            <button
-              key={p.id}
-              type="button"
-              aria-pressed={active}
-              onClick={() => handleSelectPreset(p)}
-              className={`px-3 py-1.5 text-xs font-sans border transition-colors cursor-pointer ${
-                active
-                  ? "border-[var(--math-ink-x)] bg-[var(--bg-canvas)] text-[var(--math-ink-x)] font-medium"
-                  : "border-[var(--border-subtle)] bg-[var(--bg-canvas)] text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
-              }`}
-            >
-              {p.label}
-            </button>
-          );
-        })}
-      </div>
-
-      {/* Controls Bar */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 p-4 border border-[var(--border-subtle)] bg-[var(--bg-canvas)]">
-        <div className="lg:col-span-6 space-y-3">
-          <div className="flex flex-wrap items-center justify-between gap-2">
-            <span className="text-xs font-tabular-mono uppercase tracking-wider text-[var(--text-muted)]">
-              Function Definition
+        <div className="lg:col-span-4 space-y-1">
+          <div className="flex justify-between text-[11px] font-sans">
+            <span className="text-[var(--text-secondary)]">
+              Approach Step <KaTeXMath math="h" />
             </span>
-            <button
-              type="button"
-              onClick={() => {
-                setPiecewiseMode((prev) => !prev);
-                setIsCustom(true);
-              }}
-              aria-pressed={piecewiseMode}
-              className={`px-2.5 py-1 text-xs font-tabular-mono border cursor-pointer ${
-                piecewiseMode
-                  ? "border-[var(--math-ink-y)] bg-[var(--bg-panel)] text-[var(--math-ink-y)] font-semibold"
-                  : "border-[var(--border-subtle)] bg-[var(--bg-panel)] text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
-              }`}
-            >
-              {piecewiseMode
-                ? "Mode: Piecewise (f₋ / f₊)"
-                : "Switch to Piecewise Mode (f₋ / f₊)"}
-            </button>
-          </div>
-
-          {!piecewiseMode ? (
-            <MathExpressionInput
-              label="Function f(x)"
-              prefixLatex="f(x) ="
-              value={expr}
-              onChange={(val) => {
-                setExpr(val);
-                setIsCustom(true);
-              }}
-              allowedVars={["x"]}
-              quickTokens={QUICK_TOKENS_X}
-              accentHex="#8D9FCE"
-            />
-          ) : (
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              <MathExpressionInput
-                label="Left branch (x < a)"
-                prefixLatex="f_-(x) ="
-                value={leftExpr}
-                onChange={(val) => {
-                  setLeftExpr(val);
-                  setIsCustom(true);
-                }}
-                allowedVars={["x"]}
-                quickTokens={QUICK_TOKENS_X}
-                accentHex="#8D9FCE"
-                compact
-              />
-              <MathExpressionInput
-                label="Right branch (x ≥ a)"
-                prefixLatex="f_+(x) ="
-                value={rightExpr}
-                onChange={(val) => {
-                  setRightExpr(val);
-                  setIsCustom(true);
-                }}
-                allowedVars={["x"]}
-                quickTokens={QUICK_TOKENS_X}
-                accentHex="#96B898"
-                compact
-              />
-            </div>
-          )}
-        </div>
-
-        <div className="lg:col-span-6 grid grid-cols-1 sm:grid-cols-2 gap-4 items-center">
-          <div className="space-y-1.5">
-            <div className="flex justify-between text-xs font-sans">
-              <span className="text-[var(--text-secondary)]">
-                Approach Step <KaTeXMath math="h" />
-              </span>
-              <span className="font-tabular-mono font-semibold text-[var(--math-ink-z)]">
-                h = {stepH >= 0.01 ? stepH.toFixed(3) : stepH.toFixed(4)}
-              </span>
-            </div>
-            <input
-              type="range"
-              min={-4}
-              max={0.18}
-              step={0.02}
-              value={logH}
-              onChange={(e) => {
-                setIsAnimating(false);
-                setLogH(Number(e.target.value));
-              }}
-              aria-label="Approach step size h"
-              className="w-full accent-[#029091]"
-            />
-            <div className="flex justify-between text-[11px] font-tabular-mono text-[var(--text-muted)]">
-              <span>h = 0.0001 (tight)</span>
-              <span>h = 1.5 (wide)</span>
-            </div>
-          </div>
-
-          <div className="space-y-1.5">
-            <div className="flex justify-between text-xs font-sans">
-              <span className="text-[var(--text-secondary)]">
-                Target Point <KaTeXMath math="a" />
-              </span>
-              <span className="font-tabular-mono font-semibold text-[var(--math-ink-diff)]">
-                a = {targetA.toFixed(2)}
-              </span>
-            </div>
-            <input
-              type="range"
-              min={Number((plotBounds.xRange[0] + 0.5).toFixed(1))}
-              max={Number((plotBounds.xRange[1] - 0.5).toFixed(1))}
-              step={0.1}
-              value={targetA}
-              onChange={(e) => {
-                setIsCustom(true);
-                setTargetA(Number(e.target.value));
-              }}
-              aria-label="Target approach point a"
-              className="w-full accent-[#FBEAA4]"
-            />
-            <div className="flex justify-between text-[11px] font-tabular-mono text-[var(--text-muted)]">
-              <span>{`x_L = ${analysis.xProbeL.toFixed(3)}`}</span>
-              <span>{`x_R = ${analysis.xProbeR.toFixed(3)}`}</span>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      {/* Verdict Banner */}
-      <div
-        className={`p-3.5 border flex flex-wrap items-center justify-between gap-3 ${
-          analysis.verdict.existsFinitely
-            ? "border-[var(--math-ink-z)] bg-[#029091]/10"
-            : "border-[var(--math-ink-sweep)] bg-[#D35323]/10"
-        }`}
-      >
-        <div className="flex items-start gap-2.5 text-xs font-sans">
-          {analysis.verdict.existsFinitely ? (
-            <CheckCircle2
-              className="w-4 h-4 text-[var(--math-ink-z)] shrink-0 mt-0.5"
-              aria-hidden="true"
-            />
-          ) : analysis.verdict.status === "infinite-same" ? (
-            <AlertTriangle
-              className="w-4 h-4 text-[var(--math-ink-sweep)] shrink-0 mt-0.5"
-              aria-hidden="true"
-            />
-          ) : (
-            <XCircle
-              className="w-4 h-4 text-[var(--math-ink-sweep)] shrink-0 mt-0.5"
-              aria-hidden="true"
-            />
-          )}
-          <div className="space-y-0.5">
-            <span className="font-tabular-mono font-semibold text-[var(--text-primary)] block">
-              {analysis.verdict.headline}
-            </span>
-            <span className="text-[var(--text-secondary)] font-math-serif text-sm block">
-              {analysis.verdict.detail}
+            <span className="font-tabular-mono font-semibold text-[var(--math-ink-z)]">
+              h = {stepH >= 0.01 ? stepH.toFixed(3) : stepH.toFixed(4)}
             </span>
           </div>
+          <input
+            type="range"
+            min={-4}
+            max={0.18}
+            step={0.02}
+            value={logH}
+            onChange={(e) => {
+              setIsAnimating(false);
+              setLogH(Number(e.target.value));
+            }}
+            aria-label="Approach step size h"
+            className="w-full accent-[#029091]"
+          />
         </div>
 
-        <div className="flex flex-wrap gap-3 text-xs font-tabular-mono">
-          <span className="px-2.5 py-1 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] text-[var(--math-ink-x)]">
-            LHL: {formatSideClassification(analysis.lhlClass)}
-          </span>
-          <span className="px-2.5 py-1 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] text-[var(--math-ink-y)]">
-            RHL: {formatSideClassification(analysis.rhlClass)}
-          </span>
-          <span className="px-2.5 py-1 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] text-[var(--math-ink-lower)]">
-            f(a):{" "}
-            {Number.isFinite(analysis.fAtA)
-              ? analysis.fAtA.toFixed(3)
-              : "Undefined"}
-          </span>
+        <div className="lg:col-span-4 space-y-1">
+          <div className="flex justify-between text-[11px] font-sans">
+            <span className="text-[var(--text-secondary)]">
+              Target <KaTeXMath math="a" />{" "}
+              <span className="font-tabular-mono text-[var(--text-muted)]">
+                ({analysis.xProbeL.toFixed(2)} | {analysis.xProbeR.toFixed(2)})
+              </span>
+            </span>
+            <span className="font-tabular-mono font-semibold text-[var(--math-ink-diff)]">
+              a = {targetA.toFixed(2)}
+            </span>
+          </div>
+          <input
+            type="range"
+            min={Number((plotBounds.xRange[0] + 0.5).toFixed(1))}
+            max={Number((plotBounds.xRange[1] - 0.5).toFixed(1))}
+            step={0.1}
+            value={targetA}
+            onChange={(e) => {
+              setIsCustom(true);
+              setTargetA(Number(e.target.value));
+            }}
+            aria-label="Target approach point a"
+            className="w-full accent-[#FBEAA4]"
+          />
         </div>
       </div>
 
-      {/* Main Plot + Live Convergence Table */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-        <div className="lg:col-span-7 space-y-2">
+      {/* Main Plot (h-[300px]) + Live LHL/RHL Convergence Table */}
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-3.5 items-stretch">
+        <div className="lg:col-span-7 space-y-1.5">
           <SvgCoordinatePlane2D
             xRange={plotBounds.xRange}
             yRange={plotBounds.yRange}
@@ -724,7 +682,7 @@ export function OneSidedLimitsExplorerLab() {
             xColor="var(--math-ink-x)"
             yColor="var(--math-ink-y)"
             ariaLabel="Coordinate plot comparing left-hand limit probe a minus h and right-hand limit probe a plus h approaching x equals a"
-            className="w-full h-80 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] select-none"
+            className="w-full h-[300px] border border-[var(--border-subtle)] bg-[var(--bg-canvas)] select-none"
           >
             {({ toSvgX, toSvgY }) => {
               const [yMin, yMax] = plotBounds.yRange;
@@ -958,10 +916,10 @@ export function OneSidedLimitsExplorerLab() {
         </div>
 
         {/* Live Convergence Table */}
-        <div className="lg:col-span-5 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-4 space-y-3">
-          <div className="flex items-center justify-between border-b border-[var(--border-subtle)] pb-2">
-            <span className="text-xs font-tabular-mono uppercase tracking-wider text-[var(--text-muted)]">
-              Numerical LHL vs. RHL Approach Table
+        <div className="lg:col-span-5 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-3 flex flex-col justify-between space-y-2">
+          <div className="flex items-center justify-between border-b border-[var(--border-subtle)] pb-1.5">
+            <span className="text-[11px] font-tabular-mono uppercase tracking-wider text-[var(--text-muted)]">
+              LHL vs. RHL Approach Table
             </span>
             <span className="text-xs font-tabular-mono text-[var(--math-ink-diff)]">
               a = {targetA.toFixed(2)}
@@ -972,13 +930,13 @@ export function OneSidedLimitsExplorerLab() {
             <table className="w-full text-left border-collapse text-xs font-tabular-mono">
               <thead>
                 <tr className="border-b border-[var(--border-strong)] text-[var(--text-muted)]">
-                  <th scope="col" className="py-2 pr-2">
+                  <th scope="col" className="py-1 pr-2">
                     h
                   </th>
-                  <th scope="col" className="py-2 px-2 text-[var(--math-ink-x)]">
+                  <th scope="col" className="py-1 px-2 text-[var(--math-ink-x)]">
                     f(a − h) [LHL]
                   </th>
-                  <th scope="col" className="py-2 pl-2 text-[var(--math-ink-y)]">
+                  <th scope="col" className="py-1 pl-2 text-[var(--math-ink-y)]">
                     f(a + h) [RHL]
                   </th>
                 </tr>
@@ -989,13 +947,13 @@ export function OneSidedLimitsExplorerLab() {
                     key={row.h}
                     className="border-b border-[var(--border-subtle)] last:border-b-0"
                   >
-                    <td className="py-2 pr-2 text-[var(--text-muted)]">
+                    <td className="py-1.5 pr-2 text-[var(--text-muted)]">
                       {row.h}
                     </td>
-                    <td className="py-2 px-2 text-[var(--text-primary)]">
+                    <td className="py-1.5 px-2 text-[var(--text-primary)]">
                       {Number.isFinite(row.yL) ? row.yL.toFixed(5) : "NaN"}
                     </td>
-                    <td className="py-2 pl-2 text-[var(--text-primary)]">
+                    <td className="py-1.5 pl-2 text-[var(--text-primary)]">
                       {Number.isFinite(row.yR) ? row.yR.toFixed(5) : "NaN"}
                     </td>
                   </tr>
@@ -1005,10 +963,10 @@ export function OneSidedLimitsExplorerLab() {
           </div>
 
           {/* Active Interactive Probe Snapshot */}
-          <div className="p-3 border border-[var(--border-subtle)] bg-[var(--bg-panel)] space-y-1 text-xs font-tabular-mono">
-            <div className="flex justify-between">
-              <span className="text-[var(--math-ink-x)]">
-                Left Probe f({analysis.xProbeL.toFixed(4)}):
+          <div className="px-2.5 py-2 border border-[var(--border-subtle)] bg-[var(--bg-panel)] grid grid-cols-2 gap-2 text-[11px] font-tabular-mono">
+            <div>
+              <span className="text-[var(--math-ink-x)] block">
+                L: f({analysis.xProbeL.toFixed(3)})
               </span>
               <span className="text-[var(--text-primary)] font-semibold">
                 {Number.isFinite(analysis.yProbeL)
@@ -1016,9 +974,9 @@ export function OneSidedLimitsExplorerLab() {
                   : "Undefined"}
               </span>
             </div>
-            <div className="flex justify-between">
-              <span className="text-[var(--math-ink-y)]">
-                Right Probe f({analysis.xProbeR.toFixed(4)}):
+            <div>
+              <span className="text-[var(--math-ink-y)] block">
+                R: f({analysis.xProbeR.toFixed(3)})
               </span>
               <span className="text-[var(--text-primary)] font-semibold">
                 {Number.isFinite(analysis.yProbeR)
@@ -1030,9 +988,55 @@ export function OneSidedLimitsExplorerLab() {
         </div>
       </div>
 
+      {/* Compact 1-Line Verdict Banner */}
+      <div
+        className={`px-3 py-2 border flex flex-wrap items-center justify-between gap-2 text-xs ${
+          analysis.verdict.existsFinitely
+            ? "border-[var(--math-ink-z)] bg-[#029091]/10"
+            : "border-[var(--math-ink-sweep)] bg-[#D35323]/10"
+        }`}
+      >
+        <div className="flex items-center gap-2 font-sans min-w-0">
+          {analysis.verdict.existsFinitely ? (
+            <CheckCircle2
+              className="w-4 h-4 text-[var(--math-ink-z)] shrink-0"
+              aria-hidden="true"
+            />
+          ) : analysis.verdict.status === "infinite-same" ? (
+            <AlertTriangle
+              className="w-4 h-4 text-[var(--math-ink-sweep)] shrink-0"
+              aria-hidden="true"
+            />
+          ) : (
+            <XCircle
+              className="w-4 h-4 text-[var(--math-ink-sweep)] shrink-0"
+              aria-hidden="true"
+            />
+          )}
+          <span className="font-tabular-mono font-semibold text-[var(--text-primary)] truncate">
+            {analysis.verdict.headline}
+          </span>
+        </div>
+
+        <div className="flex flex-wrap items-center gap-2 font-tabular-mono shrink-0">
+          <span className="px-2 py-0.5 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] text-[var(--math-ink-x)]">
+            LHL: {formatSideClassification(analysis.lhlClass)}
+          </span>
+          <span className="px-2 py-0.5 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] text-[var(--math-ink-y)]">
+            RHL: {formatSideClassification(analysis.rhlClass)}
+          </span>
+          <span className="px-2 py-0.5 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] text-[var(--math-ink-lower)]">
+            f(a):{" "}
+            {Number.isFinite(analysis.fAtA)
+              ? analysis.fAtA.toFixed(3)
+              : "Undef."}
+          </span>
+        </div>
+      </div>
+
       {/* Conceptual Note */}
       {!isCustom && (
-        <div className="p-3.5 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] text-xs sm:text-sm text-[var(--text-secondary)] font-math-serif leading-relaxed">
+        <div className="px-3 py-2 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] text-xs text-[var(--text-secondary)] font-math-serif leading-relaxed">
           <strong className="text-[var(--text-primary)] font-sans mr-1.5">
             Conceptual Note:
           </strong>

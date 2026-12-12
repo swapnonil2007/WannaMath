@@ -4,7 +4,10 @@ import React, { useMemo, useState } from "react";
 import * as THREE from "three";
 import { ArrowUpRight, ArrowDownRight, Minus, Compass, Crosshair } from "lucide-react";
 import { KaTeXMath } from "@/components/math/KaTeXMath";
-import { MathExpressionInput } from "@/components/math/MathExpressionInput";
+import {
+  UnifiedMathFormulaBar,
+  type MathFormulaField,
+} from "@/components/math/UnifiedMathFormulaBar";
 import { compileMathExpression } from "@/lib/mathParser";
 import {
   ThreeOrbitViewport,
@@ -468,8 +471,8 @@ export function DirectionalDerivativeCalculatorLab() {
       className="border border-[var(--border-strong)] bg-[var(--bg-panel)]"
     >
       {/* Header */}
-      <div className="border-b border-[var(--border-subtle)] px-6 py-4 flex flex-wrap items-center justify-between gap-3 bg-[var(--bg-elevated)]">
-        <div className="space-y-1">
+      <div className="border-b border-[var(--border-subtle)] px-4 py-3 flex flex-wrap items-center justify-between gap-2.5 bg-[var(--bg-elevated)]">
+        <div className="space-y-0.5">
           <div className="flex flex-wrap items-center gap-2">
             <span className="px-2 py-0.5 text-[11px] font-tabular-mono uppercase tracking-wider border border-[var(--math-ink-x)] text-[var(--math-ink-x)] bg-[var(--bg-canvas)]">
               LAB 3.3.2 • DIRECTIONAL DERIVATIVE CALCULATOR &amp; SLICER
@@ -484,7 +487,7 @@ export function DirectionalDerivativeCalculatorLab() {
                 : activePreset3d.label}
             </span>
           </div>
-          <h2 className="font-math-serif text-xl sm:text-2xl font-semibold text-[var(--text-primary)]">
+          <h2 className="font-math-serif text-lg sm:text-xl font-semibold text-[var(--text-primary)]">
             Calculate &amp; Visualize{" "}
             <KaTeXMath math="D_{\hat{\mathbf{u}}} f(P) = \nabla f(P) \cdot \hat{\mathbf{u}}" />{" "}
             Along Any Vector <KaTeXMath math="\mathbf{v}" />
@@ -497,7 +500,7 @@ export function DirectionalDerivativeCalculatorLab() {
             type="button"
             aria-pressed={dimMode === "2d"}
             onClick={() => setDimMode("2d")}
-            className={`px-3 py-1.5 text-xs font-tabular-mono transition-colors ${
+            className={`px-2.5 py-1 text-xs font-tabular-mono transition-colors ${
               dimMode === "2d"
                 ? "bg-[#8D9FCE] text-[#1E1F22] font-semibold"
                 : "text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
@@ -509,7 +512,7 @@ export function DirectionalDerivativeCalculatorLab() {
             type="button"
             aria-pressed={dimMode === "3d"}
             onClick={() => setDimMode("3d")}
-            className={`px-3 py-1.5 text-xs font-tabular-mono border-l border-[var(--border-subtle)] transition-colors ${
+            className={`px-2.5 py-1 text-xs font-tabular-mono border-l border-[var(--border-subtle)] transition-colors ${
               dimMode === "3d"
                 ? "bg-[#016869] text-[#FFFBE4] font-semibold"
                 : "text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
@@ -521,9 +524,9 @@ export function DirectionalDerivativeCalculatorLab() {
       </div>
 
       {/* Inputs Area: Function, Point P, Direction Vector v */}
-      <div className="border-b border-[var(--border-subtle)] px-6 py-4 bg-[var(--bg-canvas)] space-y-4">
+      <div className="border-b border-[var(--border-subtle)] px-4 py-3 bg-[var(--bg-canvas)] space-y-3">
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <div className="flex flex-wrap gap-1.5">
+          <div className="flex flex-wrap gap-1">
             {dimMode === "2d"
               ? DIR_PRESETS_2D.map((p) => {
                   const active = !isCustom2d && p.id === preset2dId;
@@ -533,7 +536,7 @@ export function DirectionalDerivativeCalculatorLab() {
                       type="button"
                       aria-pressed={active}
                       onClick={() => selectPreset2d(p)}
-                      className={`px-2.5 py-1 text-xs font-tabular-mono border transition-colors ${
+                      className={`px-2 py-0.5 text-[11px] font-tabular-mono border transition-colors ${
                         active
                           ? "border-[var(--math-ink-x)] bg-[#8D9FCE]/15 text-[var(--text-primary)] font-semibold"
                           : "border-[var(--border-subtle)] bg-[var(--bg-panel)] text-[var(--text-secondary)] hover:border-[var(--border-strong)]"
@@ -551,7 +554,7 @@ export function DirectionalDerivativeCalculatorLab() {
                       type="button"
                       aria-pressed={active}
                       onClick={() => selectPreset3d(p)}
-                      className={`px-2.5 py-1 text-xs font-tabular-mono border transition-colors ${
+                      className={`px-2 py-0.5 text-[11px] font-tabular-mono border transition-colors ${
                         active
                           ? "border-[var(--math-ink-z)] bg-[#029091]/15 text-[var(--text-primary)] font-semibold"
                           : "border-[var(--border-subtle)] bg-[var(--bg-panel)] text-[var(--text-secondary)] hover:border-[var(--border-strong)]"
@@ -562,59 +565,83 @@ export function DirectionalDerivativeCalculatorLab() {
                   );
                 })}
           </div>
-
-          <div className="flex flex-wrap gap-1.5">
-            <button
-              type="button"
-              onClick={() => setDirectionAlignGrad(1)}
-              className="px-2 py-1 text-[11px] font-tabular-mono border border-[var(--math-ink-sweep)]/60 text-[var(--math-ink-sweep)] bg-[var(--bg-panel)] hover:bg-[#D35323]/10"
-            >
-              Max Ascent (+∇f)
-            </button>
-            <button
-              type="button"
-              onClick={() => setDirectionAlignGrad(-1)}
-              className="px-2 py-1 text-[11px] font-tabular-mono border border-[var(--math-ink-upper)]/60 text-[var(--math-ink-upper)] bg-[var(--bg-panel)] hover:bg-[#B95869]/10"
-            >
-              Max Descent (−∇f)
-            </button>
-            <button
-              type="button"
-              onClick={setDirectionOrthogonal}
-              className="px-2 py-1 text-[11px] font-tabular-mono border border-[var(--math-ink-diff)]/60 text-[var(--math-ink-diff)] bg-[var(--bg-panel)] hover:bg-[#FBEAA4]/10"
-            >
-              Orthogonal (D_u f = 0)
-            </button>
-          </div>
         </div>
 
-        {/* Function Input */}
-        {dimMode === "2d" ? (
-          <MathExpressionInput
-            label="Scalar Function f(x, y):"
-            prefixLatex="f(x,y) ="
-            value={expr2d}
-            onChange={(val) => {
-              setExpr2d(val);
-              setIsCustom2d(true);
-            }}
-            allowedVars={["x", "y"]}
-          />
-        ) : (
-          <MathExpressionInput
-            label="3D Scalar Point Function φ(x, y, z):"
-            prefixLatex="\phi(x,y,z) ="
-            value={expr3d}
-            onChange={(val) => {
-              setExpr3d(val);
-              setIsCustom3d(true);
-            }}
-            allowedVars={["x", "y", "z"]}
-          />
-        )}
+        {/* Unified Scalar Potential Formula Bar */}
+        <UnifiedMathFormulaBar
+          compact
+          assembledLabel={
+            dimMode === "2d"
+              ? "Assembled 2D Surface & Heading"
+              : "Assembled 3D Potential & Heading"
+          }
+          assembledLatex={
+            dimMode === "2d"
+              ? `f(x,y) = ${compiled2d.tex}, \\quad \\mathbf{v} = \\langle ${fmt(parsed2d.vx)},\\; ${fmt(parsed2d.vy)} \\rangle`
+              : `\\phi(x,y,z) = ${compiled3d.tex}, \\quad \\mathbf{v} = \\langle ${fmt(parsed3d.vx)},\\; ${fmt(parsed3d.vy)},\\; ${fmt(parsed3d.vz)} \\rangle`
+          }
+          headerActionSlot={
+            <>
+              <button
+                type="button"
+                onClick={() => setDirectionAlignGrad(1)}
+                className="px-2 py-0.5 text-[11px] font-tabular-mono border border-[var(--math-ink-sweep)]/60 text-[var(--math-ink-sweep)] bg-[var(--bg-panel)] hover:bg-[#D35323]/10 cursor-pointer"
+              >
+                Max Ascent (+∇f)
+              </button>
+              <button
+                type="button"
+                onClick={() => setDirectionAlignGrad(-1)}
+                className="px-2 py-0.5 text-[11px] font-tabular-mono border border-[var(--math-ink-upper)]/60 text-[var(--math-ink-upper)] bg-[var(--bg-panel)] hover:bg-[#B95869]/10 cursor-pointer"
+              >
+                Max Descent (−∇f)
+              </button>
+              <button
+                type="button"
+                onClick={setDirectionOrthogonal}
+                className="px-2 py-0.5 text-[11px] font-tabular-mono border border-[var(--math-ink-diff)]/60 text-[var(--math-ink-diff)] bg-[var(--bg-panel)] hover:bg-[#FBEAA4]/10 cursor-pointer"
+              >
+                Orthogonal (D_u f = 0)
+              </button>
+            </>
+          }
+          fields={
+            (dimMode === "2d"
+              ? [
+                  {
+                    id: "f2d",
+                    label: "Scalar Function f(x, y)",
+                    shortLabel: "f(x,y)",
+                    value: expr2d,
+                    onChange: (val) => {
+                      setExpr2d(val);
+                      setIsCustom2d(true);
+                    },
+                    allowedVars: ["x", "y"],
+                    prefixLatex: "f(x,y) =",
+                    accentHex: "#D35323",
+                  },
+                ]
+              : [
+                  {
+                    id: "phi3d",
+                    label: "3D Scalar Potential φ(x, y, z)",
+                    shortLabel: "φ(x,y,z)",
+                    value: expr3d,
+                    onChange: (val) => {
+                      setExpr3d(val);
+                      setIsCustom3d(true);
+                    },
+                    allowedVars: ["x", "y", "z"],
+                    prefixLatex: "\\phi(x,y,z) =",
+                    accentHex: "#029091",
+                  },
+                ]) satisfies MathFormulaField[]
+          }
+        />
 
         {/* Evaluation Point P & Direction Vector v Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 pt-1">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
           {/* Point P box */}
           <div className="p-3 border border-[var(--border-subtle)] bg-[var(--bg-panel)] space-y-2">
             <span className="text-[11px] font-tabular-mono uppercase tracking-wider text-[var(--math-ink-diff)] block">
@@ -739,9 +766,9 @@ export function DirectionalDerivativeCalculatorLab() {
       {/* Main Split View: 3D Stage + 2D Visualization / 1D Slice */}
       <div className="grid grid-cols-1 lg:grid-cols-12">
         {/* Left: 3D Slicing Plane / Level Surface Stage */}
-        <div className="lg:col-span-7 border-b lg:border-b-0 lg:border-r border-[var(--border-subtle)] p-5 space-y-4 bg-[var(--bg-canvas)]">
+        <div className="lg:col-span-7 border-b lg:border-b-0 lg:border-r border-[var(--border-subtle)] p-4 space-y-3.5 bg-[var(--bg-canvas)]">
           <ThreeOrbitViewport
-            heightClassName="h-[390px] sm:h-[430px]"
+            heightClassName="h-[340px]"
             cameraPosition={
               dimMode === "2d"
                 ? [bounds2d.cx + 3.3, 2.6, bounds2d.cy + 3.3]
@@ -957,7 +984,7 @@ export function DirectionalDerivativeCalculatorLab() {
           />
 
           {/* Step-by-Step Directional Derivative Derivation */}
-          <div className="p-4 border border-[var(--border-subtle)] bg-[var(--bg-panel)] space-y-3">
+          <div className="p-3 border border-[var(--border-subtle)] bg-[var(--bg-panel)] space-y-2.5">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <span className="text-xs font-tabular-mono uppercase tracking-wider text-[var(--math-ink-y)] font-semibold">
                 Worked Calculation: Gradient → Normalization → Dot Product
@@ -1006,7 +1033,7 @@ export function DirectionalDerivativeCalculatorLab() {
         </div>
 
         {/* Right: 2D Contour Projection / 1D Slice Curve Profile */}
-        <div className="lg:col-span-5 p-5 space-y-4 bg-[var(--bg-panel)] flex flex-col justify-between">
+        <div className="lg:col-span-5 p-4 space-y-3.5 bg-[var(--bg-panel)] flex flex-col justify-between">
           <div className="space-y-3">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <span className="text-xs font-tabular-mono uppercase tracking-wider text-[var(--text-secondary)] flex items-center gap-1.5">
@@ -1058,6 +1085,7 @@ export function DirectionalDerivativeCalculatorLab() {
                 xRange={[bounds2d.xMin, bounds2d.xMax]}
                 yRange={[bounds2d.yMin, bounds2d.yMax]}
                 height={290}
+                className="w-full h-[290px] border border-[var(--border-subtle)] bg-[var(--bg-panel)] select-none"
                 ariaLabel="2D contour projection of gradient onto unit direction vector"
                 onSelectPoint={(wx, wy) => {
                   setX0_2d(wx.toFixed(2));
@@ -1220,6 +1248,7 @@ export function DirectionalDerivativeCalculatorLab() {
                 xLabel="s (step along û)"
                 yLabel={dimMode === "2d" ? "f(P+sû)" : "φ(P+sû)"}
                 height={290}
+                className="w-full h-[290px] border border-[var(--border-subtle)] bg-[var(--bg-panel)] select-none"
                 ariaLabel="1D directional slice curve and tangent slope D_u f"
               >
                 {({ toSvgX, toSvgY }) => {

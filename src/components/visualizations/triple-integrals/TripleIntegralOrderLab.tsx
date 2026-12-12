@@ -11,7 +11,10 @@ import {
   RotateCcw,
 } from "lucide-react";
 import { KaTeXMath } from "@/components/math/KaTeXMath";
-import { MathExpressionInput } from "@/components/math/MathExpressionInput";
+import {
+  UnifiedMathFormulaBar,
+  type MathFormulaField,
+} from "@/components/math/UnifiedMathFormulaBar";
 import { compileMathExpression } from "@/lib/mathParser";
 import {
   createDemandDrivenRenderLoop,
@@ -609,7 +612,7 @@ export function TripleIntegralOrderLab() {
     if (!container) return;
 
     const width = container.clientWidth || 560;
-    const height = container.clientHeight || 410;
+    const height = container.clientHeight || 350;
 
     const scene = new THREE.Scene();
     scene.background = new THREE.Color("#1E1F22");
@@ -681,7 +684,7 @@ export function TripleIntegralOrderLab() {
     const handleResize = () => {
       if (!container) return;
       const w = container.clientWidth || 560;
-      const h = container.clientHeight || 410;
+      const h = container.clientHeight || 350;
       camera.aspect = w / h;
       camera.updateProjectionMatrix();
       renderer.setSize(w, h);
@@ -997,17 +1000,111 @@ export function TripleIntegralOrderLab() {
     };
   }, [outerRange, coords, evalMidBounds]);
 
-  const dynamicTripleLatex = `\\int_{\\textcolor{#8D9FCE}{${compiledOuterMin.tex}}}^{\\textcolor{#8D9FCE}{${compiledOuterMax.tex}}} \\int_{\\textcolor{#96B898}{${compiledMidMin.tex}}}^{\\textcolor{#96B898}{${compiledMidMax.tex}}} \\int_{\\textcolor{#D5658B}{${compiledInnerMin.tex}}}^{\\textcolor{#B95869}{${compiledInnerMax.tex}}} \\left(${compiledIntegrand.tex}\\right)\\,\\textcolor{#FBEAA4}{d${spec.innerVar}}\\,\\textcolor{#96B898}{d${spec.midVar}}\\,\\textcolor{#8D9FCE}{d${spec.outerVar}} \\approx \\textcolor{#FBEAA4}{${evaluatedTripleIntegral.toFixed(
+  const dynamicTripleLatex = `\\int_{\\textcolor{#8D9FCE}{${compiledOuterMin.tex}}}^{\\textcolor{#8D9FCE}{${compiledOuterMax.tex}}}\\!\\int_{\\textcolor{#96B898}{${compiledMidMin.tex}}}^{\\textcolor{#96B898}{${compiledMidMax.tex}}}\\!\\int_{\\textcolor{#D5658B}{${compiledInnerMin.tex}}}^{\\textcolor{#B95869}{${compiledInnerMax.tex}}} \\left(${compiledIntegrand.tex}\\right)\\,\\textcolor{#FBEAA4}{d${spec.innerVar}}\\,\\textcolor{#96B898}{d${spec.midVar}}\\,\\textcolor{#8D9FCE}{d${spec.outerVar}} \\approx \\textcolor{#FBEAA4}{${evaluatedTripleIntegral.toFixed(
     4
   )}}`;
+
+  const formulaFields = useMemo<MathFormulaField[]>(
+    () => [
+      {
+        id: "integrand",
+        label: "Integrand f(x, y, z)",
+        shortLabel: "f(x,y,z)",
+        value: integrandExpr,
+        onChange: setIntegrandExpr,
+        allowedVars: ["x", "y", "z"],
+        prefixLatex: "f(x,y,z) =",
+        placeholder: "1",
+        accentHex: "#8D9FCE",
+      },
+      {
+        id: "outerMin",
+        label: `Outer Lower Limit (${spec.outerVar}_min)`,
+        shortLabel: `${spec.outerVar}_min`,
+        value: outerMinExpr,
+        onChange: setOuterMinExpr,
+        allowedVars: [],
+        prefixLatex: `${spec.outerVar}_{\\min} =`,
+        placeholder: "0",
+        accentHex: "#8D9FCE",
+      },
+      {
+        id: "outerMax",
+        label: `Outer Upper Limit (${spec.outerVar}_max)`,
+        shortLabel: `${spec.outerVar}_max`,
+        value: outerMaxExpr,
+        onChange: setOuterMaxExpr,
+        allowedVars: [],
+        prefixLatex: `${spec.outerVar}_{\\max} =`,
+        placeholder: "1.4",
+        accentHex: "#8D9FCE",
+      },
+      {
+        id: "midMin",
+        label: `2D Shadow Lower Curve (${spec.midVar}_1)`,
+        shortLabel: `${spec.midVar}_1`,
+        value: midMinExpr,
+        onChange: setMidMinExpr,
+        allowedVars: [spec.outerVar],
+        prefixLatex: `${spec.midVar}_1 =`,
+        placeholder: "0",
+        accentHex: "#96B898",
+      },
+      {
+        id: "midMax",
+        label: `2D Shadow Upper Curve (${spec.midVar}_2)`,
+        shortLabel: `${spec.midVar}_2`,
+        value: midMaxExpr,
+        onChange: setMidMaxExpr,
+        allowedVars: [spec.outerVar],
+        prefixLatex: `${spec.midVar}_2 =`,
+        placeholder: "1.4 - x",
+        accentHex: "#96B898",
+      },
+      {
+        id: "innerMin",
+        label: `Inner Entry Surface (${spec.innerVar}_1)`,
+        shortLabel: `${spec.innerVar}_1`,
+        value: innerMinExpr,
+        onChange: setInnerMinExpr,
+        allowedVars: [spec.outerVar, spec.midVar],
+        prefixLatex: `${spec.innerVar}_1 =`,
+        placeholder: "0",
+        accentHex: "#D5658B",
+      },
+      {
+        id: "innerMax",
+        label: `Inner Exit Surface (${spec.innerVar}_2)`,
+        shortLabel: `${spec.innerVar}_2`,
+        value: innerMaxExpr,
+        onChange: setInnerMaxExpr,
+        allowedVars: [spec.outerVar, spec.midVar],
+        prefixLatex: `${spec.innerVar}_2 =`,
+        placeholder: "1.4 - x - y",
+        accentHex: "#B95869",
+      },
+    ],
+    [
+      integrandExpr,
+      outerMinExpr,
+      outerMaxExpr,
+      midMinExpr,
+      midMaxExpr,
+      innerMinExpr,
+      innerMaxExpr,
+      spec.outerVar,
+      spec.midVar,
+      spec.innerVar,
+    ]
+  );
 
   return (
     <section
       id="three-stage-collapse"
-      className="border border-[var(--border-strong)] bg-[var(--bg-panel)] p-5 sm:p-6 space-y-6 scroll-mt-24"
+      className="border border-[var(--border-strong)] bg-[var(--bg-panel)] p-4 space-y-3.5 scroll-mt-24"
     >
       {/* Header */}
-      <div className="flex flex-wrap items-start justify-between gap-4 border-b border-[var(--border-subtle)] pb-4">
+      <div className="flex flex-wrap items-start justify-between gap-3 border-b border-[var(--border-subtle)] pb-3">
         <div className="space-y-1">
           <div className="flex items-center gap-2 text-xs font-tabular-mono uppercase tracking-wider text-[var(--math-ink-z)]">
             <Box className="w-4 h-4" aria-hidden="true" />
@@ -1040,13 +1137,13 @@ export function TripleIntegralOrderLab() {
       {/* Top Row: 3D Solid Preset Selector + 6-Order Permutation Selector */}
       <div
         id="six-orders-of-integration"
-        className="grid grid-cols-1 lg:grid-cols-12 gap-4 scroll-mt-24"
+        className="grid grid-cols-1 lg:grid-cols-12 gap-3 scroll-mt-24"
       >
-        <div className="lg:col-span-5 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-3.5 space-y-2">
-          <span className="text-xs font-tabular-mono uppercase tracking-wider text-[var(--text-muted)] block">
+        <div className="lg:col-span-5 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-2.5 space-y-1.5">
+          <span className="text-[11px] font-tabular-mono uppercase tracking-wider text-[var(--text-muted)] block">
             1. Select 3D Bounded Solid Preset:
           </span>
-          <div className="grid grid-cols-1 gap-1.5">
+          <div className="grid grid-cols-1 gap-1">
             {SOLID_PRESETS.map((s) => (
               <button
                 key={s.id}
@@ -1057,7 +1154,7 @@ export function TripleIntegralOrderLab() {
                   setOuterNorm(0.38);
                   setMidNorm(0.45);
                 }}
-                className={`px-3 py-2 border text-left transition-colors cursor-pointer flex items-center justify-between ${
+                className={`px-2.5 py-1.5 border text-left transition-colors cursor-pointer flex items-center justify-between ${
                   solidId === s.id
                     ? "border-[var(--border-strong)] bg-[var(--bg-panel-elevated)] text-[var(--text-primary)] font-semibold"
                     : "border-[var(--border-subtle)] bg-[var(--bg-panel)] text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
@@ -1072,18 +1169,18 @@ export function TripleIntegralOrderLab() {
           </div>
         </div>
 
-        <div className="lg:col-span-7 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-3.5 flex flex-col justify-between gap-2">
+        <div className="lg:col-span-7 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-2.5 flex flex-col justify-between gap-1.5">
           <div className="flex items-center justify-between">
-            <span className="text-xs font-tabular-mono uppercase tracking-wider text-[var(--text-muted)]">
+            <span className="text-[11px] font-tabular-mono uppercase tracking-wider text-[var(--text-muted)]">
               2. Select Any of the 6 Permutations of dV:
             </span>
-            <span className="text-xs font-tabular-mono text-[var(--math-ink-diff)]">
+            <span className="text-[11px] font-tabular-mono text-[var(--math-ink-diff)]">
               Inner ({spec.innerVar}) → Middle ({spec.midVar}) → Outer (
               {spec.outerVar})
             </span>
           </div>
 
-          <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
+          <div className="grid grid-cols-2 sm:grid-cols-3 gap-1.5">
             {ORDER_METADATA.map((item) => {
               const active = item.id === order;
               return (
@@ -1092,7 +1189,7 @@ export function TripleIntegralOrderLab() {
                   type="button"
                   aria-pressed={active}
                   onClick={() => setOrder(item.id)}
-                  className={`p-2.5 border transition-colors cursor-pointer flex flex-col items-center justify-center gap-1 ${
+                  className={`p-1.5 border transition-colors cursor-pointer flex flex-col items-center justify-center gap-0.5 ${
                     active
                       ? "border-[var(--border-strong)] bg-[var(--bg-panel-elevated)] text-[var(--text-primary)]"
                       : "border-[var(--border-subtle)] bg-[var(--bg-panel)] text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
@@ -1113,105 +1210,36 @@ export function TripleIntegralOrderLab() {
             })}
           </div>
 
-          <div className="text-xs font-tabular-mono text-[var(--text-secondary)] pt-1 flex flex-wrap items-center justify-between gap-2">
+          <div className="text-[11px] font-tabular-mono text-[var(--text-secondary)] flex flex-wrap items-center justify-between gap-2">
             <span>Shadow Wall: {spec.shadowPlaneLabel}</span>
             <span className="text-[var(--math-ink-lower)]">{spec.rayEntryExitLabel}</span>
           </div>
         </div>
       </div>
 
-      {/* Custom Math Typing Composer for All 6 Triple Integral Bounds & Integrand */}
-      <div className="border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-4 space-y-3">
-        <MathExpressionInput
-          label="1. Integrand Function f(x, y, z):"
-          value={integrandExpr}
-          onChange={setIntegrandExpr}
-          allowedVars={["x", "y", "z"]}
-          prefixLatex="f(x,y,z) ="
-          placeholder="1"
-          accentHex="#8D9FCE"
-          compact
-        />
-
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 pt-1">
-          <MathExpressionInput
-            label={`2. Outer Lower Limit (${spec.outerVar}_min):`}
-            value={outerMinExpr}
-            onChange={setOuterMinExpr}
-            allowedVars={[]}
-            prefixLatex={`${spec.outerVar}_{\\min} =`}
-            placeholder="0"
-            accentHex="#8D9FCE"
-            compact
-          />
-          <MathExpressionInput
-            label={`3. Outer Upper Limit (${spec.outerVar}_max):`}
-            value={outerMaxExpr}
-            onChange={setOuterMaxExpr}
-            allowedVars={[]}
-            prefixLatex={`${spec.outerVar}_{\\max} =`}
-            placeholder="1.4"
-            accentHex="#8D9FCE"
-            compact
-          />
-          <MathExpressionInput
-            label={`4. 2D Shadow Lower Curve (${spec.midVar}_min):`}
-            value={midMinExpr}
-            onChange={setMidMinExpr}
-            allowedVars={[spec.outerVar]}
-            prefixLatex={`${spec.midVar}_1 =`}
-            placeholder="0"
-            accentHex="#96B898"
-            compact
-          />
-          <MathExpressionInput
-            label={`5. 2D Shadow Upper Curve (${spec.midVar}_max):`}
-            value={midMaxExpr}
-            onChange={setMidMaxExpr}
-            allowedVars={[spec.outerVar]}
-            prefixLatex={`${spec.midVar}_2 =`}
-            placeholder="1.4 - x"
-            accentHex="#96B898"
-            compact
-          />
-          <MathExpressionInput
-            label={`6. Inner Lower Entry Surface (${spec.innerVar}_min):`}
-            value={innerMinExpr}
-            onChange={setInnerMinExpr}
-            allowedVars={[spec.outerVar, spec.midVar]}
-            prefixLatex={`${spec.innerVar}_1 =`}
-            placeholder="0"
-            accentHex="#D5658B"
-            compact
-          />
-          <MathExpressionInput
-            label={`7. Inner Upper Exit Surface (${spec.innerVar}_max):`}
-            value={innerMaxExpr}
-            onChange={setInnerMaxExpr}
-            allowedVars={[spec.outerVar, spec.midVar]}
-            prefixLatex={`${spec.innerVar}_2 =`}
-            placeholder="1.4 - x - y"
-            accentHex="#B95869"
-            compact
-          />
-        </div>
-      </div>
+      {/* Unified Single-Box Formula Composer for All 6 Triple Integral Bounds & Integrand */}
+      <UnifiedMathFormulaBar
+        fields={formulaFields}
+        assembledLatex={dynamicTripleLatex}
+        assembledLabel={`Iterated Triple Integral (${spec.label}) ≈ ${evaluatedTripleIntegral.toFixed(4)}`}
+        compact
+      />
 
       {/* Main Split Viewports: Left 3D Solid/Ray/Curtain + Right 2D Shadow Projection & Sliders */}
       <div
         id="shadow-projection"
-        className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch scroll-mt-24"
+        className="grid grid-cols-1 lg:grid-cols-12 gap-4 items-stretch scroll-mt-24"
       >
         {/* Left: 3D WebGL Solid + Ray + Curtain */}
         <figure className="lg:col-span-7 border border-[var(--border-subtle)] bg-[#1E1F22] flex flex-col justify-between relative">
-          <div className="absolute top-3 left-3 z-10 px-2.5 py-1 bg-[#25272C] border border-[#383B43] text-[11px] font-tabular-mono text-[#FFFBE4] flex items-center gap-3">
+          <div className="absolute top-2.5 left-2.5 z-10 px-2.5 py-1 bg-[#25272C] border border-[#383B43] text-[11px] font-tabular-mono text-[#FFFBE4] flex items-center gap-3">
             <span>3D Solid E, 2D Curtain &amp; 1D Ray</span>
             <span className="text-[#8D9FCE]">x</span>
             <span className="text-[#96B898]">y</span>
             <span className="text-[#28B7B8]">z</span>
           </div>
 
-          <div ref={mountRef} className="w-full h-[410px] cursor-grab" />
+          <div ref={mountRef} className="w-full h-[350px] cursor-grab" />
 
           <figcaption className="px-3.5 py-2.5 border-t border-[#383B43] bg-[#25272C] flex flex-wrap items-center justify-between gap-2 text-xs font-tabular-mono text-[#CCC8B8]">
             <span>
@@ -1237,9 +1265,9 @@ export function TripleIntegralOrderLab() {
         </figure>
 
         {/* Right: 2D Shadow Wall Projection SVG + 2-Stage Scrubber Controls */}
-        <div className="lg:col-span-5 flex flex-col justify-between gap-4">
-          <figure className="border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-3.5 flex flex-col items-center">
-            <div className="w-full flex items-center justify-between text-xs font-tabular-mono mb-2">
+        <div className="lg:col-span-5 flex flex-col justify-between gap-3">
+          <figure className="border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-3 flex flex-col items-center">
+            <div className="w-full flex items-center justify-between text-xs font-tabular-mono mb-1.5">
               <span className="text-[var(--math-ink-y)] font-semibold">
                 2D Projected Shadow ({spec.shadowPlane}-plane)
               </span>
@@ -1250,7 +1278,7 @@ export function TripleIntegralOrderLab() {
 
             <svg
               viewBox="0 0 215 195"
-              className="w-full max-w-[250px] h-auto"
+              className="w-full max-w-[220px] h-auto"
               role="img"
               aria-label={`2D shadow projection onto the ${spec.shadowPlane}-plane`}
             >
@@ -1325,7 +1353,7 @@ export function TripleIntegralOrderLab() {
           </figure>
 
           {/* Scrubber Controls for Outer & Middle Variables */}
-          <div className="border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-3.5 space-y-3">
+          <div className="border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-3 space-y-2">
             <div className="flex items-center justify-between text-xs font-tabular-mono">
               <span className="uppercase text-[var(--text-muted)]">
                 3-Stage Collapse Controls
@@ -1421,17 +1449,6 @@ export function TripleIntegralOrderLab() {
             </label>
           </div>
         </div>
-      </div>
-
-      {/* Live Color-Coded Triple Integral Equation Box */}
-      <div className="border border-[var(--border-strong)] bg-[var(--bg-canvas)] p-4 space-y-2">
-        <div className="flex flex-wrap items-center justify-between gap-2 text-xs font-tabular-mono">
-          <span className="uppercase text-[var(--text-muted)]">
-            Active Iterated Triple Integral ({spec.label})
-          </span>
-          <span className="text-[var(--math-ink-y)]">{spec.shadowBoundsLabel}</span>
-        </div>
-        <KaTeXMath math={dynamicTripleLatex} block />
       </div>
 
       {/* Pedagogical Step-by-Step Disclosure */}

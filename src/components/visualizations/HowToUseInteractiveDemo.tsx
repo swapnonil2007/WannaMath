@@ -1,7 +1,10 @@
 "use client";
 
 import React, { useMemo, useState } from "react";
-import { MathExpressionInput } from "@/components/math/MathExpressionInput";
+import {
+  UnifiedMathFormulaBar,
+  type MathFormulaField,
+} from "@/components/math/UnifiedMathFormulaBar";
 import { KaTeXMath } from "@/components/math/KaTeXMath";
 import { compileMathExpression } from "@/lib/mathParser";
 import { integrate1DGaussLegendre } from "@/components/visualizations/primitives/core2d";
@@ -19,19 +22,40 @@ function fmt(n: number, digits = 3): string {
 
 /**
  * Interactive Practice Sandbox for `/how-to-use`:
- * Demonstrates `<MathExpressionInput />`, live KaTeX preview, numeric probe slider x₀,
- * tangent line slope, and Gauss-Legendre definite integral accumulation on a flat SVG canvas.
+ * Demonstrates `<UnifiedMathFormulaBar />` with live assembled KaTeX equation,
+ * numeric probe slider x₀, tangent line slope, and Gauss-Legendre definite integral
+ * accumulation on a flat SVG canvas.
  */
 export function HowToUseInteractiveDemo() {
   const [expr, setExpr] = useState<string>("0.35*x^2 + sin(x) + 1.4");
+  const [lowerExpr, setLowerExpr] = useState<string>("-2");
+  const [upperExpr, setUpperExpr] = useState<string>("1.8");
   const [probeX, setProbeX] = useState<number>(0.8);
-  const [upperBound, setUpperBound] = useState<number>(1.8);
-  const lowerBound = -2.0;
 
   const compiled = useMemo(
     () => compileMathExpression(expr, ["x"]),
     [expr]
   );
+  const compiledLower = useMemo(
+    () => compileMathExpression(lowerExpr, []),
+    [lowerExpr]
+  );
+  const compiledUpper = useMemo(
+    () => compileMathExpression(upperExpr, []),
+    [upperExpr]
+  );
+
+  const lowerBound = useMemo(() => {
+    if (!compiledLower.valid) return -2.0;
+    const v = compiledLower.evaluate({});
+    return Number.isFinite(v) ? Math.max(-3.2, Math.min(3.2, v)) : -2.0;
+  }, [compiledLower]);
+
+  const upperBound = useMemo(() => {
+    if (!compiledUpper.valid) return 1.8;
+    const v = compiledUpper.evaluate({});
+    return Number.isFinite(v) ? Math.max(-3.2, Math.min(3.2, v)) : 1.8;
+  }, [compiledUpper]);
 
   const analysis = useMemo(() => {
     const evalX = (x: number) => {
@@ -75,7 +99,7 @@ export function HowToUseInteractiveDemo() {
       yLo,
       yHi,
     };
-  }, [compiled, probeX, upperBound]);
+  }, [compiled, probeX, lowerBound, upperBound]);
 
   const svgW = 540;
   const svgH = 290;
@@ -133,15 +157,74 @@ export function HowToUseInteractiveDemo() {
   const tY1 = analysis.fx0 + analysis.slope * (tX1 - probeX);
   const tY2 = analysis.fx0 + analysis.slope * (tX2 - probeX);
 
+  const formulaFields: MathFormulaField[] = useMemo(
+    () => [
+      {
+        id: "fx",
+        label: "Function f(x)",
+        shortLabel: "f(x)",
+        value: expr,
+        onChange: setExpr,
+        allowedVars: ["x"],
+        prefixLatex: "f(x) =",
+        placeholder: "e.g. 0.35*x^2 + sin(x) + 1.4",
+        accentHex: "#029091",
+      },
+      {
+        id: "a",
+        label: "Lower Limit a",
+        shortLabel: "Lower a",
+        value: lowerExpr,
+        onChange: setLowerExpr,
+        allowedVars: [],
+        prefixLatex: "a =",
+        placeholder: "-2",
+        accentHex: "#8D9FCE",
+        quickTokens: [
+          { label: "-2", insert: "-2" },
+          { label: "0", insert: "0" },
+          { label: "-π/2", insert: "-pi/2" },
+          { label: "1", insert: "1" },
+        ],
+      },
+      {
+        id: "b",
+        label: "Upper Limit b",
+        shortLabel: "Upper b",
+        value: upperExpr,
+        onChange: setUpperExpr,
+        allowedVars: [],
+        prefixLatex: "b =",
+        placeholder: "1.8",
+        accentHex: "#96B898",
+        quickTokens: [
+          { label: "1", insert: "1" },
+          { label: "2", insert: "2" },
+          { label: "π/2", insert: "pi/2" },
+          { label: "π", insert: "pi" },
+        ],
+      },
+    ],
+    [expr, lowerExpr, upperExpr]
+  );
+
+  const assembledLatex = useMemo(
+    () =>
+      `\\int_{${compiledLower.tex}}^{${compiledUpper.tex}} \\left(${compiled.tex}\\right)\\,dx = ${fmt(
+        analysis.area
+      )}`,
+    [compiledLower.tex, compiledUpper.tex, compiled.tex, analysis.area]
+  );
+
   return (
-    <div className="border border-[var(--border-strong)] bg-[var(--bg-panel)] p-4 sm:p-5 space-y-5">
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--border-subtle)] pb-3">
+    <div className="border border-[var(--border-strong)] bg-[var(--bg-panel)] p-4 space-y-3.5">
+      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border-subtle)] pb-2.5">
         <div className="space-y-0.5">
           <span className="text-[11px] font-tabular-mono uppercase tracking-wider text-[var(--math-ink-z)] font-semibold block">
-            Practice Sandbox • Try Typing Equations &amp; Scrubbing Sliders
+            Practice Sandbox • Unified Formula Bar &amp; Scrubbing Sliders
           </span>
           <p className="text-xs font-math-serif text-[var(--text-secondary)]">
-            Every custom-equation chapter uses this exact live formula box, tangent probe, and numerical readout style.
+            Switch between <code className="font-tabular-mono">f(x)</code>, <code className="font-tabular-mono">a</code>, and <code className="font-tabular-mono">b</code> tabs inside one unified bar with live assembled KaTeX output.
           </p>
         </div>
 
@@ -150,6 +233,7 @@ export function HowToUseInteractiveDemo() {
             <button
               key={preset.label}
               type="button"
+              aria-pressed={expr === preset.expr}
               onClick={() => setExpr(preset.expr)}
               className={`px-2.5 py-1 text-xs font-tabular-mono border transition-colors cursor-pointer ${
                 expr === preset.expr
@@ -163,20 +247,17 @@ export function HowToUseInteractiveDemo() {
         </div>
       </div>
 
-      {/* Interactive Formula Box */}
-      <MathExpressionInput
-        label="Try editing f(x) or clicking quick-insert symbols:"
-        value={expr}
-        onChange={setExpr}
-        allowedVars={["x"]}
-        prefixLatex="f(x) ="
-        placeholder="e.g. 0.35*x^2 + sin(x) + 1.4"
-        accentHex="#029091"
+      {/* Unified Formula Bar */}
+      <UnifiedMathFormulaBar
+        compact
+        fields={formulaFields}
+        assembledLatex={assembledLatex}
+        assembledLabel="Definite Integral"
       />
 
       {/* Sliders */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-        <label className="p-3 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] space-y-1.5 block">
+        <label className="px-3 py-2 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] space-y-1 block">
           <div className="flex justify-between text-xs font-tabular-mono tabular-nums">
             <span className="text-[var(--math-ink-sweep)] font-semibold">
               Tangent Probe Point x₀
@@ -195,20 +276,20 @@ export function HowToUseInteractiveDemo() {
           />
         </label>
 
-        <label className="p-3 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] space-y-1.5 block">
+        <label className="px-3 py-2 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] space-y-1 block">
           <div className="flex justify-between text-xs font-tabular-mono tabular-nums">
             <span className="text-[var(--math-ink-z)] font-semibold">
-              Integral Upper Limit b (from a = −2.0)
+              Integral Upper Limit b (from a = {lowerBound.toFixed(2)})
             </span>
             <strong>{upperBound.toFixed(1)}</strong>
           </div>
           <input
             type="range"
-            min={-2.0}
+            min={-3.0}
             max={3.0}
             step={0.1}
             value={upperBound}
-            onChange={(e) => setUpperBound(Number(e.target.value))}
+            onChange={(e) => setUpperExpr(Number(e.target.value).toFixed(1))}
             aria-label="Upper integration limit b"
             className="w-full accent-[#029091] cursor-pointer"
           />
@@ -216,7 +297,7 @@ export function HowToUseInteractiveDemo() {
       </div>
 
       {/* Synchronized SVG Plot + Readouts */}
-      <div className="grid grid-cols-1 xl:grid-cols-12 gap-4">
+      <div className="grid grid-cols-1 xl:grid-cols-12 gap-3.5">
         <div className="xl:col-span-8 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-3">
           <svg
             viewBox={`0 0 ${svgW} ${svgH}`}
@@ -224,7 +305,7 @@ export function HowToUseInteractiveDemo() {
             role="img"
             aria-label={`Interactive practice plot of f(x) = ${expr} with tangent line at x0 = ${probeX.toFixed(
               1
-            )} and shaded integral from -2.0 to ${upperBound.toFixed(1)}`}
+            )} and shaded integral from ${lowerBound.toFixed(1)} to ${upperBound.toFixed(1)}`}
           >
             {/* Grid */}
             {[-3, -2, -1, 0, 1, 2, 3].map((gx) => (
@@ -343,7 +424,7 @@ export function HowToUseInteractiveDemo() {
               </span>
               <div className="pt-0.5 overflow-x-auto">
                 <KaTeXMath
-                  math={`\\int_{-2.0}^{${upperBound.toFixed(1)}} f(x)\\,dx = ${fmt(
+                  math={`\\int_{${lowerBound.toFixed(1)}}^{${upperBound.toFixed(1)}} f(x)\\,dx = ${fmt(
                     analysis.area
                   )}`}
                 />

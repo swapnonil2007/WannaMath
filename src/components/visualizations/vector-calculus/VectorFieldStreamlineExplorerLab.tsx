@@ -4,7 +4,10 @@ import React, { useState, useMemo } from "react";
 import * as THREE from "three";
 import { Compass, Sparkles, SlidersHorizontal, Eye } from "lucide-react";
 import { KaTeXMath } from "@/components/math/KaTeXMath";
-import { MathExpressionInput } from "@/components/math/MathExpressionInput";
+import {
+  UnifiedMathFormulaBar,
+  type MathFormulaField,
+} from "@/components/math/UnifiedMathFormulaBar";
 import { compileMathExpression } from "@/lib/mathParser";
 import {
   ThreeOrbitViewport,
@@ -404,29 +407,29 @@ export function VectorFieldStreamlineExplorerLab() {
   return (
     <section
       id="vector-field-streamlines"
-      className="border border-[var(--border-strong)] bg-[var(--bg-panel)] p-6 space-y-6"
+      className="border border-[var(--border-strong)] bg-[var(--bg-panel)] p-4 space-y-3.5"
     >
       {/* Header */}
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-[var(--border-subtle)] pb-4">
-        <div className="space-y-1">
+      <div className="flex flex-col md:flex-row md:items-center justify-between gap-3 border-b border-[var(--border-subtle)] pb-3">
+        <div className="space-y-0.5">
           <span className="text-xs font-tabular-mono uppercase tracking-wider text-[var(--math-ink-x)] block">
             Laboratory 3.3.3.2 • Vector Fields, Streamlines &amp; Velocity-Gradient Matrix
           </span>
-          <h2 className="font-math-serif text-2xl font-semibold text-[var(--text-primary)]">
+          <h2 className="font-math-serif text-xl font-semibold text-[var(--text-primary)]">
             2D/3D Vector Field Anatomy, Integral Curves &amp; Local Matrix Decomposition
           </h2>
-          <p className="text-sm font-math-serif text-[var(--text-secondary)]">
+          <p className="text-xs sm:text-sm font-math-serif text-[var(--text-secondary)]">
             Click the 2D plane to drop tracer seeds and integrate streamlines{" "}
             <KaTeXMath math="\mathbf{r}'(t)=\mathbf{F}(\mathbf{r}(t))" />, compare against
             potential contours, and inspect the Jacobian tensor <KaTeXMath math="D\mathbf{F}" />.
           </p>
         </div>
-        <div className="flex flex-wrap gap-2">
+        <div className="flex flex-wrap gap-1.5">
           <button
             type="button"
             aria-pressed={unitArrows}
             onClick={() => setUnitArrows((v) => !v)}
-            className={`px-3 py-1.5 text-xs font-tabular-mono border transition-colors flex items-center gap-1.5 ${
+            className={`px-2.5 py-1 text-xs font-tabular-mono border transition-colors flex items-center gap-1.5 ${
               unitArrows
                 ? "border-[var(--math-ink-x)] bg-[#8D9FCE]/15 text-[var(--text-primary)]"
                 : "border-[var(--border-subtle)] bg-[var(--bg-canvas)] text-[var(--text-muted)]"
@@ -439,7 +442,7 @@ export function VectorFieldStreamlineExplorerLab() {
             type="button"
             aria-pressed={showContours}
             onClick={() => setShowContours((v) => !v)}
-            className={`px-3 py-1.5 text-xs font-tabular-mono border transition-colors flex items-center gap-1.5 ${
+            className={`px-2.5 py-1 text-xs font-tabular-mono border transition-colors flex items-center gap-1.5 ${
               showContours
                 ? "border-[var(--math-ink-diff)] bg-[#FBEAA4]/15 text-[var(--math-ink-diff)]"
                 : "border-[var(--border-subtle)] bg-[var(--bg-canvas)] text-[var(--text-muted)]"
@@ -452,7 +455,7 @@ export function VectorFieldStreamlineExplorerLab() {
       </div>
 
       {/* Presets */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2">
         {VF_PRESETS.map((p) => {
           const selected = !isCustom && presetId === p.id;
           return (
@@ -461,13 +464,13 @@ export function VectorFieldStreamlineExplorerLab() {
               type="button"
               aria-pressed={selected}
               onClick={() => handleSelectPreset(p)}
-              className={`p-3 border text-left transition-colors ${
+              className={`p-2 border text-left transition-colors ${
                 selected
                   ? "border-[var(--math-ink-x)] bg-[var(--bg-canvas)]"
                   : "border-[var(--border-subtle)] bg-[var(--bg-canvas)]/60 hover:border-[var(--border-strong)]"
               }`}
             >
-              <span className="text-[11px] font-tabular-mono text-[var(--math-ink-x)] font-semibold block mb-1">
+              <span className="text-[10px] font-tabular-mono text-[var(--math-ink-x)] font-semibold block mb-0.5">
                 {p.categoryBadge}
               </span>
               <div className="text-xs font-math-serif text-[var(--text-primary)] leading-snug">
@@ -478,42 +481,58 @@ export function VectorFieldStreamlineExplorerLab() {
         })}
       </div>
 
-      {/* Field Component Inputs */}
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
-        <MathExpressionInput
-          label="x-Component P(x, y, z)"
-          prefixLatex="P ="
-          value={pExpr}
-          allowedVars={["x", "y", "z"]}
-          onChange={(val) => {
-            setPExpr(val);
-            setIsCustom(true);
-          }}
-        />
-        <MathExpressionInput
-          label="y-Component Q(x, y, z)"
-          prefixLatex="Q ="
-          value={qExpr}
-          allowedVars={["x", "y", "z"]}
-          onChange={(val) => {
-            setQExpr(val);
-            setIsCustom(true);
-          }}
-        />
-        <MathExpressionInput
-          label="z-Component R(x, y, z)"
-          prefixLatex="R ="
-          value={rExpr}
-          allowedVars={["x", "y", "z"]}
-          onChange={(val) => {
-            setRExpr(val);
-            setIsCustom(true);
-          }}
-        />
-      </div>
+      {/* Unified Vector Field Formula Bar */}
+      <UnifiedMathFormulaBar
+        compact
+        assembledLabel="Assembled 3D Vector Field"
+        assembledLatex={`\\mathbf{F}(x,y,z) = \\langle ${compiledP.tex},\\; ${compiledQ.tex},\\; ${compiledR.tex} \\rangle`}
+        fields={
+          [
+            {
+              id: "p",
+              label: "x-Component P(x, y, z)",
+              shortLabel: "P(x,y,z)",
+              value: pExpr,
+              allowedVars: ["x", "y", "z"],
+              prefixLatex: "P =",
+              accentHex: "#8D9FCE",
+              onChange: (val) => {
+                setPExpr(val);
+                setIsCustom(true);
+              },
+            },
+            {
+              id: "q",
+              label: "y-Component Q(x, y, z)",
+              shortLabel: "Q(x,y,z)",
+              value: qExpr,
+              allowedVars: ["x", "y", "z"],
+              prefixLatex: "Q =",
+              accentHex: "#96B898",
+              onChange: (val) => {
+                setQExpr(val);
+                setIsCustom(true);
+              },
+            },
+            {
+              id: "r",
+              label: "z-Component R(x, y, z)",
+              shortLabel: "R(x,y,z)",
+              value: rExpr,
+              allowedVars: ["x", "y", "z"],
+              prefixLatex: "R =",
+              accentHex: "#029091",
+              onChange: (val) => {
+                setRExpr(val);
+                setIsCustom(true);
+              },
+            },
+          ] satisfies MathFormulaField[]
+        }
+      />
 
       {/* Main Twin Visualization Grid */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
         {/* Left: 2D Streamline Plane */}
         <div className="lg:col-span-6 space-y-3">
           <div className="flex items-center justify-between text-xs font-tabular-mono text-[var(--text-muted)]">
@@ -528,14 +547,14 @@ export function VectorFieldStreamlineExplorerLab() {
             xRange={[bounds.xMin, bounds.xMax]}
             yRange={[bounds.yMin, bounds.yMax]}
             width={440}
-            height={360}
+            height={300}
             ariaLabel="2D vector field arrows, scalar potential contours, and RK4 streamlines"
             onSelectPoint={(x, y) => {
               const pt: [number, number] = [Number(x.toFixed(2)), Number(y.toFixed(2))];
               setActiveProbe(pt);
               setSeedPts((prev) => [pt, prev[1] ?? [-0.95, 0.95], prev[2] ?? [0.95, -0.85]]);
             }}
-            className="w-full h-[360px] border border-[var(--border-subtle)] bg-[var(--bg-canvas)] cursor-crosshair select-none"
+            className="w-full h-[300px] border border-[var(--border-subtle)] bg-[var(--bg-canvas)] cursor-crosshair select-none"
           >
             {({ toSvgX, toSvgY }) => {
               const pathStr = (pts: [number, number][]) =>
@@ -657,9 +676,9 @@ export function VectorFieldStreamlineExplorerLab() {
         </div>
 
         {/* Right: 3D Vector Lattice + Local DF Matrix Tensor */}
-        <div className="lg:col-span-6 space-y-4">
+        <div className="lg:col-span-6 space-y-3.5">
           <ThreeOrbitViewport
-            heightClassName="h-[290px]"
+            heightClassName="h-[330px]"
             cameraPosition={[3.7, 2.7, 3.7]}
             titleBadge="3D Vector Lattice & Traced RK4 Streamline"
             onBuildScene={build3dScene}
@@ -667,7 +686,7 @@ export function VectorFieldStreamlineExplorerLab() {
           />
 
           {/* Explanation & Velocity Gradient Matrix DF */}
-          <div className="p-4 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] space-y-3">
+          <div className="p-3 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] space-y-2.5">
             <div className="flex items-center justify-between border-b border-[var(--border-subtle)] pb-2">
               <span className="text-xs font-tabular-mono font-semibold text-[var(--math-ink-diff)] flex items-center gap-1.5">
                 <Compass className="w-3.5 h-3.5" aria-hidden="true" />

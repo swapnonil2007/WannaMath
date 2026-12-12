@@ -3,7 +3,10 @@
 import React, { useState, useMemo } from "react";
 import { TrendingUp, Infinity as InfinityIcon, ShieldCheck, AlertTriangle } from "lucide-react";
 import { KaTeXMath } from "@/components/math/KaTeXMath";
-import { MathExpressionInput } from "@/components/math/MathExpressionInput";
+import {
+  UnifiedMathFormulaBar,
+  type MathFormulaField,
+} from "@/components/math/UnifiedMathFormulaBar";
 import { compileMathExpression } from "@/lib/mathParser";
 import {
   SvgCoordinatePlane2D,
@@ -304,37 +307,61 @@ export function ImproperIntegralConvergenceLab() {
     activePreset.converges,
   ]);
 
+  const formulaFields: MathFormulaField[] = useMemo(
+    () => [
+      {
+        id: "f",
+        label: "Integrand f(x)",
+        shortLabel: "f(x)",
+        value: effectiveFExpr,
+        onChange: (val) => {
+          setFExpr(val);
+          setUsePFamily(false);
+          setIsCustom(true);
+        },
+        allowedVars: ["x"],
+        prefixLatex: "f(x) =",
+        accentHex: "#8D9FCE",
+      },
+      {
+        id: "g",
+        label: "Comparison Envelope g(x)",
+        shortLabel: "g(x)",
+        value: gExpr,
+        onChange: (val) => {
+          setGExpr(val);
+          setShowComparison(true);
+        },
+        allowedVars: ["x"],
+        prefixLatex: "g(x) =",
+        accentHex: "#FBEAA4",
+      },
+    ],
+    [effectiveFExpr, gExpr]
+  );
+
+  const assembledLatex = useMemo(() => {
+    const baseIntegral =
+      kind === "type-1"
+        ? `\\int_{1}^{\\infty} \\left(${compiledF.tex}\\right) dx`
+        : `\\int_{0}^{2} \\left(${compiledF.tex}\\right) dx`;
+    return showComparison
+      ? `${baseIntegral} \\quad \\big|\\quad g(x) = ${compiledG.tex}`
+      : baseIntegral;
+  }, [kind, compiledF.tex, compiledG.tex, showComparison]);
+
   return (
     <section
       aria-label="Improper Integrals and Comparison Envelope Laboratory"
-      className="border border-[var(--border-strong)] bg-[var(--bg-panel)]"
+      className="border border-[var(--border-strong)] bg-[var(--bg-panel)] p-4 space-y-3.5"
     >
-      {/* Header */}
-      <div className="border-b border-[var(--border-subtle)] px-6 py-4 flex flex-wrap items-center justify-between gap-3 bg-[var(--bg-elevated)]">
-        <div className="space-y-1">
-          <div className="flex items-center gap-2">
-            <span className="px-2 py-0.5 text-[11px] font-tabular-mono uppercase tracking-wider border border-[var(--math-ink-lower)] text-[var(--math-ink-lower)] bg-[var(--bg-canvas)]">
-              LAB 3.2.5A • IMPROPER INTEGRALS &amp; DIRECT COMPARISON
-            </span>
-            <span
-              className={`px-2 py-0.5 text-[11px] font-tabular-mono border inline-flex items-center gap-1 ${
-                analysis.likelyConverges
-                  ? "border-[var(--math-ink-y)] text-[var(--math-ink-y)] bg-[#96B898]/10"
-                  : "border-[var(--math-ink-sweep)] text-[var(--math-ink-sweep)] bg-[#D35323]/10"
-              }`}
-            >
-              {analysis.likelyConverges ? (
-                <>
-                  <ShieldCheck className="w-3 h-3" aria-hidden="true" /> Convergent
-                </>
-              ) : (
-                <>
-                  <AlertTriangle className="w-3 h-3" aria-hidden="true" /> Divergent (Unbounded)
-                </>
-              )}
-            </span>
-          </div>
-          <h2 className="font-math-serif text-xl sm:text-2xl font-semibold text-[var(--text-primary)]">
+      {/* Compact Header */}
+      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border-subtle)] pb-2.5">
+        <div className="flex flex-wrap items-baseline gap-2">
+          <span className="text-[11px] font-tabular-mono uppercase tracking-wider text-[var(--math-ink-lower)] font-semibold">
+            Lab 3.2.5A
+          </span>
+          <h2 className="font-math-serif text-base sm:text-lg font-semibold text-[var(--text-primary)]">
             {kind === "type-1" ? (
               <>
                 Type I Infinite-Tail Limit <KaTeXMath math="\int_{1}^{\infty} f(x)\,dx = \lim_{T\to\infty}\int_{1}^{T} f(x)\,dx" />
@@ -347,117 +374,156 @@ export function ImproperIntegralConvergenceLab() {
           </h2>
         </div>
 
-        <div className="flex flex-wrap gap-1.5">
-          {IMPROPER_PRESETS.map((p) => {
-            const active = !isCustom && !usePFamily && p.id === presetId;
-            return (
-              <button
-                key={p.id}
-                type="button"
-                aria-pressed={active}
-                onClick={() => handleSelectPreset(p)}
-                className={`px-2.5 py-1 text-xs font-tabular-mono border transition-colors ${
-                  active
-                    ? "border-[var(--math-ink-lower)] bg-[#D5658B]/15 text-[var(--text-primary)] font-semibold"
-                    : "border-[var(--border-subtle)] bg-[var(--bg-canvas)] text-[var(--text-secondary)] hover:border-[var(--border-strong)]"
-                }`}
-              >
-                {p.name.split(":")[0]}
-              </button>
-            );
-          })}
-        </div>
+        <span
+          className={`px-2 py-0.5 text-[11px] font-tabular-mono border inline-flex items-center gap-1 ${
+            analysis.likelyConverges
+              ? "border-[var(--math-ink-y)] text-[var(--math-ink-y)] bg-[#96B898]/10"
+              : "border-[var(--math-ink-sweep)] text-[var(--math-ink-sweep)] bg-[#D35323]/10"
+          }`}
+        >
+          {analysis.likelyConverges ? (
+            <>
+              <ShieldCheck className="w-3 h-3" aria-hidden="true" /> Convergent
+            </>
+          ) : (
+            <>
+              <AlertTriangle className="w-3 h-3" aria-hidden="true" /> Divergent (Unbounded)
+            </>
+          )}
+        </span>
       </div>
 
-      {/* Custom Function & Comparison Envelope Controls */}
-      <div className="border-b border-[var(--border-subtle)] px-6 py-4 bg-[var(--bg-canvas)] space-y-4">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
-          <MathExpressionInput
-            label="Integrand f(x):"
-            prefixLatex="f(x) ="
-            value={effectiveFExpr}
-            onChange={(val) => {
-              setFExpr(val);
-              setUsePFamily(false);
-              setIsCustom(true);
+      {/* Presets */}
+      <div className="flex flex-wrap gap-1.5">
+        {IMPROPER_PRESETS.map((p) => {
+          const active = !isCustom && !usePFamily && p.id === presetId;
+          return (
+            <button
+              key={p.id}
+              type="button"
+              aria-pressed={active}
+              onClick={() => handleSelectPreset(p)}
+              className={`px-2.5 py-1 text-xs font-tabular-mono border transition-colors cursor-pointer ${
+                active
+                  ? "border-[var(--math-ink-lower)] bg-[#D5658B]/15 text-[var(--text-primary)] font-semibold"
+                  : "border-[var(--border-subtle)] bg-[var(--bg-canvas)] text-[var(--text-secondary)] hover:border-[var(--border-strong)]"
+              }`}
+            >
+              {p.name.split(":")[0]}
+            </button>
+          );
+        })}
+      </div>
+
+      {/* Unified Formula Bar */}
+      <UnifiedMathFormulaBar
+        compact
+        fields={formulaFields}
+        assembledLatex={assembledLatex}
+        assembledLabel={kind === "type-1" ? "Type I Improper Integral" : "Type II Improper Integral"}
+        headerActionSlot={
+          <button
+            type="button"
+            aria-pressed={showComparison}
+            onClick={() => setShowComparison((v) => !v)}
+            className={`px-2.5 py-1 text-xs font-tabular-mono border cursor-pointer transition-colors ${
+              showComparison
+                ? "border-[var(--math-ink-diff)] text-[var(--math-ink-diff)] bg-[#FBEAA4]/10 font-semibold"
+                : "border-[var(--border-subtle)] bg-[var(--bg-panel)] text-[var(--text-muted)] hover:text-[var(--text-primary)]"
+            }`}
+          >
+            {showComparison ? "Comparison g(x): ON" : "Comparison g(x): OFF"}
+          </button>
+        }
+      />
+
+      {/* Studio Toolbar: Mode Toggles + Limit / Exponent Sliders directly above Split Viewports */}
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-3 items-center px-3 py-2 border border-[var(--border-subtle)] bg-[var(--bg-canvas)]">
+        <div className="lg:col-span-6 flex flex-wrap items-center gap-1.5">
+          <button
+            type="button"
+            aria-pressed={usePFamily && kind === "type-1"}
+            onClick={() => {
+              setKind("type-1");
+              setUsePFamily(true);
             }}
-            allowedVars={["x"]}
-            compact
-          />
-          <MathExpressionInput
-            label="Comparison Envelope g(x) (Overlay):"
-            prefixLatex="g(x) ="
-            value={gExpr}
-            onChange={(val) => {
-              setGExpr(val);
-              setShowComparison(true);
+            className={`px-2.5 py-1 text-xs font-tabular-mono border cursor-pointer ${
+              usePFamily && kind === "type-1"
+                ? "border-[var(--math-ink-z)] bg-[#029091]/15 text-[var(--text-primary)] font-semibold"
+                : "border-[var(--border-subtle)] bg-[var(--bg-panel)] text-[var(--text-secondary)]"
+            }`}
+          >
+            p-Test ∫₁^∞ x^(-p)
+          </button>
+          <button
+            type="button"
+            aria-pressed={usePFamily && kind === "type-2"}
+            onClick={() => {
+              setKind("type-2");
+              setUsePFamily(true);
             }}
-            allowedVars={["x"]}
-            compact
-          />
+            className={`px-2.5 py-1 text-xs font-tabular-mono border cursor-pointer ${
+              usePFamily && kind === "type-2"
+                ? "border-[var(--math-ink-sweep)] bg-[#D35323]/15 text-[var(--text-primary)] font-semibold"
+                : "border-[var(--border-subtle)] bg-[var(--bg-panel)] text-[var(--text-secondary)]"
+            }`}
+          >
+            Type II ∫₀² x^(-p)
+          </button>
         </div>
 
-        {/* Interactive p-Test Knife-Edge Mode + Domain Toggle */}
-        <div className="flex flex-wrap items-center justify-between gap-4 pt-2 border-t border-[var(--border-subtle)]">
-          <div className="flex flex-wrap items-center gap-2">
-            <button
-              type="button"
-              aria-pressed={usePFamily && kind === "type-1"}
-              onClick={() => {
-                setKind("type-1");
-                setUsePFamily(true);
-              }}
-              className={`px-3 py-1 text-xs font-tabular-mono border ${
-                usePFamily && kind === "type-1"
-                  ? "border-[var(--math-ink-z)] bg-[#029091]/15 text-[var(--text-primary)]"
-                  : "border-[var(--border-subtle)] text-[var(--text-secondary)]"
-              }`}
-            >
-              p-Integral Lab ∫₁^∞ x^(-p) dx
-            </button>
-            <button
-              type="button"
-              aria-pressed={usePFamily && kind === "type-2"}
-              onClick={() => {
-                setKind("type-2");
-                setUsePFamily(true);
-              }}
-              className={`px-3 py-1 text-xs font-tabular-mono border ${
-                usePFamily && kind === "type-2"
-                  ? "border-[var(--math-ink-sweep)] bg-[#D35323]/15 text-[var(--text-primary)]"
-                  : "border-[var(--border-subtle)] text-[var(--text-secondary)]"
-              }`}
-            >
-              Type II Spike Lab ∫₀² x^(-p) dx
-            </button>
-
-            <button
-              type="button"
-              aria-pressed={showComparison}
-              onClick={() => setShowComparison((v) => !v)}
-              className={`px-3 py-1 text-xs font-tabular-mono border ${
-                showComparison
-                  ? "border-[var(--math-ink-diff)] text-[var(--math-ink-diff)] bg-[#FBEAA4]/10"
-                  : "border-[var(--border-subtle)] text-[var(--text-muted)]"
-              }`}
-            >
-              {showComparison ? "Comparison g(x) Visible" : "Show Comparison g(x)"}
-            </button>
-          </div>
+        <div className={`lg:col-span-6 grid grid-cols-1 ${usePFamily ? "sm:grid-cols-2" : ""} gap-3 items-center`}>
+          {kind === "type-1" ? (
+            <div className="space-y-0.5">
+              <div className="flex justify-between text-[11px] font-tabular-mono text-[var(--math-ink-sweep)]">
+                <span>Upper Tail Limit T → ∞</span>
+                <span>T = {cutoffT.toFixed(2)}</span>
+              </div>
+              <input
+                type="range"
+                min={1.4}
+                max={14.5}
+                step={0.1}
+                value={cutoffT}
+                onChange={(e) => setCutoffT(parseFloat(e.target.value))}
+                className="w-full accent-[#D35323]"
+                aria-label="Upper tail limit T"
+              />
+            </div>
+          ) : (
+            <div className="space-y-0.5">
+              <div className="flex justify-between text-[11px] font-tabular-mono text-[var(--math-ink-sweep)]">
+                <span>Singularity Gap ε → 0⁺</span>
+                <span>ε = {epsGap.toFixed(3)}</span>
+              </div>
+              <input
+                type="range"
+                min={0.015}
+                max={1.0}
+                step={0.005}
+                value={epsGap}
+                onChange={(e) => setEpsGap(parseFloat(e.target.value))}
+                className="w-full accent-[#D35323]"
+                aria-label="Singularity gap ε"
+              />
+            </div>
+          )}
 
           {usePFamily && (
-            <div className="flex items-center gap-3 text-xs font-tabular-mono">
-              <span className="text-[var(--math-ink-diff)]">
-                Exponent p = {pExponent.toFixed(2)} (
-                {kind === "type-1"
-                  ? pExponent > 1
-                    ? "p > 1 Converges"
-                    : "p ≤ 1 Diverges"
-                  : pExponent < 1
-                  ? "p < 1 Converges"
-                  : "p ≥ 1 Diverges"}
-                )
-              </span>
+            <div className="space-y-0.5">
+              <div className="flex justify-between text-[11px] font-tabular-mono text-[var(--math-ink-diff)]">
+                <span>
+                  p = {pExponent.toFixed(2)} (
+                  {kind === "type-1"
+                    ? pExponent > 1
+                      ? "p>1 Conv."
+                      : "p≤1 Div."
+                    : pExponent < 1
+                    ? "p<1 Conv."
+                    : "p≥1 Div."}
+                  )
+                </span>
+              </div>
               <input
                 type="range"
                 min={0.35}
@@ -465,7 +531,7 @@ export function ImproperIntegralConvergenceLab() {
                 step={0.05}
                 value={pExponent}
                 onChange={(e) => setPExponent(parseFloat(e.target.value))}
-                className="w-36 accent-[#FBEAA4]"
+                className="w-full accent-[#FBEAA4]"
                 aria-label="Exponent p"
               />
             </div>
@@ -474,9 +540,9 @@ export function ImproperIntegralConvergenceLab() {
       </div>
 
       {/* Main Split Viewports */}
-      <div className="grid grid-cols-1 lg:grid-cols-12">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-3.5">
         {/* Left: Area Under Curve + Envelope */}
-        <div className="lg:col-span-7 border-b lg:border-b-0 lg:border-r border-[var(--border-subtle)] p-5 space-y-4 bg-[var(--bg-canvas)]">
+        <div className="lg:col-span-7 border border-[var(--border-subtle)] p-3 space-y-2.5 bg-[var(--bg-canvas)]">
           <div className="flex items-center justify-between text-xs font-tabular-mono">
             <span className="text-[var(--math-ink-x)] flex items-center gap-1.5">
               <InfinityIcon className="w-3.5 h-3.5" aria-hidden="true" />
@@ -492,7 +558,7 @@ export function ImproperIntegralConvergenceLab() {
           <SvgCoordinatePlane2D
             xRange={[analysis.plotXMin, analysis.plotXMax]}
             yRange={[-0.2, analysis.yCap]}
-            height={300}
+            height={275}
             ariaLabel="Improper Integral Tail Area and Comparison Envelope"
           >
             {({ toSvgX, toSvgY }) => {
@@ -563,58 +629,19 @@ export function ImproperIntegralConvergenceLab() {
             }}
           </SvgCoordinatePlane2D>
 
-          {/* Limit Scrubber */}
-          <div className="p-4 border border-[var(--border-subtle)] bg-[var(--bg-panel)] space-y-2">
-            {kind === "type-1" ? (
-              <>
-                <div className="flex justify-between text-xs font-tabular-mono text-[var(--math-ink-sweep)]">
-                  <span>Sweep Upper Tail Limit T → ∞</span>
-                  <span>T = {cutoffT.toFixed(2)}</span>
-                </div>
-                <input
-                  type="range"
-                  min={1.4}
-                  max={14.5}
-                  step={0.1}
-                  value={cutoffT}
-                  onChange={(e) => setCutoffT(parseFloat(e.target.value))}
-                  className="w-full accent-[#D35323]"
-                  aria-label="Upper tail limit T"
-                />
-              </>
-            ) : (
-              <>
-                <div className="flex justify-between text-xs font-tabular-mono text-[var(--math-ink-sweep)]">
-                  <span>Shrink Singularity Gap ε → 0⁺</span>
-                  <span>ε = {epsGap.toFixed(3)}</span>
-                </div>
-                <input
-                  type="range"
-                  min={0.015}
-                  max={1.0}
-                  step={0.005}
-                  value={epsGap}
-                  onChange={(e) => setEpsGap(parseFloat(e.target.value))}
-                  className="w-full accent-[#D35323]"
-                  aria-label="Singularity gap ε"
-                />
-              </>
-            )}
-
-            <p className="font-math-serif text-sm text-[var(--text-secondary)] pt-1">
-              {usePFamily
-                ? kind === "type-1"
-                  ? `Notice the universal p-integral rule on [1, ∞): p = ${pExponent.toFixed(2)} ${pExponent > 1 ? "> 1 guarantees finite limiting area 1/(p-1)." : "≤ 1 diverges to +∞."}`
-                  : `Notice the reversed Type II p-rule on (0, 2]: p = ${pExponent.toFixed(2)} ${pExponent < 1 ? "< 1 integrates smoothly through the vertical spike." : "≥ 1 diverges vertically at x = 0⁺."}`
-                : isCustom
-                ? "Scrub the limit boundary and watch I(T) in the right panel: horizontal flattening indicates convergence, steady climbing indicates divergence."
-                : activePreset.statusNote}
-            </p>
-          </div>
+          <p className="font-math-serif text-xs sm:text-sm text-[var(--text-secondary)]">
+            {usePFamily
+              ? kind === "type-1"
+                ? `Notice the universal p-integral rule on [1, ∞): p = ${pExponent.toFixed(2)} ${pExponent > 1 ? "> 1 guarantees finite limiting area 1/(p-1)." : "≤ 1 diverges to +∞."}`
+                : `Notice the reversed Type II p-rule on (0, 2]: p = ${pExponent.toFixed(2)} ${pExponent < 1 ? "< 1 integrates smoothly through the vertical spike." : "≥ 1 diverges vertically at x = 0⁺."}`
+              : isCustom
+              ? "Scrub the limit boundary and watch I(T) in the right panel: horizontal flattening indicates convergence, steady climbing indicates divergence."
+              : activePreset.statusNote}
+          </p>
         </div>
 
         {/* Right: Accumulation Trajectory I(T) or I(ε) */}
-        <div className="lg:col-span-5 p-5 space-y-4 bg-[var(--bg-panel)]">
+        <div className="lg:col-span-5 border border-[var(--border-subtle)] p-3 space-y-2.5 bg-[var(--bg-canvas)]">
           <div className="flex items-center justify-between text-xs font-tabular-mono">
             <span className="text-[var(--math-ink-y)] flex items-center gap-1.5">
               <TrendingUp className="w-3.5 h-3.5" aria-hidden="true" />
