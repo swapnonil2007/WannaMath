@@ -262,22 +262,17 @@ export function PowerSeriesOdeLab() {
   return (
     <section
       id="power-series-frobenius-lab"
-      className="border border-[var(--border-strong)] bg-[var(--bg-panel)] p-6 space-y-6"
+      className="border border-[var(--border-strong)] bg-[var(--bg-panel)] p-4 space-y-3.5"
     >
       {/* Header */}
-      <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b border-[var(--border-subtle)] pb-4">
-        <div className="space-y-1">
-          <span className="text-xs font-tabular-mono uppercase tracking-wider text-[var(--math-ink-sweep)] block">
+      <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-2 border-b border-[var(--border-subtle)] pb-2.5">
+        <div className="space-y-0.5">
+          <span className="text-[11px] font-tabular-mono uppercase tracking-wider text-[var(--math-ink-sweep)] block">
             Laboratory 4.2.6.1 • Taylor Recurrence, Radius Walls &amp; Frobenius Indicial Exponents
           </span>
-          <h2 className="font-math-serif text-2xl font-semibold text-[var(--text-primary)]">
+          <h2 className="font-math-serif text-lg sm:text-xl font-semibold text-[var(--text-primary)]">
             Power Series Solutions &amp; Frobenius Method Lab
           </h2>
-          <p className="text-sm font-math-serif text-[var(--text-secondary)]">
-            Scrub the partial-sum order <KaTeXMath math="N" /> to watch series approximations lock
-            onto analytic and Frobenius solutions—and collide with complex-plane convergence walls{" "}
-            <KaTeXMath math="|x| = R" />.
-          </p>
         </div>
 
         {preset.hasBranchToggle && preset.branchLabels && (
@@ -305,7 +300,7 @@ export function PowerSeriesOdeLab() {
       </div>
 
       {/* Presets */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2">
         {SERIES_PRESETS.map((p) => {
           const selected = presetId === p.id;
           return (
@@ -314,16 +309,16 @@ export function PowerSeriesOdeLab() {
               type="button"
               aria-pressed={selected}
               onClick={() => handleSelectPreset(p)}
-              className={`p-3 border text-left transition-colors ${
+              className={`px-2.5 py-1.5 border text-left transition-colors ${
                 selected
                   ? "border-[var(--math-ink-sweep)] bg-[var(--bg-canvas)]"
                   : "border-[var(--border-subtle)] bg-[var(--bg-canvas)]/60 hover:border-[var(--border-strong)]"
               }`}
             >
-              <span className="text-[11px] font-tabular-mono text-[var(--math-ink-sweep)] font-semibold block mb-1">
+              <span className="text-[10px] font-tabular-mono text-[var(--math-ink-sweep)] font-semibold block">
                 {p.badge}
               </span>
-              <div className="text-xs font-math-serif text-[var(--text-primary)] leading-snug">
+              <div className="text-xs font-math-serif text-[var(--text-primary)] leading-snug truncate">
                 {p.name}
               </div>
             </button>
@@ -332,21 +327,21 @@ export function PowerSeriesOdeLab() {
       </div>
 
       {/* Classification & Recurrence Strip */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-4">
-        <div className="lg:col-span-4 p-3.5 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] overflow-x-auto space-y-1">
-          <span className="text-[11px] font-tabular-mono uppercase tracking-wider text-[var(--text-muted)] block">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-3">
+        <div className="lg:col-span-4 p-2.5 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] overflow-x-auto space-y-0.5 text-xs">
+          <span className="text-[10px] font-tabular-mono uppercase tracking-wider text-[var(--text-muted)] block">
             {preset.pointType} • Differential Equation
           </span>
           <KaTeXMath math={preset.odeLatex} block />
         </div>
-        <div className="lg:col-span-4 p-3.5 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] overflow-x-auto space-y-1">
-          <span className="text-[11px] font-tabular-mono uppercase tracking-wider text-[var(--text-muted)] block">
+        <div className="lg:col-span-4 p-2.5 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] overflow-x-auto space-y-0.5 text-xs">
+          <span className="text-[10px] font-tabular-mono uppercase tracking-wider text-[var(--text-muted)] block">
             Indicial Roots &amp; Recurrence Relation
           </span>
           <KaTeXMath math={`${preset.indicialLatex}, \\quad ${preset.recurrenceLatex}`} block />
         </div>
-        <div className="lg:col-span-4 p-3.5 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] overflow-x-auto space-y-1">
-          <span className="text-[11px] font-tabular-mono uppercase tracking-wider text-[var(--text-muted)] block">
+        <div className="lg:col-span-4 p-2.5 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] overflow-x-auto space-y-0.5 text-xs">
+          <span className="text-[10px] font-tabular-mono uppercase tracking-wider text-[var(--text-muted)] block">
             Series Form &amp; Convergence Radius
           </span>
           <KaTeXMath math={preset.exactLabelLatex} block />
@@ -354,8 +349,8 @@ export function PowerSeriesOdeLab() {
       </div>
 
       {/* Main Plot & Recurrence Inspector */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-        <div className="lg:col-span-7 space-y-3">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
+        <div className="lg:col-span-7 space-y-2">
           <div className="flex items-center justify-between text-xs font-tabular-mono text-[var(--text-muted)]">
             <span className="flex items-center gap-1.5">
               <Sparkles className="w-3.5 h-3.5 text-[var(--math-ink-sweep)]" aria-hidden="true" />
@@ -368,12 +363,12 @@ export function PowerSeriesOdeLab() {
             xRange={preset.xRange}
             yRange={preset.yRange}
             width={520}
-            height={340}
-            padding={38}
+            height={310}
+            padding={36}
             xLabel="x"
             yLabel="y(x)"
             ariaLabel={`Power series partial sum comparison for ${preset.name}`}
-            className="w-full h-[330px] border border-[var(--border-subtle)] bg-[var(--bg-canvas)] select-none"
+            className="w-full h-[310px] border border-[var(--border-subtle)] bg-[var(--bg-canvas)] select-none"
           >
             {({ toSvgX, toSvgY }) => (
               <g>
@@ -457,8 +452,8 @@ export function PowerSeriesOdeLab() {
         </div>
 
         {/* Right Column: Order Slider & Live Coefficient Table */}
-        <div className="lg:col-span-5 space-y-4">
-          <div className="p-4 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] space-y-3">
+        <div className="lg:col-span-5 space-y-2.5">
+          <div className="p-2.5 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] space-y-2">
             <div className="flex justify-between text-xs font-tabular-mono">
               <label
                 htmlFor="power-series-order-slider"
@@ -480,15 +475,15 @@ export function PowerSeriesOdeLab() {
               className="w-full accent-[#D35323]"
             />
 
-            <div className="grid grid-cols-2 gap-2.5 text-xs font-tabular-mono pt-1">
-              <div className="p-2 border border-[var(--border-subtle)] bg-[var(--bg-panel)]">
-                <span className="text-[var(--text-muted)] block">Convergence Radius</span>
+            <div className="grid grid-cols-2 gap-2 text-xs font-tabular-mono">
+              <div className="p-1.5 border border-[var(--border-subtle)] bg-[var(--bg-panel)]">
+                <span className="text-[var(--text-muted)] text-[10px] block">Convergence Radius</span>
                 <span className="text-[var(--math-ink-z)] font-semibold">
                   {preset.finiteRadius !== null ? `R = ${preset.finiteRadius}` : "R = ∞"}
                 </span>
               </div>
-              <div className="p-2 border border-[var(--border-subtle)] bg-[var(--bg-panel)]">
-                <span className="text-[var(--text-muted)] block">
+              <div className="p-1.5 border border-[var(--border-subtle)] bg-[var(--bg-panel)]">
+                <span className="text-[var(--text-muted)] text-[10px] block">
                   {seriesData.wallDivergeVal !== null ? "Error Outside Wall (x=1.35)" : "Leading Power x^r"}
                 </span>
                 <span
@@ -507,13 +502,13 @@ export function PowerSeriesOdeLab() {
           </div>
 
           {/* Live Coefficients */}
-          <div className="p-4 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] space-y-2.5">
+          <div className="p-2.5 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] space-y-1.5">
             <span className="text-xs font-tabular-mono font-semibold text-[var(--math-ink-x)] flex items-center gap-1.5">
               <Sigma className="w-3.5 h-3.5" aria-hidden="true" />
               Generated Coefficients a_k (k = 0 … {order})
             </span>
 
-            <div className="grid grid-cols-3 gap-1.5 max-h-48 overflow-y-auto text-[11px] font-tabular-mono">
+            <div className="grid grid-cols-3 gap-1 max-h-32 overflow-y-auto text-[11px] font-tabular-mono">
               {seriesData.coeffs.slice(0, order + 1).map((ak, k) => (
                 <div
                   key={k}
@@ -530,12 +525,12 @@ export function PowerSeriesOdeLab() {
           </div>
 
           {/* Insight */}
-          <div className="p-3.5 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] flex gap-2.5 items-start">
+          <div className="p-2.5 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] flex gap-2 items-start">
             <AlertOctagon
               className="w-4 h-4 text-[var(--math-ink-cage)] shrink-0 mt-0.5"
               aria-hidden="true"
             />
-            <p className="text-xs font-math-serif text-[var(--text-secondary)] leading-relaxed">
+            <p className="text-[11px] font-math-serif text-[var(--text-secondary)] leading-snug">
               {preset.insight}
             </p>
           </div>

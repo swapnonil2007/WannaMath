@@ -27,7 +27,7 @@ interface RevolutionPreset {
 const REV_PRESETS: RevolutionPreset[] = [
   {
     id: "paraboloid",
-    label: "Paraboloid Bowl: y = √x around x-axis",
+    label: "Paraboloid: y = √x",
     axis: "x",
     a: 0.0,
     b: 2.4,
@@ -38,7 +38,7 @@ const REV_PRESETS: RevolutionPreset[] = [
   },
   {
     id: "washer-cone",
-    label: "Annular Washer: R(x)=1.6, r(x)=0.5x (x-axis)",
+    label: "Washer: R=1.6, r=0.5x",
     axis: "x",
     a: 0.0,
     b: 2.2,
@@ -49,7 +49,7 @@ const REV_PRESETS: RevolutionPreset[] = [
   },
   {
     id: "bundt-shell",
-    label: "Bundt Shell: y = 0.7 + 0.55sin(2.5x) around y-axis",
+    label: "Bundt Shell (y-axis)",
     axis: "y",
     a: 0.35,
     b: 2.2,
@@ -228,59 +228,46 @@ export function SolidOfRevolutionLab() {
       .join(" ");
 
   return (
-    <section className="border border-[var(--border-strong)] bg-[var(--bg-panel)] p-6 space-y-6">
-      <div className="flex flex-wrap items-start justify-between gap-4 border-b border-[var(--border-subtle)] pb-4">
-        <div className="space-y-1 max-w-3xl">
+    <section className="border border-[var(--border-strong)] bg-[var(--bg-panel)] p-4 space-y-3.5">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--border-subtle)] pb-2.5">
+        <div className="space-y-0.5 max-w-2xl">
           <div className="flex items-center gap-2 text-xs font-tabular-mono uppercase tracking-wider text-[var(--math-ink-z)]">
             <span>Lab 1.3.4A</span>
             <span>•</span>
             <span>3D Solids of Revolution</span>
           </div>
-          <h2 className="text-xl font-serif font-semibold text-[var(--text-primary)]">
+          <h2 className="text-lg font-serif font-semibold text-[var(--text-primary)]">
             3D Solid of Revolution: Washer Disks vs. Cylindrical Shells
           </h2>
-          <p className="text-sm text-[var(--text-secondary)] font-serif">
-            Carve open the 3D cutaway revolution angle{" "}
-            <KaTeXMath math="\phi \in [30^\circ, 360^\circ]" /> and scrub the
-            active persimmon differential slice (<KaTeXMath math="dV" />) across
-            the 2D generating profile.
+          <p className="text-xs text-[var(--text-secondary)] font-serif">
+            Carve open cutaway angle <KaTeXMath math="\phi \in [30^\circ, 360^\circ]" />{" "}
+            and scrub the persimmon slice (<KaTeXMath math="dV" />) across the 2D profile.
           </p>
         </div>
 
-        <button
-          type="button"
-          onClick={() => {
-            setSweepDeg(270);
-            setElemPos(0.45);
-          }}
-          className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-sans border border-[var(--border-subtle)] bg-[var(--bg-canvas)] text-[var(--text-secondary)]"
-        >
-          <RotateCcw className="w-3.5 h-3.5" aria-hidden="true" /> Reset View
-        </button>
-      </div>
-
-      {/* Presets */}
-      <div className="flex flex-wrap gap-2">
-        {REV_PRESETS.map((p) => (
-          <button
-            key={p.id}
-            type="button"
-            aria-pressed={p.id === preset.id}
-            onClick={() => handleSelectPreset(p)}
-            className={`px-3 py-1.5 text-xs font-sans border transition-colors ${
-              p.id === preset.id
-                ? "border-[var(--math-ink-z)] bg-[var(--bg-canvas)] text-[var(--math-ink-z)] font-medium"
-                : "border-[var(--border-subtle)] bg-[var(--bg-canvas)] text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
-            }`}
-          >
-            {p.label}
-          </button>
-        ))}
+        {/* Presets */}
+        <div className="flex flex-wrap gap-1.5">
+          {REV_PRESETS.map((p) => (
+            <button
+              key={p.id}
+              type="button"
+              aria-pressed={p.id === preset.id}
+              onClick={() => handleSelectPreset(p)}
+              className={`px-2.5 py-1 text-xs font-sans border transition-colors ${
+                p.id === preset.id
+                  ? "border-[var(--math-ink-z)] bg-[var(--bg-canvas)] text-[var(--math-ink-z)] font-medium"
+                  : "border-[var(--border-subtle)] bg-[var(--bg-canvas)] text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
+              }`}
+            >
+              {p.label}
+            </button>
+          ))}
+        </div>
       </div>
 
       {/* Controls */}
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-4 p-4 border border-[var(--border-subtle)] bg-[var(--bg-canvas)]">
-        <div className="space-y-1">
+      <div className="grid grid-cols-1 md:grid-cols-12 gap-3 p-3 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] items-center">
+        <div className="md:col-span-4 space-y-1">
           <div className="flex justify-between text-xs font-sans">
             <span className="text-[var(--text-secondary)]">Revolution Sweep φ</span>
             <span className="font-tabular-mono text-[var(--math-ink-z)]">
@@ -299,7 +286,7 @@ export function SolidOfRevolutionLab() {
           />
         </div>
 
-        <div className="space-y-1">
+        <div className="md:col-span-4 space-y-1">
           <div className="flex justify-between text-xs font-sans">
             <span className="text-[var(--text-secondary)]">Active Slice Position</span>
             <span className="font-tabular-mono text-[var(--math-ink-sweep)]">
@@ -318,13 +305,13 @@ export function SolidOfRevolutionLab() {
           />
         </div>
 
-        <div className="flex items-center gap-2">
+        <div className="md:col-span-4 flex flex-wrap items-center justify-end gap-1.5">
           <button
             type="button"
             aria-pressed={sliceMethod === "washer"}
             onClick={() => setSliceMethod("washer")}
             disabled={preset.axis === "y"}
-            className={`px-3 py-1.5 text-xs font-sans border ${
+            className={`px-2.5 py-1.5 text-xs font-sans border cursor-pointer ${
               sliceMethod === "washer"
                 ? "border-[#9E360E] bg-[#9E360E] text-[#FFFBE4]"
                 : "border-[var(--border-subtle)] bg-[var(--bg-panel)] text-[var(--text-secondary)] disabled:opacity-40"
@@ -336,7 +323,7 @@ export function SolidOfRevolutionLab() {
             type="button"
             aria-pressed={sliceMethod === "shell"}
             onClick={() => setSliceMethod("shell")}
-            className={`px-3 py-1.5 text-xs font-sans border ${
+            className={`px-2.5 py-1.5 text-xs font-sans border cursor-pointer ${
               sliceMethod === "shell"
                 ? "border-[#9E360E] bg-[#9E360E] text-[#FFFBE4]"
                 : "border-[var(--border-subtle)] bg-[var(--bg-panel)] text-[var(--text-secondary)]"
@@ -344,12 +331,22 @@ export function SolidOfRevolutionLab() {
           >
             Cylindrical Shell
           </button>
+          <button
+            type="button"
+            onClick={() => {
+              setSweepDeg(270);
+              setElemPos(0.45);
+            }}
+            className="inline-flex items-center gap-1 px-2.5 py-1.5 text-xs font-sans border border-[var(--border-subtle)] bg-[var(--bg-panel)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] cursor-pointer"
+          >
+            <RotateCcw className="w-3.5 h-3.5" aria-hidden="true" /> Reset
+          </button>
         </div>
       </div>
 
       {/* 2D Profile + 3D Solid */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-        <div className="lg:col-span-5 space-y-2">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-4">
+        <div className="lg:col-span-5 space-y-1">
           <span className="text-xs font-sans font-medium text-[var(--text-primary)] block">
             1. 2D Generating Cross-Section
           </span>
@@ -363,7 +360,7 @@ export function SolidOfRevolutionLab() {
             xColor="#8D9FCE"
             yColor="#029091"
             ariaLabel="2D profile revolved around axis"
-            className="w-full h-80 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] select-none"
+            className="w-full h-[340px] border border-[var(--border-subtle)] bg-[var(--bg-canvas)] select-none"
           >
             {({ toSvgX, toSvgY }) => (
               <>
@@ -393,12 +390,12 @@ export function SolidOfRevolutionLab() {
           </SvgCoordinatePlane2D>
         </div>
 
-        <div className="lg:col-span-7 space-y-2">
+        <div className="lg:col-span-7 space-y-1">
           <span className="text-xs font-sans font-medium text-[var(--text-primary)] block">
             2. Interactive 3D Solid of Revolution
           </span>
           <ThreeOrbitViewport
-            heightClassName="h-80"
+            heightClassName="h-[340px]"
             cameraPosition={[3.6, 2.6, 3.6]}
             cameraTarget={[1.0, 0.4, 0]}
             axesOptions={{ axisLength: 2.8, gridExtent: 3.0 }}
@@ -419,7 +416,7 @@ export function SolidOfRevolutionLab() {
         </div>
       </div>
 
-      <div className="p-3.5 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] text-xs text-[var(--text-secondary)] font-serif">
+      <div className="px-3 py-2 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] text-xs text-[var(--text-secondary)] font-serif">
         <strong className="text-[var(--text-primary)] font-sans">
           Geometric Volume Insight:
         </strong>{" "}

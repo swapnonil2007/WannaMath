@@ -205,15 +205,15 @@ export function HistogramBinningShapeLab() {
     <section
       id="histogram-binning-kde-explorer"
       aria-label="Interactive Histogram Binning, Density and KDE Shape Explorer"
-      className="border border-[var(--border-strong)] bg-[var(--bg-panel)] p-5 sm:p-6 space-y-6"
+      className="border border-[var(--border-strong)] bg-[var(--bg-panel)] p-4 space-y-3.5"
     >
       {/* Header & Presets */}
-      <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b border-[var(--border-subtle)] pb-4">
-        <div className="space-y-1">
-          <span className="text-xs font-tabular-mono uppercase tracking-wider text-[var(--math-ink-x)] block">
+      <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3 border-b border-[var(--border-subtle)] pb-2.5">
+        <div className="space-y-0.5">
+          <span className="text-[11px] font-tabular-mono uppercase tracking-wider text-[var(--math-ink-x)] block">
             LAB S.1.1 • VISUALIZING EMPIRICAL DISTRIBUTIONS
           </span>
-          <h2 className="font-math-serif text-2xl font-semibold text-[var(--text-primary)]">
+          <h2 className="font-math-serif text-lg sm:text-xl font-semibold text-[var(--text-primary)]">
             Histogram Binning, Density Scaling &amp; KDE Shape Explorer
           </h2>
           <p className="text-xs text-[var(--text-secondary)] font-math-serif">
@@ -231,7 +231,7 @@ export function HistogramBinningShapeLab() {
                 type="button"
                 aria-pressed={active}
                 onClick={() => handleSelectPreset(p.id)}
-                className={`px-3 py-1.5 text-xs font-tabular-mono border transition-colors cursor-pointer ${
+                className={`px-2.5 py-1 text-xs font-tabular-mono border transition-colors cursor-pointer ${
                   active
                     ? "bg-[var(--bg-canvas)] text-[var(--text-primary)] border-[var(--border-strong)] font-semibold"
                     : "bg-[var(--bg-panel-elevated)] text-[var(--text-secondary)] border-[var(--border-subtle)] hover:text-[var(--text-primary)]"
@@ -245,10 +245,10 @@ export function HistogramBinningShapeLab() {
       </div>
 
       {/* Controls Strip */}
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-4">
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-3 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-2.5">
         {/* Bin Count k */}
-        <div className="space-y-2">
-          <div className="flex items-center justify-between text-xs font-tabular-mono">
+        <div className="space-y-1.5">
+          <div className="flex items-center justify-between text-xs font-tabular-mono tabular-nums">
             <label htmlFor="s11-bins" className="text-[var(--text-secondary)]">
               Bin Count <span className="text-[var(--math-ink-x)]">k</span>
             </label>
@@ -274,8 +274,8 @@ export function HistogramBinningShapeLab() {
         </div>
 
         {/* KDE Bandwidth h */}
-        <div className="space-y-2">
-          <div className="flex items-center justify-between text-xs font-tabular-mono">
+        <div className="space-y-1.5">
+          <div className="flex items-center justify-between text-xs font-tabular-mono tabular-nums">
             <label htmlFor="s11-bw" className="text-[var(--text-secondary)]">
               KDE Bandwidth <span className="text-[var(--math-ink-y)]">h</span>
             </label>
@@ -294,7 +294,7 @@ export function HistogramBinningShapeLab() {
             onChange={(e) => setBandwidth(Number(e.target.value))}
             className="w-full accent-[#96B898] cursor-pointer disabled:opacity-40"
           />
-          <div className="flex items-center justify-between gap-2 pt-0.5">
+          <div className="flex items-center justify-between gap-2">
             <button
               type="button"
               aria-pressed={showKde}
@@ -323,16 +323,16 @@ export function HistogramBinningShapeLab() {
         </div>
 
         {/* Vertical Scale Toggle */}
-        <div className="space-y-2">
+        <div className="space-y-1.5">
           <span className="text-xs font-tabular-mono text-[var(--text-secondary)] block">
-            Vertical Axis Mode
+            Vertical Axis Mode (Density keeps area = 1.000)
           </span>
           <div className="grid grid-cols-2 gap-1.5">
             <button
               type="button"
               aria-pressed={yScaleMode === "density"}
               onClick={() => setYScaleMode("density")}
-              className={`px-2.5 py-1.5 text-xs font-tabular-mono border cursor-pointer ${
+              className={`px-2.5 py-1 text-xs font-tabular-mono border cursor-pointer ${
                 yScaleMode === "density"
                   ? "border-[var(--math-ink-x)] bg-[var(--bg-panel)] text-[var(--text-primary)] font-semibold"
                   : "border-[var(--border-subtle)] bg-[var(--bg-panel)] text-[var(--text-muted)]"
@@ -344,7 +344,7 @@ export function HistogramBinningShapeLab() {
               type="button"
               aria-pressed={yScaleMode === "count"}
               onClick={() => setYScaleMode("count")}
-              className={`px-2.5 py-1.5 text-xs font-tabular-mono border cursor-pointer ${
+              className={`px-2.5 py-1 text-xs font-tabular-mono border cursor-pointer ${
                 yScaleMode === "count"
                   ? "border-[var(--math-ink-x)] bg-[var(--bg-panel)] text-[var(--text-primary)] font-semibold"
                   : "border-[var(--border-subtle)] bg-[var(--bg-panel)] text-[var(--text-muted)]"
@@ -353,70 +353,53 @@ export function HistogramBinningShapeLab() {
               Raw Count
             </button>
           </div>
-          <p className="text-[11px] text-[var(--text-muted)] font-math-serif leading-snug">
-            Density divides count by <KaTeXMath math="n \cdot \Delta x" /> so changing{" "}
-            <KaTeXMath math="k" /> keeps total shaded area fixed at <code>1.000</code>.
+          <p className="text-[11px] text-[var(--text-muted)] font-math-serif leading-tight">
+            Divides count by <KaTeXMath math="n \cdot \Delta x" /> so total shaded area stays <code>1.000</code>.
           </p>
-        </div>
-
-        {/* Sample Mutation Actions */}
-        <div className="space-y-2">
-          <span className="text-xs font-tabular-mono text-[var(--text-secondary)] block">
-            Interactive Sample ({allPoints.length} pts)
-          </span>
-          <div className="flex flex-wrap gap-1.5">
-            <button
-              type="button"
-              onClick={() => setCustomPoints((prev) => prev.slice(0, -1))}
-              disabled={customPoints.length === 0}
-              className="px-2.5 py-1 text-xs font-tabular-mono border border-[var(--border-subtle)] bg-[var(--bg-panel)] text-[var(--text-primary)] hover:border-[var(--border-strong)] disabled:opacity-40 cursor-pointer"
-            >
-              Undo Point
-            </button>
-            <button
-              type="button"
-              onClick={() => {
-                setClearedBase(false);
-                setCustomPoints([]);
-              }}
-              className="px-2.5 py-1 text-xs font-tabular-mono border border-[var(--border-subtle)] bg-[var(--bg-panel)] text-[var(--text-primary)] hover:border-[var(--border-strong)] cursor-pointer"
-            >
-              Reset
-            </button>
-            <button
-              type="button"
-              onClick={() => {
-                setClearedBase(true);
-                setCustomPoints([
-                  Number((xMin + xSpan * 0.35).toFixed(1)),
-                  Number((xMin + xSpan * 0.48).toFixed(1)),
-                  Number((xMin + xSpan * 0.55).toFixed(1)),
-                ]);
-              }}
-              className="px-2.5 py-1 text-xs font-tabular-mono border border-[var(--border-subtle)] bg-[var(--bg-panel)] text-[var(--math-ink-sweep)] hover:border-[var(--border-strong)] cursor-pointer"
-            >
-              Build Custom
-            </button>
-          </div>
-          <span className="text-[11px] font-tabular-mono text-[var(--text-muted)] block">
-            +{customPoints.length} user-clicked point(s)
-          </span>
         </div>
       </div>
 
       {/* Synchronized Dual Viewports */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-3.5">
         {/* Left: Histogram + KDE + Rug */}
-        <div className="lg:col-span-7 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-4 space-y-3">
+        <div className="lg:col-span-7 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-3 space-y-2">
           <div className="flex flex-wrap items-center justify-between gap-2 text-xs font-tabular-mono">
             <span className="text-[var(--text-primary)] font-semibold">
-              1. {yScaleMode === "density" ? "Probability Density Histogram" : "Frequency Count Histogram"} (Click to Add Point)
+              1. {yScaleMode === "density" ? "Density Histogram" : "Count Histogram"} ({allPoints.length} pts{customPoints.length > 0 ? `, +${customPoints.length}` : ""})
             </span>
-            <div className="flex flex-wrap items-center gap-3 text-[11px]">
-              <span className="text-[var(--math-ink-x)]">■ Bars</span>
-              {showKde && <span className="text-[var(--math-ink-y)]">━ Smooth KDE</span>}
-              <span className="text-[var(--math-ink-z)]">┆ Mean</span>
-              <span className="text-[var(--math-ink-grid)]">│ Median</span>
+            <div className="flex flex-wrap items-center gap-1.5">
+              <button
+                type="button"
+                onClick={() => setCustomPoints((prev) => prev.slice(0, -1))}
+                disabled={customPoints.length === 0}
+                className="px-2 py-0.5 text-[11px] font-tabular-mono border border-[var(--border-subtle)] bg-[var(--bg-panel)] text-[var(--text-primary)] hover:border-[var(--border-strong)] disabled:opacity-40 cursor-pointer"
+              >
+                Undo Point
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  setClearedBase(true);
+                  setCustomPoints([
+                    Number((xMin + xSpan * 0.35).toFixed(1)),
+                    Number((xMin + xSpan * 0.48).toFixed(1)),
+                    Number((xMin + xSpan * 0.55).toFixed(1)),
+                  ]);
+                }}
+                className="px-2 py-0.5 text-[11px] font-tabular-mono border border-[var(--border-subtle)] bg-[var(--bg-panel)] text-[var(--math-ink-sweep)] hover:border-[var(--border-strong)] cursor-pointer"
+              >
+                Build Custom
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  setClearedBase(false);
+                  setCustomPoints([]);
+                }}
+                className="px-2 py-0.5 text-[11px] font-tabular-mono border border-[var(--border-subtle)] bg-[var(--bg-panel)] text-[var(--text-muted)] hover:text-[var(--text-primary)] cursor-pointer"
+              >
+                Reset
+              </button>
             </div>
           </div>
 
@@ -424,13 +407,13 @@ export function HistogramBinningShapeLab() {
             xRange={[xMin, xMax]}
             yRange={[-0.08 * analytics.yMax, analytics.yMax]}
             width={560}
-            height={320}
-            padding={38}
+            height={300}
+            padding={36}
             xLabel={preset.unit}
             yLabel={yScaleMode === "density" ? "f(x)" : "n"}
             ariaLabel="Interactive histogram showing binned data, optional smooth kernel density curve, mean and median lines, and bottom rug plot"
             onSelectPoint={handlePlotClick}
-            className="w-full h-72 border border-[var(--border-subtle)] bg-[var(--bg-panel)] select-none"
+            className="w-full h-[265px] border border-[var(--border-subtle)] bg-[var(--bg-panel)] select-none"
           >
             {({ toSvgX, toSvgY }) => {
               const baseLineY = toSvgY(0);
@@ -566,24 +549,29 @@ export function HistogramBinningShapeLab() {
         </div>
 
         {/* Right: Empirical Cumulative Ogive F_n(x) */}
-        <div className="lg:col-span-5 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-4 space-y-3">
+        <div className="lg:col-span-5 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-3 space-y-2">
           <div className="flex flex-wrap items-center justify-between gap-2 text-xs font-tabular-mono">
             <span className="text-[var(--text-primary)] font-semibold">
               2. Cumulative Ogive <KaTeXMath math="F_n(x)" />
             </span>
-            <span className="text-[var(--math-ink-y)]">0.00 → 1.00</span>
+            <div className="flex flex-wrap items-center gap-2 text-[10px]">
+              <span className="text-[var(--math-ink-x)]">■ Bars</span>
+              {showKde && <span className="text-[var(--math-ink-y)]">━ KDE</span>}
+              <span className="text-[var(--math-ink-z)]">┆ Mean</span>
+              <span className="text-[var(--math-ink-grid)]">│ Med</span>
+            </div>
           </div>
 
           <SvgCoordinatePlane2D
             xRange={[xMin, xMax]}
             yRange={[0, 1.08]}
             width={420}
-            height={320}
-            padding={38}
+            height={300}
+            padding={36}
             xLabel={preset.unit}
             yLabel="F(x)"
             ariaLabel="Empirical cumulative distribution ogive curve climbing from 0 to 1 across sample observations"
-            className="w-full h-72 border border-[var(--border-subtle)] bg-[var(--bg-panel)] select-none"
+            className="w-full h-[265px] border border-[var(--border-subtle)] bg-[var(--bg-panel)] select-none"
           >
             {({ toSvgX, toSvgY }) => {
               // Binned cumulative polygon (ogive)
@@ -678,55 +666,55 @@ export function HistogramBinningShapeLab() {
       </div>
 
       {/* Live Telemetry Bar */}
-      <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
-        <div className="p-3 border border-[var(--border-subtle)] bg-[var(--bg-canvas)]">
-          <span className="text-[10px] font-tabular-mono uppercase text-[var(--text-muted)] block">
+      <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5 font-tabular-mono tabular-nums">
+        <div className="p-2 border border-[var(--border-subtle)] bg-[var(--bg-canvas)]">
+          <span className="text-[10px] uppercase text-[var(--text-muted)] block">
             Variable Type
           </span>
-          <span className="text-xs font-tabular-mono font-semibold text-[var(--text-primary)]">
+          <span className="text-xs font-semibold text-[var(--text-primary)]">
             {preset.dataType}
           </span>
         </div>
-        <div className="p-3 border border-[var(--border-subtle)] bg-[var(--bg-canvas)]">
-          <span className="text-[10px] font-tabular-mono uppercase text-[var(--text-muted)] block">
+        <div className="p-2 border border-[var(--border-subtle)] bg-[var(--bg-canvas)]">
+          <span className="text-[10px] uppercase text-[var(--text-muted)] block">
             Total Shaded Area
           </span>
-          <span className="text-xs font-tabular-mono font-semibold text-[var(--math-ink-x)]">
+          <span className="text-xs font-semibold text-[var(--math-ink-x)]">
             {yScaleMode === "density"
               ? `${fmt(analytics.totalArea, 3)} (Always 1)`
               : `${allPoints.length} obs`}
           </span>
         </div>
-        <div className="p-3 border border-[var(--border-subtle)] bg-[var(--bg-canvas)]">
-          <span className="text-[10px] font-tabular-mono uppercase text-[var(--text-muted)] block">
+        <div className="p-2 border border-[var(--border-subtle)] bg-[var(--bg-canvas)]">
+          <span className="text-[10px] uppercase text-[var(--text-muted)] block">
             Sample Mean (x̄)
           </span>
-          <span className="text-xs font-tabular-mono font-semibold text-[var(--math-ink-z)]">
+          <span className="text-xs font-semibold text-[var(--math-ink-z)]">
             {fmt(analytics.mean, 2)} {preset.unit}
           </span>
         </div>
-        <div className="p-3 border border-[var(--border-subtle)] bg-[var(--bg-canvas)]">
-          <span className="text-[10px] font-tabular-mono uppercase text-[var(--text-muted)] block">
+        <div className="p-2 border border-[var(--border-subtle)] bg-[var(--bg-canvas)]">
+          <span className="text-[10px] uppercase text-[var(--text-muted)] block">
             Sample Median
           </span>
-          <span className="text-xs font-tabular-mono font-semibold text-[var(--math-ink-grid)]">
+          <span className="text-xs font-semibold text-[var(--math-ink-grid)]">
             {fmt(analytics.median, 2)} {preset.unit}
           </span>
         </div>
-        <div className="p-3 border border-[var(--border-subtle)] bg-[var(--bg-canvas)]">
-          <span className="text-[10px] font-tabular-mono uppercase text-[var(--text-muted)] block">
+        <div className="p-2 border border-[var(--border-subtle)] bg-[var(--bg-canvas)]">
+          <span className="text-[10px] uppercase text-[var(--text-muted)] block">
             Skewness (γ₁)
           </span>
-          <span className="text-xs font-tabular-mono font-semibold text-[var(--math-ink-sweep)]">
+          <span className="text-xs font-semibold text-[var(--math-ink-sweep)]">
             {analytics.skew >= 0 ? "+" : ""}
             {fmt(analytics.skew, 2)}
           </span>
         </div>
-        <div className="p-3 border border-[var(--border-subtle)] bg-[var(--bg-canvas)]">
-          <span className="text-[10px] font-tabular-mono uppercase text-[var(--text-muted)] block">
+        <div className="p-2 border border-[var(--border-subtle)] bg-[var(--bg-canvas)]">
+          <span className="text-[10px] uppercase text-[var(--text-muted)] block">
             Empirical Shape
           </span>
-          <span className="text-xs font-tabular-mono font-semibold text-[var(--text-primary)]">
+          <span className="text-xs font-semibold text-[var(--text-primary)]">
             {shapeLabel}
           </span>
         </div>

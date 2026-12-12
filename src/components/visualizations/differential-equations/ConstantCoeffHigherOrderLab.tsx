@@ -257,23 +257,17 @@ export function ConstantCoeffHigherOrderLab() {
   return (
     <section
       id="constant-coeff-higher-order-lab"
-      className="border border-[var(--border-strong)] bg-[var(--bg-panel)] p-6 space-y-6"
+      className="border border-[var(--border-strong)] bg-[var(--bg-panel)] p-4 space-y-3.5"
     >
       {/* Header */}
-      <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b border-[var(--border-subtle)] pb-4">
-        <div className="space-y-1">
-          <span className="text-xs font-tabular-mono uppercase tracking-wider text-[var(--math-ink-cage)] block">
+      <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-2 border-b border-[var(--border-subtle)] pb-2.5">
+        <div className="space-y-0.5">
+          <span className="text-[11px] font-tabular-mono uppercase tracking-wider text-[var(--math-ink-cage)] block">
             Laboratory 4.2.3.1 • Characteristic Polynomials, Wronskians &amp; Resonance Shift
           </span>
-          <h2 className="font-math-serif text-2xl font-semibold text-[var(--text-primary)]">
+          <h2 className="font-math-serif text-lg sm:text-xl font-semibold text-[var(--text-primary)]">
             Higher-Order Constant-Coefficient ODE &amp; Undetermined Coefficients Lab
           </h2>
-          <p className="text-sm font-math-serif text-[var(--text-secondary)]">
-            Explore how root multiplicities in <KaTeXMath math="P(r) = 0" /> construct the{" "}
-            <KaTeXMath math="n" />-dimensional fundamental solution basis, verify{" "}
-            <KaTeXMath math="W(t) \neq 0" />, and watch root collisions force the{" "}
-            <KaTeXMath math="t^s" /> shift rule.
-          </p>
         </div>
 
         <button
@@ -291,7 +285,7 @@ export function ConstantCoeffHigherOrderLab() {
       </div>
 
       {/* Presets */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2">
         {CONSTANT_COEFF_PRESETS.map((p) => {
           const selected = presetId === p.id;
           return (
@@ -300,16 +294,16 @@ export function ConstantCoeffHigherOrderLab() {
               type="button"
               aria-pressed={selected}
               onClick={() => handleSelectPreset(p)}
-              className={`p-3 border text-left transition-colors ${
+              className={`px-2.5 py-1.5 border text-left transition-colors ${
                 selected
                   ? "border-[var(--math-ink-cage)] bg-[var(--bg-canvas)]"
                   : "border-[var(--border-subtle)] bg-[var(--bg-canvas)]/60 hover:border-[var(--border-strong)]"
               }`}
             >
-              <span className="text-[11px] font-tabular-mono text-[var(--math-ink-cage)] font-semibold block mb-1">
+              <span className="text-[10px] font-tabular-mono text-[var(--math-ink-cage)] font-semibold block">
                 {p.badge}
               </span>
-              <div className="text-xs font-math-serif text-[var(--text-primary)] leading-snug">
+              <div className="text-xs font-math-serif text-[var(--text-primary)] leading-snug truncate">
                 {p.name}
               </div>
             </button>
@@ -318,21 +312,21 @@ export function ConstantCoeffHigherOrderLab() {
       </div>
 
       {/* Equation & Wronskian Strip */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-4">
-        <div className="lg:col-span-5 p-3.5 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] overflow-x-auto space-y-1">
-          <span className="text-[11px] font-tabular-mono uppercase tracking-wider text-[var(--text-muted)] block">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-3">
+        <div className="lg:col-span-5 p-2.5 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] overflow-x-auto space-y-0.5 text-xs">
+          <span className="text-[10px] font-tabular-mono uppercase tracking-wider text-[var(--text-muted)] block">
             Order-{preset.order} Homogeneous Equation
           </span>
           <KaTeXMath math={preset.odeLatex} block />
         </div>
-        <div className="lg:col-span-4 p-3.5 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] overflow-x-auto space-y-1">
-          <span className="text-[11px] font-tabular-mono uppercase tracking-wider text-[var(--text-muted)] block">
+        <div className="lg:col-span-4 p-2.5 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] overflow-x-auto space-y-0.5 text-xs">
+          <span className="text-[10px] font-tabular-mono uppercase tracking-wider text-[var(--text-muted)] block">
             Characteristic Polynomial P(r)
           </span>
           <KaTeXMath math={preset.factoredPolyLatex} block />
         </div>
-        <div className="lg:col-span-3 p-3.5 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] overflow-x-auto space-y-1">
-          <span className="text-[11px] font-tabular-mono uppercase tracking-wider text-[var(--text-muted)] block">
+        <div className="lg:col-span-3 p-2.5 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] overflow-x-auto space-y-0.5 text-xs">
+          <span className="text-[10px] font-tabular-mono uppercase tracking-wider text-[var(--text-muted)] block">
             Abel Wronskian Identity
           </span>
           <KaTeXMath math={preset.abelLatex} block />
@@ -340,9 +334,9 @@ export function ConstantCoeffHigherOrderLab() {
       </div>
 
       {/* Dual Plots: Complex Root Plane + Solution Superposition */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
         {/* Complex Root Plane */}
-        <div className="lg:col-span-5 space-y-3">
+        <div className="lg:col-span-5 space-y-2.5">
           <div className="flex items-center justify-between text-xs font-tabular-mono text-[var(--text-muted)]">
             <span className="flex items-center gap-1.5">
               <GitCommitHorizontal className="w-3.5 h-3.5 text-[var(--math-ink-cage)]" aria-hidden="true" />
@@ -437,13 +431,13 @@ export function ConstantCoeffHigherOrderLab() {
           </SvgCoordinatePlane2D>
 
           {/* Undetermined Coefficients Collision Panel */}
-          <div className="p-4 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] space-y-3">
+          <div className="p-2.5 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] space-y-2">
             <span className="text-xs font-tabular-mono font-semibold text-[var(--math-ink-sweep)] flex items-center gap-1.5">
               <Sparkles className="w-3.5 h-3.5" aria-hidden="true" />
               Undetermined Coefficients: Choose Forcing g(t)
             </span>
 
-            <div className="grid grid-cols-2 gap-2">
+            <div className="grid grid-cols-2 gap-1.5">
               {FORCING_CHOICES.map((fc) => {
                 const active = forcingId === fc.id;
                 return (
@@ -452,7 +446,7 @@ export function ConstantCoeffHigherOrderLab() {
                     type="button"
                     aria-pressed={active}
                     onClick={() => setForcingId(fc.id)}
-                    className={`px-2.5 py-1.5 text-xs font-tabular-mono border text-left transition-colors ${
+                    className={`px-2 py-1 text-xs font-tabular-mono border text-left transition-colors ${
                       active
                         ? "border-[var(--math-ink-sweep)] bg-[#D35323]/15 text-[var(--math-ink-sweep)] font-semibold"
                         : "border-[var(--border-subtle)] bg-[var(--bg-panel)] text-[var(--text-secondary)]"
@@ -464,7 +458,7 @@ export function ConstantCoeffHigherOrderLab() {
               })}
             </div>
 
-            <div className="p-3 border border-[var(--border-subtle)] bg-[var(--bg-panel)] space-y-1.5 text-xs overflow-x-auto">
+            <div className="p-2 border border-[var(--border-subtle)] bg-[var(--bg-panel)] space-y-1 text-xs overflow-x-auto">
               <div className="flex items-center justify-between font-tabular-mono">
                 <span className="text-[var(--text-muted)]">
                   Root Multiplicity s of {forcing.lambdaCoords[0][0] === 0 && forcing.lambdaCoords[0][1] === 1 ? "±i" : forcing.lambdaCoords[0][0]} in P(r):
@@ -485,7 +479,7 @@ export function ConstantCoeffHigherOrderLab() {
         </div>
 
         {/* Time-Domain Superposition & Coefficient Sliders */}
-        <div className="lg:col-span-7 space-y-4">
+        <div className="lg:col-span-7 space-y-2.5">
           <div className="flex items-center justify-between text-xs font-tabular-mono text-[var(--text-muted)]">
             <span className="flex items-center gap-1.5">
               <Activity className="w-3.5 h-3.5 text-[var(--math-ink-sweep)]" aria-hidden="true" />
@@ -543,7 +537,7 @@ export function ConstantCoeffHigherOrderLab() {
           </SvgCoordinatePlane2D>
 
           {/* Coefficient Sliders */}
-          <div className="p-4 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] space-y-3">
+          <div className="p-2.5 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] space-y-2">
             <div className="flex flex-wrap items-center justify-between gap-2 text-xs font-tabular-mono">
               <span className="text-[var(--text-primary)] font-semibold">
                 Fundamental Basis Weights (General Solution)
@@ -551,14 +545,14 @@ export function ConstantCoeffHigherOrderLab() {
               <span className="text-[var(--math-ink-sweep)]">Combined Curve: y_h(t)</span>
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
               {preset.basis.map((b, idx) => {
                 const sliderId = `const-coeff-c-${idx + 1}`;
                 const val = weights[idx] ?? 0;
                 return (
                   <div
                     key={sliderId}
-                    className="p-2.5 border border-[var(--border-subtle)] bg-[var(--bg-panel)] space-y-1.5"
+                    className="p-2 border border-[var(--border-subtle)] bg-[var(--bg-panel)] space-y-1"
                   >
                     <div className="flex items-center justify-between text-xs font-tabular-mono">
                       <label htmlFor={sliderId} className="flex items-center gap-1.5">

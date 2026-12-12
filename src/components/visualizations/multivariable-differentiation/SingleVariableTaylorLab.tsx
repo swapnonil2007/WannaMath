@@ -239,9 +239,9 @@ export function SingleVariableTaylorLab() {
       className="border border-[var(--border-strong)] bg-[var(--bg-panel)]"
     >
       {/* Header */}
-      <div className="border-b border-[var(--border-subtle)] px-6 py-4 flex flex-wrap items-center justify-between gap-3 bg-[var(--bg-elevated)]">
-        <div className="space-y-1">
-          <div className="flex items-center gap-2">
+      <div className="border-b border-[var(--border-subtle)] px-4 py-2.5 flex flex-wrap items-center justify-between gap-2 bg-[var(--bg-elevated)]">
+        <div className="space-y-0.5">
+          <div className="flex flex-wrap items-center gap-2">
             <span className="px-2 py-0.5 text-[11px] font-tabular-mono uppercase tracking-wider border border-[var(--math-ink-diff)] text-[var(--math-ink-diff)] bg-[var(--bg-canvas)]">
               LAB 3.1.6A • 1D TAYLOR POLYNOMIAL Tₙ(x) &amp; REMAINDER
             </span>
@@ -249,7 +249,7 @@ export function SingleVariableTaylorLab() {
               Degree n = {effDegree} around x₀ = {centerX0.toFixed(2)}
             </span>
           </div>
-          <h3 className="text-lg font-serif font-semibold text-[var(--text-primary)]">
+          <h3 className="text-base sm:text-lg font-serif font-semibold text-[var(--text-primary)]">
             Osculating Polynomial Convergence &amp; Lagrange Remainder Error |Rₙ(x)|
           </h3>
         </div>
@@ -257,7 +257,7 @@ export function SingleVariableTaylorLab() {
         <button
           type="button"
           onClick={resetDefaults}
-          className="px-3 py-1.5 text-xs font-sans border border-[var(--border-subtle)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] bg-[var(--bg-canvas)] inline-flex items-center gap-1.5"
+          className="px-2.5 py-1 text-xs font-sans border border-[var(--border-subtle)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] bg-[var(--bg-canvas)] inline-flex items-center gap-1.5 cursor-pointer"
         >
           <RotateCcw className="w-3.5 h-3.5" aria-hidden="true" />
           Reset
@@ -265,17 +265,17 @@ export function SingleVariableTaylorLab() {
       </div>
 
       {/* Presets & Sliders */}
-      <div className="border-b border-[var(--border-subtle)] px-6 py-4 space-y-4 bg-[var(--bg-canvas)]">
-        <div className="flex flex-wrap gap-2">
+      <div className="border-b border-[var(--border-subtle)] px-4 py-2.5 space-y-2.5 bg-[var(--bg-canvas)]">
+        <div className="flex flex-wrap gap-1.5">
           {TAYLOR_1D_PRESETS.map((p) => (
             <button
               key={p.id}
               type="button"
               aria-pressed={presetId === p.id}
               onClick={() => selectPreset(p)}
-              className={`px-3 py-1.5 text-xs font-sans border transition-colors ${
+              className={`px-2.5 py-1 text-xs font-sans border transition-colors cursor-pointer ${
                 presetId === p.id
-                  ? "border-[var(--math-ink-diff)] bg-[#FBEAA4]/15 text-[var(--text-primary)]"
+                  ? "border-[var(--math-ink-diff)] bg-[#FBEAA4]/15 text-[var(--text-primary)] font-medium"
                   : "border-[var(--border-subtle)] bg-[var(--bg-panel)] text-[var(--text-secondary)] hover:border-[var(--border-strong)]"
               }`}
             >
@@ -296,8 +296,8 @@ export function SingleVariableTaylorLab() {
           compact
         />
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-          <div className="p-3 border border-[var(--border-subtle)] bg-[var(--bg-panel)] space-y-1.5">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
+          <div className="px-3 py-2 border border-[var(--border-subtle)] bg-[var(--bg-panel)] space-y-1">
             <div className="flex items-center justify-between text-xs font-sans">
               <span className="text-[var(--text-secondary)] flex items-center gap-1">
                 <Layers className="w-3.5 h-3.5 text-[var(--math-ink-sweep)]" aria-hidden="true" />
@@ -319,7 +319,7 @@ export function SingleVariableTaylorLab() {
             />
           </div>
 
-          <div className="p-3 border border-[var(--border-subtle)] bg-[var(--bg-panel)] space-y-1.5">
+          <div className="px-3 py-2 border border-[var(--border-subtle)] bg-[var(--bg-panel)] space-y-1">
             <div className="flex items-center justify-between text-xs font-sans">
               <span className="text-[var(--text-secondary)]">
                 Expansion Center <strong className="text-[var(--math-ink-x)] font-mono">x₀</strong>
@@ -340,7 +340,7 @@ export function SingleVariableTaylorLab() {
             />
           </div>
 
-          <div className="p-3 border border-[var(--border-subtle)] bg-[var(--bg-panel)] space-y-1.5">
+          <div className="px-3 py-2 border border-[var(--border-subtle)] bg-[var(--bg-panel)] space-y-1">
             <div className="flex items-center justify-between text-xs font-sans">
               <span className="text-[var(--text-secondary)]">
                 Evaluation Probe <strong className="text-[var(--math-ink-y)] font-mono">x</strong>
@@ -365,7 +365,7 @@ export function SingleVariableTaylorLab() {
 
       {/* Dual Viewports: Function + Taylor Approximation | Remainder Error Curve */}
       <div className="grid grid-cols-1 lg:grid-cols-12 divide-y lg:divide-y-0 lg:divide-x divide-[var(--border-subtle)]">
-        <div className="lg:col-span-7 p-5 space-y-3">
+        <div className="lg:col-span-7 p-3.5 space-y-2">
           <div className="flex items-center justify-between">
             <span className="text-xs font-sans font-semibold text-[var(--text-primary)]">
               1. Exact Curve <KaTeXMath math="f(x)" /> (Teal) vs.{" "}
@@ -380,12 +380,13 @@ export function SingleVariableTaylorLab() {
             xRange={xRange}
             yRange={yRange}
             width={540}
-            height={300}
+            height={295}
             xLabel="x"
             yLabel="y"
             xColor="#8D9FCE"
             yColor="#029091"
             ariaLabel="Taylor polynomial approximation graph"
+            className="w-full h-[295px] border border-[var(--border-subtle)] bg-[var(--bg-canvas)] select-none"
           >
             {({ toSvgX, toSvgY }) => {
               const fLine = data.fPts
@@ -454,7 +455,7 @@ export function SingleVariableTaylorLab() {
           </SvgCoordinatePlane2D>
         </div>
 
-        <div className="lg:col-span-5 p-5 space-y-3">
+        <div className="lg:col-span-5 p-3.5 space-y-2">
           <div className="flex items-center justify-between">
             <span className="text-xs font-sans font-semibold text-[var(--text-primary)]">
               2. Lagrange Remainder Error{" "}
@@ -472,12 +473,13 @@ export function SingleVariableTaylorLab() {
             xRange={xRange}
             yRange={[-0.1, 2.5]}
             width={400}
-            height={300}
+            height={295}
             xLabel="x"
             yLabel="|Rₙ(x)|"
             xColor="#8D9FCE"
             yColor="#B95869"
             ariaLabel="Taylor remainder error plot"
+            className="w-full h-[295px] border border-[var(--border-subtle)] bg-[var(--bg-canvas)] select-none"
           >
             {({ toSvgX, toSvgY }) => {
               const errLine = data.errPts
@@ -518,47 +520,47 @@ export function SingleVariableTaylorLab() {
       </div>
 
       {/* Term Breakdown & Telemetry */}
-      <div className="border-t border-[var(--border-subtle)] px-6 py-4 bg-[var(--bg-elevated)] space-y-3">
-        <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-          <div className="p-3 border border-[var(--border-subtle)] bg-[var(--bg-canvas)]">
+      <div className="border-t border-[var(--border-subtle)] px-4 py-2.5 bg-[var(--bg-elevated)] space-y-2.5">
+        <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+          <div className="p-2.5 border border-[var(--border-subtle)] bg-[var(--bg-canvas)]">
             <div className="text-[11px] font-sans text-[var(--text-muted)]">
               Exact f({probeX.toFixed(2)})
             </div>
-            <div className="mt-1 text-base font-tabular-mono text-[var(--math-ink-z)]">
+            <div className="mt-0.5 text-sm font-tabular-mono text-[var(--math-ink-z)]">
               {Number.isFinite(data.fAtProbe) ? data.fAtProbe.toFixed(5) : "NaN"}
             </div>
           </div>
-          <div className="p-3 border border-[var(--border-subtle)] bg-[var(--bg-canvas)]">
+          <div className="p-2.5 border border-[var(--border-subtle)] bg-[var(--bg-canvas)]">
             <div className="text-[11px] font-sans text-[var(--text-muted)]">
               Taylor T_{effDegree}({probeX.toFixed(2)})
             </div>
-            <div className="mt-1 text-base font-tabular-mono text-[var(--math-ink-sweep)]">
+            <div className="mt-0.5 text-sm font-tabular-mono text-[var(--math-ink-sweep)]">
               {Number.isFinite(data.tAtProbe) ? data.tAtProbe.toFixed(5) : "NaN"}
             </div>
           </div>
-          <div className="p-3 border border-[var(--border-subtle)] bg-[var(--bg-canvas)]">
+          <div className="p-2.5 border border-[var(--border-subtle)] bg-[var(--bg-canvas)]">
             <div className="text-[11px] font-sans text-[var(--text-muted)]">
               Remainder |R_{effDegree}|
             </div>
-            <div className="mt-1 text-base font-tabular-mono text-[var(--math-ink-upper)]">
+            <div className="mt-0.5 text-sm font-tabular-mono text-[var(--math-ink-upper)]">
               {Number.isFinite(data.remAtProbe)
                 ? data.remAtProbe.toExponential(2)
                 : "NaN"}
             </div>
           </div>
-          <div className="p-3 border border-[var(--border-subtle)] bg-[var(--bg-canvas)]">
+          <div className="p-2.5 border border-[var(--border-subtle)] bg-[var(--bg-canvas)]">
             <div className="text-[11px] font-sans text-[var(--text-muted)]">
               Term Coefficients c_k
             </div>
-            <div className="mt-1 text-[11px] font-tabular-mono text-[var(--math-ink-diff)] truncate">
+            <div className="mt-0.5 text-[11px] font-tabular-mono text-[var(--math-ink-diff)] truncate">
               {data.polyTerms.map((t) => t.coeff.toFixed(2)).join(", ")}
             </div>
           </div>
         </div>
 
         {preset && (
-          <div className="p-3 border border-[var(--math-ink-diff)]/40 bg-[var(--bg-canvas)] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-            <div className="space-y-1">
+          <div className="p-2.5 border border-[var(--math-ink-diff)]/40 bg-[var(--bg-canvas)] flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+            <div className="space-y-0.5">
               <div className="text-xs font-sans font-semibold text-[var(--math-ink-diff)] inline-flex items-center gap-1.5">
                 <Sparkles className="w-3.5 h-3.5" aria-hidden="true" />
                 {preset.label}
@@ -567,7 +569,7 @@ export function SingleVariableTaylorLab() {
                 {preset.radiusNote}
               </p>
             </div>
-            <div className="shrink-0 px-3 py-1.5 border border-[var(--border-subtle)] bg-[var(--bg-panel)] overflow-x-auto">
+            <div className="shrink-0 px-2.5 py-1 border border-[var(--border-subtle)] bg-[var(--bg-panel)] overflow-x-auto">
               <KaTeXMath math={preset.exactSeriesLatex} />
             </div>
           </div>

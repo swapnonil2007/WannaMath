@@ -267,24 +267,26 @@ export function AutonomousPhaseLineLab() {
   return (
     <section
       id="autonomous-phase-line-bifurcation"
-      className="border border-[var(--border-strong)] bg-[var(--bg-panel)] p-6 space-y-6"
+      className="border border-[var(--border-strong)] bg-[var(--bg-panel)] p-4 space-y-3.5"
     >
       {/* Header */}
-      <div className="border-b border-[var(--border-subtle)] pb-4 space-y-1">
-        <span className="text-xs font-tabular-mono uppercase tracking-wider text-[var(--math-ink-y)] block">
-          Laboratory 4.1.2.1 • 1D Phase Lines, Equilibrium Stability &amp; Bifurcations
-        </span>
-        <h2 className="font-math-serif text-2xl font-semibold text-[var(--text-primary)]">
-          Autonomous Stability Analyzer &amp; Parameter Bifurcation Explorer
-        </h2>
-        <p className="text-sm font-math-serif text-[var(--text-secondary)]">
-          Scrub control parameter <KaTeXMath math="r" /> to watch attractors and repellers collide,
-          exchange stability, or undergo sudden catastrophic tipping points across three linked views.
+      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border-subtle)] pb-2.5">
+        <div className="space-y-0.5">
+          <span className="text-[11px] font-tabular-mono uppercase tracking-wider text-[var(--math-ink-y)] block">
+            Laboratory 4.1.2.1 • 1D Phase Lines, Equilibrium Stability &amp; Bifurcations
+          </span>
+          <h2 className="font-math-serif text-lg sm:text-xl font-semibold text-[var(--text-primary)]">
+            Autonomous Stability Analyzer &amp; Parameter Bifurcation Explorer
+          </h2>
+        </div>
+        <p className="text-xs font-math-serif text-[var(--text-secondary)] max-w-xl">
+          Scrub <KaTeXMath math="r" /> to watch attractors and repellers collide, exchange stability,
+          or jump across three linked views.
         </p>
       </div>
 
       {/* Presets */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2">
         {AUTO_PRESETS.map((p) => {
           const selected = !isCustom && presetId === p.id;
           return (
@@ -293,16 +295,16 @@ export function AutonomousPhaseLineLab() {
               type="button"
               aria-pressed={selected}
               onClick={() => handleSelectPreset(p)}
-              className={`p-3 border text-left transition-colors ${
+              className={`px-2.5 py-1.5 border text-left transition-colors ${
                 selected
                   ? "border-[var(--math-ink-y)] bg-[var(--bg-canvas)]"
                   : "border-[var(--border-subtle)] bg-[var(--bg-canvas)]/60 hover:border-[var(--border-strong)]"
               }`}
             >
-              <span className="text-[11px] font-tabular-mono text-[var(--math-ink-y)] font-semibold block mb-1">
+              <span className="text-[10px] font-tabular-mono text-[var(--math-ink-y)] font-semibold block">
                 {p.badge}
               </span>
-              <div className="text-xs font-math-serif text-[var(--text-primary)] leading-snug">
+              <div className="text-xs font-math-serif text-[var(--text-primary)] leading-snug truncate">
                 {p.name}
               </div>
             </button>
@@ -311,7 +313,7 @@ export function AutonomousPhaseLineLab() {
       </div>
 
       {/* Expression & Control Parameter r Row */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 items-center">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-3 items-center">
         <div className="lg:col-span-6">
           <MathExpressionInput
             label="Autonomous Rate Law f(y, r)"
@@ -324,7 +326,7 @@ export function AutonomousPhaseLineLab() {
             }}
           />
         </div>
-        <div className="lg:col-span-6 p-3.5 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] space-y-2.5">
+        <div className="lg:col-span-6 p-2.5 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] space-y-1.5">
           <div className="flex justify-between text-xs font-tabular-mono">
             <span className="text-[var(--math-ink-diff)] font-semibold flex items-center gap-1.5">
               <Sliders className="w-3.5 h-3.5" aria-hidden="true" />
@@ -344,20 +346,20 @@ export function AutonomousPhaseLineLab() {
             className="w-full accent-[#FBEAA4]"
             aria-label="Bifurcation parameter r"
           />
-          <p className="text-xs font-math-serif text-[var(--text-secondary)]">
+          <p className="text-[11px] font-math-serif text-[var(--text-secondary)] leading-snug">
             {!isCustom ? activePreset.insight : "Adjust r to watch equilibrium points y* create, merge, or swap stability."}
           </p>
         </div>
       </div>
 
-      {/* Top Row: Phase Rate Curve f(y) + Time Trajectories y(t) */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+      {/* 3-Column Studio Row: Phase Rate f(y) + Time Trajectories y(t) + Bifurcation Diagram y* vs r */}
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
         {/* Left: dy/dt vs y + Phase Line */}
-        <div className="lg:col-span-6 space-y-2.5">
+        <div className="lg:col-span-4 space-y-2">
           <div className="flex items-center justify-between text-xs font-tabular-mono text-[var(--text-muted)]">
             <span className="flex items-center gap-1.5 text-[var(--math-ink-x)]">
               <GitCommitHorizontal className="w-3.5 h-3.5" aria-hidden="true" />
-              <span>Phase Derivative f(y) &amp; 1D Phase Line (y-axis flow)</span>
+              <span>f(y) &amp; 1D Phase Line</span>
             </span>
             <span>{analysis.equilibria.length} Equilibria</span>
           </div>
@@ -367,11 +369,11 @@ export function AutonomousPhaseLineLab() {
             yRange={[-2.2, 2.2]}
             xLabel="y"
             yLabel="dy/dt"
-            width={420}
-            height={280}
+            width={380}
+            height={290}
             ariaLabel="Rate curve dy/dt vs y with 1D phase line equilibria markers"
             onSelectPoint={(y) => setSeedY0(Number(y.toFixed(2)))}
-            className="w-full h-[280px] border border-[var(--border-subtle)] bg-[var(--bg-canvas)] cursor-crosshair select-none"
+            className="w-full h-[290px] border border-[var(--border-subtle)] bg-[var(--bg-canvas)] cursor-crosshair select-none"
           >
             {({ toSvgX, toSvgY }) => {
               const zeroY = toSvgY(0);
@@ -456,16 +458,16 @@ export function AutonomousPhaseLineLab() {
           </SvgCoordinatePlane2D>
 
           {/* Equilibria Classification Pills */}
-          <div className="flex flex-wrap gap-2 text-xs font-tabular-mono">
+          <div className="flex flex-wrap gap-1.5 text-[11px] font-tabular-mono">
             {analysis.equilibria.length === 0 ? (
-              <span className="px-2.5 py-1 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] text-[var(--text-muted)]">
+              <span className="px-2 py-0.5 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] text-[var(--text-muted)]">
                 No Real Equilibria (Unbounded drift)
               </span>
             ) : (
               analysis.equilibria.map((eq, idx) => (
                 <span
                   key={idx}
-                  className="px-2.5 py-1 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] text-[var(--text-primary)]"
+                  className="px-2 py-0.5 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] text-[var(--text-primary)]"
                 >
                   y* = {eq.yStar.toFixed(2)}{" "}
                   <span
@@ -487,14 +489,14 @@ export function AutonomousPhaseLineLab() {
           </div>
         </div>
 
-        {/* Right: Solution Trajectories y(t) */}
-        <div className="lg:col-span-6 space-y-2.5">
+        {/* Middle: Solution Trajectories y(t) */}
+        <div className="lg:col-span-4 space-y-2">
           <div className="flex items-center justify-between text-xs font-tabular-mono text-[var(--text-muted)]">
             <span className="flex items-center gap-1.5 text-[var(--math-ink-sweep)]">
               <Activity className="w-3.5 h-3.5" aria-hidden="true" />
-              <span>Time Trajectories y(t) (Click/drag slider to set y₀ = {seedY0.toFixed(2)})</span>
+              <span>Trajectories y(t) (y₀ = {seedY0.toFixed(2)})</span>
             </span>
-            <span>dy/dt|_y₀ = {analysis.rateAtSeed.toFixed(2)}</span>
+            <span>y&apos;|_y₀ = {analysis.rateAtSeed.toFixed(2)}</span>
           </div>
 
           <SvgCoordinatePlane2D
@@ -502,11 +504,11 @@ export function AutonomousPhaseLineLab() {
             yRange={yBounds}
             xLabel="t"
             yLabel="y(t)"
-            width={420}
-            height={280}
+            width={380}
+            height={290}
             ariaLabel="Time-domain trajectories y(t) showing attraction to stable equilibria"
             onSelectPoint={(_, y) => setSeedY0(Number(y.toFixed(2)))}
-            className="w-full h-[280px] border border-[var(--border-subtle)] bg-[var(--bg-canvas)] cursor-crosshair select-none"
+            className="w-full h-[290px] border border-[var(--border-subtle)] bg-[var(--bg-canvas)] cursor-crosshair select-none"
           >
             {({ toSvgX, toSvgY }) => {
               const pathStr = (pts: [number, number][]) =>
@@ -572,7 +574,7 @@ export function AutonomousPhaseLineLab() {
           </SvgCoordinatePlane2D>
 
           <div className="space-y-1">
-            <div className="flex justify-between text-xs font-tabular-mono text-[var(--math-ink-diff)]">
+            <div className="flex justify-between text-[11px] font-tabular-mono text-[var(--math-ink-diff)]">
               <span>Initial Condition y(0) = y₀</span>
               <span>y₀ = {seedY0.toFixed(2)}</span>
             </div>
@@ -588,62 +590,60 @@ export function AutonomousPhaseLineLab() {
             />
           </div>
         </div>
-      </div>
 
-      {/* Bottom: Bifurcation Diagram y* vs r */}
-      <div className="p-4 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] space-y-2.5">
-        <div className="flex flex-wrap items-center justify-between gap-2 text-xs font-tabular-mono">
-          <span className="text-[var(--math-ink-y)] font-semibold">
-            BIFURCATION DIAGRAM: EQUILIBRIA y* VS. CONTROL PARAMETER r (CLICK TO JUMP r)
-          </span>
-          <span className="text-[var(--text-muted)]">
-            Solid Green = Stable Attractor | Red = Unstable Repeller
-          </span>
-        </div>
+        {/* Right: Bifurcation Diagram y* vs r */}
+        <div className="lg:col-span-4 space-y-2">
+          <div className="flex items-center justify-between text-xs font-tabular-mono text-[var(--text-muted)]">
+            <span className="text-[var(--math-ink-y)] font-semibold">
+              Bifurcation y* vs. r (Click to jump)
+            </span>
+            <span>Green=Sink | Red=Source</span>
+          </div>
 
-        <SvgCoordinatePlane2D
-          xRange={rRange}
-          yRange={yBounds}
-          xLabel="r"
-          yLabel="y*"
-          width={760}
-          height={210}
-          ariaLabel="Bifurcation diagram showing equilibrium branches vs control parameter r"
-          onSelectPoint={(r) => setParamR(Number(r.toFixed(2)))}
-          className="w-full h-[210px] border border-[var(--border-subtle)] bg-[var(--bg-panel)] cursor-crosshair select-none"
-        >
-          {({ toSvgX, toSvgY }) => (
-            <g>
-              {/* Equilibria Scatter Branches */}
-              {analysis.bifPoints.map((pt, idx) => (
-                <circle
-                  key={`bp-${idx}`}
-                  cx={toSvgX(pt.r)}
-                  cy={toSvgY(pt.yStar)}
-                  r="2.2"
-                  fill={
-                    pt.kind === "stable"
-                      ? "#96B898"
-                      : pt.kind === "unstable"
-                      ? "#D35323"
-                      : "#FBEAA4"
-                  }
+          <SvgCoordinatePlane2D
+            xRange={rRange}
+            yRange={yBounds}
+            xLabel="r"
+            yLabel="y*"
+            width={380}
+            height={290}
+            ariaLabel="Bifurcation diagram showing equilibrium branches vs control parameter r"
+            onSelectPoint={(r) => setParamR(Number(r.toFixed(2)))}
+            className="w-full h-[290px] border border-[var(--border-subtle)] bg-[var(--bg-canvas)] cursor-crosshair select-none"
+          >
+            {({ toSvgX, toSvgY }) => (
+              <g>
+                {/* Equilibria Scatter Branches */}
+                {analysis.bifPoints.map((pt, idx) => (
+                  <circle
+                    key={`bp-${idx}`}
+                    cx={toSvgX(pt.r)}
+                    cy={toSvgY(pt.yStar)}
+                    r="2.2"
+                    fill={
+                      pt.kind === "stable"
+                        ? "#96B898"
+                        : pt.kind === "unstable"
+                        ? "#D35323"
+                        : "#FBEAA4"
+                    }
+                  />
+                ))}
+
+                {/* Active Parameter Hairline r */}
+                <line
+                  x1={toSvgX(safeR)}
+                  y1={toSvgY(yBounds[0])}
+                  x2={toSvgX(safeR)}
+                  y2={toSvgY(yBounds[1])}
+                  stroke="#FBEAA4"
+                  strokeWidth="1.75"
+                  strokeDasharray="4 3"
                 />
-              ))}
-
-              {/* Active Parameter Hairline r */}
-              <line
-                x1={toSvgX(safeR)}
-                y1={toSvgY(yBounds[0])}
-                x2={toSvgX(safeR)}
-                y2={toSvgY(yBounds[1])}
-                stroke="#FBEAA4"
-                strokeWidth="1.75"
-                strokeDasharray="4 3"
-              />
-            </g>
-          )}
-        </SvgCoordinatePlane2D>
+              </g>
+            )}
+          </SvgCoordinatePlane2D>
+        </div>
       </div>
     </section>
   );

@@ -272,9 +272,9 @@ export function LagrangeMultipliersLab() {
       className="border border-[var(--border-strong)] bg-[var(--bg-panel)]"
     >
       {/* Header */}
-      <div className="border-b border-[var(--border-subtle)] px-6 py-4 flex flex-wrap items-center justify-between gap-3 bg-[var(--bg-elevated)]">
-        <div className="space-y-1">
-          <div className="flex items-center gap-2">
+      <div className="border-b border-[var(--border-subtle)] px-4 py-2.5 flex flex-wrap items-center justify-between gap-2 bg-[var(--bg-elevated)]">
+        <div className="space-y-0.5">
+          <div className="flex flex-wrap items-center gap-2">
             <span className="px-2 py-0.5 text-[11px] font-tabular-mono uppercase tracking-wider border border-[var(--math-ink-upper)] text-[var(--math-ink-upper)] bg-[var(--bg-canvas)]">
               LAB 3.1.4 • LAGRANGE MULTIPLIERS &amp; CONSTRAINED TANGENCY
             </span>
@@ -284,7 +284,7 @@ export function LagrangeMultipliersLab() {
               </span>
             )}
           </div>
-          <h2 className="font-math-serif text-xl sm:text-2xl font-semibold text-[var(--text-primary)]">
+          <h2 className="font-math-serif text-lg sm:text-xl font-semibold text-[var(--text-primary)]">
             Constrained Optimization <KaTeXMath math="\nabla f(x,y) = \lambda\,\nabla g(x,y)" /> Along <KaTeXMath math="g(x,y) = c" />
           </h2>
         </div>
@@ -298,7 +298,7 @@ export function LagrangeMultipliersLab() {
                 type="button"
                 aria-pressed={active}
                 onClick={() => handleSelectPreset(p)}
-                className={`px-2.5 py-1 text-xs font-tabular-mono border transition-colors ${
+                className={`px-2.5 py-1 text-xs font-tabular-mono border transition-colors cursor-pointer ${
                   active
                     ? "border-[var(--math-ink-upper)] bg-[#B95869]/15 text-[var(--text-primary)] font-semibold"
                     : "border-[var(--border-subtle)] bg-[var(--bg-canvas)] text-[var(--text-secondary)] hover:border-[var(--border-strong)]"
@@ -312,11 +312,12 @@ export function LagrangeMultipliersLab() {
       </div>
 
       {/* Custom Objective & Parametric Constraint Inputs */}
-      <div className="border-b border-[var(--border-subtle)] px-6 py-4 bg-[var(--bg-canvas)] space-y-4">
+      <div className="border-b border-[var(--border-subtle)] px-4 py-2.5 bg-[var(--bg-canvas)] space-y-2.5">
         <MathExpressionInput
           label="Type Custom Objective Function f(x, y) to Maximize / Minimize:"
           prefixLatex="f(x,y) ="
           value={fExpr}
+          compact
           onChange={(val) => {
             setFExpr(val);
             setIsCustom(true);
@@ -324,8 +325,8 @@ export function LagrangeMultipliersLab() {
           allowedVars={["x", "y"]}
         />
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
-          <label className="block space-y-1">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+          <label className="block space-y-0.5">
             <span className="text-[11px] font-tabular-mono uppercase tracking-wider text-[var(--math-ink-upper)] block">
               Constraint Curve <KaTeXMath math="x(t)" /> (t ∈ [{tMin.toFixed(1)}, {tMax.toFixed(2)}])
             </span>
@@ -336,11 +337,11 @@ export function LagrangeMultipliersLab() {
                 setXParamExpr(e.target.value);
                 setIsCustom(true);
               }}
-              className="w-full px-2.5 py-1.5 text-xs font-tabular-mono bg-[var(--bg-panel)] border border-[var(--border-subtle)] text-[var(--text-primary)] focus:outline-none focus:border-[var(--math-ink-upper)]"
+              className="w-full px-2 py-1 text-xs font-tabular-mono bg-[var(--bg-panel)] border border-[var(--border-subtle)] text-[var(--text-primary)] focus:outline-none focus:border-[var(--math-ink-upper)]"
             />
           </label>
 
-          <label className="block space-y-1">
+          <label className="block space-y-0.5">
             <span className="text-[11px] font-tabular-mono uppercase tracking-wider text-[var(--math-ink-upper)] block">
               Constraint Curve <KaTeXMath math="y(t)" /> (t ∈ [{tMin.toFixed(1)}, {tMax.toFixed(2)}])
             </span>
@@ -351,7 +352,7 @@ export function LagrangeMultipliersLab() {
                 setYParamExpr(e.target.value);
                 setIsCustom(true);
               }}
-              className="w-full px-2.5 py-1.5 text-xs font-tabular-mono bg-[var(--bg-panel)] border border-[var(--border-subtle)] text-[var(--text-primary)] focus:outline-none focus:border-[var(--math-ink-upper)]"
+              className="w-full px-2 py-1 text-xs font-tabular-mono bg-[var(--bg-panel)] border border-[var(--border-subtle)] text-[var(--text-primary)] focus:outline-none focus:border-[var(--math-ink-upper)]"
             />
           </label>
         </div>
@@ -360,9 +361,9 @@ export function LagrangeMultipliersLab() {
       {/* Main Split View */}
       <div className="grid grid-cols-1 lg:grid-cols-12">
         {/* Left: 3D Constrained Ridge & Fence Viewport */}
-        <div className="lg:col-span-7 border-b lg:border-b-0 lg:border-r border-[var(--border-subtle)] p-5 space-y-4 bg-[var(--bg-canvas)]">
+        <div className="lg:col-span-7 border-b lg:border-b-0 lg:border-r border-[var(--border-subtle)] p-3.5 space-y-3 bg-[var(--bg-canvas)]">
           <ThreeOrbitViewport
-            heightClassName="h-[390px] sm:h-[430px]"
+            heightClassName="h-[335px] sm:h-[350px]"
             cameraPosition={[3.3, 2.5, 3.3]}
             cameraTarget={[0, 0.25, 0]}
             titleBadge="3D Objective Surface z = f(x,y) & Constrained Space Curve"
@@ -507,7 +508,7 @@ export function LagrangeMultipliersLab() {
           />
 
           {/* Symbolic Formulation Card */}
-          <div className="p-4 border border-[var(--border-subtle)] bg-[var(--bg-panel)] space-y-2">
+          <div className="p-3 border border-[var(--border-subtle)] bg-[var(--bg-panel)] space-y-1.5">
             <div className="flex items-center justify-between">
               <span className="text-[11px] font-tabular-mono uppercase tracking-wider text-[var(--text-muted)]">
                 LAGRANGE TANGENCY CONDITION AT ({activeState.xc.toFixed(2)}, {activeState.yc.toFixed(2)})
@@ -516,13 +517,13 @@ export function LagrangeMultipliersLab() {
                 |sin θ| = {activeState.sinTheta.toFixed(3)}
               </span>
             </div>
-            <div className="overflow-x-auto py-1">
+            <div className="overflow-x-auto py-0.5">
               <KaTeXMath
                 math={`\\underbrace{\\langle ${activeState.fx.toFixed(2)},\\; ${activeState.fy.toFixed(2)} \\rangle}_{\\color{#D35323}{\\nabla f}} \\approx \\underbrace{(${activeState.lambdaEst.toFixed(2)})}_{\\lambda_{\\text{proj}}} \\underbrace{\\langle ${activeState.nx.toFixed(2)},\\; ${activeState.ny.toFixed(2)} \\rangle}_{\\color{#8D9FCE}{\\hat{\\mathbf{N}}_g}}, \\qquad \\frac{df}{ds} = \\nabla f \\cdot \\hat{\\mathbf{T}} = \\color{#96B898}{${activeState.dfds.toFixed(3)}}`}
                 block
               />
             </div>
-            <p className="font-math-serif text-sm text-[var(--text-secondary)]">
+            <p className="font-math-serif text-xs text-[var(--text-secondary)]">
               {isCustom
                 ? "When the directional derivative along the constraint df/ds = ∇f · T vanishes, the level curve f(x,y) = k is tangent to the constraint curve and ∇f aligns parallel to the constraint normal N_g."
                 : activePreset.note}
@@ -531,8 +532,8 @@ export function LagrangeMultipliersLab() {
         </div>
 
         {/* Right: 2D Contour Tangency & Gradient Collinearity Inspector */}
-        <div className="lg:col-span-5 p-5 space-y-4 bg-[var(--bg-panel)]">
-          <div className="space-y-2">
+        <div className="lg:col-span-5 p-3.5 space-y-3 bg-[var(--bg-panel)]">
+          <div className="space-y-1.5">
             <div className="flex items-center justify-between">
               <span className="text-xs font-tabular-mono uppercase tracking-wider text-[var(--text-secondary)] flex items-center gap-1.5">
                 <Target className="w-3.5 h-3.5 text-[var(--math-ink-upper)]" aria-hidden="true" />
@@ -546,8 +547,9 @@ export function LagrangeMultipliersLab() {
             <SvgCoordinatePlane2D
               xRange={[bounds.xMin, bounds.xMax]}
               yRange={[bounds.yMin, bounds.yMax]}
-              height={275}
+              height={285}
               ariaLabel="2D Contour Tangency and Lagrange Multiplier Alignment Diagram"
+              className="w-full h-[285px] border border-[var(--border-subtle)] bg-[var(--bg-canvas)] select-none"
             >
               {({ toSvgX, toSvgY }) => {
                 const { xc, yc, fx, fy, gradMagnitude, nx, ny, tx, ty } =
@@ -677,7 +679,7 @@ export function LagrangeMultipliersLab() {
           </div>
 
           {/* Parameter Scrubber + Quick-Snap Extrema Buttons */}
-          <div className="p-4 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] space-y-3">
+          <div className="p-3 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] space-y-2.5">
             <div className="flex items-center justify-between text-xs font-tabular-mono">
               <span className="text-[var(--math-ink-upper)] font-semibold">
                 Walk Along Constraint Parameter t

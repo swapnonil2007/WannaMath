@@ -146,15 +146,15 @@ export function TwoSamplePairedWelchLab() {
   return (
     <section
       aria-label="Paired Before-After vs Independent Welch t-Test Laboratory"
-      className="border border-[var(--border-strong)] bg-[var(--bg-panel)] p-4 sm:p-6 space-y-5"
+      className="border border-[var(--border-strong)] bg-[var(--bg-panel)] p-4 space-y-3.5"
     >
       {/* Header + Mode Switcher */}
-      <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3 border-b border-[var(--border-subtle)] pb-4">
+      <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3 border-b border-[var(--border-subtle)] pb-2.5">
         <div>
-          <span className="text-xs font-tabular-mono uppercase tracking-wider text-[var(--math-ink-x)] block">
+          <span className="text-[11px] font-tabular-mono uppercase tracking-wider text-[var(--math-ink-x)] block">
             Interactive Laboratory S.5.1 • Canceling Baseline Noise vs. Unpooled Variance
           </span>
-          <h2 className="font-math-serif text-xl sm:text-2xl font-semibold text-[var(--text-primary)]">
+          <h2 className="font-math-serif text-lg sm:text-xl font-semibold text-[var(--text-primary)]">
             Two-Group Comparisons: Paired <KaTeXMath math="t" /> vs. Welch&apos;s <KaTeXMath math="t" /> &amp; Cohen&apos;s <KaTeXMath math="d" />
           </h2>
         </div>
@@ -164,43 +164,36 @@ export function TwoSamplePairedWelchLab() {
             type="button"
             aria-pressed={mode === "paired"}
             onClick={() => setMode("paired")}
-            className={`px-3 py-1.5 border text-xs font-tabular-mono cursor-pointer ${
+            className={`px-2.5 py-1 border text-xs font-tabular-mono cursor-pointer ${
               mode === "paired"
                 ? "border-[var(--math-ink-x)] bg-[#8D9FCE]/20 text-[var(--text-primary)] font-semibold"
                 : "border-[var(--border-subtle)] bg-[var(--bg-canvas)] text-[var(--text-secondary)]"
             }`}
           >
-            1. Paired Before–After Slopegraph
+            1. Paired Slopegraph
           </button>
           <button
             type="button"
             aria-pressed={mode === "welch"}
             onClick={() => setMode("welch")}
-            className={`px-3 py-1.5 border text-xs font-tabular-mono cursor-pointer ${
+            className={`px-2.5 py-1 border text-xs font-tabular-mono cursor-pointer ${
               mode === "welch"
                 ? "border-[var(--math-ink-z)] bg-[#029091]/20 text-[var(--text-primary)] font-semibold"
                 : "border-[var(--border-subtle)] bg-[var(--bg-canvas)] text-[var(--text-secondary)]"
             }`}
           >
-            2. Independent Welch&apos;s t &amp; Cohen&apos;s d
-          </button>
-          <button
-            type="button"
-            onClick={() => setSeed((s) => s + 1)}
-            className="px-2.5 py-1.5 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] hover:border-[var(--math-ink-y)] text-xs font-tabular-mono cursor-pointer"
-          >
-            Resample
+            2. Welch&apos;s t &amp; Cohen&apos;s d
           </button>
         </div>
       </div>
 
       {mode === "paired" ? (
         <>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            <label className="p-3 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] space-y-1.5 block">
-              <div className="flex justify-between text-xs font-tabular-mono">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+            <label className="p-2.5 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] space-y-1 block">
+              <div className="flex justify-between text-xs font-tabular-mono tabular-nums">
                 <span className="text-[var(--math-ink-z)] font-semibold">True Treatment Gain (δ)</span>
-                <span className="tabular-nums font-semibold">+{treatmentShift.toFixed(1)}</span>
+                <span className="font-semibold">+{treatmentShift.toFixed(1)}</span>
               </div>
               <input
                 type="range"
@@ -214,10 +207,10 @@ export function TwoSamplePairedWelchLab() {
               />
             </label>
 
-            <label className="p-3 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] space-y-1.5 block">
-              <div className="flex justify-between text-xs font-tabular-mono">
+            <label className="p-2.5 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] space-y-1 block">
+              <div className="flex justify-between text-xs font-tabular-mono tabular-nums">
                 <span className="text-[var(--math-ink-sweep)] font-semibold">Between-Person Baseline Spread</span>
-                <span className="tabular-nums font-semibold">σ_person = {baselineNoise.toFixed(1)}</span>
+                <span className="font-semibold">σ_person = {baselineNoise.toFixed(1)}</span>
               </div>
               <input
                 type="range"
@@ -232,22 +225,26 @@ export function TwoSamplePairedWelchLab() {
             </label>
           </div>
 
-          <div className="grid grid-cols-1 xl:grid-cols-12 gap-4">
+          <div className="grid grid-cols-1 xl:grid-cols-12 gap-3.5">
             <div className="xl:col-span-7 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-3 space-y-2">
-              <div className="flex items-center justify-between text-xs font-tabular-mono">
+              <div className="flex flex-wrap items-center justify-between gap-2 text-xs font-tabular-mono tabular-nums">
                 <span className="text-[var(--text-secondary)]">
-                  Slopegraph (n = 12 Subjects): Every Line Subtracts Personal Baseline!
+                  Slopegraph (n=12): Mean d̄ = <strong className="text-[var(--math-ink-z)]">+{fmt(pairedData.meanDiff, 2)}</strong>
                 </span>
-                <span className="text-[var(--math-ink-z)] font-semibold">
-                  Mean d̄ = +{fmt(pairedData.meanDiff, 2)}
-                </span>
+                <button
+                  type="button"
+                  onClick={() => setSeed((s) => s + 1)}
+                  className="px-2 py-0.5 border border-[var(--border-subtle)] bg-[var(--bg-panel)] hover:border-[var(--math-ink-y)] text-[11px] font-tabular-mono cursor-pointer"
+                >
+                  New Sample
+                </button>
               </div>
 
               <svg
                 viewBox={`0 0 ${svgW} ${svgH}`}
                 role="img"
                 aria-label={`Paired slopegraph connecting 12 subjects before and after treatment with average gain ${fmt(pairedData.meanDiff, 2)}.`}
-                className="w-full h-auto block border border-[var(--border-subtle)] bg-[var(--bg-panel)]"
+                className="w-full h-[270px] block border border-[var(--border-subtle)] bg-[var(--bg-panel)]"
               >
                 {/* Reference horizontal grid lines */}
                 {[30, 40, 50, 60, 70].map((v) => (
@@ -336,61 +333,65 @@ export function TwoSamplePairedWelchLab() {
         </>
       ) : (
         <>
-          <div className="grid grid-cols-2 lg:grid-cols-5 gap-3">
-            <label className="p-2.5 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] space-y-1 block">
-              <div className="flex justify-between text-[11px] font-tabular-mono">
-                <span className="text-[var(--math-ink-z)] font-semibold">True Diff μ₂−μ₁</span>
-                <span className="tabular-nums">+{groupDiff.toFixed(1)}</span>
+          <div className="grid grid-cols-2 lg:grid-cols-5 gap-2.5">
+            <label className="p-2 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] space-y-1 block">
+              <div className="flex justify-between text-[11px] font-tabular-mono tabular-nums">
+                <span className="text-[var(--math-ink-z)] font-semibold">Diff μ₂−μ₁</span>
+                <span>+{groupDiff.toFixed(1)}</span>
               </div>
               <input type="range" min={-2} max={10} step={0.2} value={groupDiff} onChange={(e) => setGroupDiff(Number(e.target.value))} aria-label="True mean difference" className="w-full accent-[#029091] cursor-pointer" />
             </label>
-            <label className="p-2.5 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] space-y-1 block">
-              <div className="flex justify-between text-[11px] font-tabular-mono">
+            <label className="p-2 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] space-y-1 block">
+              <div className="flex justify-between text-[11px] font-tabular-mono tabular-nums">
                 <span className="text-[var(--math-ink-x)]">Group 1 (n₁)</span>
-                <span className="tabular-nums">{n1}</span>
+                <span>{n1}</span>
               </div>
               <input type="range" min={5} max={50} step={1} value={n1} onChange={(e) => setN1(Number(e.target.value))} aria-label="Group 1 sample size" className="w-full accent-[#8D9FCE] cursor-pointer" />
             </label>
-            <label className="p-2.5 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] space-y-1 block">
-              <div className="flex justify-between text-[11px] font-tabular-mono">
+            <label className="p-2 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] space-y-1 block">
+              <div className="flex justify-between text-[11px] font-tabular-mono tabular-nums">
                 <span className="text-[var(--math-ink-x)]">Group 1 SD (σ₁)</span>
-                <span className="tabular-nums">{sd1.toFixed(1)}</span>
+                <span>{sd1.toFixed(1)}</span>
               </div>
               <input type="range" min={1} max={10} step={0.5} value={sd1} onChange={(e) => setSd1(Number(e.target.value))} aria-label="Group 1 standard deviation" className="w-full accent-[#8D9FCE] cursor-pointer" />
             </label>
-            <label className="p-2.5 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] space-y-1 block">
-              <div className="flex justify-between text-[11px] font-tabular-mono">
+            <label className="p-2 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] space-y-1 block">
+              <div className="flex justify-between text-[11px] font-tabular-mono tabular-nums">
                 <span className="text-[var(--math-ink-sweep)]">Group 2 (n₂)</span>
-                <span className="tabular-nums">{n2}</span>
+                <span>{n2}</span>
               </div>
               <input type="range" min={5} max={50} step={1} value={n2} onChange={(e) => setN2(Number(e.target.value))} aria-label="Group 2 sample size" className="w-full accent-[#D35323] cursor-pointer" />
             </label>
-            <label className="p-2.5 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] space-y-1 block">
-              <div className="flex justify-between text-[11px] font-tabular-mono">
+            <label className="p-2 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] space-y-1 block">
+              <div className="flex justify-between text-[11px] font-tabular-mono tabular-nums">
                 <span className="text-[var(--math-ink-sweep)]">Group 2 SD (σ₂)</span>
-                <span className="tabular-nums">{sd2.toFixed(1)}</span>
+                <span>{sd2.toFixed(1)}</span>
               </div>
               <input type="range" min={1} max={12} step={0.5} value={sd2} onChange={(e) => setSd2(Number(e.target.value))} aria-label="Group 2 standard deviation" className="w-full accent-[#D35323] cursor-pointer" />
             </label>
           </div>
 
           {/* Overlapping Group Bells & Readout */}
-          <div className="grid grid-cols-1 xl:grid-cols-12 gap-4">
+          <div className="grid grid-cols-1 xl:grid-cols-12 gap-3.5">
             <div className="xl:col-span-7 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-3 space-y-2">
-              <div className="flex justify-between text-xs font-tabular-mono tabular-nums">
+              <div className="flex flex-wrap items-center justify-between gap-2 text-xs font-tabular-mono tabular-nums">
                 <span className="text-[var(--text-secondary)]">
-                  Empirical Spreads &amp; Bell Overlap (Cohen&apos;s d = {fmt(welchData.cohensD, 2)})
+                  Bell Overlap (d={fmt(welchData.cohensD, 2)}, x̄₂−x̄₁=<strong className="text-[var(--math-ink-z)]">{fmt(welchData.diff, 2)}</strong>)
                 </span>
-                <span className="font-semibold text-[var(--math-ink-z)]">
-                  x̄₂ − x̄₁ = {fmt(welchData.diff, 2)}
-                </span>
+                <button
+                  type="button"
+                  onClick={() => setSeed((s) => s + 1)}
+                  className="px-2 py-0.5 border border-[var(--border-subtle)] bg-[var(--bg-panel)] hover:border-[var(--math-ink-y)] text-[11px] font-tabular-mono cursor-pointer"
+                >
+                  New Sample
+                </button>
               </div>
 
               <svg
                 viewBox="0 0 520 220"
                 role="img"
                 aria-label={`Welch two-sample group comparison with mean difference ${fmt(welchData.diff, 2)} and Cohen's d ${fmt(welchData.cohensD, 2)}.`}
-                className="w-full h-auto block border border-[var(--border-subtle)] bg-[var(--bg-panel)]"
+                className="w-full h-[260px] block border border-[var(--border-subtle)] bg-[var(--bg-panel)]"
               >
                 {(() => {
                   const xMin = 30;

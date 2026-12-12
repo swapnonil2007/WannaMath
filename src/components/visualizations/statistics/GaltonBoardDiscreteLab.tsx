@@ -331,15 +331,15 @@ export function GaltonBoardDiscreteLab() {
   return (
     <section
       aria-label="Galton Pegboard and Discrete Probability Distributions Laboratory"
-      className="border border-[var(--border-strong)] bg-[var(--bg-panel)] p-4 sm:p-6 space-y-5"
+      className="border border-[var(--border-strong)] bg-[var(--bg-panel)] p-4 space-y-3.5"
     >
       {/* Header + Family Tabs */}
-      <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3 border-b border-[var(--border-subtle)] pb-4">
+      <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3 border-b border-[var(--border-subtle)] pb-2.5">
         <div>
-          <span className="text-xs font-tabular-mono uppercase tracking-wider text-[var(--math-ink-z)] block">
+          <span className="text-[11px] font-tabular-mono uppercase tracking-wider text-[var(--math-ink-z)] block">
             Interactive Laboratory S.2.3 • Discrete Laws &amp; Rare-Event Convergence
           </span>
-          <h2 className="font-math-serif text-xl sm:text-2xl font-semibold text-[var(--text-primary)]">
+          <h2 className="font-math-serif text-lg sm:text-xl font-semibold text-[var(--text-primary)]">
             Galton Pegboard, PMF / Step-CDF &amp; Binomial → Poisson Limit
           </h2>
         </div>
@@ -356,7 +356,7 @@ export function GaltonBoardDiscreteLab() {
               type="button"
               aria-pressed={dist === tab.id}
               onClick={() => handleSelectDist(tab.id)}
-              className={`px-3 py-1.5 border text-xs font-tabular-mono cursor-pointer transition-colors ${
+              className={`px-2.5 py-1 border text-xs font-tabular-mono cursor-pointer transition-colors ${
                 dist === tab.id
                   ? "border-[var(--math-ink-z)] bg-[#029091]/20 text-[var(--text-primary)] font-semibold"
                   : "border-[var(--border-subtle)] bg-[var(--bg-canvas)] text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
@@ -369,14 +369,14 @@ export function GaltonBoardDiscreteLab() {
       </div>
 
       {/* Controls */}
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
         {dist === "binomial" && (
-          <label className="p-3 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] space-y-1.5 block">
-            <div className="flex items-center justify-between text-xs font-tabular-mono">
+          <label className="p-2.5 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] space-y-1 block">
+            <div className="flex items-center justify-between text-xs font-tabular-mono tabular-nums">
               <span className="text-[var(--math-ink-x)] font-semibold">
                 Trials / Peg Rows (n)
               </span>
-              <span className="tabular-nums font-semibold text-[var(--text-primary)]">
+              <span className="font-semibold text-[var(--text-primary)]">
                 n = {nTrials}
               </span>
             </div>
@@ -398,12 +398,12 @@ export function GaltonBoardDiscreteLab() {
         )}
 
         {dist !== "poisson" && (
-          <label className="p-3 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] space-y-1.5 block">
-            <div className="flex items-center justify-between text-xs font-tabular-mono">
+          <label className="p-2.5 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] space-y-1 block">
+            <div className="flex items-center justify-between text-xs font-tabular-mono tabular-nums">
               <span className="text-[var(--math-ink-y)] font-semibold">
                 Success / Bounce-Right Prob (p)
               </span>
-              <span className="tabular-nums font-semibold text-[var(--text-primary)]">
+              <span className="font-semibold text-[var(--text-primary)]">
                 p = {pSuccess.toFixed(2)}
               </span>
             </div>
@@ -425,12 +425,12 @@ export function GaltonBoardDiscreteLab() {
         )}
 
         {dist === "poisson" && (
-          <label className="p-3 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] space-y-1.5 block">
-            <div className="flex items-center justify-between text-xs font-tabular-mono">
+          <label className="p-2.5 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] space-y-1 block md:col-span-2">
+            <div className="flex items-center justify-between text-xs font-tabular-mono tabular-nums">
               <span className="text-[var(--math-ink-sweep)] font-semibold">
                 Expected Arrival Rate (λ)
               </span>
-              <span className="tabular-nums font-semibold text-[var(--text-primary)]">
+              <span className="font-semibold text-[var(--text-primary)]">
                 λ = {lambdaRate.toFixed(1)}
               </span>
             </div>
@@ -451,48 +451,15 @@ export function GaltonBoardDiscreteLab() {
           </label>
         )}
 
-        {/* Simulation + Poisson Limit Controls */}
-        <div className="p-3 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] flex flex-col justify-between gap-2 md:col-span-1">
-          <div className="flex flex-wrap gap-1.5">
-            <button
-              type="button"
-              onClick={dropAnimatedBead}
-              className="px-2.5 py-1 border border-[var(--border-subtle)] bg-[var(--bg-panel)] hover:border-[var(--math-ink-z)] text-xs font-tabular-mono text-[var(--text-primary)] cursor-pointer"
-            >
-              {dist === "binomial" ? "Drop 1 Bead" : "Run 1 Trial"}
-            </button>
-            <button
-              type="button"
-              onClick={() => dropFastBatch(50)}
-              className="px-2.5 py-1 border border-[var(--border-subtle)] bg-[var(--bg-panel)] hover:border-[var(--math-ink-z)] text-xs font-tabular-mono text-[var(--text-primary)] cursor-pointer"
-            >
-              +50 Samples
-            </button>
-            <button
-              type="button"
-              onClick={() => setIsStreaming((v) => !v)}
-              className="px-2.5 py-1 border border-[var(--math-ink-sweep)] bg-[#D35323]/15 text-xs font-tabular-mono font-semibold text-[var(--math-ink-sweep)] cursor-pointer"
-            >
-              {isStreaming ? "Pause Stream" : "Animate Stream"}
-            </button>
-            {totalSamples > 0 && (
-              <button
-                type="button"
-                onClick={resetTallies}
-                className="px-2 py-1 border border-[var(--border-subtle)] bg-[var(--bg-panel)] text-xs font-tabular-mono text-[var(--text-muted)] hover:text-[var(--text-primary)] cursor-pointer"
-              >
-                Reset
-              </button>
-            )}
-          </div>
-
-          <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] font-tabular-mono">
-            {dist === "binomial" && (
+        {/* Poisson Limit & Quick Presets */}
+        <div className="p-2.5 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] flex flex-wrap items-center justify-between gap-2 text-[11px] font-tabular-mono">
+          {dist === "binomial" ? (
+            <>
               <button
                 type="button"
                 aria-pressed={overlayPoisson}
                 onClick={() => setOverlayPoisson((v) => !v)}
-                className={`px-2 py-0.5 border cursor-pointer ${
+                className={`px-2 py-1 border cursor-pointer ${
                   overlayPoisson
                     ? "border-[var(--math-ink-sweep)] bg-[#D35323]/15 text-[var(--math-ink-sweep)] font-semibold"
                     : "border-[var(--border-subtle)] text-[var(--text-secondary)]"
@@ -502,8 +469,6 @@ export function GaltonBoardDiscreteLab() {
                   ? `Poisson(λ=${(nTrials * pSuccess).toFixed(1)}) ON`
                   : "Overlay Poisson(np)"}
               </button>
-            )}
-            {dist === "binomial" && (
               <button
                 type="button"
                 onClick={() => {
@@ -513,32 +478,67 @@ export function GaltonBoardDiscreteLab() {
                   setOverlayPoisson(true);
                   resetTallies();
                 }}
-                className="px-2 py-0.5 border border-[var(--border-subtle)] hover:border-[var(--math-ink-y)] text-[var(--math-ink-y)] cursor-pointer"
+                className="px-2 py-1 border border-[var(--border-subtle)] hover:border-[var(--math-ink-y)] text-[var(--math-ink-y)] cursor-pointer"
               >
-                Rare-Event Limit (30, 0.06)
+                Rare-Event (30, 0.06)
               </button>
-            )}
-          </div>
+            </>
+          ) : (
+            <span className="text-[var(--text-muted)]">
+              Use the Pegboard / Mechanism stage buttons below to drop trials and watch empirical bars match theory.
+            </span>
+          )}
         </div>
       </div>
 
       {/* Main Dual Panels */}
-      <div className="grid grid-cols-1 xl:grid-cols-12 gap-4">
-        {/* Left Mechanism Panel (4 cols on xl) */}
+      <div className="grid grid-cols-1 xl:grid-cols-12 gap-3.5">
+        {/* Left Mechanism Panel (5 cols on xl) */}
         <div className="xl:col-span-5 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-3 space-y-2">
-          <div className="flex items-center justify-between text-xs font-tabular-mono">
-            <span className="text-[var(--text-secondary)]">
+          <div className="flex flex-wrap items-center justify-between gap-1.5 text-xs font-tabular-mono">
+            <span className="text-[var(--text-secondary)] tabular-nums">
               {dist === "binomial"
-                ? `Galton Pegboard (${nTrials} rows, p=${pSuccess.toFixed(2)})`
+                ? `Pegboard (${nTrials} rows)`
                 : dist === "bernoulli"
-                ? "Single Bernoulli Coin Mechanism"
+                ? "Bernoulli Flip"
                 : dist === "geometric"
-                ? "Waiting Time To First Success"
-                : "Random Poisson Arrivals on [0, 1]"}
+                ? "First Success Wait"
+                : "Poisson Arrivals"}{" "}
+              • <strong className="text-[var(--math-ink-z)]">n={totalSamples}</strong>
             </span>
-            <span className="tabular-nums text-[var(--math-ink-z)] font-semibold">
-              Samples: {totalSamples}
-            </span>
+            <div className="flex flex-wrap items-center gap-1">
+              <button
+                type="button"
+                onClick={dropAnimatedBead}
+                className="px-2 py-0.5 border border-[var(--border-subtle)] bg-[var(--bg-panel)] hover:border-[var(--math-ink-z)] text-[11px] font-tabular-mono text-[var(--text-primary)] cursor-pointer"
+              >
+                {dist === "binomial" ? "Drop 1" : "+1 Trial"}
+              </button>
+              <button
+                type="button"
+                onClick={() => dropFastBatch(50)}
+                className="px-2 py-0.5 border border-[var(--border-subtle)] bg-[var(--bg-panel)] hover:border-[var(--math-ink-z)] text-[11px] font-tabular-mono text-[var(--text-primary)] cursor-pointer"
+              >
+                +50
+              </button>
+              <button
+                type="button"
+                aria-pressed={isStreaming}
+                onClick={() => setIsStreaming((v) => !v)}
+                className="px-2 py-0.5 border border-[var(--math-ink-sweep)] bg-[#D35323]/15 text-[11px] font-tabular-mono font-semibold text-[var(--math-ink-sweep)] cursor-pointer"
+              >
+                {isStreaming ? "Pause" : "Animate"}
+              </button>
+              {totalSamples > 0 && (
+                <button
+                  type="button"
+                  onClick={resetTallies}
+                  className="px-2 py-0.5 border border-[var(--border-subtle)] bg-[var(--bg-panel)] text-[11px] font-tabular-mono text-[var(--text-muted)] hover:text-[var(--text-primary)] cursor-pointer"
+                >
+                  Reset
+                </button>
+              )}
+            </div>
           </div>
 
           {dist === "binomial" ? (
@@ -546,7 +546,7 @@ export function GaltonBoardDiscreteLab() {
               viewBox={`0 0 ${boardW} ${boardH}`}
               role="img"
               aria-label={`Animated Galton pegboard with ${nTrials} rows and right-bounce probability ${pSuccess.toFixed(2)}.`}
-              className="w-full h-auto block border border-[var(--border-subtle)] bg-[var(--bg-panel)]"
+              className="w-full h-[255px] block border border-[var(--border-subtle)] bg-[var(--bg-panel)]"
             >
               {/* Entry funnel */}
               <path
@@ -645,7 +645,7 @@ export function GaltonBoardDiscreteLab() {
               })}
             </svg>
           ) : (
-            <div className="p-4 border border-[var(--border-subtle)] bg-[var(--bg-panel)] space-y-3 min-h-[205px] flex flex-col justify-between">
+            <div className="p-3.5 border border-[var(--border-subtle)] bg-[var(--bg-panel)] space-y-2.5 h-[255px] flex flex-col justify-between">
               {dist === "poisson" ? (
                 <>
                   <div className="space-y-1.5">
@@ -759,7 +759,7 @@ export function GaltonBoardDiscreteLab() {
             viewBox={`0 0 ${chartW} ${chartH}`}
             role="img"
             aria-label={`${dist} ${chartMode.toUpperCase()} plot comparing theoretical probability distribution (mean ${fmt(theory.mean, 2)}) with ${totalSamples} empirical samples.`}
-            className="w-full h-auto block border border-[var(--border-subtle)] bg-[var(--bg-panel)]"
+            className="w-full h-[255px] block border border-[var(--border-subtle)] bg-[var(--bg-panel)]"
           >
             {/* Horizontal grid lines */}
             {[0, 0.25, 0.5, 0.75, 1].map((frac) => {
@@ -949,11 +949,11 @@ export function GaltonBoardDiscreteLab() {
 
       {/* Live Formula & Moment Readouts */}
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-3 text-xs font-tabular-mono tabular-nums">
-        <div className="p-3 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] space-y-1">
+        <div className="p-2.5 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] space-y-0.5">
           <span className="text-[10px] uppercase tracking-wider text-[var(--text-muted)] block">
             Theoretical Mean E[X]
           </span>
-          <span className="text-base font-semibold text-[var(--math-ink-grid)]">
+          <span className="text-sm font-semibold text-[var(--math-ink-grid)]">
             {fmt(theory.mean, 3)}
           </span>
           <span className="text-[11px] text-[var(--text-secondary)] block">
@@ -967,11 +967,11 @@ export function GaltonBoardDiscreteLab() {
           </span>
         </div>
 
-        <div className="p-3 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] space-y-1">
+        <div className="p-2.5 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] space-y-0.5">
           <span className="text-[10px] uppercase tracking-wider text-[var(--text-muted)] block">
             Variance Var(X) &amp; SD σ
           </span>
-          <span className="text-base font-semibold text-[var(--math-ink-z)]">
+          <span className="text-sm font-semibold text-[var(--math-ink-z)]">
             {fmt(theory.variance, 3)} (σ = {fmt(theory.stdDev, 3)})
           </span>
           <span className="text-[11px] text-[var(--text-secondary)] block">
@@ -985,13 +985,13 @@ export function GaltonBoardDiscreteLab() {
           </span>
         </div>
 
-        <div className="p-3 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] space-y-1">
+        <div className="p-2.5 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] space-y-0.5">
           <span className="text-[10px] uppercase tracking-wider text-[var(--text-muted)] block">
             Empirical vs. Theory Convergence
           </span>
           {totalSamples > 0 ? (
             <>
-              <span className="text-base font-semibold text-[var(--text-primary)]">
+              <span className="text-sm font-semibold text-[var(--text-primary)]">
                 Sample Mean ={" "}
                 {fmt(
                   Object.entries(empiricalCounts).reduce(
@@ -1006,8 +1006,8 @@ export function GaltonBoardDiscreteLab() {
               </span>
             </>
           ) : (
-            <span className="text-xs font-math-serif text-[var(--text-secondary)] block pt-1">
-              Click Drop 1 Bead or Animate Stream to watch empirical bars converge onto theoretical pins!
+            <span className="text-xs font-math-serif text-[var(--text-secondary)] block pt-0.5">
+              Click Drop 1 or Animate to watch empirical bars converge onto theoretical pins.
             </span>
           )}
         </div>

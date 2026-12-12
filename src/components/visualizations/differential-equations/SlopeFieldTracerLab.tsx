@@ -261,22 +261,17 @@ export function SlopeFieldTracerLab() {
   return (
     <section
       id="slope-field-particle-tracer"
-      className="border border-[var(--border-strong)] bg-[var(--bg-panel)] p-6 space-y-6"
+      className="border border-[var(--border-strong)] bg-[var(--bg-panel)] p-4 space-y-3.5"
     >
       {/* Header */}
-      <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b border-[var(--border-subtle)] pb-4">
-        <div className="space-y-1">
-          <span className="text-xs font-tabular-mono uppercase tracking-wider text-[var(--math-ink-sweep)] block">
+      <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-2 border-b border-[var(--border-subtle)] pb-2.5">
+        <div className="space-y-0.5">
+          <span className="text-[11px] font-tabular-mono uppercase tracking-wider text-[var(--math-ink-sweep)] block">
             Laboratory 4.1.1.1 • Direction Fields, Isoclines &amp; Numerical Integration
           </span>
-          <h2 className="font-math-serif text-2xl font-semibold text-[var(--text-primary)]">
+          <h2 className="font-math-serif text-lg sm:text-xl font-semibold text-[var(--text-primary)]">
             Interactive Slope Field, Picard Funnel &amp; RK4 vs. Euler Trajectory Lab
           </h2>
-          <p className="text-sm font-math-serif text-[var(--text-secondary)]">
-            Click anywhere in the <KaTeXMath math="(t, y)" /> plane to launch forward/backward
-            integral curves, toggle constant-slope isoclines{" "}
-            <KaTeXMath math="f(t,y) = c" />, and observe explicit Euler overshoot against RK4.
-          </p>
         </div>
 
         <div className="flex flex-wrap gap-2 shrink-0">
@@ -304,7 +299,7 @@ export function SlopeFieldTracerLab() {
       </div>
 
       {/* Presets */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2">
         {SLOPE_PRESETS.map((p) => {
           const selected = !isCustom && presetId === p.id;
           return (
@@ -313,16 +308,16 @@ export function SlopeFieldTracerLab() {
               type="button"
               aria-pressed={selected}
               onClick={() => handleSelectPreset(p)}
-              className={`p-3 border text-left transition-colors ${
+              className={`px-2.5 py-1.5 border text-left transition-colors ${
                 selected
                   ? "border-[var(--math-ink-sweep)] bg-[var(--bg-canvas)]"
                   : "border-[var(--border-subtle)] bg-[var(--bg-canvas)]/60 hover:border-[var(--border-strong)]"
               }`}
             >
-              <span className="text-[11px] font-tabular-mono text-[var(--math-ink-sweep)] font-semibold block mb-1">
+              <span className="text-[10px] font-tabular-mono text-[var(--math-ink-sweep)] font-semibold block">
                 {p.badge}
               </span>
-              <div className="text-xs font-math-serif text-[var(--text-primary)] leading-snug">
+              <div className="text-xs font-math-serif text-[var(--text-primary)] leading-snug truncate">
                 {p.name}
               </div>
             </button>
@@ -331,7 +326,7 @@ export function SlopeFieldTracerLab() {
       </div>
 
       {/* Equation Input + Formula Card */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 items-center">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-3 items-center">
         <div className="lg:col-span-6">
           <MathExpressionInput
             label="First-Order ODE Right-Hand Side f(t, y)"
@@ -344,13 +339,13 @@ export function SlopeFieldTracerLab() {
             }}
           />
         </div>
-        <div className="lg:col-span-6 p-3.5 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] space-y-1.5">
+        <div className="lg:col-span-6 p-2.5 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] space-y-1">
           {!isCustom && (
             <div className="text-xs overflow-x-auto">
               <KaTeXMath math={activePreset.formulaLatex} />
             </div>
           )}
-          <p className="text-xs font-math-serif text-[var(--text-secondary)]">
+          <p className="text-[11px] font-math-serif text-[var(--text-secondary)] leading-snug">
             {isCustom
               ? "Click anywhere on the plane to drop an initial condition (t₀, y₀) and integrate forward/backward using 4th-order Runge–Kutta."
               : activePreset.insight}
@@ -359,8 +354,8 @@ export function SlopeFieldTracerLab() {
       </div>
 
       {/* Main Canvas & Controls */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-        <div className="lg:col-span-7 space-y-3">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
+        <div className="lg:col-span-7 space-y-2">
           <div className="flex items-center justify-between text-xs font-tabular-mono text-[var(--text-muted)]">
             <span className="flex items-center gap-1.5">
               <Crosshair className="w-3.5 h-3.5 text-[var(--math-ink-sweep)]" aria-hidden="true" />
@@ -378,7 +373,7 @@ export function SlopeFieldTracerLab() {
             xLabel="t"
             yLabel="y"
             width={460}
-            height={380}
+            height={320}
             ariaLabel="Slope field tangent ticks, isoclines, and integral trajectories"
             onSelectPoint={(t, y) => {
               const pt: [number, number] = [Number(t.toFixed(2)), Number(y.toFixed(2))];
@@ -386,7 +381,7 @@ export function SlopeFieldTracerLab() {
                 keepMultiple ? [pt, ...prev.slice(0, 5)] : [pt]
               );
             }}
-            className="w-full h-[380px] border border-[var(--border-subtle)] bg-[var(--bg-canvas)] cursor-crosshair select-none"
+            className="w-full h-[320px] border border-[var(--border-subtle)] bg-[var(--bg-canvas)] cursor-crosshair select-none"
           >
             {({ toSvgX, toSvgY }) => {
               const pathStr = (pts: [number, number][]) =>
@@ -508,9 +503,9 @@ export function SlopeFieldTracerLab() {
         </div>
 
         {/* Right Controls & Diagnostics */}
-        <div className="lg:col-span-5 space-y-4">
+        <div className="lg:col-span-5 space-y-2.5">
           {/* Isocline Controls */}
-          <div className="p-4 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] space-y-3">
+          <div className="p-2.5 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] space-y-2">
             <div className="flex items-center justify-between">
               <span className="text-xs font-tabular-mono font-semibold text-[var(--math-ink-diff)] flex items-center gap-1.5">
                 <Eye className="w-3.5 h-3.5" aria-hidden="true" />
@@ -545,14 +540,14 @@ export function SlopeFieldTracerLab() {
                 aria-label="Isocline constant slope value c"
               />
             </div>
-            <p className="text-[11px] font-math-serif text-[var(--text-secondary)]">
+            <p className="text-[11px] font-math-serif text-[var(--text-secondary)] leading-snug">
               When <KaTeXMath math="c = 0" />, the dashed yellow curve traces the{" "}
               <strong>nullcline</strong> where solutions cross horizontally (<KaTeXMath math="y'=0" />).
             </p>
           </div>
 
           {/* Euler vs RK4 Numerical Method Comparison */}
-          <div className="p-4 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] space-y-3">
+          <div className="p-2.5 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] space-y-2">
             <div className="flex items-center justify-between">
               <span className="text-xs font-tabular-mono font-semibold text-[var(--math-ink-lower)] flex items-center gap-1.5">
                 <GitBranch className="w-3.5 h-3.5" aria-hidden="true" />
@@ -590,8 +585,8 @@ export function SlopeFieldTracerLab() {
           </div>
 
           {/* Picard & Local Slope Telemetry */}
-          <div className="grid grid-cols-2 gap-2.5 text-xs font-tabular-mono">
-            <div className="p-3 border border-[var(--border-subtle)] bg-[var(--bg-canvas)]">
+          <div className="grid grid-cols-2 gap-2 text-xs font-tabular-mono">
+            <div className="p-2 border border-[var(--border-subtle)] bg-[var(--bg-canvas)]">
               <span className="text-[var(--math-ink-x)] text-[10px] block">
                 SLOPE AT SEED f(t₀, y₀)
               </span>
@@ -599,7 +594,7 @@ export function SlopeFieldTracerLab() {
                 {labData.fVal.toFixed(3)} ({labData.angleDeg.toFixed(1)}°)
               </span>
             </div>
-            <div className="p-3 border border-[var(--border-subtle)] bg-[var(--bg-canvas)]">
+            <div className="p-2 border border-[var(--border-subtle)] bg-[var(--bg-canvas)]">
               <span className="text-[var(--math-ink-sweep)] text-[10px] block">
                 LIPSCHITZ ∂f/∂y AT SEED
               </span>
@@ -609,7 +604,7 @@ export function SlopeFieldTracerLab() {
                   : labData.dfdy.toFixed(3)}
               </span>
             </div>
-            <div className="p-3 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] col-span-2 flex justify-between items-center">
+            <div className="p-2 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] col-span-2 flex justify-between items-center">
               <span className="text-[var(--math-ink-lower)] text-[11px]">
                 Endpoint Drift |y_Euler - y_RK4|
               </span>

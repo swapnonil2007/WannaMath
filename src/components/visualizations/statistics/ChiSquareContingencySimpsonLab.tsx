@@ -106,31 +106,31 @@ export function ChiSquareContingencySimpsonLab() {
   return (
     <section
       aria-label="Chi-Square Contingency Tables and Simpson's Paradox Laboratory"
-      className="border border-[var(--border-strong)] bg-[var(--bg-panel)] p-4 sm:p-6 space-y-5"
+      className="border border-[var(--border-strong)] bg-[var(--bg-panel)] p-4 space-y-3.5"
     >
       {/* Header + Tabs */}
-      <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3 border-b border-[var(--border-subtle)] pb-4">
+      <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3 border-b border-[var(--border-subtle)] pb-2.5">
         <div>
-          <span className="text-xs font-tabular-mono uppercase tracking-wider text-[var(--math-ink-lower)] block">
+          <span className="text-[11px] font-tabular-mono uppercase tracking-wider text-[var(--math-ink-lower)] block">
             Interactive Laboratory S.5.2 • Observed vs. Expected &amp; Hidden Confounding
           </span>
-          <h2 className="font-math-serif text-xl sm:text-2xl font-semibold text-[var(--text-primary)]">
+          <h2 className="font-math-serif text-lg sm:text-xl font-semibold text-[var(--text-primary)]">
             Chi-Square (<KaTeXMath math="\chi^2" />) Tables &amp; Simpson&apos;s Paradox Reverser
           </h2>
         </div>
 
         <div className="flex flex-wrap gap-1.5">
           {[
-            { id: "simpson" as const, label: "1. Simpson's Paradox Reverser" },
-            { id: "chi2_table" as const, label: "2. 2×2 Independence Table" },
-            { id: "chi2_gof" as const, label: "3. Goodness-of-Fit (Loaded Die)" },
+            { id: "simpson" as const, label: "1. Simpson's Paradox" },
+            { id: "chi2_table" as const, label: "2. 2×2 Table" },
+            { id: "chi2_gof" as const, label: "3. Loaded Die (GoF)" },
           ].map((item) => (
             <button
               key={item.id}
               type="button"
               aria-pressed={tab === item.id}
               onClick={() => setTab(item.id)}
-              className={`px-3 py-1.5 border text-xs font-tabular-mono cursor-pointer transition-colors ${
+              className={`px-2.5 py-1 border text-xs font-tabular-mono cursor-pointer transition-colors ${
                 tab === item.id
                   ? "border-[var(--math-ink-lower)] bg-[#D5658B]/15 text-[var(--text-primary)] font-semibold"
                   : "border-[var(--border-subtle)] bg-[var(--bg-canvas)] text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
@@ -143,10 +143,10 @@ export function ChiSquareContingencySimpsonLab() {
       </div>
 
       {tab === "simpson" && (
-        <div className="space-y-4">
+        <div className="space-y-3">
           {/* Paradox Status Banner */}
           <div
-            className={`p-3 border flex flex-col sm:flex-row sm:items-center justify-between gap-2 ${
+            className={`p-2.5 border flex flex-col sm:flex-row sm:items-center justify-between gap-2 ${
               simpson.paradoxActive
                 ? "border-[var(--math-ink-sweep)] bg-[#D35323]/12"
                 : "border-[var(--math-ink-y)] bg-[#96B898]/12"
@@ -183,15 +183,15 @@ export function ChiSquareContingencySimpsonLab() {
             </button>
           </div>
 
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-4">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-3.5">
             {/* Case-Mix Sliders */}
-            <div className="lg:col-span-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-3">
-              <label className="p-3 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] space-y-1.5 block">
-                <div className="flex justify-between text-xs font-tabular-mono">
+            <div className="lg:col-span-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-2.5">
+              <label className="p-2.5 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] space-y-1 block">
+                <div className="flex justify-between text-xs font-tabular-mono tabular-nums">
                   <span className="text-[var(--math-ink-z)] font-semibold">
-                    Treatment A Case Mix (Severe Share)
+                    Treatment A Case Mix
                   </span>
-                  <span className="tabular-nums font-semibold">
+                  <span className="font-semibold">
                     {aMildCount} Mild / {aSevereCount} Severe
                   </span>
                 </div>
@@ -211,12 +211,12 @@ export function ChiSquareContingencySimpsonLab() {
                 />
               </label>
 
-              <label className="p-3 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] space-y-1.5 block">
-                <div className="flex justify-between text-xs font-tabular-mono">
+              <label className="p-2.5 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] space-y-1 block">
+                <div className="flex justify-between text-xs font-tabular-mono tabular-nums">
                   <span className="text-[var(--math-ink-lower)] font-semibold">
-                    Treatment B Case Mix (Severe Share)
+                    Treatment B Case Mix
                   </span>
-                  <span className="tabular-nums font-semibold">
+                  <span className="font-semibold">
                     {bMildCount} Mild / {bSevereCount} Severe
                   </span>
                 </div>
@@ -244,14 +244,14 @@ export function ChiSquareContingencySimpsonLab() {
                   setBMildCount(270);
                   setBSevereCount(80);
                 }}
-                className="px-3 py-1.5 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] hover:border-[var(--math-ink-sweep)] text-xs font-tabular-mono cursor-pointer"
+                className="px-2.5 py-1.5 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] hover:border-[var(--math-ink-sweep)] text-xs font-tabular-mono cursor-pointer"
               >
                 Restore Paradox Preset (Hospital Triage Bias)
               </button>
             </div>
 
             {/* Visual Comparison Bars: Stratified vs Aggregated */}
-            <div className="lg:col-span-7 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-4 space-y-4">
+            <div className="lg:col-span-7 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-3 space-y-3">
               {[
                 {
                   title: "Subgroup 1: Mild Stones (A wins 93% vs 87%)",
@@ -332,16 +332,16 @@ export function ChiSquareContingencySimpsonLab() {
       )}
 
       {tab !== "simpson" && (
-        <div className="grid grid-cols-1 xl:grid-cols-12 gap-5">
+        <div className="grid grid-cols-1 xl:grid-cols-12 gap-3.5">
           {/* Left 6 Cols: Editable Observed Counts + Expected Comparison */}
-          <div className="xl:col-span-6 space-y-3">
+          <div className="xl:col-span-6 space-y-2.5">
             {tab === "chi2_table" ? (
-              <div className="p-3.5 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] space-y-3">
-                <div className="flex items-center justify-between text-xs font-tabular-mono">
+              <div className="p-3 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] space-y-2.5">
+                <div className="flex items-center justify-between text-xs font-tabular-mono tabular-nums">
                   <span className="text-[var(--text-primary)] font-semibold">
                     2×2 Contingency Table (Observed O vs Expected E)
                   </span>
-                  <span className="tabular-nums text-[var(--text-muted)]">
+                  <span className="text-[var(--text-muted)]">
                     Total N = {chi2Table.N}
                   </span>
                 </div>
@@ -437,7 +437,7 @@ export function ChiSquareContingencySimpsonLab() {
           </div>
 
           {/* Right 6 Cols: Chi-Square Tail p-Value Curve */}
-          <div className="xl:col-span-6 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-3.5 space-y-3">
+          <div className="xl:col-span-6 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-3 space-y-2">
             <div className="flex items-center justify-between text-xs font-tabular-mono tabular-nums">
               <span className="text-[var(--text-secondary)]">
                 Right-Tail χ² Sampling Curve (df = {activeDf})
@@ -458,7 +458,7 @@ export function ChiSquareContingencySimpsonLab() {
               viewBox="0 0 460 205"
               role="img"
               aria-label={`Chi-square distribution for df=${activeDf} with observed statistic ${fmt(activeChiStat, 2)} and upper-tail p-value ${activeP.toFixed(4)}.`}
-              className="w-full h-auto block border border-[var(--border-subtle)] bg-[var(--bg-panel)]"
+              className="w-full h-[255px] block border border-[var(--border-subtle)] bg-[var(--bg-panel)]"
             >
               {(() => {
                 const maxX = Math.max(14, activeChiStat * 1.25, activeDf + 4 * Math.sqrt(2 * activeDf));

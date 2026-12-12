@@ -24,7 +24,7 @@ interface PowerSeriesPreset {
 const POWER_SERIES_PRESETS: PowerSeriesPreset[] = [
   {
     id: "witch",
-    label: "1/(1 + x²) = Σ (-1)^n x^(2n)  [R = 1]",
+    label: "1/(1 + x²) [R = 1]",
     formulaLatex: "\\frac{1}{1+x^2} = \\sum_{n=0}^{\\infty} (-1)^n x^{2n}",
     radius: 1.0,
     intervalText: "(-1, 1) — Open at Both Endpoints",
@@ -46,7 +46,7 @@ const POWER_SERIES_PRESETS: PowerSeriesPreset[] = [
   },
   {
     id: "geom",
-    label: "1/(1 - x) = Σ x^n  [R = 1]",
+    label: "1/(1 − x) [R = 1]",
     formulaLatex: "\\frac{1}{1-x} = \\sum_{n=0}^{\\infty} x^n",
     radius: 1.0,
     intervalText: "(-1, 1) — Open at Both Endpoints",
@@ -65,7 +65,7 @@ const POWER_SERIES_PRESETS: PowerSeriesPreset[] = [
   },
   {
     id: "log",
-    label: "ln(1 + x) = Σ (-1)^(n-1) x^n/n  [(-1, 1]]",
+    label: "ln(1 + x) [(−1, 1]]",
     formulaLatex: "\\ln(1+x) = \\sum_{n=1}^{\\infty} \\frac{(-1)^{n-1}}{n} x^n",
     radius: 1.0,
     intervalText: "(-1, 1] — Half-Open (Converges at +1 only)",
@@ -86,7 +86,7 @@ const POWER_SERIES_PRESETS: PowerSeriesPreset[] = [
   },
   {
     id: "exp",
-    label: "e^x = Σ x^n / n!  [R = ∞]",
+    label: "e^x [R = ∞]",
     formulaLatex: "e^x = \\sum_{n=0}^{\\infty} \\frac{x^n}{n!}",
     radius: null,
     intervalText: "(-∞, +∞) — Entire Analytic Function",
@@ -163,58 +163,47 @@ export function PowerSeriesConvergenceLab() {
       .join(" ");
 
   return (
-    <section className="border border-[var(--border-strong)] bg-[var(--bg-panel)] p-6 space-y-6">
-      <div className="flex flex-wrap items-start justify-between gap-4 border-b border-[var(--border-subtle)] pb-4">
-        <div className="space-y-1 max-w-3xl">
+    <section className="border border-[var(--border-strong)] bg-[var(--bg-panel)] p-4 space-y-3.5">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--border-subtle)] pb-2.5">
+        <div className="space-y-0.5 max-w-2xl">
           <div className="flex items-center gap-2 text-xs font-tabular-mono uppercase tracking-wider text-[var(--math-ink-lower)]">
             <span>Lab 1.4.2A</span>
             <span>•</span>
             <span>Power Series &amp; Complex Disks</span>
           </div>
-          <h2 className="text-xl font-serif font-semibold text-[var(--text-primary)]">
+          <h2 className="text-lg font-serif font-semibold text-[var(--text-primary)]">
             Power Series Radius of Convergence &amp; Endpoint Inspector
           </h2>
-          <p className="text-sm text-[var(--text-secondary)] font-serif">
-            Scrub partial-sum order <KaTeXMath math="N" /> and test probe{" "}
+          <p className="text-xs text-[var(--text-secondary)] font-serif">
+            Scrub degree <KaTeXMath math="N" /> and probe{" "}
             <KaTeXMath math="x_0" /> inside vs. outside <KaTeXMath math="(-R, R)" />{" "}
-            while observing why complex poles pin the convergence disk.
+            while watching complex poles pin the convergence disk.
           </p>
         </div>
 
-        <button
-          type="button"
-          onClick={() => {
-            setDegreeN(8);
-            setProbeX(preset.radius ? 0.8 : 1.5);
-          }}
-          className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-sans border border-[var(--border-subtle)] bg-[var(--bg-canvas)] text-[var(--text-secondary)]"
-        >
-          <RotateCcw className="w-3.5 h-3.5" aria-hidden="true" /> Reset
-        </button>
-      </div>
-
-      {/* Presets */}
-      <div className="flex flex-wrap gap-2">
-        {POWER_SERIES_PRESETS.map((p) => (
-          <button
-            key={p.id}
-            type="button"
-            aria-pressed={p.id === preset.id}
-            onClick={() => handleSelectPreset(p)}
-            className={`px-3 py-1.5 text-xs font-sans border transition-colors ${
-              p.id === preset.id
-                ? "border-[var(--math-ink-lower)] bg-[var(--bg-canvas)] text-[var(--math-ink-lower)] font-medium"
-                : "border-[var(--border-subtle)] bg-[var(--bg-canvas)] text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
-            }`}
-          >
-            {p.label}
-          </button>
-        ))}
+        {/* Presets */}
+        <div className="flex flex-wrap gap-1.5">
+          {POWER_SERIES_PRESETS.map((p) => (
+            <button
+              key={p.id}
+              type="button"
+              aria-pressed={p.id === preset.id}
+              onClick={() => handleSelectPreset(p)}
+              className={`px-2.5 py-1 text-xs font-sans border transition-colors ${
+                p.id === preset.id
+                  ? "border-[var(--math-ink-lower)] bg-[var(--bg-canvas)] text-[var(--math-ink-lower)] font-medium"
+                  : "border-[var(--border-subtle)] bg-[var(--bg-canvas)] text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
+              }`}
+            >
+              {p.label}
+            </button>
+          ))}
+        </div>
       </div>
 
       {/* Controls */}
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-4 p-4 border border-[var(--border-subtle)] bg-[var(--bg-canvas)]">
-        <div className="space-y-1">
+      <div className="grid grid-cols-1 md:grid-cols-12 gap-3 p-3 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] items-center">
+        <div className="md:col-span-3 space-y-1">
           <div className="flex justify-between text-xs font-sans">
             <span className="text-[var(--text-secondary)]">Partial Sum Degree N</span>
             <span className="font-tabular-mono font-semibold text-[var(--math-ink-sweep)]">
@@ -233,7 +222,7 @@ export function PowerSeriesConvergenceLab() {
           />
         </div>
 
-        <div className="space-y-1">
+        <div className="md:col-span-3 space-y-1">
           <div className="flex justify-between text-xs font-sans">
             <span className="text-[var(--text-secondary)]">Probe Point x₀</span>
             <span className="font-tabular-mono text-[var(--math-ink-x)]">
@@ -252,17 +241,30 @@ export function PowerSeriesConvergenceLab() {
           />
         </div>
 
-        <div className="p-2 border border-[var(--border-subtle)] bg-[var(--bg-panel)] text-xs overflow-x-auto flex items-center">
+        <div className="md:col-span-5 px-2.5 py-1.5 border border-[var(--border-subtle)] bg-[var(--bg-panel)] text-xs overflow-x-auto flex items-center">
           <KaTeXMath math={preset.formulaLatex} />
+        </div>
+
+        <div className="md:col-span-1 flex justify-end">
+          <button
+            type="button"
+            onClick={() => {
+              setDegreeN(8);
+              setProbeX(preset.radius ? 0.8 : 1.5);
+            }}
+            className="inline-flex items-center gap-1 px-2.5 py-1.5 text-xs font-sans border border-[var(--border-subtle)] bg-[var(--bg-panel)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] cursor-pointer"
+          >
+            <RotateCcw className="w-3.5 h-3.5" aria-hidden="true" /> Reset
+          </button>
         </div>
       </div>
 
       {/* Dual Real Plot + Complex Disk Map */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-        <div className="lg:col-span-7 space-y-2">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-4">
+        <div className="lg:col-span-7 space-y-1">
           <div className="flex items-center justify-between text-xs font-sans">
             <span className="font-medium text-[var(--text-primary)]">
-              1. Real Line Partial Sum <KaTeXMath math={`S_{${degreeN}}(x)`} /> vs.{" "}
+              1. Real Line <KaTeXMath math={`S_{${degreeN}}(x)`} /> vs.{" "}
               <KaTeXMath math="f(x)" />
             </span>
             <span className="font-tabular-mono text-[var(--math-ink-z)]">
@@ -273,14 +275,14 @@ export function PowerSeriesConvergenceLab() {
             xRange={preset.xRange}
             yRange={preset.yRange}
             width={500}
-            height={300}
+            height={295}
             xLabel="x"
             yLabel="y"
             xColor="#8D9FCE"
             yColor="#D5658B"
             ariaLabel="Power series partial sum vs exact function on real line"
             onSelectPoint={(wx) => setProbeX(Number(wx.toFixed(2)))}
-            className="w-full h-72 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] select-none"
+            className="w-full h-[295px] border border-[var(--border-subtle)] bg-[var(--bg-canvas)] select-none"
           >
             {({ toSvgX, toSvgY }) => (
               <>
@@ -291,7 +293,7 @@ export function PowerSeriesConvergenceLab() {
                     width={Math.abs(
                       toSvgX(preset.radius) - toSvgX(-preset.radius)
                     )}
-                    height={300 - 64}
+                    height={295 - 64}
                     fill="rgba(2, 144, 145, 0.12)"
                     stroke="#029091"
                     strokeDasharray="4 3"
@@ -318,7 +320,7 @@ export function PowerSeriesConvergenceLab() {
                   x1={toSvgX(probeX)}
                   y1={32}
                   x2={toSvgX(probeX)}
-                  y2={300 - 32}
+                  y2={295 - 32}
                   stroke="#FBEAA4"
                   strokeDasharray="3 3"
                 />
@@ -328,7 +330,7 @@ export function PowerSeriesConvergenceLab() {
         </div>
 
         {/* Complex Plane Disk |z| < R + Telemetry */}
-        <div className="lg:col-span-5 space-y-3">
+        <div className="lg:col-span-5 space-y-2">
           <span className="text-xs font-sans font-medium text-[var(--text-primary)] block">
             2. Complex Plane <KaTeXMath math="\mathbb{C}" /> Convergence Disk &amp;
             Endpoint Tests
@@ -337,13 +339,13 @@ export function PowerSeriesConvergenceLab() {
             xRange={[-1.6, 1.6]}
             yRange={[-1.6, 1.6]}
             width={340}
-            height={220}
+            height={195}
             xLabel="Re(z)"
             yLabel="Im(z)"
             xColor="#8D9FCE"
             yColor="#96B898"
             ariaLabel="Complex convergence disk and singularity locations"
-            className="w-full h-48 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] select-none"
+            className="w-full h-[195px] border border-[var(--border-subtle)] bg-[var(--bg-canvas)] select-none"
           >
             {({ toSvgX, toSvgY }) => {
               const cx = toSvgX(0);
@@ -368,7 +370,7 @@ export function PowerSeriesConvergenceLab() {
                       x={32}
                       y={32}
                       width={340 - 64}
-                      height={220 - 64}
+                      height={195 - 64}
                       fill="rgba(2, 144, 145, 0.1)"
                     />
                   )}
@@ -406,14 +408,14 @@ export function PowerSeriesConvergenceLab() {
             }}
           </SvgCoordinatePlane2D>
 
-          <div className="p-3 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] space-y-1.5 text-xs font-tabular-mono">
+          <div className="p-2.5 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] space-y-1 text-xs font-tabular-mono">
             <div>
               {preset.leftEndpointStatus}
             </div>
             <div>
               {preset.rightEndpointStatus}
             </div>
-            <div className="border-t border-[var(--border-subtle)] pt-1.5 text-[var(--math-ink-sweep)]">
+            <div className="border-t border-[var(--border-subtle)] pt-1 text-[var(--math-ink-sweep)]">
               |f({probeX.toFixed(2)}) - S_{degreeN}({probeX.toFixed(2)})| ={" "}
               {Number.isFinite(model.probeErr)
                 ? model.probeErr.toExponential(2)
@@ -423,7 +425,7 @@ export function PowerSeriesConvergenceLab() {
         </div>
       </div>
 
-      <div className="p-3.5 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] text-xs text-[var(--text-secondary)] font-serif">
+      <div className="px-3 py-2 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] text-xs text-[var(--text-secondary)] font-serif">
         <strong className="text-[var(--text-primary)] font-sans">
           Analytic Convergence Insight:
         </strong>{" "}

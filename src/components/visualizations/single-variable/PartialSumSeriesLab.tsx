@@ -20,19 +20,19 @@ interface SeriesPreset {
 const SERIES_PRESETS: SeriesPreset[] = [
   {
     id: "geometric",
-    label: "Geometric: Σ r^(n-1)",
+    label: "Geometric: Σ r^(n−1)",
     family: "geometric",
     note: "When |r| < 1, terms decay exponentially and partial sums converge to 1/(1 - r). At |r| ≥ 1, terms fail the n-th term test and S_N diverges or oscillates forever.",
   },
   {
     id: "pseries",
-    label: "p-Series & Integral Test: Σ 1/n^p",
+    label: "p-Series: Σ 1/n^p",
     family: "pseries",
     note: "Left-endpoint rectangles of area 1/n^p bound ∫₁^∞ x^(-p)dx from above, while right-shifted rectangles bound it from below—proving convergence if and only if p > 1!",
   },
   {
     id: "alternating",
-    label: "Alternating Harmonic: Σ (-1)^(n-1)/n",
+    label: "Alt. Harmonic: Σ (−1)^(n−1)/n",
     family: "alternating",
     note: "Even though the harmonic p = 1 series diverges, alternating signs squeeze every subsequent partial sum monotonically around ln(2) ≈ 0.69315 (Conditional Convergence).",
   },
@@ -144,60 +144,47 @@ export function PartialSumSeriesLab() {
   }, [family, numTerms, ratioR, exponentP]);
 
   return (
-    <section className="border border-[var(--border-strong)] bg-[var(--bg-panel)] p-6 space-y-6">
-      <div className="flex flex-wrap items-start justify-between gap-4 border-b border-[var(--border-subtle)] pb-4">
-        <div className="space-y-1 max-w-3xl">
+    <section className="border border-[var(--border-strong)] bg-[var(--bg-panel)] p-4 space-y-3.5">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--border-subtle)] pb-2.5">
+        <div className="space-y-0.5 max-w-2xl">
           <div className="flex items-center gap-2 text-xs font-tabular-mono uppercase tracking-wider text-[var(--math-ink-lower)]">
             <span>Lab 1.4.1A</span>
             <span>•</span>
             <span>Partial Sums &amp; Integral Test</span>
           </div>
-          <h2 className="text-xl font-serif font-semibold text-[var(--text-primary)]">
+          <h2 className="text-lg font-serif font-semibold text-[var(--text-primary)]">
             Partial Sum Staircase &amp; Integral Test Comparator
           </h2>
-          <p className="text-sm text-[var(--text-secondary)] font-serif">
-            Track both the individual sequence terms <KaTeXMath math="a_n" />{" "}
-            against their continuous integral curve (Left) and the running
-            partial sum staircase <KaTeXMath math="S_N = \sum_{n=1}^N a_n" />{" "}
-            (Right).
+          <p className="text-xs text-[var(--text-secondary)] font-serif">
+            Track sequence terms <KaTeXMath math="a_n" /> against their
+            continuous curve (Left) and running partial sums{" "}
+            <KaTeXMath math="S_N = \sum_{n=1}^N a_n" /> (Right).
           </p>
         </div>
 
-        <button
-          type="button"
-          onClick={() => {
-            setNumTerms(20);
-            setRatioR(0.72);
-            setExponentP(1.35);
-          }}
-          className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-sans border border-[var(--border-subtle)] bg-[var(--bg-canvas)] text-[var(--text-secondary)]"
-        >
-          <RotateCcw className="w-3.5 h-3.5" aria-hidden="true" /> Reset
-        </button>
-      </div>
-
-      {/* Presets */}
-      <div className="flex flex-wrap gap-2">
-        {SERIES_PRESETS.map((p) => (
-          <button
-            key={p.id}
-            type="button"
-            aria-pressed={p.family === family}
-            onClick={() => setFamily(p.family)}
-            className={`px-3 py-1.5 text-xs font-sans border transition-colors ${
-              p.family === family
-                ? "border-[var(--math-ink-lower)] bg-[var(--bg-canvas)] text-[var(--math-ink-lower)] font-medium"
-                : "border-[var(--border-subtle)] bg-[var(--bg-canvas)] text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
-            }`}
-          >
-            {p.label}
-          </button>
-        ))}
+        {/* Presets */}
+        <div className="flex flex-wrap gap-1.5">
+          {SERIES_PRESETS.map((p) => (
+            <button
+              key={p.id}
+              type="button"
+              aria-pressed={p.family === family}
+              onClick={() => setFamily(p.family)}
+              className={`px-2.5 py-1 text-xs font-sans border transition-colors ${
+                p.family === family
+                  ? "border-[var(--math-ink-lower)] bg-[var(--bg-canvas)] text-[var(--math-ink-lower)] font-medium"
+                  : "border-[var(--border-subtle)] bg-[var(--bg-canvas)] text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
+              }`}
+            >
+              {p.label}
+            </button>
+          ))}
+        </div>
       </div>
 
       {/* Controls */}
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-4 p-4 border border-[var(--border-subtle)] bg-[var(--bg-canvas)]">
-        <div className="space-y-1">
+      <div className="grid grid-cols-1 md:grid-cols-12 gap-3 p-3 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] items-center">
+        <div className="md:col-span-4 space-y-1">
           <div className="flex justify-between text-xs font-sans">
             <span className="text-[var(--text-secondary)]">Horizon Terms N</span>
             <span className="font-tabular-mono font-semibold text-[var(--math-ink-sweep)]">
@@ -217,7 +204,7 @@ export function PartialSumSeriesLab() {
         </div>
 
         {family === "geometric" && (
-          <div className="space-y-1">
+          <div className="md:col-span-4 space-y-1">
             <div className="flex justify-between text-xs font-sans">
               <span className="text-[var(--text-secondary)]">Common Ratio r</span>
               <span className="font-tabular-mono text-[var(--math-ink-x)]">
@@ -238,7 +225,7 @@ export function PartialSumSeriesLab() {
         )}
 
         {family === "pseries" && (
-          <div className="space-y-1">
+          <div className="md:col-span-4 space-y-1">
             <div className="flex justify-between text-xs font-sans">
               <span className="text-[var(--text-secondary)]">Exponent p</span>
               <span className="font-tabular-mono text-[var(--math-ink-z)]">
@@ -258,21 +245,40 @@ export function PartialSumSeriesLab() {
           </div>
         )}
 
-        <div className="flex flex-col justify-center text-xs font-tabular-mono">
-          <span
-            className={model.converges ? "text-[var(--math-ink-z)]" : "text-[var(--math-ink-upper)]"}
+        <div
+          className={`${
+            family === "geometric" || family === "pseries"
+              ? "md:col-span-4"
+              : "md:col-span-8"
+          } flex flex-wrap items-center justify-between gap-2 text-xs font-tabular-mono`}
+        >
+          <div className="flex flex-col">
+            <span
+              className={model.converges ? "text-[var(--math-ink-z)]" : "text-[var(--math-ink-upper)]"}
+            >
+              {model.verdictText}
+            </span>
+            <span className="text-[var(--text-secondary)]">
+              a_N = {model.lastAn.toFixed(4)} • S_N = {model.lastSn.toFixed(4)}
+            </span>
+          </div>
+          <button
+            type="button"
+            onClick={() => {
+              setNumTerms(20);
+              setRatioR(0.72);
+              setExponentP(1.35);
+            }}
+            className="inline-flex items-center gap-1.5 px-2.5 py-1 text-xs font-sans border border-[var(--border-subtle)] bg-[var(--bg-panel)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] cursor-pointer"
           >
-            {model.verdictText}
-          </span>
-          <span className="text-[var(--text-secondary)]">
-            a_N = {model.lastAn.toFixed(4)} • S_N = {model.lastSn.toFixed(4)}
-          </span>
+            <RotateCcw className="w-3.5 h-3.5" aria-hidden="true" /> Reset
+          </button>
         </div>
       </div>
 
       {/* Dual Plots */}
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        <div className="space-y-2">
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
+        <div className="space-y-1">
           <span className="text-xs font-sans font-medium text-[var(--text-primary)] block">
             1. Sequence Terms <KaTeXMath math="a_n" /> vs. Continuous Curve{" "}
             <KaTeXMath math="f(x)" />
@@ -281,13 +287,13 @@ export function PartialSumSeriesLab() {
             xRange={[0.5, numTerms + 1]}
             yRange={model.aRange}
             width={460}
-            height={280}
+            height={295}
             xLabel="n"
             yLabel="a_n"
             xColor="#8D9FCE"
             yColor="#029091"
             ariaLabel="Sequence terms bar chart with continuous integral test curve"
-            className="w-full h-64 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] select-none"
+            className="w-full h-[295px] border border-[var(--border-subtle)] bg-[var(--bg-canvas)] select-none"
           >
             {({ toSvgX, toSvgY }) => {
               const zy = toSvgY(0);
@@ -340,7 +346,7 @@ export function PartialSumSeriesLab() {
           </SvgCoordinatePlane2D>
         </div>
 
-        <div className="space-y-2">
+        <div className="space-y-1">
           <span className="text-xs font-sans font-medium text-[var(--text-primary)] block">
             2. Partial Sum Trajectory <KaTeXMath math="S_N = \sum_{n=1}^N a_n" />
           </span>
@@ -348,13 +354,13 @@ export function PartialSumSeriesLab() {
             xRange={[0.5, numTerms + 1]}
             yRange={model.sRange}
             width={460}
-            height={280}
+            height={295}
             xLabel="N"
             yLabel="S_N"
             xColor="#8D9FCE"
             yColor="#D5658B"
             ariaLabel="Partial sums trajectory"
-            className="w-full h-64 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] select-none"
+            className="w-full h-[295px] border border-[var(--border-subtle)] bg-[var(--bg-canvas)] select-none"
           >
             {({ toSvgX, toSvgY }) => (
               <>
@@ -400,8 +406,8 @@ export function PartialSumSeriesLab() {
       </div>
 
       {model.integralBound !== null && (
-        <div className="p-3 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] text-xs font-tabular-mono text-[var(--text-secondary)]">
-          Integral Test Inequality on [1, {numTerms}]:{" "}
+        <div className="px-3 py-1.5 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] text-xs font-tabular-mono text-[var(--text-secondary)]">
+          Integral Test on [1, {numTerms}]:{" "}
           <span className="text-[var(--math-ink-z)]">
             ∫₁^{numTerms} x^(-p)dx = {model.integralBound.toFixed(4)}
           </span>{" "}
@@ -413,7 +419,7 @@ export function PartialSumSeriesLab() {
         </div>
       )}
 
-      <div className="p-3.5 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] text-xs text-[var(--text-secondary)] font-serif">
+      <div className="px-3 py-2 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] text-xs text-[var(--text-secondary)] font-serif">
         <strong className="text-[var(--text-primary)] font-sans">
           Series Insight:
         </strong>{" "}

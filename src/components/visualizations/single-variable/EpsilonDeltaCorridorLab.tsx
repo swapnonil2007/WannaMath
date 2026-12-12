@@ -26,7 +26,7 @@ interface LimitPreset {
 const LIMIT_PRESETS: LimitPreset[] = [
   {
     id: "quadratic",
-    label: "Smooth Curve: 0.5x² + 0.5 at a = 1",
+    label: "0.5x² + 0.5 (a=1)",
     expr: "0.5*x^2 + 0.5",
     targetA: 1.0,
     candidateL: 1.0,
@@ -39,7 +39,7 @@ const LIMIT_PRESETS: LimitPreset[] = [
   },
   {
     id: "removable-hole",
-    label: "Removable Hole: (x² - 1)/(x - 1), f(1) = 3.2",
+    label: "Removable Hole (a=1)",
     expr: "x + 1",
     targetA: 1.0,
     candidateL: 2.0,
@@ -53,7 +53,7 @@ const LIMIT_PRESETS: LimitPreset[] = [
   },
   {
     id: "jump",
-    label: "Jump Discontinuity at a = 0",
+    label: "Jump (a=0)",
     expr: "x",
     targetA: 0.0,
     candidateL: 0.0,
@@ -67,7 +67,7 @@ const LIMIT_PRESETS: LimitPreset[] = [
   },
   {
     id: "squeeze",
-    label: "Squeeze Theorem: x·sin(8/x) at a = 0",
+    label: "Squeeze: x·sin(8/x)",
     expr: "x*sin(8/x)",
     targetA: 0.0,
     candidateL: 0.0,
@@ -80,7 +80,7 @@ const LIMIT_PRESETS: LimitPreset[] = [
   },
   {
     id: "oscillating",
-    label: "Oscillating Singularity: sin(6/x) at a = 0",
+    label: "Singularity: sin(6/x)",
     expr: "sin(6/x)",
     targetA: 0.0,
     candidateL: 0.0,
@@ -244,7 +244,7 @@ export function EpsilonDeltaCorridorLab() {
       xColor="#8D9FCE"
       yColor="#96B898"
       ariaLabel={aria}
-      className="w-full h-72 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] select-none"
+      className="w-full h-[290px] border border-[var(--border-subtle)] bg-[var(--bg-canvas)] select-none"
     >
       {({ toSvgX, toSvgY }) => {
         const epsTop = toSvgY(candidateL + epsilon);
@@ -391,48 +391,29 @@ export function EpsilonDeltaCorridorLab() {
   return (
     <section
       id="epsilon-delta-corridor"
-      className="scroll-mt-24 border border-[var(--border-strong)] bg-[var(--bg-panel)] p-6 space-y-6"
+      className="scroll-mt-24 border border-[var(--border-strong)] bg-[var(--bg-panel)] p-4 space-y-3.5"
     >
-      <div className="flex flex-wrap items-start justify-between gap-4 border-b border-[var(--border-subtle)] pb-4">
-        <div className="space-y-1 max-w-3xl">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--border-subtle)] pb-2.5">
+        <div className="space-y-0.5 max-w-3xl">
           <div className="flex items-center gap-2 text-xs font-tabular-mono uppercase tracking-wider text-[var(--math-ink-x)]">
             <span>Lab 1.1.2A</span>
             <span>•</span>
             <span>Formal Limit Definition</span>
           </div>
-          <h2 className="text-xl font-serif font-semibold text-[var(--text-primary)]">
+          <h2 className="text-lg font-serif font-semibold text-[var(--text-primary)]">
             Interactive <KaTeXMath math="\varepsilon\text{-}\delta" /> Tolerance
             Corridor Inspector
           </h2>
-          <p className="text-sm text-[var(--text-secondary)] font-serif">
-            Given any output tolerance <KaTeXMath math="\varepsilon > 0" /> around{" "}
-            <KaTeXMath math="L" />, tighten the input window{" "}
-            <KaTeXMath math="\delta > 0" /> around <KaTeXMath math="a" /> until
-            every punctured curve sample (<KaTeXMath math="0 < |x-a| < \delta" />)
-            stays trapped inside the box.
+          <p className="text-xs text-[var(--text-secondary)] font-serif">
+            Given output tolerance <KaTeXMath math="\varepsilon > 0" /> around{" "}
+            <KaTeXMath math="L" />, tighten <KaTeXMath math="\delta > 0" /> around{" "}
+            <KaTeXMath math="a" /> until all punctured samples (<KaTeXMath math="0 < |x-a| < \delta" />) stay inside the box.
           </p>
-        </div>
-
-        <div className="flex items-center gap-2">
-          <button
-            type="button"
-            onClick={autoSolveDelta}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-sans border border-[var(--math-ink-z)] bg-[var(--bg-canvas)] text-[var(--math-ink-z)] hover:bg-[#029091]/10"
-          >
-            <Sparkles className="w-3.5 h-3.5" aria-hidden="true" /> Auto-Find Valid δ
-          </button>
-          <button
-            type="button"
-            onClick={() => handleSelectPreset(preset)}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-sans border border-[var(--border-subtle)] bg-[var(--bg-canvas)] text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
-          >
-            <RotateCcw className="w-3.5 h-3.5" aria-hidden="true" /> Reset
-          </button>
         </div>
       </div>
 
       {/* Presets */}
-      <div className="flex flex-wrap gap-2">
+      <div className="flex flex-wrap gap-1.5">
         {LIMIT_PRESETS.map((p) => {
           const active = !isCustom && p.id === preset.id;
           return (
@@ -441,7 +422,7 @@ export function EpsilonDeltaCorridorLab() {
               type="button"
               aria-pressed={active}
               onClick={() => handleSelectPreset(p)}
-              className={`px-3 py-1.5 text-xs font-sans border transition-colors ${
+              className={`px-2.5 py-1 text-xs font-sans border transition-colors ${
                 active
                   ? "border-[var(--math-ink-x)] bg-[var(--bg-canvas)] text-[var(--math-ink-x)] font-medium"
                   : "border-[var(--border-subtle)] bg-[var(--bg-canvas)] text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
@@ -454,8 +435,8 @@ export function EpsilonDeltaCorridorLab() {
       </div>
 
       {/* Custom Input & Tolerance Sliders */}
-      <div className="grid grid-cols-1 lg:grid-cols-4 gap-4 p-4 border border-[var(--border-subtle)] bg-[var(--bg-canvas)]">
-        <div className="lg:col-span-2">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-3 p-3 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] items-center">
+        <div className="lg:col-span-4">
           <MathExpressionInput
             label="Function f(x)"
             prefixLatex="f(x) ="
@@ -468,11 +449,11 @@ export function EpsilonDeltaCorridorLab() {
           />
         </div>
 
-        <div className="space-y-3">
+        <div className="lg:col-span-4 grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div className="space-y-1">
             <div className="flex justify-between text-xs font-sans">
               <span className="text-[var(--text-secondary)]">
-                Output Tolerance <KaTeXMath math="\varepsilon" />
+                Tolerance <KaTeXMath math="\varepsilon" />
               </span>
               <span className="font-tabular-mono font-semibold text-[var(--math-ink-y)]">
                 ε = {epsilon.toFixed(2)}
@@ -493,7 +474,7 @@ export function EpsilonDeltaCorridorLab() {
           <div className="space-y-1">
             <div className="flex justify-between text-xs font-sans">
               <span className="text-[var(--text-secondary)]">
-                Input Corridor <KaTeXMath math="\delta" />
+                Window <KaTeXMath math="\delta" />
               </span>
               <span className="font-tabular-mono font-semibold text-[var(--math-ink-x)]">
                 δ = {delta.toFixed(2)}
@@ -512,10 +493,10 @@ export function EpsilonDeltaCorridorLab() {
           </div>
         </div>
 
-        <div className="space-y-3">
+        <div className="lg:col-span-4 grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div className="space-y-1">
             <div className="flex justify-between text-xs font-sans">
-              <span className="text-[var(--text-secondary)]">Target Point a</span>
+              <span className="text-[var(--text-secondary)]">Target a</span>
               <span className="font-tabular-mono text-[var(--math-ink-diff)]">
                 a = {targetA.toFixed(2)}
               </span>
@@ -553,76 +534,93 @@ export function EpsilonDeltaCorridorLab() {
         </div>
       </div>
 
-      {/* Verdict Banner */}
-      <div
-        className={`p-3.5 border flex flex-wrap items-center justify-between gap-3 ${
-          analysis.passed
-            ? "border-[var(--math-ink-z)] bg-[#029091]/10"
-            : "border-[var(--math-ink-sweep)] bg-[#D35323]/10"
-        }`}
-      >
-        <div className="flex items-center gap-2 text-xs font-sans">
-          {analysis.passed ? (
-            <CheckCircle2 className="w-4 h-4 text-[var(--math-ink-z)]" aria-hidden="true" />
-          ) : (
-            <XCircle className="w-4 h-4 text-[var(--math-ink-sweep)]" aria-hidden="true" />
-          )}
-          <span className="font-semibold text-[var(--text-primary)]">
-            {analysis.passed
-              ? `VALID δ WINDOW: Every sample in 0 < |x - ${targetA.toFixed(
-                  2
-                )}| < ${delta.toFixed(2)} stays inside (${(
-                  candidateL - epsilon
-                ).toFixed(2)}, ${(candidateL + epsilon).toFixed(2)}).`
-              : `TOLERANCE VIOLATION: ${analysis.violations} punctured samples escape the ε-band (max |f(x) - L| = ${analysis.maxDev.toFixed(
-                  3
-                )} ≥ ε).`}
-          </span>
-        </div>
-        <span className="font-tabular-mono text-xs text-[var(--text-secondary)]">
-          Max valid δ ≈{" "}
-          {analysis.maxPassingDelta >= 0.02
-            ? analysis.maxPassingDelta.toFixed(2)
-            : "None found (Limit DNE at ε)"}
-        </span>
-      </div>
-
-      {/* Dual Viewports: Global vs Micro-Corridor Zoom */}
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        <div className="space-y-2">
-          <div className="flex items-center justify-between text-xs font-sans">
-            <span className="font-medium text-[var(--text-primary)]">
-              1. Global Function &amp; Tolerance Corridor
+      {/* Slim Attached Verdict & Transport Toolbar + Dual Viewports */}
+      <div className="border border-[var(--border-subtle)] bg-[var(--bg-canvas)]">
+        <div
+          className={`px-3 py-2 border-b border-[var(--border-subtle)] flex flex-wrap items-center justify-between gap-2 ${
+            analysis.passed ? "bg-[#029091]/10" : "bg-[#D35323]/10"
+          }`}
+        >
+          <div className="flex items-center gap-2 text-xs font-sans">
+            {analysis.passed ? (
+              <CheckCircle2 className="w-4 h-4 text-[var(--math-ink-z)] shrink-0" aria-hidden="true" />
+            ) : (
+              <XCircle className="w-4 h-4 text-[var(--math-ink-sweep)] shrink-0" aria-hidden="true" />
+            )}
+            <span className="font-semibold text-[var(--text-primary)]">
+              {analysis.passed
+                ? `VALID δ WINDOW: 0 < |x − ${targetA.toFixed(2)}| < ${delta.toFixed(
+                    2
+                  )} stays inside (${(candidateL - epsilon).toFixed(2)}, ${(
+                    candidateL + epsilon
+                  ).toFixed(2)}).`
+                : `VIOLATION: ${analysis.violations} samples escape ε-band (max |f(x)−L| = ${analysis.maxDev.toFixed(
+                    3
+                  )} ≥ ε).`}
             </span>
           </div>
-          {renderCorridorPlot(
-            preset.xRange,
-            preset.yRange,
-            "Global graph with epsilon and delta neighborhood corridor",
-            460,
-            300
-          )}
+
+          <div className="flex flex-wrap items-center gap-2">
+            <span className="font-tabular-mono text-[11px] text-[var(--text-secondary)]">
+              Max δ ≈{" "}
+              {analysis.maxPassingDelta >= 0.02
+                ? analysis.maxPassingDelta.toFixed(2)
+                : "None"}
+            </span>
+            <button
+              type="button"
+              onClick={autoSolveDelta}
+              className="inline-flex items-center gap-1.5 px-2.5 py-1 text-xs font-sans border border-[var(--math-ink-z)] bg-[var(--bg-panel)] text-[var(--math-ink-z)] hover:bg-[#029091]/10 cursor-pointer"
+            >
+              <Sparkles className="w-3.5 h-3.5" aria-hidden="true" /> Auto-Find Valid δ
+            </button>
+            <button
+              type="button"
+              onClick={() => handleSelectPreset(preset)}
+              className="inline-flex items-center gap-1.5 px-2.5 py-1 text-xs font-sans border border-[var(--border-subtle)] bg-[var(--bg-panel)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] cursor-pointer"
+            >
+              <RotateCcw className="w-3.5 h-3.5" aria-hidden="true" /> Reset
+            </button>
+          </div>
         </div>
 
-        <div className="space-y-2">
-          <div className="flex items-center justify-between text-xs font-sans">
-            <span className="font-medium text-[var(--text-primary)]">
-              2. Neighborhood Micro-Zoom Around{" "}
-              <KaTeXMath math={`(a, L) = (${targetA.toFixed(2)}, ${candidateL.toFixed(2)})`} />
-            </span>
+        {/* Dual Viewports: Global vs Micro-Corridor Zoom */}
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 p-3">
+          <div className="space-y-1">
+            <div className="flex items-center justify-between text-xs font-sans">
+              <span className="font-medium text-[var(--text-primary)]">
+                1. Global Function &amp; Tolerance Corridor
+              </span>
+            </div>
+            {renderCorridorPlot(
+              preset.xRange,
+              preset.yRange,
+              "Global graph with epsilon and delta neighborhood corridor",
+              460,
+              290
+            )}
           </div>
-          {renderCorridorPlot(
-            zoomXRange,
-            zoomYRange,
-            "Zoomed epsilon-delta neighborhood box around (a, L)",
-            460,
-            300
-          )}
+
+          <div className="space-y-1">
+            <div className="flex items-center justify-between text-xs font-sans">
+              <span className="font-medium text-[var(--text-primary)]">
+                2. Neighborhood Micro-Zoom Around{" "}
+                <KaTeXMath math={`(a, L) = (${targetA.toFixed(2)}, ${candidateL.toFixed(2)})`} />
+              </span>
+            </div>
+            {renderCorridorPlot(
+              zoomXRange,
+              zoomYRange,
+              "Zoomed epsilon-delta neighborhood box around (a, L)",
+              460,
+              290
+            )}
+          </div>
         </div>
       </div>
 
       {!isCustom && (
-        <div className="p-3.5 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] text-xs text-[var(--text-secondary)] font-serif">
+        <div className="px-3 py-2 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] text-xs text-[var(--text-secondary)] font-serif">
           <strong className="text-[var(--text-primary)] font-sans">
             Conceptual Note:
           </strong>{" "}

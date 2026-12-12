@@ -152,15 +152,15 @@ export function HypothesisPowerOverlapLab() {
   return (
     <section
       aria-label="Hypothesis Testing, p-Value and Statistical Power Dual-Curve Laboratory"
-      className="border border-[var(--border-strong)] bg-[var(--bg-panel)] p-4 sm:p-6 space-y-5"
+      className="border border-[var(--border-strong)] bg-[var(--bg-panel)] p-4 space-y-3.5"
     >
       {/* Header + Tail & Alpha Selectors */}
-      <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3 border-b border-[var(--border-subtle)] pb-4">
+      <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3 border-b border-[var(--border-subtle)] pb-2.5">
         <div>
-          <span className="text-xs font-tabular-mono uppercase tracking-wider text-[var(--math-ink-diff)] block">
+          <span className="text-[11px] font-tabular-mono uppercase tracking-wider text-[var(--math-ink-diff)] block">
             Interactive Laboratory S.4.3 • Balancing False Alarms (α) vs. Statistical Power (1 − β)
           </span>
-          <h2 className="font-math-serif text-xl sm:text-2xl font-semibold text-[var(--text-primary)]">
+          <h2 className="font-math-serif text-lg sm:text-xl font-semibold text-[var(--text-primary)]">
             Null (<KaTeXMath math="H_0" />) vs. Alternative (<KaTeXMath math="H_1" />): p-Values &amp; Power Overlap
           </h2>
         </div>
@@ -214,11 +214,11 @@ export function HypothesisPowerOverlapLab() {
       </div>
 
       {/* Sliders */}
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-        <label className="p-3 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] space-y-1.5 block">
-          <div className="flex justify-between text-xs font-tabular-mono">
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
+        <label className="p-2.5 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] space-y-1 block">
+          <div className="flex justify-between text-xs font-tabular-mono tabular-nums">
             <span className="text-[var(--math-ink-z)] font-semibold">True Effect Shift (δ = μ₁ − μ₀)</span>
-            <span className="tabular-nums font-semibold">+{delta.toFixed(1)} (d = {cohensD.toFixed(2)})</span>
+            <span className="font-semibold">+{delta.toFixed(1)} (d={cohensD.toFixed(2)})</span>
           </div>
           <input
             type="range"
@@ -232,10 +232,10 @@ export function HypothesisPowerOverlapLab() {
           />
         </label>
 
-        <label className="p-3 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] space-y-1.5 block">
-          <div className="flex justify-between text-xs font-tabular-mono">
+        <label className="p-2.5 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] space-y-1 block">
+          <div className="flex justify-between text-xs font-tabular-mono tabular-nums">
             <span className="text-[var(--math-ink-x)] font-semibold">Sample Size (n, σ = 10)</span>
-            <span className="tabular-nums font-semibold">n = {n} (SE = {se.toFixed(2)})</span>
+            <span className="font-semibold">n={n} (SE={se.toFixed(2)})</span>
           </div>
           <input
             type="range"
@@ -249,10 +249,10 @@ export function HypothesisPowerOverlapLab() {
           />
         </label>
 
-        <label className="p-3 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] space-y-1.5 block">
-          <div className="flex justify-between text-xs font-tabular-mono">
-            <span className="text-[var(--math-ink-sweep)] font-semibold">Observed Sample Mean (x̄_obs)</span>
-            <span className="tabular-nums font-semibold">{xObs.toFixed(2)}</span>
+        <label className="p-2.5 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] space-y-1 block">
+          <div className="flex justify-between text-xs font-tabular-mono tabular-nums">
+            <span className="text-[var(--math-ink-sweep)] font-semibold">Observed Mean (x̄_obs)</span>
+            <span className="font-semibold">{xObs.toFixed(2)}</span>
           </div>
           <input
             type="range"
@@ -268,22 +268,37 @@ export function HypothesisPowerOverlapLab() {
       </div>
 
       {/* Main Overlap Plot */}
-      <div className="border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-3 space-y-2.5">
-        <div className="flex flex-wrap items-center justify-between gap-2 text-xs font-tabular-mono">
+      <div className="border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-3 space-y-2">
+        <div className="flex flex-wrap items-center justify-between gap-2 text-xs font-tabular-mono tabular-nums">
           <span className="text-[var(--text-secondary)]">
-            Click anywhere on the plot to test an observed x̄_obs!
+            Click anywhere on the plot to test an observed x̄_obs
           </span>
-          <span
-            className={`px-2.5 py-0.5 border font-semibold ${
-              rejectH0
-                ? "border-[var(--math-ink-diff)] bg-[#B95869]/15 text-[var(--math-ink-diff)]"
-                : "border-[var(--math-ink-y)] bg-[#96B898]/15 text-[var(--math-ink-y)]"
-            }`}
-          >
-            {rejectH0
-              ? `REJECT H₀ (p = ${pValue < 0.001 ? "<0.001" : pValue.toFixed(3)} ≤ α)`
-              : `FAIL TO REJECT H₀ (p = ${pValue.toFixed(3)} > α)`}
-          </span>
+          <div className="flex flex-wrap items-center gap-2">
+            <span
+              className={`px-2 py-0.5 border font-semibold ${
+                rejectH0
+                  ? "border-[var(--math-ink-diff)] bg-[#B95869]/15 text-[var(--math-ink-diff)]"
+                  : "border-[var(--math-ink-y)] bg-[#96B898]/15 text-[var(--math-ink-y)]"
+              }`}
+            >
+              {rejectH0
+                ? `REJECT H₀ (p = ${pValue < 0.001 ? "<0.001" : pValue.toFixed(3)} ≤ α)`
+                : `FAIL TO REJECT H₀ (p = ${pValue.toFixed(3)} > α)`}
+            </span>
+            <button
+              type="button"
+              onClick={() => {
+                setDelta(3.2);
+                setN(36);
+                setAlpha(0.05);
+                setTailMode("two_tailed");
+                setXObs(2.6);
+              }}
+              className="px-2 py-0.5 border border-[var(--border-subtle)] bg-[var(--bg-panel)] text-[11px] font-tabular-mono text-[var(--text-muted)] hover:text-[var(--text-primary)] cursor-pointer"
+            >
+              Reset
+            </button>
+          </div>
         </div>
 
         <svg
@@ -291,7 +306,7 @@ export function HypothesisPowerOverlapLab() {
           onClick={handleSvgClick}
           role="img"
           aria-label={`Overlapping H0 centered at 0 and H1 centered at ${delta.toFixed(1)}, Power ${(power * 100).toFixed(1)}%, live observed p-value ${pValue.toFixed(3)}.`}
-          className="w-full h-auto block border border-[var(--border-subtle)] bg-[var(--bg-panel)] cursor-crosshair"
+          className="w-full h-[270px] block border border-[var(--border-subtle)] bg-[var(--bg-panel)] cursor-crosshair"
         >
           {/* Power Region under H1 */}
           {curves.powerArea && (
@@ -412,28 +427,28 @@ export function HypothesisPowerOverlapLab() {
         </svg>
 
         {/* Live Metrics Bar */}
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-2.5 text-xs font-tabular-mono tabular-nums">
-          <div className="p-2.5 border border-[var(--border-subtle)] bg-[var(--bg-panel)]">
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-2 text-xs font-tabular-mono tabular-nums">
+          <div className="p-2 border border-[var(--border-subtle)] bg-[var(--bg-panel)]">
             <span className="text-[10px] text-[var(--text-muted)] block">Observed p-Value</span>
-            <span className="text-base font-semibold text-[var(--math-ink-sweep)]">
+            <span className="text-sm font-semibold text-[var(--math-ink-sweep)]">
               {pValue < 0.0001 ? "< 0.0001" : fmt(pValue, 4)}
             </span>
           </div>
-          <div className="p-2.5 border border-[var(--border-subtle)] bg-[var(--bg-panel)]">
+          <div className="p-2 border border-[var(--border-subtle)] bg-[var(--bg-panel)]">
             <span className="text-[10px] text-[var(--text-muted)] block">Type I Alpha (α)</span>
-            <span className="text-base font-semibold text-[var(--math-ink-diff)]">
+            <span className="text-sm font-semibold text-[var(--math-ink-diff)]">
               {(alpha * 100).toFixed(1)}%
             </span>
           </div>
-          <div className="p-2.5 border border-[var(--border-subtle)] bg-[var(--bg-panel)]">
+          <div className="p-2 border border-[var(--border-subtle)] bg-[var(--bg-panel)]">
             <span className="text-[10px] text-[var(--text-muted)] block">Type II Miss Rate (β)</span>
-            <span className="text-base font-semibold text-[var(--math-ink-grid)]">
+            <span className="text-sm font-semibold text-[var(--math-ink-grid)]">
               {(beta * 100).toFixed(1)}%
             </span>
           </div>
-          <div className="p-2.5 border border-[var(--border-subtle)] bg-[var(--bg-panel)]">
+          <div className="p-2 border border-[var(--border-subtle)] bg-[var(--bg-panel)]">
             <span className="text-[10px] text-[var(--text-muted)] block">Statistical Power (1 − β)</span>
-            <span className="text-base font-semibold text-[var(--math-ink-z)]">
+            <span className="text-sm font-semibold text-[var(--math-ink-z)]">
               {(power * 100).toFixed(1)}%
             </span>
           </div>

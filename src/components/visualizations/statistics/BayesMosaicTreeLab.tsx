@@ -180,15 +180,15 @@ export function BayesMosaicTreeLab() {
   return (
     <section
       aria-label="Bayes Theorem Frequency Mosaic and Probability Tree Laboratory"
-      className="border border-[var(--border-strong)] bg-[var(--bg-panel)] p-4 sm:p-6 space-y-5"
+      className="border border-[var(--border-strong)] bg-[var(--bg-panel)] p-4 space-y-3.5"
     >
       {/* Header + Scenario Presets */}
-      <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3 border-b border-[var(--border-subtle)] pb-4">
+      <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3 border-b border-[var(--border-subtle)] pb-2.5">
         <div>
-          <span className="text-xs font-tabular-mono uppercase tracking-wider text-[var(--math-ink-lower)] block">
+          <span className="text-[11px] font-tabular-mono uppercase tracking-wider text-[var(--math-ink-lower)] block">
             Interactive Laboratory S.2.2 • Shrinking the Sample Space to Observed Evidence
           </span>
-          <h2 className="font-math-serif text-xl sm:text-2xl font-semibold text-[var(--text-primary)]">
+          <h2 className="font-math-serif text-lg sm:text-xl font-semibold text-[var(--text-primary)]">
             Bayes&apos; Theorem: 1,000-Person Frequency Grid &amp; Probability Tree
           </h2>
         </div>
@@ -200,7 +200,7 @@ export function BayesMosaicTreeLab() {
               type="button"
               aria-pressed={presetId === p.id}
               onClick={() => selectPreset(p.id)}
-              className={`px-2.5 py-1.5 border text-xs font-tabular-mono cursor-pointer transition-colors ${
+              className={`px-2.5 py-1 border text-xs font-tabular-mono cursor-pointer transition-colors ${
                 presetId === p.id
                   ? "border-[var(--math-ink-lower)] bg-[#D5658B]/15 text-[var(--text-primary)] font-semibold"
                   : "border-[var(--border-subtle)] bg-[var(--bg-canvas)] text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
@@ -213,13 +213,13 @@ export function BayesMosaicTreeLab() {
       </div>
 
       {/* Parameter Sliders */}
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-        <label className="p-3 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] space-y-1.5 block">
-          <div className="flex items-center justify-between text-xs font-tabular-mono">
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
+        <label className="p-2.5 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] space-y-1 block">
+          <div className="flex items-center justify-between text-xs font-tabular-mono tabular-nums">
             <span className="text-[var(--math-ink-lower)] font-semibold">
               Prior Prevalence P(H)
             </span>
-            <span className="tabular-nums font-semibold text-[var(--text-primary)]">
+            <span className="font-semibold text-[var(--text-primary)]">
               {priorPct.toFixed(1)}%
             </span>
           </div>
@@ -233,17 +233,17 @@ export function BayesMosaicTreeLab() {
             aria-label="Prior prevalence probability P of H in percent"
             className="w-full accent-[#D5658B] cursor-pointer"
           />
-          <span className="text-[11px] font-tabular-mono text-[var(--text-muted)] block">
+          <span className="text-[11px] font-tabular-mono tabular-nums text-[var(--text-muted)] block">
             {preset.hLabel}: ~{fmtCount(basePrior * 1000)} in 1,000
           </span>
         </label>
 
-        <label className="p-3 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] space-y-1.5 block">
-          <div className="flex items-center justify-between text-xs font-tabular-mono">
+        <label className="p-2.5 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] space-y-1 block">
+          <div className="flex items-center justify-between text-xs font-tabular-mono tabular-nums">
             <span className="text-[var(--math-ink-y)] font-semibold">
               Sensitivity P(E⁺ | H)
             </span>
-            <span className="tabular-nums font-semibold text-[var(--text-primary)]">
+            <span className="font-semibold text-[var(--text-primary)]">
               {sensitivityPct.toFixed(1)}%
             </span>
           </div>
@@ -262,12 +262,12 @@ export function BayesMosaicTreeLab() {
           </span>
         </label>
 
-        <label className="p-3 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] space-y-1.5 block">
-          <div className="flex items-center justify-between text-xs font-tabular-mono">
+        <label className="p-2.5 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] space-y-1 block">
+          <div className="flex items-center justify-between text-xs font-tabular-mono tabular-nums">
             <span className="text-[var(--math-ink-sweep)] font-semibold">
               False-Positive Rate P(E⁺ | Hᶜ)
             </span>
-            <span className="tabular-nums font-semibold text-[var(--text-primary)]">
+            <span className="font-semibold text-[var(--text-primary)]">
               {fprPct.toFixed(1)}%
             </span>
           </div>
@@ -287,78 +287,49 @@ export function BayesMosaicTreeLab() {
         </label>
       </div>
 
-      {/* Mode Toggles */}
-      <div className="flex flex-wrap items-center justify-between gap-3 p-3 border border-[var(--border-subtle)] bg-[var(--bg-canvas)]">
-        <div className="flex flex-wrap items-center gap-2">
-          <button
-            type="button"
-            aria-pressed={zoomConditioned}
-            onClick={() => setZoomConditioned((v) => !v)}
-            className={`px-3 py-1.5 border text-xs font-tabular-mono font-semibold cursor-pointer transition-colors ${
-              zoomConditioned
-                ? "border-[var(--math-ink-sweep)] bg-[#D35323]/20 text-[var(--text-primary)]"
-                : "border-[var(--border-subtle)] bg-[var(--bg-panel)] text-[var(--text-primary)] hover:border-[var(--math-ink-sweep)]"
-            }`}
-          >
-            {zoomConditioned
-              ? "Conditioning ON: Showing Only Evidence E⁺ Pool"
-              : "Zoom Into Evidence E⁺ (Dim All E⁻ People)"}
-          </button>
-
-          <button
-            type="button"
-            aria-pressed={applySecondTest}
-            onClick={() => setApplySecondTest((v) => !v)}
-            className={`px-3 py-1.5 border text-xs font-tabular-mono cursor-pointer transition-colors ${
-              applySecondTest
-                ? "border-[var(--math-ink-z)] bg-[#029091]/20 text-[var(--text-primary)] font-semibold"
-                : "border-[var(--border-subtle)] bg-[var(--bg-panel)] text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
-            }`}
-          >
-            {applySecondTest
-              ? `2nd Independent Positive Test Applied (Prior = ${fmtPct(posterior1)})`
-              : "+ Apply 2nd Independent Positive Test"}
-          </button>
-        </div>
-
-        <div className="flex items-center gap-1">
-          <button
-            type="button"
-            aria-pressed={viewMode === "grid1000"}
-            onClick={() => setViewMode("grid1000")}
-            className={`px-2.5 py-1 border text-xs font-tabular-mono cursor-pointer ${
-              viewMode === "grid1000"
-                ? "border-[var(--math-ink-x)] bg-[#8D9FCE]/20 text-[var(--text-primary)] font-semibold"
-                : "border-[var(--border-subtle)] bg-[var(--bg-panel)] text-[var(--text-muted)]"
-            }`}
-          >
-            1,000-Person Grid
-          </button>
-          <button
-            type="button"
-            aria-pressed={viewMode === "mosaic"}
-            onClick={() => setViewMode("mosaic")}
-            className={`px-2.5 py-1 border text-xs font-tabular-mono cursor-pointer ${
-              viewMode === "mosaic"
-                ? "border-[var(--math-ink-x)] bg-[#8D9FCE]/20 text-[var(--text-primary)] font-semibold"
-                : "border-[var(--border-subtle)] bg-[var(--bg-panel)] text-[var(--text-muted)]"
-            }`}
-          >
-            Unit-Square Mosaic
-          </button>
-        </div>
-      </div>
-
       {/* Main Synchronized Panels */}
-      <div className="grid grid-cols-1 xl:grid-cols-2 gap-4">
+      <div className="grid grid-cols-1 xl:grid-cols-2 gap-3.5">
         {/* Left Visual: 1,000-Person Grid OR Unit-Square Mosaic */}
         <div className="border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-3 space-y-2">
-          <div className="flex items-center justify-between text-xs font-tabular-mono">
-            <span className="text-[var(--text-secondary)]">
-              {viewMode === "grid1000"
-                ? "1,000-Person Natural Frequency Population (Each Square = 1 Person)"
-                : "Exact Area Mosaic (Width = Prior, Height = Test Rate)"}
-            </span>
+          <div className="flex flex-wrap items-center justify-between gap-2 text-xs font-tabular-mono">
+            <div className="flex items-center gap-1">
+              <button
+                type="button"
+                aria-pressed={viewMode === "grid1000"}
+                onClick={() => setViewMode("grid1000")}
+                className={`px-2 py-0.5 border text-[11px] font-tabular-mono cursor-pointer ${
+                  viewMode === "grid1000"
+                    ? "border-[var(--math-ink-x)] bg-[#8D9FCE]/20 text-[var(--text-primary)] font-semibold"
+                    : "border-[var(--border-subtle)] bg-[var(--bg-panel)] text-[var(--text-muted)]"
+                }`}
+              >
+                1,000 Grid
+              </button>
+              <button
+                type="button"
+                aria-pressed={viewMode === "mosaic"}
+                onClick={() => setViewMode("mosaic")}
+                className={`px-2 py-0.5 border text-[11px] font-tabular-mono cursor-pointer ${
+                  viewMode === "mosaic"
+                    ? "border-[var(--math-ink-x)] bg-[#8D9FCE]/20 text-[var(--text-primary)] font-semibold"
+                    : "border-[var(--border-subtle)] bg-[var(--bg-panel)] text-[var(--text-muted)]"
+                }`}
+              >
+                Mosaic
+              </button>
+              <button
+                type="button"
+                aria-pressed={zoomConditioned}
+                onClick={() => setZoomConditioned((v) => !v)}
+                className={`px-2 py-0.5 border text-[11px] font-tabular-mono cursor-pointer transition-colors ${
+                  zoomConditioned
+                    ? "border-[var(--math-ink-sweep)] bg-[#D35323]/20 text-[var(--text-primary)] font-semibold"
+                    : "border-[var(--border-subtle)] bg-[var(--bg-panel)] text-[var(--text-secondary)] hover:border-[var(--math-ink-sweep)]"
+                }`}
+              >
+                {zoomConditioned ? "E⁺ Zoom ON" : "Zoom E⁺"}
+              </button>
+            </div>
             <span className="tabular-nums font-semibold text-[var(--math-ink-lower)]">
               P(H | E⁺) = {fmtPct(posterior)}
             </span>
@@ -369,7 +340,7 @@ export function BayesMosaicTreeLab() {
               viewBox="0 0 408 262"
               role="img"
               aria-label={`1000-person frequency grid: ${gridCells.counts.TP} true positives, ${gridCells.counts.FN} false negatives, ${gridCells.counts.FP} false positives, ${gridCells.counts.TN} true negatives.`}
-              className="w-full h-auto block border border-[var(--border-subtle)] bg-[var(--bg-panel)]"
+              className="w-full h-[260px] block border border-[var(--border-subtle)] bg-[var(--bg-panel)]"
             >
               {gridCells.cells.map((cell, idx) => {
                 const col = idx % 40;
@@ -410,7 +381,7 @@ export function BayesMosaicTreeLab() {
               viewBox="0 0 380 245"
               role="img"
               aria-label={`Marimekko unit-square mosaic showing prior P(H)=${fmtPct(activePrior)}, true positives ${fmtPct(pTP)}, false positives ${fmtPct(pFP)}.`}
-              className="w-full h-auto block border border-[var(--border-subtle)] bg-[var(--bg-panel)]"
+              className="w-full h-[260px] block border border-[var(--border-subtle)] bg-[var(--bg-panel)]"
             >
               {/* True Positives (H ∩ E+) */}
               <rect
@@ -513,20 +484,31 @@ export function BayesMosaicTreeLab() {
 
         {/* Right Visual: Forward Probability Tree */}
         <div className="border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-3 space-y-2">
-          <div className="flex items-center justify-between text-xs font-tabular-mono">
+          <div className="flex flex-wrap items-center justify-between gap-2 text-xs font-tabular-mono">
             <span className="text-[var(--text-secondary)]">
-              Probability Tree: Multiply Along Branches, Sum Matching E⁺ Leaves
+              Probability Tree • <span className="tabular-nums font-semibold text-[var(--math-ink-z)]">P(E⁺) = {fmtPct(pEvidence, 2)}</span>
             </span>
-            <span className="tabular-nums font-semibold text-[var(--math-ink-z)]">
-              P(E⁺) = {fmtPct(pEvidence, 2)}
-            </span>
+            <button
+              type="button"
+              aria-pressed={applySecondTest}
+              onClick={() => setApplySecondTest((v) => !v)}
+              className={`px-2 py-0.5 border text-[11px] font-tabular-mono cursor-pointer transition-colors ${
+                applySecondTest
+                  ? "border-[var(--math-ink-z)] bg-[#029091]/20 text-[var(--text-primary)] font-semibold"
+                  : "border-[var(--border-subtle)] bg-[var(--bg-panel)] text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
+              }`}
+            >
+              {applySecondTest
+                ? `2nd Test ON (Prior=${fmtPct(posterior1)})`
+                : "+ 2nd Positive Test"}
+            </button>
           </div>
 
           <svg
             viewBox="0 0 420 262"
             role="img"
             aria-label={`Probability tree from sample space root to branches H (${fmtPct(activePrior)}) and not-H (${fmtPct(1 - activePrior)}), splitting into positive and negative test leaves.`}
-            className="w-full h-auto block border border-[var(--border-subtle)] bg-[var(--bg-panel)]"
+            className="w-full h-[260px] block border border-[var(--border-subtle)] bg-[var(--bg-panel)]"
           >
             {/* Branches from Root (34, 131) -> H (165, 68) and Hc (165, 194) */}
             <line x1={38} y1={131} x2={160} y2={68} stroke="#D5658B" strokeWidth={2.2} />

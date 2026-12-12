@@ -22,7 +22,7 @@ interface SecantPreset {
 const SECANT_PRESETS: SecantPreset[] = [
   {
     id: "cubic",
-    label: "Smooth Cubic: 0.4x³ - x + 1",
+    label: "0.4x³ − x + 1",
     expr: "0.4*x^3 - x + 1",
     defaultX0: 1.0,
     defaultH: 0.9,
@@ -33,7 +33,7 @@ const SECANT_PRESETS: SecantPreset[] = [
   },
   {
     id: "sine",
-    label: "Oscillatory: sin(2x) + 0.3x",
+    label: "sin(2x) + 0.3x",
     expr: "sin(2*x) + 0.3*x",
     defaultX0: 0.4,
     defaultH: 0.75,
@@ -44,7 +44,7 @@ const SECANT_PRESETS: SecantPreset[] = [
   },
   {
     id: "corner-abs",
-    label: "Corner Non-Differentiable: |x - 0.5| + 0.5",
+    label: "Corner: |x−0.5|+0.5",
     expr: "abs(x - 0.5) + 0.5",
     defaultX0: 0.5,
     defaultH: 0.6,
@@ -55,7 +55,7 @@ const SECANT_PRESETS: SecantPreset[] = [
   },
   {
     id: "cusp-root",
-    label: "Vertical Cusp: (x²)^(1/3)",
+    label: "Cusp: (x²)^(1/3)",
     expr: "(x^2)^(1/3)",
     defaultX0: 0.0,
     defaultH: 0.5,
@@ -191,78 +191,49 @@ export function SecantTangentLab() {
   const zoomYRange: [number, number] = [centerY - halfSpanY, centerY + halfSpanY];
 
   return (
-    <section className="border border-[var(--border-strong)] bg-[var(--bg-panel)] p-6 space-y-6">
-      <div className="flex flex-wrap items-start justify-between gap-4 border-b border-[var(--border-subtle)] pb-4">
-        <div className="space-y-1 max-w-3xl">
+    <section className="border border-[var(--border-strong)] bg-[var(--bg-panel)] p-4 space-y-3.5">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--border-subtle)] pb-2.5">
+        <div className="space-y-0.5 max-w-2xl">
           <div className="flex items-center gap-2 text-xs font-tabular-mono uppercase tracking-wider text-[var(--math-ink-sweep)]">
             <span>Lab 1.2.1A</span>
             <span>•</span>
             <span>Secant-to-Tangent Homotopy</span>
           </div>
-          <h2 className="text-xl font-serif font-semibold text-[var(--text-primary)]">
+          <h2 className="text-lg font-serif font-semibold text-[var(--text-primary)]">
             Secant Chord to Tangent Derivative Magnifier
           </h2>
-          <p className="text-sm text-[var(--text-secondary)] font-serif">
-            Animate the perturbation step <KaTeXMath math="h \to 0" /> and zoom
-            into <KaTeXMath math="(x_0, f(x_0))" /> to watch smooth curves flatten
-            into their tangent line while corners and cusps stay crooked.
+          <p className="text-xs text-[var(--text-secondary)] font-serif">
+            Animate <KaTeXMath math="h \to 0" /> and zoom into{" "}
+            <KaTeXMath math="(x_0, f(x_0))" /> to watch smooth curves flatten
+            while corners and cusps stay crooked.
           </p>
         </div>
 
-        <div className="flex items-center gap-2">
-          <button
-            type="button"
-            aria-pressed={isAnimating}
-            onClick={() => {
-              if (Math.abs(stepH) < 0.03) setStepH(0.9);
-              setIsAnimating((p) => !p);
-            }}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-sans border border-[var(--math-ink-sweep)] bg-[var(--bg-canvas)] text-[var(--math-ink-sweep)]"
-          >
-            {isAnimating ? (
-              <>
-                <Pause className="w-3.5 h-3.5" aria-hidden="true" /> Pause h → 0
-              </>
-            ) : (
-              <>
-                <Play className="w-3.5 h-3.5" aria-hidden="true" /> Animate h → 0
-              </>
-            )}
-          </button>
-          <button
-            type="button"
-            onClick={() => handleSelectPreset(preset)}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-sans border border-[var(--border-subtle)] bg-[var(--bg-canvas)] text-[var(--text-secondary)]"
-          >
-            <RotateCcw className="w-3.5 h-3.5" aria-hidden="true" /> Reset
-          </button>
+        {/* Presets */}
+        <div className="flex flex-wrap gap-1.5">
+          {SECANT_PRESETS.map((p) => {
+            const active = !isCustom && p.id === preset.id;
+            return (
+              <button
+                key={p.id}
+                type="button"
+                aria-pressed={active}
+                onClick={() => handleSelectPreset(p)}
+                className={`px-2.5 py-1 text-xs font-sans border transition-colors ${
+                  active
+                    ? "border-[var(--math-ink-sweep)] bg-[var(--bg-canvas)] text-[var(--math-ink-sweep)] font-medium"
+                    : "border-[var(--border-subtle)] bg-[var(--bg-canvas)] text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
+                }`}
+              >
+                {p.label}
+              </button>
+            );
+          })}
         </div>
       </div>
 
-      {/* Presets */}
-      <div className="flex flex-wrap gap-2">
-        {SECANT_PRESETS.map((p) => {
-          const active = !isCustom && p.id === preset.id;
-          return (
-            <button
-              key={p.id}
-              type="button"
-              aria-pressed={active}
-              onClick={() => handleSelectPreset(p)}
-              className={`px-3 py-1.5 text-xs font-sans border transition-colors ${
-                active
-                  ? "border-[var(--math-ink-sweep)] bg-[var(--bg-canvas)] text-[var(--math-ink-sweep)] font-medium"
-                  : "border-[var(--border-subtle)] bg-[var(--bg-canvas)] text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
-              }`}
-            >
-              {p.label}
-            </button>
-          );
-        })}
-      </div>
-
       {/* Controls */}
-      <div className="grid grid-cols-1 lg:grid-cols-4 gap-4 p-4 border border-[var(--border-subtle)] bg-[var(--bg-canvas)]">
+      <div className="grid grid-cols-1 lg:grid-cols-4 gap-3 p-3 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] items-center">
         <MathExpressionInput
           label="Function f(x)"
           prefixLatex="f(x) ="
@@ -295,7 +266,7 @@ export function SecantTangentLab() {
 
         <div className="space-y-1">
           <div className="flex justify-between text-xs font-sans">
-            <span className="text-[var(--text-secondary)]">Step h (x₁ - x₀)</span>
+            <span className="text-[var(--text-secondary)]">Step h (x₁ − x₀)</span>
             <span className="font-tabular-mono text-[var(--math-ink-sweep)]">
               h = {stepH.toFixed(3)}
             </span>
@@ -335,26 +306,76 @@ export function SecantTangentLab() {
         </div>
       </div>
 
-      {/* Three Synchronized Viewports */}
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-5">
-        {/* 1. Curve + Secant & Tangent */}
-        <div className="space-y-2">
-          <span className="text-xs font-sans font-medium text-[var(--text-primary)] block">
-            1. Secant Chord vs. Tangent on <KaTeXMath math="f(x)" />
-          </span>
-          <SvgCoordinatePlane2D
-            xRange={preset.xRange}
-            yRange={preset.yRange}
-            width={360}
-            height={260}
-            xLabel="x"
-            yLabel="f(x)"
-            xColor="#8D9FCE"
-            yColor="#FBEAA4"
-            ariaLabel="Secant chord and tangent line on curve"
-            onSelectPoint={(wx) => setX0(Number(wx.toFixed(2)))}
-            className="w-full h-60 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] select-none"
-          >
+      {/* Slim Attached Transport Bar + Three Synchronized Viewports */}
+      <div className="border border-[var(--border-subtle)] bg-[var(--bg-canvas)]">
+        <div className="px-3 py-2 border-b border-[var(--border-subtle)] bg-[var(--bg-panel)] flex flex-wrap items-center justify-between gap-2">
+          <div className="flex flex-wrap items-center gap-4 text-xs font-tabular-mono">
+            <span className="text-[var(--math-ink-sweep)] font-semibold">
+              m_sec = {Number.isFinite(metrics.mSec) ? metrics.mSec.toFixed(4) : "NaN"}
+            </span>
+            <span className="text-[var(--math-ink-z)] font-semibold">
+              f&apos;(x₀) ={" "}
+              {Number.isFinite(metrics.tangentSlope)
+                ? metrics.tangentSlope.toFixed(4)
+                : "DNE"}
+            </span>
+            <span className="text-[var(--math-ink-x)]">
+              f&apos;_− = {Number.isFinite(metrics.leftSlope) ? metrics.leftSlope.toFixed(2) : "∞"}
+            </span>
+            <span className="text-[var(--math-ink-y)]">
+              f&apos;_+ = {Number.isFinite(metrics.rightSlope) ? metrics.rightSlope.toFixed(2) : "∞"}
+            </span>
+          </div>
+
+          <div className="flex items-center gap-2">
+            <button
+              type="button"
+              aria-pressed={isAnimating}
+              onClick={() => {
+                if (Math.abs(stepH) < 0.03) setStepH(0.9);
+                setIsAnimating((p) => !p);
+              }}
+              className="inline-flex items-center gap-1.5 px-2.5 py-1 text-xs font-sans border border-[var(--math-ink-sweep)] bg-[var(--bg-canvas)] text-[var(--math-ink-sweep)] cursor-pointer"
+            >
+              {isAnimating ? (
+                <>
+                  <Pause className="w-3.5 h-3.5" aria-hidden="true" /> Pause h → 0
+                </>
+              ) : (
+                <>
+                  <Play className="w-3.5 h-3.5" aria-hidden="true" /> Animate h → 0
+                </>
+              )}
+            </button>
+            <button
+              type="button"
+              onClick={() => handleSelectPreset(preset)}
+              className="inline-flex items-center gap-1.5 px-2.5 py-1 text-xs font-sans border border-[var(--border-subtle)] bg-[var(--bg-canvas)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] cursor-pointer"
+            >
+              <RotateCcw className="w-3.5 h-3.5" aria-hidden="true" /> Reset
+            </button>
+          </div>
+        </div>
+
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-4 p-3">
+          {/* 1. Curve + Secant & Tangent */}
+          <div className="space-y-1">
+            <span className="text-xs font-sans font-medium text-[var(--text-primary)] block">
+              1. Secant Chord vs. Tangent on <KaTeXMath math="f(x)" />
+            </span>
+            <SvgCoordinatePlane2D
+              xRange={preset.xRange}
+              yRange={preset.yRange}
+              width={360}
+              height={290}
+              xLabel="x"
+              yLabel="f(x)"
+              xColor="#8D9FCE"
+              yColor="#FBEAA4"
+              ariaLabel="Secant chord and tangent line on curve"
+              onSelectPoint={(wx) => setX0(Number(wx.toFixed(2)))}
+              className="w-full h-[290px] border border-[var(--border-subtle)] bg-[var(--bg-panel)] select-none"
+            >
             {({ toSvgX, toSvgY }) => {
               const xL = preset.xRange[0];
               const xR = preset.xRange[1];
@@ -423,7 +444,7 @@ export function SecantTangentLab() {
         </div>
 
         {/* 2. Local Straightness Micro-Zoom */}
-        <div className="space-y-2">
+        <div className="space-y-1">
           <span className="text-xs font-sans font-medium text-[var(--text-primary)] block">
             2. Local Straightness Zoom ({zoomFactor.toFixed(1)}×)
           </span>
@@ -431,13 +452,13 @@ export function SecantTangentLab() {
             xRange={zoomXRange}
             yRange={zoomYRange}
             width={360}
-            height={260}
+            height={290}
             xLabel="x"
             yLabel="y"
             xColor="#8D9FCE"
             yColor="#029091"
             ariaLabel="Magnified view testing local linearity"
-            className="w-full h-60 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] select-none"
+            className="w-full h-[290px] border border-[var(--border-subtle)] bg-[var(--bg-panel)] select-none"
           >
             {({ toSvgX, toSvgY }) => {
               const pts: [number, number][] = [];
@@ -482,7 +503,7 @@ export function SecantTangentLab() {
         </div>
 
         {/* 3. Synchronized Derivative Curve f'(x) */}
-        <div className="space-y-2">
+        <div className="space-y-1">
           <span className="text-xs font-sans font-medium text-[var(--text-primary)] block">
             3. Derivative Curve <KaTeXMath math="f'(x)" />
           </span>
@@ -490,13 +511,13 @@ export function SecantTangentLab() {
             xRange={preset.xRange}
             yRange={[-4.0, 4.0]}
             width={360}
-            height={260}
+            height={290}
             xLabel="x"
             yLabel="f'(x)"
             xColor="#8D9FCE"
             yColor="#029091"
             ariaLabel="Synchronized derivative graph f prime of x"
-            className="w-full h-60 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] select-none"
+            className="w-full h-[290px] border border-[var(--border-subtle)] bg-[var(--bg-panel)] select-none"
           >
             {({ toSvgX, toSvgY }) => (
               <>
@@ -533,51 +554,10 @@ export function SecantTangentLab() {
           </SvgCoordinatePlane2D>
         </div>
       </div>
-
-      {/* Live Slopes Readout */}
-      <div className="grid grid-cols-1 md:grid-cols-4 gap-3 p-4 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] text-xs font-tabular-mono">
-        <div>
-          <span className="text-[var(--text-secondary)] block font-sans">
-            Secant Slope m_sec
-          </span>
-          <span className="text-[var(--math-ink-sweep)] text-sm font-semibold">
-            {Number.isFinite(metrics.mSec) ? metrics.mSec.toFixed(4) : "NaN"}
-          </span>
-        </div>
-        <div>
-          <span className="text-[var(--text-secondary)] block font-sans">
-            True Derivative f&apos;(x₀)
-          </span>
-          <span className="text-[var(--math-ink-z)] text-sm font-semibold">
-            {Number.isFinite(metrics.tangentSlope)
-              ? metrics.tangentSlope.toFixed(4)
-              : "DNE (Corner/Cusp)"}
-          </span>
-        </div>
-        <div>
-          <span className="text-[var(--text-secondary)] block font-sans">
-            Left Slope f&apos;_-(x₀)
-          </span>
-          <span className="text-[var(--math-ink-x)] text-sm">
-            {Number.isFinite(metrics.leftSlope)
-              ? metrics.leftSlope.toFixed(3)
-              : "∞"}
-          </span>
-        </div>
-        <div>
-          <span className="text-[var(--text-secondary)] block font-sans">
-            Right Slope f&apos;_+(x₀)
-          </span>
-          <span className="text-[var(--math-ink-y)] text-sm">
-            {Number.isFinite(metrics.rightSlope)
-              ? metrics.rightSlope.toFixed(3)
-              : "∞"}
-          </span>
-        </div>
       </div>
 
       {!isCustom && (
-        <div className="p-3.5 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] text-xs text-[var(--text-secondary)] font-serif">
+        <div className="px-3 py-2 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] text-xs text-[var(--text-secondary)] font-serif">
           <strong className="text-[var(--text-primary)] font-sans">
             Differentiability Insight:
           </strong>{" "}

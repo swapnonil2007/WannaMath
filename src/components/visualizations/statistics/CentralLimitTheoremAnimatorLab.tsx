@@ -231,15 +231,15 @@ export function CentralLimitTheoremAnimatorLab() {
   return (
     <section
       aria-label="Law of Large Numbers and Central Limit Theorem Animator"
-      className="border border-[var(--border-strong)] bg-[var(--bg-panel)] p-4 sm:p-6 space-y-5"
+      className="border border-[var(--border-strong)] bg-[var(--bg-panel)] p-4 space-y-3.5"
     >
       {/* Header + Population Chooser */}
-      <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3 border-b border-[var(--border-subtle)] pb-4">
+      <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3 border-b border-[var(--border-subtle)] pb-2.5">
         <div>
-          <span className="text-xs font-tabular-mono uppercase tracking-wider text-[var(--math-ink-z)] block">
+          <span className="text-[11px] font-tabular-mono uppercase tracking-wider text-[var(--math-ink-z)] block">
             Interactive Laboratory S.3.2 • Any Shape → Gaussian Bell at Rate 1/√n
           </span>
-          <h2 className="font-math-serif text-xl sm:text-2xl font-semibold text-[var(--text-primary)]">
+          <h2 className="font-math-serif text-lg sm:text-xl font-semibold text-[var(--text-primary)]">
             Law of Large Numbers (LLN) &amp; Central Limit Theorem (CLT) Animator
           </h2>
         </div>
@@ -254,7 +254,7 @@ export function CentralLimitTheoremAnimatorLab() {
                 setPopId(id);
                 clearSamples();
               }}
-              className={`px-2.5 py-1.5 border text-xs font-tabular-mono cursor-pointer transition-colors ${
+              className={`px-2.5 py-1 border text-xs font-tabular-mono cursor-pointer transition-colors ${
                 popId === id
                   ? "border-[var(--math-ink-z)] bg-[#029091]/20 text-[var(--text-primary)] font-semibold"
                   : "border-[var(--border-subtle)] bg-[var(--bg-canvas)] text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
@@ -266,14 +266,14 @@ export function CentralLimitTheoremAnimatorLab() {
         </div>
       </div>
 
-      {/* Sample Size Slider + Action Buttons */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-3 items-stretch">
-        <label className="lg:col-span-5 p-3 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] space-y-1.5 block">
-          <div className="flex items-center justify-between text-xs font-tabular-mono">
+      {/* Sample Size Slider + Theory Toggle */}
+      <div className="p-2.5 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] flex flex-col md:flex-row md:items-center justify-between gap-3">
+        <label className="flex-1 space-y-1 block">
+          <div className="flex items-center justify-between text-xs font-tabular-mono tabular-nums">
             <span className="text-[var(--math-ink-x)] font-semibold">
               Sample Size per Average (n)
             </span>
-            <span className="tabular-nums font-semibold text-[var(--text-primary)]">
+            <span className="font-semibold text-[var(--text-primary)]">
               n = {sampleSize} (SE = σ/√n = {fmt(theoreticalSE, 3)})
             </span>
           </div>
@@ -292,84 +292,77 @@ export function CentralLimitTheoremAnimatorLab() {
           />
         </label>
 
-        <div className="lg:col-span-7 p-3 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] flex flex-wrap items-center justify-between gap-2">
-          <div className="flex flex-wrap gap-1.5">
-            <button
-              type="button"
-              onClick={() => drawBatches(1)}
-              className="px-2.5 py-1.5 border border-[var(--border-subtle)] bg-[var(--bg-panel)] hover:border-[var(--math-ink-z)] text-xs font-tabular-mono text-[var(--text-primary)] cursor-pointer"
-            >
-              Draw 1 Sample (n={sampleSize})
-            </button>
-            <button
-              type="button"
-              onClick={() => drawBatches(50)}
-              className="px-2.5 py-1.5 border border-[var(--border-subtle)] bg-[var(--bg-panel)] hover:border-[var(--math-ink-z)] text-xs font-tabular-mono text-[var(--text-primary)] cursor-pointer"
-            >
-              +50 Means
-            </button>
-            <button
-              type="button"
-              onClick={() => drawBatches(1000)}
-              className="px-2.5 py-1.5 border border-[var(--border-subtle)] bg-[var(--bg-panel)] hover:border-[var(--math-ink-y)] text-xs font-tabular-mono text-[var(--math-ink-y)] font-semibold cursor-pointer"
-            >
-              Simulate +1,000
-            </button>
-            <button
-              type="button"
-              onClick={() => setIsStreaming((v) => !v)}
-              className="px-2.5 py-1.5 border border-[var(--math-ink-sweep)] bg-[#D35323]/15 text-xs font-tabular-mono font-semibold text-[var(--math-ink-sweep)] cursor-pointer"
-            >
-              {isStreaming ? "Pause" : "Animate Stream"}
-            </button>
-          </div>
-
-          <div className="flex items-center gap-1.5">
-            <button
-              type="button"
-              aria-pressed={showTheoryBell}
-              onClick={() => setShowTheoryBell((v) => !v)}
-              className={`px-2 py-1 border text-[11px] font-tabular-mono cursor-pointer ${
-                showTheoryBell
-                  ? "border-[var(--math-ink-sweep)] bg-[#D35323]/15 text-[var(--math-ink-sweep)]"
-                  : "border-[var(--border-subtle)] text-[var(--text-muted)]"
-              }`}
-            >
-              {showTheoryBell ? "CLT Bell ON" : "CLT Bell OFF"}
-            </button>
-            {sampleMeans.length > 0 && (
-              <button
-                type="button"
-                onClick={clearSamples}
-                className="px-2 py-1 border border-[var(--border-subtle)] bg-[var(--bg-panel)] text-[11px] font-tabular-mono text-[var(--text-muted)] hover:text-[var(--text-primary)] cursor-pointer"
-              >
-                Clear
-              </button>
-            )}
-          </div>
+        <div className="flex items-center gap-2 shrink-0">
+          <button
+            type="button"
+            aria-pressed={showTheoryBell}
+            onClick={() => setShowTheoryBell((v) => !v)}
+            className={`px-2.5 py-1 border text-xs font-tabular-mono cursor-pointer ${
+              showTheoryBell
+                ? "border-[var(--math-ink-sweep)] bg-[#D35323]/15 text-[var(--math-ink-sweep)] font-semibold"
+                : "border-[var(--border-subtle)] bg-[var(--bg-panel)] text-[var(--text-muted)]"
+            }`}
+          >
+            {showTheoryBell ? "CLT Bell Curve: ON" : "CLT Bell Curve: OFF"}
+          </button>
         </div>
       </div>
 
       {/* Synchronized Split: Left Stacked (Parent + CLT Histogram), Right LLN Tracker */}
-      <div className="grid grid-cols-1 xl:grid-cols-12 gap-4">
-        <div className="xl:col-span-8 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-3 space-y-2.5">
-          {/* Upper Plot: Parent Population + Current Draw Dots */}
-          <div className="flex items-center justify-between text-[11px] font-tabular-mono">
-            <span className="text-[var(--math-ink-x)] font-semibold">
-              1. Parent Population X (μ = {fmt(pop.mu, 2)}, σ = {fmt(pop.sigma, 2)})
+      <div className="grid grid-cols-1 xl:grid-cols-12 gap-3.5">
+        <div className="xl:col-span-8 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-3 space-y-2">
+          {/* Co-located Simulation Toolbar inside Visualization Stage */}
+          <div className="flex flex-wrap items-center justify-between gap-2 pb-1.5 border-b border-[var(--border-subtle)]">
+            <span className="text-[11px] font-tabular-mono text-[var(--math-ink-x)] font-semibold tabular-nums">
+              1. Parent X (μ={fmt(pop.mu, 2)}, σ={fmt(pop.sigma, 2)}) → 2. Sampling X̄ ({sampleMeans.length} means)
             </span>
-            <span className="tabular-nums text-[var(--text-secondary)]">
-              {lastSample.length > 0
-                ? `Last sample mean x̄ = ${fmt(sampleMean(lastSample), 2)}`
-                : "Click Draw 1 Sample to drop n dots"}
-            </span>
+            <div className="flex flex-wrap items-center gap-1">
+              <button
+                type="button"
+                onClick={() => drawBatches(1)}
+                className="px-2 py-0.5 border border-[var(--border-subtle)] bg-[var(--bg-panel)] hover:border-[var(--math-ink-z)] text-[11px] font-tabular-mono text-[var(--text-primary)] cursor-pointer"
+              >
+                Draw 1 (n={sampleSize})
+              </button>
+              <button
+                type="button"
+                onClick={() => drawBatches(50)}
+                className="px-2 py-0.5 border border-[var(--border-subtle)] bg-[var(--bg-panel)] hover:border-[var(--math-ink-z)] text-[11px] font-tabular-mono text-[var(--text-primary)] cursor-pointer"
+              >
+                +50
+              </button>
+              <button
+                type="button"
+                onClick={() => drawBatches(1000)}
+                className="px-2 py-0.5 border border-[var(--border-subtle)] bg-[var(--bg-panel)] hover:border-[var(--math-ink-y)] text-[11px] font-tabular-mono text-[var(--math-ink-y)] font-semibold cursor-pointer"
+              >
+                Run 1,000
+              </button>
+              <button
+                type="button"
+                aria-pressed={isStreaming}
+                onClick={() => setIsStreaming((v) => !v)}
+                className="px-2 py-0.5 border border-[var(--math-ink-sweep)] bg-[#D35323]/15 text-[11px] font-tabular-mono font-semibold text-[var(--math-ink-sweep)] cursor-pointer"
+              >
+                {isStreaming ? "Pause" : "Animate"}
+              </button>
+              {sampleMeans.length > 0 && (
+                <button
+                  type="button"
+                  onClick={clearSamples}
+                  className="px-2 py-0.5 border border-[var(--border-subtle)] bg-[var(--bg-panel)] text-[11px] font-tabular-mono text-[var(--text-muted)] hover:text-[var(--text-primary)] cursor-pointer"
+                >
+                  Reset
+                </button>
+              )}
+            </div>
           </div>
 
           <svg
             viewBox={`0 0 ${svgW} ${hParent}`}
             role="img"
             aria-label={`Parent population density curve for ${pop.label} with mean ${fmt(pop.mu, 2)}.`}
-            className="w-full h-auto block border border-[var(--border-subtle)] bg-[var(--bg-panel)]"
+            className="w-full h-[128px] block border border-[var(--border-subtle)] bg-[var(--bg-panel)]"
           >
             <path d={parentCurve.pathD} fill="#8D9FCE" fillOpacity={0.25} stroke="#8D9FCE" strokeWidth={2} />
             <line
@@ -425,12 +418,14 @@ export function CentralLimitTheoremAnimatorLab() {
           </svg>
 
           {/* Lower Plot: Sampling Distribution of X-bar */}
-          <div className="flex items-center justify-between text-[11px] font-tabular-mono pt-1">
+          <div className="flex items-center justify-between text-[11px] font-tabular-mono pt-0.5">
             <span className="text-[var(--math-ink-z)] font-semibold">
               2. Sampling Distribution of Sample Means X̄ (n = {sampleSize})
             </span>
-            <span className="tabular-nums text-[var(--math-ink-sweep)] font-semibold">
-              Collected Means: {sampleMeans.length}
+            <span className="tabular-nums text-[var(--text-secondary)]">
+              {lastSample.length > 0
+                ? `Last x̄ = ${fmt(sampleMean(lastSample), 2)}`
+                : "Draw 1 to drop n dots"}
             </span>
           </div>
 
@@ -438,7 +433,7 @@ export function CentralLimitTheoremAnimatorLab() {
             viewBox={`0 0 ${svgW} ${hMeans}`}
             role="img"
             aria-label={`Sampling distribution histogram of ${sampleMeans.length} sample means of size ${sampleSize} compared against Normal(mu=${fmt(pop.mu, 2)}, SE=${fmt(theoreticalSE, 2)}).`}
-            className="w-full h-auto block border border-[var(--border-subtle)] bg-[var(--bg-panel)]"
+            className="w-full h-[185px] block border border-[var(--border-subtle)] bg-[var(--bg-panel)]"
           >
             <line
               x1={padL}
@@ -501,12 +496,12 @@ export function CentralLimitTheoremAnimatorLab() {
         </div>
 
         {/* Right 4 Cols: Law of Large Numbers Running Average + Numeric Proof */}
-        <div className="xl:col-span-4 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-3 space-y-3 flex flex-col justify-between">
-          <div className="space-y-1.5">
+        <div className="xl:col-span-4 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-3 space-y-2 flex flex-col justify-between">
+          <div className="space-y-1">
             <span className="text-xs font-tabular-mono uppercase tracking-wider text-[var(--math-ink-y)] font-semibold block">
               Law of Large Numbers Tracker
             </span>
-            <p className="text-xs font-math-serif text-[var(--text-secondary)]">
+            <p className="text-xs font-math-serif text-[var(--text-secondary)] leading-snug">
               Tracks running mean <KaTeXMath math="\bar{X}_k" /> as total raw draws{" "}
               <code>k</code> grow—locking onto true <KaTeXMath math={`\\mu = ${fmt(pop.mu, 2)}`} />.
             </p>
@@ -516,7 +511,7 @@ export function CentralLimitTheoremAnimatorLab() {
             viewBox={`0 0 ${llnW} ${llnH}`}
             role="img"
             aria-label={`Law of Large Numbers convergence trace toward true mean ${fmt(pop.mu, 2)}.`}
-            className="w-full h-auto block border border-[var(--border-subtle)] bg-[var(--bg-panel)]"
+            className="w-full h-[205px] block border border-[var(--border-subtle)] bg-[var(--bg-panel)]"
           >
             {/* Target mean line */}
             <line

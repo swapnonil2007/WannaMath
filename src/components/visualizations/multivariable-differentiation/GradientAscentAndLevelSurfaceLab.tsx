@@ -538,30 +538,26 @@ export function GradientAscentAndLevelSurfaceLab() {
   return (
     <section
       id="gradient-flow-level-surface-normal"
-      className="border border-[var(--border-strong)] bg-[var(--bg-panel)] p-6 space-y-6"
+      className="border border-[var(--border-strong)] bg-[var(--bg-panel)] p-4 space-y-3.5"
     >
       {/* Lab Header */}
-      <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b border-[var(--border-subtle)] pb-4">
-        <div className="space-y-1">
-          <span className="text-xs font-tabular-mono uppercase tracking-wider text-[var(--math-ink-sweep)] block">
+      <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-2.5 border-b border-[var(--border-subtle)] pb-2.5">
+        <div className="space-y-0.5">
+          <span className="text-[11px] font-tabular-mono uppercase tracking-wider text-[var(--math-ink-sweep)] block">
             Laboratory 3.1.3.2 • Gradient Flow, Contour Orthogonality &amp; 3D Surface Normals
           </span>
-          <h2 className="font-math-serif text-2xl font-semibold text-[var(--text-primary)]">
+          <h2 className="font-math-serif text-lg sm:text-xl font-semibold text-[var(--text-primary)]">
             Gradient Ascent Trajectories, Polar Slope Rose &amp; 3D Level Surfaces
           </h2>
-          <p className="text-sm font-math-serif text-[var(--text-secondary)]">
-            Trace integral curves perpendicular to contours, test gradient-descent stability vs.
-            overshoot, and rotate 3D directions against the normal <KaTeXMath math="\nabla F" />.
-          </p>
         </div>
 
         {/* Mode Toggle */}
-        <div className="flex items-center gap-2 shrink-0">
+        <div className="flex items-center gap-1.5 shrink-0">
           <button
             type="button"
             aria-pressed={mode === "2d-flow"}
             onClick={() => setMode("2d-flow")}
-            className={`px-3 py-2 text-xs font-tabular-mono border transition-colors flex items-center gap-1.5 ${
+            className={`px-2.5 py-1.5 text-xs font-tabular-mono border transition-colors flex items-center gap-1.5 cursor-pointer ${
               mode === "2d-flow"
                 ? "border-[var(--math-ink-sweep)] bg-[#D35323]/15 text-[var(--text-primary)] font-semibold"
                 : "border-[var(--border-subtle)] bg-[var(--bg-canvas)] text-[var(--text-muted)] hover:text-[var(--text-primary)]"
@@ -574,7 +570,7 @@ export function GradientAscentAndLevelSurfaceLab() {
             type="button"
             aria-pressed={mode === "3d-normal"}
             onClick={() => setMode("3d-normal")}
-            className={`px-3 py-2 text-xs font-tabular-mono border transition-colors flex items-center gap-1.5 ${
+            className={`px-2.5 py-1.5 text-xs font-tabular-mono border transition-colors flex items-center gap-1.5 cursor-pointer ${
               mode === "3d-normal"
                 ? "border-[var(--math-ink-z)] bg-[#029091]/15 text-[var(--text-primary)] font-semibold"
                 : "border-[var(--border-subtle)] bg-[var(--bg-canvas)] text-[var(--text-muted)] hover:text-[var(--text-primary)]"
@@ -587,9 +583,9 @@ export function GradientAscentAndLevelSurfaceLab() {
       </div>
 
       {mode === "2d-flow" ? (
-        <div className="space-y-6">
+        <div className="space-y-3.5">
           {/* Presets Row */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2">
             {FLOW_PRESETS_2D.map((p) => {
               const selected = !isCustom2d && preset2dId === p.id;
               return (
@@ -598,13 +594,13 @@ export function GradientAscentAndLevelSurfaceLab() {
                   type="button"
                   aria-pressed={selected}
                   onClick={() => handleSelect2dPreset(p)}
-                  className={`p-3 border text-left transition-colors ${
+                  className={`px-2.5 py-2 border text-left transition-colors cursor-pointer ${
                     selected
                       ? "border-[var(--math-ink-sweep)] bg-[var(--bg-canvas)]"
                       : "border-[var(--border-subtle)] bg-[var(--bg-canvas)]/60 hover:border-[var(--border-strong)]"
                   }`}
                 >
-                  <div className="flex items-center justify-between gap-2 mb-1">
+                  <div className="flex items-center justify-between gap-2 mb-0.5">
                     <span className="text-[11px] font-tabular-mono text-[var(--math-ink-sweep)] font-semibold">
                       {p.badge}
                     </span>
@@ -618,20 +614,21 @@ export function GradientAscentAndLevelSurfaceLab() {
           </div>
 
           {/* Equation Bar */}
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 items-center">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-3 items-center">
             <div className="lg:col-span-6">
               <MathExpressionInput
                 label="Scalar Potential f(x, y)"
                 prefixLatex="f(x,y) ="
                 value={expr2d}
                 allowedVars={["x", "y"]}
+                compact
                 onChange={(val) => {
                   setExpr2d(val);
                   setIsCustom2d(true);
                 }}
               />
             </div>
-            <div className="lg:col-span-6 p-3.5 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] space-y-1.5">
+            <div className="lg:col-span-6 p-2.5 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] space-y-1">
               <div className="flex items-center justify-between text-[11px] font-tabular-mono text-[var(--text-muted)]">
                 <span>SYMBOLIC GRADIENT &amp; GEOMETRY</span>
                 <span className="text-[var(--math-ink-diff)]">
@@ -652,9 +649,9 @@ export function GradientAscentAndLevelSurfaceLab() {
           </div>
 
           {/* Main 2-Panel Visual Canvas */}
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
             {/* Left: Interactive 2D Contour + Flow Map */}
-            <div className="lg:col-span-7 space-y-3">
+            <div className="lg:col-span-7 space-y-2">
               <div className="flex items-center justify-between text-xs font-tabular-mono text-[var(--text-muted)]">
                 <span className="flex items-center gap-1.5">
                   <Crosshair className="w-3.5 h-3.5 text-[var(--math-ink-sweep)]" aria-hidden="true" />
@@ -670,13 +667,13 @@ export function GradientAscentAndLevelSurfaceLab() {
                 xRange={[domain.xMin, domain.xMax]}
                 yRange={[domain.yMin, domain.yMax]}
                 width={460}
-                height={380}
+                height={320}
                 ariaLabel="2D gradient flow lines and discrete optimization steps over level curves"
                 onSelectPoint={(x, y) => {
                   setSeedX(Number(x.toFixed(2)));
                   setSeedY(Number(y.toFixed(2)));
                 }}
-                className="w-full h-[380px] border border-[var(--border-subtle)] bg-[var(--bg-canvas)] cursor-crosshair select-none"
+                className="w-full h-[320px] border border-[var(--border-subtle)] bg-[var(--bg-canvas)] cursor-crosshair select-none"
               >
                 {({ toSvgX, toSvgY }) => {
                   const p0x = toSvgX(safeX0);
@@ -869,9 +866,9 @@ export function GradientAscentAndLevelSurfaceLab() {
             </div>
 
             {/* Right: Controls + Polar Slope Rose + Orthogonality Proof */}
-            <div className="lg:col-span-5 space-y-4">
+            <div className="lg:col-span-5 space-y-3">
               {/* Polar Slope Rose SVG */}
-              <div className="p-4 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] space-y-2">
+              <div className="p-3 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] space-y-1.5">
                 <div className="flex items-center justify-between text-xs font-tabular-mono">
                   <span className="text-[var(--math-ink-diff)] font-semibold">
                     360° POLAR SLOPE ROSE: D_u f(α) = ‖∇f‖ cos θ
@@ -992,7 +989,7 @@ export function GradientAscentAndLevelSurfaceLab() {
               </div>
 
               {/* Flow & Optimization Controls */}
-              <div className="p-4 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] space-y-3">
+              <div className="p-3 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] space-y-2.5">
                 <div className="grid grid-cols-2 gap-2">
                   <button
                     type="button"
@@ -1095,8 +1092,8 @@ export function GradientAscentAndLevelSurfaceLab() {
         </div>
       ) : (
         /* Mode B: 3D Level Surface Normal ∇F & 3D Directional Slope */
-        <div className="space-y-6">
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-2.5">
+        <div className="space-y-3.5">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-2">
             {SURFACE_3D_PRESETS.map((p) => {
               const selected = preset3dId === p.id;
               return (
@@ -1105,7 +1102,7 @@ export function GradientAscentAndLevelSurfaceLab() {
                   type="button"
                   aria-pressed={selected}
                   onClick={() => handleSelect3dPreset(p)}
-                  className={`p-3 border text-left transition-colors ${
+                  className={`px-2.5 py-2 border text-left transition-colors cursor-pointer ${
                     selected
                       ? "border-[var(--math-ink-z)] bg-[var(--bg-canvas)]"
                       : "border-[var(--border-subtle)] bg-[var(--bg-canvas)]/60 hover:border-[var(--border-strong)]"
@@ -1119,10 +1116,10 @@ export function GradientAscentAndLevelSurfaceLab() {
             })}
           </div>
 
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
             <div className="lg:col-span-7 space-y-2">
               <ThreeOrbitViewport
-                heightClassName="h-[400px]"
+                heightClassName="h-[345px]"
                 cameraPosition={[3.6, 2.8, 3.6]}
                 titleBadge="3D Level Surface Normal ∇F & Tangent Plane"
                 onBuildScene={build3dScene}
@@ -1144,8 +1141,8 @@ export function GradientAscentAndLevelSurfaceLab() {
               </div>
             </div>
 
-            <div className="lg:col-span-5 space-y-4">
-              <div className="p-4 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] space-y-2">
+            <div className="lg:col-span-5 space-y-3">
+              <div className="p-3 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] space-y-1.5">
                 <div className="text-xs overflow-x-auto space-y-1">
                   <KaTeXMath math={activePreset3d.equationLatex} block />
                   <KaTeXMath math={activePreset3d.gradLatex} block />
@@ -1155,7 +1152,7 @@ export function GradientAscentAndLevelSurfaceLab() {
                 </p>
               </div>
 
-              <div className="p-4 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] space-y-3">
+              <div className="p-3 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] space-y-2.5">
                 <div className="grid grid-cols-2 gap-3">
                   <div className="space-y-1">
                     <div className="flex justify-between text-[11px] font-tabular-mono text-[var(--math-ink-z)]">

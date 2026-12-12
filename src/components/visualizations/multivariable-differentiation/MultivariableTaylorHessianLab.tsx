@@ -244,9 +244,9 @@ export function MultivariableTaylorHessianLab() {
       className="border border-[var(--border-strong)] bg-[var(--bg-panel)]"
     >
       {/* Header */}
-      <div className="border-b border-[var(--border-subtle)] px-6 py-4 flex flex-wrap items-center justify-between gap-3 bg-[var(--bg-elevated)]">
-        <div className="space-y-1">
-          <div className="flex items-center gap-2">
+      <div className="border-b border-[var(--border-subtle)] px-4 py-2.5 flex flex-wrap items-center justify-between gap-2 bg-[var(--bg-elevated)]">
+        <div className="space-y-0.5">
+          <div className="flex flex-wrap items-center gap-2">
             <span className="px-2 py-0.5 text-[11px] font-tabular-mono uppercase tracking-wider border border-[var(--math-ink-sweep)] text-[var(--math-ink-sweep)] bg-[var(--bg-canvas)]">
               LAB 3.1.6B • 2D TAYLOR POLYNOMIALS T₁ &amp; T₂ (HESSIAN CURVATURE)
             </span>
@@ -254,7 +254,7 @@ export function MultivariableTaylorHessianLab() {
               Center ({x0.toFixed(2)}, {y0.toFixed(2)})
             </span>
           </div>
-          <h3 className="text-lg font-serif font-semibold text-[var(--text-primary)]">
+          <h3 className="text-base sm:text-lg font-serif font-semibold text-[var(--text-primary)]">
             Tangent Plane T₁(x,y) vs. Quadratic Hessian Paraboloid T₂(x,y)
           </h3>
         </div>
@@ -262,7 +262,7 @@ export function MultivariableTaylorHessianLab() {
         <button
           type="button"
           onClick={resetDefaults}
-          className="px-3 py-1.5 text-xs font-sans border border-[var(--border-subtle)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] bg-[var(--bg-canvas)] inline-flex items-center gap-1.5"
+          className="px-2.5 py-1 text-xs font-sans border border-[var(--border-subtle)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] bg-[var(--bg-canvas)] inline-flex items-center gap-1.5 cursor-pointer"
         >
           <RotateCcw className="w-3.5 h-3.5" aria-hidden="true" />
           Reset
@@ -270,17 +270,17 @@ export function MultivariableTaylorHessianLab() {
       </div>
 
       {/* Controls */}
-      <div className="border-b border-[var(--border-subtle)] px-6 py-4 space-y-4 bg-[var(--bg-canvas)]">
-        <div className="flex flex-wrap gap-2">
+      <div className="border-b border-[var(--border-subtle)] px-4 py-2.5 space-y-2.5 bg-[var(--bg-canvas)]">
+        <div className="flex flex-wrap gap-1.5">
           {TAYLOR_2D_PRESETS.map((p) => (
             <button
               key={p.id}
               type="button"
               aria-pressed={presetId === p.id}
               onClick={() => applyPreset(p)}
-              className={`px-3 py-1.5 text-xs font-sans border transition-colors ${
+              className={`px-2.5 py-1 text-xs font-sans border transition-colors cursor-pointer ${
                 presetId === p.id
-                  ? "border-[var(--math-ink-sweep)] bg-[#D35323]/15 text-[var(--text-primary)]"
+                  ? "border-[var(--math-ink-sweep)] bg-[#D35323]/15 text-[var(--text-primary)] font-medium"
                   : "border-[var(--border-subtle)] bg-[var(--bg-panel)] text-[var(--text-secondary)] hover:border-[var(--border-strong)]"
               }`}
             >
@@ -301,8 +301,8 @@ export function MultivariableTaylorHessianLab() {
           compact
         />
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-          <div className="p-3 border border-[var(--border-subtle)] bg-[var(--bg-panel)] space-y-1.5">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
+          <div className="px-3 py-2 border border-[var(--border-subtle)] bg-[var(--bg-panel)] space-y-1">
             <div className="flex items-center justify-between text-xs font-sans">
               <span className="text-[var(--text-secondary)]">
                 Center <strong className="text-[var(--math-ink-x)] font-mono">x₀</strong>
@@ -323,7 +323,7 @@ export function MultivariableTaylorHessianLab() {
             />
           </div>
 
-          <div className="p-3 border border-[var(--border-subtle)] bg-[var(--bg-panel)] space-y-1.5">
+          <div className="px-3 py-2 border border-[var(--border-subtle)] bg-[var(--bg-panel)] space-y-1">
             <div className="flex items-center justify-between text-xs font-sans">
               <span className="text-[var(--text-secondary)]">
                 Center <strong className="text-[var(--math-ink-y)] font-mono">y₀</strong>
@@ -344,7 +344,7 @@ export function MultivariableTaylorHessianLab() {
             />
           </div>
 
-          <div className="p-3 border border-[var(--border-subtle)] bg-[var(--bg-panel)] space-y-2">
+          <div className="px-3 py-2 border border-[var(--border-subtle)] bg-[var(--bg-panel)] space-y-1.5">
             <span className="text-xs font-sans text-[var(--text-secondary)] flex items-center gap-1.5">
               <Eye className="w-3.5 h-3.5 text-[var(--math-ink-diff)]" aria-hidden="true" />
               Surface Approximation Layers
@@ -373,7 +373,7 @@ export function MultivariableTaylorHessianLab() {
 
       {/* 3D Viewport + Live Hessian Matrix */}
       <div className="grid grid-cols-1 lg:grid-cols-12 divide-y lg:divide-y-0 lg:divide-x divide-[var(--border-subtle)]">
-        <div className="lg:col-span-7 p-5 space-y-3">
+        <div className="lg:col-span-7 p-3.5 space-y-2.5">
           <ThreeOrbitViewport
             heightClassName="h-[340px]"
             cameraPosition={[2.9, 2.5, 2.9]}
@@ -405,12 +405,12 @@ export function MultivariableTaylorHessianLab() {
           />
         </div>
 
-        <div className="lg:col-span-5 p-5 space-y-4">
-          <div className="space-y-2">
+        <div className="lg:col-span-5 p-3.5 space-y-2.5">
+          <div className="space-y-1.5">
             <h4 className="text-xs font-tabular-mono uppercase tracking-wider text-[var(--text-muted)]">
               Local Taylor Building Blocks at ({x0.toFixed(2)}, {y0.toFixed(2)})
             </h4>
-            <div className="p-3 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] space-y-2 text-xs font-tabular-mono">
+            <div className="p-2.5 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] space-y-1.5 text-xs font-tabular-mono">
               <div className="flex justify-between">
                 <span className="text-[var(--text-muted)]">Value f(p₀):</span>
                 <span className="text-[var(--math-ink-z)]">
@@ -426,11 +426,11 @@ export function MultivariableTaylorHessianLab() {
             </div>
           </div>
 
-          <div className="space-y-2">
+          <div className="space-y-1.5">
             <h4 className="text-xs font-tabular-mono uppercase tracking-wider text-[var(--text-muted)]">
               2×2 Symmetric Hessian Matrix H_f(p₀)
             </h4>
-            <div className="p-3 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] grid grid-cols-2 gap-2 text-center font-tabular-mono text-xs">
+            <div className="p-2.5 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] grid grid-cols-2 gap-2 text-center font-tabular-mono text-xs">
               <div className="p-2 border border-[var(--border-subtle)] bg-[var(--bg-panel)]">
                 <div className="text-[10px] text-[var(--text-muted)]">f_xx</div>
                 <div className="text-[var(--math-ink-sweep)] text-sm">

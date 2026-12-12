@@ -301,24 +301,17 @@ export function ExactOdePotentialLab() {
   return (
     <section
       id="exact-ode-potential-explorer"
-      className="border border-[var(--border-strong)] bg-[var(--bg-panel)] p-6 space-y-6"
+      className="border border-[var(--border-strong)] bg-[var(--bg-panel)] p-4 space-y-3.5"
     >
       {/* Header */}
-      <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b border-[var(--border-subtle)] pb-4">
-        <div className="space-y-1">
-          <span className="text-xs font-tabular-mono uppercase tracking-wider text-[var(--math-ink-z)] block">
+      <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-2 border-b border-[var(--border-subtle)] pb-2.5">
+        <div className="space-y-0.5">
+          <span className="text-[11px] font-tabular-mono uppercase tracking-wider text-[var(--math-ink-z)] block">
             Laboratory 4.1.3.1 • Potential Surfaces, Curl Test &amp; Integrating Factors
           </span>
-          <h2 className="font-math-serif text-2xl font-semibold text-[var(--text-primary)]">
+          <h2 className="font-math-serif text-lg sm:text-xl font-semibold text-[var(--text-primary)]">
             Exact Differential Equations &amp; Integrating Factor Explorer
           </h2>
-          <p className="text-sm font-math-serif text-[var(--text-secondary)]">
-            Click anywhere in the <KaTeXMath math="(x, y)" /> plane to pin an initial condition{" "}
-            <KaTeXMath math="(x_0, y_0)" />, inspect the exactness curl test{" "}
-            <KaTeXMath math="M_y - N_x" />, and see how integrating factor{" "}
-            <KaTeXMath math="\mu" /> turns a twisted 1-form into conservative potential contours{" "}
-            <KaTeXMath math="F(x,y) = C" />.
-          </p>
         </div>
 
         <div className="flex flex-wrap gap-2 shrink-0">
@@ -364,7 +357,7 @@ export function ExactOdePotentialLab() {
       </div>
 
       {/* Presets */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2">
         {EXACT_PRESETS.map((p) => {
           const selected = presetId === p.id;
           return (
@@ -373,16 +366,16 @@ export function ExactOdePotentialLab() {
               type="button"
               aria-pressed={selected}
               onClick={() => handleSelectPreset(p)}
-              className={`p-3 border text-left transition-colors ${
+              className={`px-2.5 py-1.5 border text-left transition-colors ${
                 selected
                   ? "border-[var(--math-ink-z)] bg-[var(--bg-canvas)]"
                   : "border-[var(--border-subtle)] bg-[var(--bg-canvas)]/60 hover:border-[var(--border-strong)]"
               }`}
             >
-              <span className="text-[11px] font-tabular-mono text-[var(--math-ink-z)] font-semibold block mb-1">
+              <span className="text-[10px] font-tabular-mono text-[var(--math-ink-z)] font-semibold block">
                 {p.badge}
               </span>
-              <div className="text-xs font-math-serif text-[var(--text-primary)] leading-snug">
+              <div className="text-xs font-math-serif text-[var(--text-primary)] leading-snug truncate">
                 {p.name}
               </div>
             </button>
@@ -391,9 +384,9 @@ export function ExactOdePotentialLab() {
       </div>
 
       {/* Active ODE & Potential Strip */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-4">
-        <div className="lg:col-span-6 p-3.5 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] overflow-x-auto space-y-1.5">
-          <span className="text-[11px] font-tabular-mono uppercase tracking-wider text-[var(--text-muted)] block">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-3">
+        <div className="lg:col-span-6 p-2.5 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] overflow-x-auto space-y-0.5 text-xs">
+          <span className="text-[10px] font-tabular-mono uppercase tracking-wider text-[var(--text-muted)] block">
             {effectivelyExact
               ? "Active Exact Differential Form"
               : "Original Non-Exact Form (Before Multiplying by μ)"}
@@ -404,8 +397,8 @@ export function ExactOdePotentialLab() {
           />
         </div>
 
-        <div className="lg:col-span-6 p-3.5 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] overflow-x-auto space-y-1.5">
-          <span className="text-[11px] font-tabular-mono uppercase tracking-wider text-[var(--text-muted)] block">
+        <div className="lg:col-span-6 p-2.5 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] overflow-x-auto space-y-0.5 text-xs">
+          <span className="text-[10px] font-tabular-mono uppercase tracking-wider text-[var(--text-muted)] block">
             {preset.isNaturallyExact
               ? "Scalar Potential Family F(x, y) = C"
               : "Integrating Factor & Recovered Potential"}
@@ -422,8 +415,8 @@ export function ExactOdePotentialLab() {
       </div>
 
       {/* Main Canvas & Controls */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-        <div className="lg:col-span-7 space-y-3">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
+        <div className="lg:col-span-7 space-y-2">
           <div className="flex items-center justify-between text-xs font-tabular-mono text-[var(--text-muted)]">
             <span className="flex items-center gap-1.5">
               <Compass className="w-3.5 h-3.5 text-[var(--math-ink-z)]" aria-hidden="true" />
@@ -436,13 +429,13 @@ export function ExactOdePotentialLab() {
             xRange={preset.xRange}
             yRange={preset.yRange}
             width={520}
-            height={420}
-            padding={38}
+            height={330}
+            padding={36}
             xLabel="x"
             yLabel="y"
             ariaLabel={`Exact ODE contour and vector field plane for ${preset.name}`}
             onSelectPoint={(x, y) => setProbe([x, y])}
-            className="w-full h-[380px] border border-[var(--border-subtle)] bg-[var(--bg-canvas)] cursor-crosshair select-none"
+            className="w-full h-[330px] border border-[var(--border-subtle)] bg-[var(--bg-canvas)] cursor-crosshair select-none"
           >
             {({ toSvgX, toSvgY }) => (
               <g>
@@ -595,9 +588,9 @@ export function ExactOdePotentialLab() {
         </div>
 
         {/* Right Column: Diagnostics & Sliders */}
-        <div className="lg:col-span-5 space-y-4">
+        <div className="lg:col-span-5 space-y-2.5">
           {/* Exactness Status Card */}
-          <div className="p-4 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] space-y-3">
+          <div className="p-2.5 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] space-y-2">
             <div className="flex items-center justify-between">
               <span className="text-xs font-tabular-mono font-semibold text-[var(--text-primary)] flex items-center gap-1.5">
                 <Crosshair className="w-3.5 h-3.5 text-[var(--math-ink-sweep)]" aria-hidden="true" />
@@ -616,29 +609,29 @@ export function ExactOdePotentialLab() {
               )}
             </div>
 
-            <div className="grid grid-cols-2 gap-2.5 text-xs font-tabular-mono">
-              <div className="p-2 border border-[var(--border-subtle)] bg-[var(--bg-panel)]">
-                <span className="text-[var(--text-muted)] block">Probe (x₀, y₀)</span>
+            <div className="grid grid-cols-2 gap-2 text-xs font-tabular-mono">
+              <div className="p-1.5 border border-[var(--border-subtle)] bg-[var(--bg-panel)]">
+                <span className="text-[var(--text-muted)] text-[10px] block">Probe (x₀, y₀)</span>
                 <span className="text-[var(--math-ink-sweep)] font-semibold">
                   ({diagnostics.px.toFixed(2)}, {diagnostics.py.toFixed(2)})
                 </span>
               </div>
-              <div className="p-2 border border-[var(--border-subtle)] bg-[var(--bg-panel)]">
-                <span className="text-[var(--text-muted)] block">Level Constant C</span>
+              <div className="p-1.5 border border-[var(--border-subtle)] bg-[var(--bg-panel)]">
+                <span className="text-[var(--text-muted)] text-[10px] block">Level Constant C</span>
                 <span className="text-[var(--math-ink-z)] font-semibold">
                   {effectivelyExact ? diagnostics.activeC.toFixed(3) : "No global F"}
                 </span>
               </div>
-              <div className="p-2 border border-[var(--border-subtle)] bg-[var(--bg-panel)]">
-                <span className="text-[var(--text-muted)] block">
+              <div className="p-1.5 border border-[var(--border-subtle)] bg-[var(--bg-panel)]">
+                <span className="text-[var(--text-muted)] text-[10px] block">
                   {effectivelyExact ? "(μM)_y vs (μN)_x" : "M_y vs N_x"}
                 </span>
                 <span className="text-[var(--text-primary)] font-semibold">
                   {diagnostics.myVal.toFixed(3)} vs {diagnostics.nxVal.toFixed(3)}
                 </span>
               </div>
-              <div className="p-2 border border-[var(--border-subtle)] bg-[var(--bg-panel)]">
-                <span className="text-[var(--text-muted)] block">Curl Defect Δ</span>
+              <div className="p-1.5 border border-[var(--border-subtle)] bg-[var(--bg-panel)]">
+                <span className="text-[var(--text-muted)] text-[10px] block">Curl Defect Δ</span>
                 <span
                   className={
                     Math.abs(diagnostics.curlDefect) < 1e-6
@@ -652,7 +645,7 @@ export function ExactOdePotentialLab() {
             </div>
 
             {/* Sliders for x0, y0 */}
-            <div className="grid grid-cols-2 gap-3 pt-1">
+            <div className="grid grid-cols-2 gap-2.5">
               <div className="space-y-1">
                 <div className="flex justify-between text-xs font-tabular-mono">
                   <label htmlFor="exact-x0-slider" className="text-[var(--math-ink-x)]">
@@ -693,26 +686,26 @@ export function ExactOdePotentialLab() {
           </div>
 
           {/* Step-by-Step Potential Reconstruction */}
-          <div className="p-4 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] space-y-2.5">
+          <div className="p-2.5 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] space-y-1.5">
             <span className="text-xs font-tabular-mono font-semibold text-[var(--math-ink-cage)] flex items-center gap-1.5">
               <Layers className="w-3.5 h-3.5" aria-hidden="true" />
               Step-by-Step Potential Reconstruction
             </span>
-            <div className="space-y-2 text-xs overflow-x-auto">
-              <div className="p-2 border border-[var(--border-subtle)] bg-[var(--bg-panel)]">
-                <span className="text-[11px] font-tabular-mono text-[var(--text-muted)] block mb-1">
+            <div className="space-y-1.5 text-xs overflow-x-auto">
+              <div className="p-1.5 border border-[var(--border-subtle)] bg-[var(--bg-panel)]">
+                <span className="text-[10px] font-tabular-mono text-[var(--text-muted)] block">
                   1. {preset.isNaturallyExact ? "Exactness Test" : "Integrating Factor Check"}
                 </span>
                 <KaTeXMath math={preset.step1Latex} />
               </div>
-              <div className="p-2 border border-[var(--border-subtle)] bg-[var(--bg-panel)]">
-                <span className="text-[11px] font-tabular-mono text-[var(--text-muted)] block mb-1">
+              <div className="p-1.5 border border-[var(--border-subtle)] bg-[var(--bg-panel)]">
+                <span className="text-[10px] font-tabular-mono text-[var(--text-muted)] block">
                   2. Partial Integration
                 </span>
                 <KaTeXMath math={preset.step2Latex} />
               </div>
-              <div className="p-2 border border-[var(--border-subtle)] bg-[var(--bg-panel)]">
-                <span className="text-[11px] font-tabular-mono text-[var(--text-muted)] block mb-1">
+              <div className="p-1.5 border border-[var(--border-subtle)] bg-[var(--bg-panel)]">
+                <span className="text-[10px] font-tabular-mono text-[var(--text-muted)] block">
                   3. Match Complementary Partial Derivative
                 </span>
                 <KaTeXMath math={preset.step3Latex} />
@@ -721,8 +714,8 @@ export function ExactOdePotentialLab() {
           </div>
 
           {/* Insight */}
-          <div className="p-3.5 border border-[var(--border-subtle)] bg-[var(--bg-canvas)]">
-            <p className="text-xs font-math-serif text-[var(--text-secondary)] leading-relaxed">
+          <div className="p-2.5 border border-[var(--border-subtle)] bg-[var(--bg-canvas)]">
+            <p className="text-[11px] font-math-serif text-[var(--text-secondary)] leading-snug">
               {preset.insight}
             </p>
           </div>

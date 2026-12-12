@@ -442,7 +442,7 @@ export const VOL3_MULTIVARIABLE: VolumeMetadata = {
           },
           pedagogicalRhythm: {
             question:
-              "If scaling every coordinate radially by a factor t scales output by tⁿ, what universal partial differential equation must all such surfaces satisfy—both at 1st and 2nd order?",
+              "If scaling every coordinate radially by a factor $t$ scales output by $t^n$, what universal partial differential equation must all such surfaces satisfy—both at 1st and 2nd order?",
             labInteraction:
               "Slide scale factor $t$ along rays in Lab 3.1.7A to verify $f(tx, ty) = t^n f(x,y)$ and $x f_x + y f_y = n f$, then test 2nd-order Euler identities and disguised inverse-trig homogeneous forms in Lab 3.1.7B.",
             symbolicFormalizationLatex:

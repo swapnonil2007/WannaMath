@@ -338,37 +338,31 @@ export function OperatorMethodTutorialLab() {
   const isLockedOperator = preset.ruleKind === "double-resonance";
 
   return (
-    <section className="border border-[var(--border-strong)] bg-[var(--bg-panel)] p-6 space-y-6">
-      <div className="flex flex-wrap items-start justify-between gap-4 border-b border-[var(--border-subtle)] pb-4">
-        <div className="space-y-1 max-w-3xl">
-          <div className="flex items-center gap-2 text-xs font-tabular-mono uppercase tracking-wider text-[var(--math-ink-lower)]">
+    <section className="border border-[var(--border-strong)] bg-[var(--bg-panel)] p-4 space-y-3.5">
+      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border-subtle)] pb-2.5">
+        <div className="space-y-0.5 max-w-3xl">
+          <div className="flex items-center gap-2 text-[11px] font-tabular-mono uppercase tracking-wider text-[var(--math-ink-lower)]">
             <span>Lab 3.1.11A</span>
             <span>•</span>
             <span>Inverse Differential Operators</span>
           </div>
-          <h2 className="text-xl font-serif font-semibold text-[var(--text-primary)]">
+          <h2 className="text-base sm:text-lg font-serif font-semibold text-[var(--text-primary)]">
             Operator Method (<KaTeXMath math="1/f(D)" />): Rules, Shifts &amp;
             Resonance Verification
           </h2>
-          <p className="text-sm text-[var(--text-secondary)] font-serif">
-            Explore all five inverse operator recipes for{" "}
-            <KaTeXMath math="f(D)y = (D^2 + bD + c)y = g(x)" /> and verify numerically
-            that differentiating our closed-form <KaTeXMath math="y_p(x)" />{" "}
-            reconstructs <KaTeXMath math="g(x)" />.
-          </p>
         </div>
 
         <button
           type="button"
           onClick={() => handleSelectPreset(preset)}
-          className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-sans border border-[var(--border-subtle)] bg-[var(--bg-canvas)] text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
+          className="inline-flex items-center gap-1.5 px-2.5 py-1 text-xs font-sans border border-[var(--border-subtle)] bg-[var(--bg-canvas)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] cursor-pointer"
         >
           <RotateCcw className="w-3.5 h-3.5" aria-hidden="true" /> Reset Rule Preset
         </button>
       </div>
 
       {/* Rule Selectors */}
-      <div className="flex flex-wrap gap-2">
+      <div className="flex flex-wrap gap-1.5">
         {OPERATOR_PRESETS.map((p) => {
           const active = p.id === preset.id;
           return (
@@ -377,7 +371,7 @@ export function OperatorMethodTutorialLab() {
               type="button"
               aria-pressed={active}
               onClick={() => handleSelectPreset(p)}
-              className={`px-3 py-1.5 text-xs font-sans border transition-colors ${
+              className={`px-2.5 py-1 text-xs font-sans border transition-colors cursor-pointer ${
                 active
                   ? "border-[var(--math-ink-lower)] bg-[var(--bg-canvas)] text-[var(--math-ink-lower)] font-medium"
                   : "border-[var(--border-subtle)] bg-[var(--bg-canvas)] text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
@@ -390,8 +384,8 @@ export function OperatorMethodTutorialLab() {
       </div>
 
       {/* Controls & Quick Resonance Triggers */}
-      <div className="grid grid-cols-1 md:grid-cols-4 gap-4 p-4 border border-[var(--border-subtle)] bg-[var(--bg-canvas)]">
-        <div className="space-y-1">
+      <div className="grid grid-cols-1 md:grid-cols-4 gap-3 px-3 py-2 border border-[var(--border-subtle)] bg-[var(--bg-canvas)]">
+        <div className="space-y-0.5">
           <div className="flex justify-between text-xs font-sans">
             <span className="text-[var(--text-secondary)]">D-coeff b</span>
             <span className="font-tabular-mono text-[var(--math-ink-x)]">{b.toFixed(2)}</span>
@@ -409,7 +403,7 @@ export function OperatorMethodTutorialLab() {
           />
         </div>
 
-        <div className="space-y-1">
+        <div className="space-y-0.5">
           <div className="flex justify-between text-xs font-sans">
             <span className="text-[var(--text-secondary)]">Constant c</span>
             <span className="font-tabular-mono text-[var(--math-ink-y)]">{c.toFixed(2)}</span>
@@ -427,7 +421,7 @@ export function OperatorMethodTutorialLab() {
           />
         </div>
 
-        <div className="space-y-1">
+        <div className="space-y-0.5">
           <div className="flex justify-between text-xs font-sans">
             <span className="text-[var(--text-secondary)]">
               {preset.ruleKind === "sinusoid"
@@ -456,18 +450,18 @@ export function OperatorMethodTutorialLab() {
           />
         </div>
 
-        <div className="flex flex-col justify-center gap-1.5">
+        <div className="flex flex-col justify-center gap-1">
           <button
             type="button"
             onClick={triggerExponentialResonance}
-            className="px-2.5 py-1 text-[11px] font-sans border border-[var(--math-ink-sweep)] bg-[var(--bg-panel)] text-[var(--math-ink-sweep)] hover:bg-[var(--bg-canvas)]"
+            className="px-2 py-0.5 text-[11px] font-sans border border-[var(--math-ink-sweep)] bg-[var(--bg-panel)] text-[var(--math-ink-sweep)] hover:bg-[var(--bg-canvas)] cursor-pointer"
           >
             Trigger Exp Resonance (f(1)=0)
           </button>
           <button
             type="button"
             onClick={triggerSinusoidResonance}
-            className="px-2.5 py-1 text-[11px] font-sans border border-[var(--math-ink-z)] bg-[var(--bg-panel)] text-[var(--math-ink-z)] hover:bg-[var(--bg-canvas)]"
+            className="px-2 py-0.5 text-[11px] font-sans border border-[var(--math-ink-z)] bg-[var(--bg-panel)] text-[var(--math-ink-z)] hover:bg-[var(--bg-canvas)] cursor-pointer"
           >
             Trigger Sinusoid Resonance (c=ω²)
           </button>
@@ -475,13 +469,13 @@ export function OperatorMethodTutorialLab() {
       </div>
 
       {/* Step-by-Step Symbolic Derivation Panel */}
-      <div className="p-4 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] space-y-3">
+      <div className="p-3 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] space-y-2">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <span className="text-xs font-tabular-mono uppercase text-[var(--math-ink-lower)]">
             {preset.ruleBadge}
           </span>
           <span
-            className={`inline-flex items-center gap-1.5 text-xs font-tabular-mono px-2.5 py-0.5 border ${
+            className={`inline-flex items-center gap-1.5 text-xs font-tabular-mono px-2 py-0.5 border ${
               computed.sampleMeta.resonant
                 ? "border-[var(--math-ink-sweep)] text-[var(--math-ink-sweep)]"
                 : "border-[var(--math-ink-y)] text-[var(--math-ink-y)]"
@@ -494,26 +488,26 @@ export function OperatorMethodTutorialLab() {
           </span>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-2.5">
           {preset.stepsLatex.map((st, idx) => (
             <div
               key={idx}
-              className="p-2.5 border border-[var(--border-subtle)] bg-[var(--bg-panel)] text-xs overflow-x-auto"
+              className="p-2 border border-[var(--border-subtle)] bg-[var(--bg-panel)] text-xs overflow-x-auto"
             >
               <KaTeXMath math={st} block />
             </div>
           ))}
         </div>
 
-        <div className="p-2.5 border border-[var(--math-ink-lower)]/60 bg-[var(--bg-panel)] text-xs overflow-x-auto">
+        <div className="p-2 border border-[var(--math-ink-lower)]/60 bg-[var(--bg-panel)] text-xs overflow-x-auto">
           <KaTeXMath math={computed.sampleMeta.formulaLatex} block />
         </div>
       </div>
 
       {/* Dual Synchronized Plots */}
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
         {/* Left: y_p(x) Particular Integral */}
-        <div className="space-y-2">
+        <div className="space-y-1.5">
           <div className="flex items-center justify-between text-xs font-sans">
             <span className="font-medium text-[var(--text-primary)]">
               1. Computed Particular Integral <KaTeXMath math="y_p(x)" />
@@ -523,13 +517,13 @@ export function OperatorMethodTutorialLab() {
             xRange={preset.xRange}
             yRange={preset.yRange}
             width={460}
-            height={280}
+            height={285}
             xLabel="x"
             yLabel="y_p(x)"
             xColor="#8D9FCE"
             yColor="#D35323"
             ariaLabel="Particular integral waveform y_p(x)"
-            className="w-full h-64 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] select-none"
+            className="w-full h-[285px] border border-[var(--border-subtle)] bg-[var(--bg-canvas)] select-none"
           >
             {({ toSvgX, toSvgY }) =>
               computed.ypPts.length > 1 && (
@@ -545,7 +539,7 @@ export function OperatorMethodTutorialLab() {
         </div>
 
         {/* Right: f(D)[y_p] === g(x) Residual Overlay */}
-        <div className="space-y-2">
+        <div className="space-y-1.5">
           <div className="flex items-center justify-between text-xs font-sans">
             <span className="font-medium text-[var(--text-primary)]">
               2. Verification: <KaTeXMath math="f(D)[y_p](x)" /> vs. Forcing{" "}
@@ -560,13 +554,13 @@ export function OperatorMethodTutorialLab() {
             xRange={preset.xRange}
             yRange={preset.gRange}
             width={460}
-            height={280}
+            height={285}
             xLabel="x"
             yLabel="g(x)"
             xColor="#8D9FCE"
             yColor="#96B898"
             ariaLabel="Verification comparing f(D)[y_p] against forcing g(x)"
-            className="w-full h-64 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] select-none"
+            className="w-full h-[285px] border border-[var(--border-subtle)] bg-[var(--bg-canvas)] select-none"
           >
             {({ toSvgX, toSvgY }) => (
               <>
@@ -610,7 +604,7 @@ export function OperatorMethodTutorialLab() {
         </div>
       </div>
 
-      <div className="p-3.5 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] text-xs text-[var(--text-secondary)] font-serif">
+      <div className="p-2.5 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] text-xs text-[var(--text-secondary)] font-serif">
         <strong className="text-[var(--text-primary)] font-sans">
           Rule Takeaway:
         </strong>{" "}

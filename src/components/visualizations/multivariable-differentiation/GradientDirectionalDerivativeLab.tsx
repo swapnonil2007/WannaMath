@@ -240,8 +240,8 @@ export function GradientDirectionalDerivativeLab() {
       className="border border-[var(--border-strong)] bg-[var(--bg-panel)]"
     >
       {/* Header */}
-      <div className="border-b border-[var(--border-subtle)] px-6 py-4 flex flex-wrap items-center justify-between gap-3 bg-[var(--bg-elevated)]">
-        <div className="space-y-1">
+      <div className="border-b border-[var(--border-subtle)] px-4 py-2.5 flex flex-wrap items-center justify-between gap-2 bg-[var(--bg-elevated)]">
+        <div className="space-y-0.5">
           <div className="flex items-center gap-2">
             <span className="px-2 py-0.5 text-[11px] font-tabular-mono uppercase tracking-wider border border-[var(--math-ink-sweep)] text-[var(--math-ink-sweep)] bg-[var(--bg-canvas)]">
               LAB 3.1.3 • DIRECTIONAL DERIVATIVE &amp; GRADIENT COMPASS
@@ -250,7 +250,7 @@ export function GradientDirectionalDerivativeLab() {
               {isCustom ? "Custom Equation" : activePreset.badge}
             </span>
           </div>
-          <h2 className="font-math-serif text-xl sm:text-2xl font-semibold text-[var(--text-primary)]">
+          <h2 className="font-math-serif text-lg sm:text-xl font-semibold text-[var(--text-primary)]">
             Directional Slicing <KaTeXMath math="D_{\mathbf{u}}f = \nabla f \cdot \mathbf{u} = \|\nabla f\|\cos\theta" /> &amp; Contour Orthogonality
           </h2>
         </div>
@@ -264,7 +264,7 @@ export function GradientDirectionalDerivativeLab() {
                 type="button"
                 aria-pressed={active}
                 onClick={() => handleSelectPreset(p)}
-                className={`px-2.5 py-1 text-xs font-tabular-mono border transition-colors ${
+                className={`px-2.5 py-1 text-xs font-tabular-mono border transition-colors cursor-pointer ${
                   active
                     ? "border-[var(--math-ink-sweep)] bg-[#D35323]/15 text-[var(--text-primary)] font-semibold"
                     : "border-[var(--border-subtle)] bg-[var(--bg-canvas)] text-[var(--text-secondary)] hover:border-[var(--border-strong)]"
@@ -278,11 +278,12 @@ export function GradientDirectionalDerivativeLab() {
       </div>
 
       {/* Custom Math Expression & Bounds */}
-      <div className="border-b border-[var(--border-subtle)] px-6 py-4 bg-[var(--bg-canvas)] space-y-4">
+      <div className="border-b border-[var(--border-subtle)] px-4 py-2.5 bg-[var(--bg-canvas)] space-y-2.5">
         <MathExpressionInput
           label="Type Any Custom Scalar Field z = f(x, y):"
           prefixLatex="f(x,y) ="
           value={expr}
+          compact
           onChange={(val) => {
             setExpr(val);
             setIsCustom(true);
@@ -290,14 +291,14 @@ export function GradientDirectionalDerivativeLab() {
           allowedVars={["x", "y"]}
         />
 
-        <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-1">
+        <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
           {[
             { label: "x_min", val: xMinExpr, set: setXMinExpr, color: "#8D9FCE" },
             { label: "x_max", val: xMaxExpr, set: setXMaxExpr, color: "#8D9FCE" },
             { label: "y_min", val: yMinExpr, set: setYMinExpr, color: "#96B898" },
             { label: "y_max", val: yMaxExpr, set: setYMaxExpr, color: "#96B898" },
           ].map((item) => (
-            <label key={item.label} className="block space-y-1">
+            <label key={item.label} className="block space-y-0.5">
               <span
                 className="text-[11px] font-tabular-mono uppercase tracking-wider block"
                 style={{ color: getAdaptiveAccentInk(item.color) }}
@@ -311,7 +312,7 @@ export function GradientDirectionalDerivativeLab() {
                   item.set(e.target.value);
                   setIsCustom(true);
                 }}
-                className="w-full px-2.5 py-1.5 text-xs font-tabular-mono bg-[var(--bg-panel)] border border-[var(--border-subtle)] text-[var(--text-primary)] focus:outline-none focus:border-[var(--math-ink-sweep)]"
+                className="w-full px-2 py-1 text-xs font-tabular-mono bg-[var(--bg-panel)] border border-[var(--border-subtle)] text-[var(--text-primary)] focus:outline-none focus:border-[var(--math-ink-sweep)]"
               />
             </label>
           ))}
@@ -321,9 +322,9 @@ export function GradientDirectionalDerivativeLab() {
       {/* Main Split View */}
       <div className="grid grid-cols-1 lg:grid-cols-12">
         {/* Left: 3D Revolving Vertical Slice Stage */}
-        <div className="lg:col-span-7 border-b lg:border-b-0 lg:border-r border-[var(--border-subtle)] p-5 space-y-4 bg-[var(--bg-canvas)]">
+        <div className="lg:col-span-7 border-b lg:border-b-0 lg:border-r border-[var(--border-subtle)] p-3.5 space-y-3 bg-[var(--bg-canvas)]">
           <ThreeOrbitViewport
-            heightClassName="h-[390px] sm:h-[430px]"
+            heightClassName="h-[335px] sm:h-[350px]"
             cameraPosition={[3.3, 2.5, 3.2]}
             cameraTarget={[0, 0.3, 0]}
             titleBadge="3D Revolving Vertical Slice Along Unit Heading u"
@@ -502,7 +503,7 @@ export function GradientDirectionalDerivativeLab() {
           />
 
           {/* Symbolic Formulation Card */}
-          <div className="p-4 border border-[var(--border-subtle)] bg-[var(--bg-panel)] space-y-2">
+          <div className="p-3 border border-[var(--border-subtle)] bg-[var(--bg-panel)] space-y-1.5">
             <div className="flex items-center justify-between">
               <span className="text-[11px] font-tabular-mono uppercase tracking-wider text-[var(--text-muted)]">
                 DOT PRODUCT DECOMPOSITION AT ({safeX0.toFixed(2)}, {safeY0.toFixed(2)})
@@ -511,13 +512,13 @@ export function GradientDirectionalDerivativeLab() {
                 cos θ = {directionalStats.cosTheta.toFixed(3)}
               </span>
             </div>
-            <div className="overflow-x-auto py-1">
+            <div className="overflow-x-auto py-0.5">
               <KaTeXMath
                 math={`D_{\\mathbf{u}}f = \\underbrace{\\langle ${directionalStats.fx.toFixed(2)},\\; ${directionalStats.fy.toFixed(2)} \\rangle}_{\\color{#D35323}{\\nabla f(x_0,y_0)}} \\cdot \\underbrace{\\langle ${directionalStats.ux.toFixed(2)},\\; ${directionalStats.uy.toFixed(2)} \\rangle}_{\\color{#8D9FCE}{\\mathbf{u}}} = \\|\\nabla f\\|\\cos(${directionalStats.thetaDeg.toFixed(1)}^\\circ) = \\color{#96B898}{${directionalStats.duf.toFixed(3)}}`}
                 block
               />
             </div>
-            <p className="font-math-serif text-sm text-[var(--text-secondary)]">
+            <p className="font-math-serif text-xs text-[var(--text-secondary)]">
               {isCustom
                 ? "Because D_u f = ‖∇f‖ cos θ, directional slope is maximized when u aligns with ∇f (θ = 0°) and equals zero when u is tangent to the level curve (θ = 90°)."
                 : activePreset.note}
@@ -526,8 +527,8 @@ export function GradientDirectionalDerivativeLab() {
         </div>
 
         {/* Right: 2D Contour & Gradient Compass + Heading Controls */}
-        <div className="lg:col-span-5 p-5 space-y-4 bg-[var(--bg-panel)]">
-          <div className="space-y-2">
+        <div className="lg:col-span-5 p-3.5 space-y-3 bg-[var(--bg-panel)]">
+          <div className="space-y-1.5">
             <div className="flex items-center justify-between">
               <span className="text-xs font-tabular-mono uppercase tracking-wider text-[var(--text-secondary)] flex items-center gap-1.5">
                 <Compass className="w-3.5 h-3.5 text-[var(--math-ink-sweep)]" aria-hidden="true" />
@@ -541,8 +542,9 @@ export function GradientDirectionalDerivativeLab() {
             <SvgCoordinatePlane2D
               xRange={[bounds.xMin, bounds.xMax]}
               yRange={[bounds.yMin, bounds.yMax]}
-              height={275}
+              height={285}
               ariaLabel="2D Contour Map with Gradient Vector and Unit Direction Compass"
+              className="w-full h-[285px] border border-[var(--border-subtle)] bg-[var(--bg-canvas)] select-none"
               onSelectPoint={(wx, wy) => {
                 setX0(wx);
                 setY0(wy);
@@ -650,7 +652,7 @@ export function GradientDirectionalDerivativeLab() {
           </div>
 
           {/* Quick-Snap Alignment Buttons + Compass Slider */}
-          <div className="p-4 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] space-y-3">
+          <div className="p-3 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] space-y-2.5">
             <div className="flex items-center justify-between text-xs font-tabular-mono">
               <span className="text-[var(--math-ink-x)] font-semibold">
                 Unit Heading Angle α (u = ⟨cos α, sin α⟩)

@@ -22,7 +22,7 @@ interface NewtonPreset {
 const NEWTON_PRESETS: NewtonPreset[] = [
   {
     id: "sqrt2",
-    label: "Quadratic Convergence: x² - 2",
+    label: "x² − 2 (Quadratic)",
     expr: "x^2 - 2",
     defaultX0: 2.3,
     defaultAnchorA: 1.0,
@@ -33,7 +33,7 @@ const NEWTON_PRESETS: NewtonPreset[] = [
   },
   {
     id: "dottie",
-    label: "Transcendental: cos(x) - x",
+    label: "cos(x) − x (Fixed Pt)",
     expr: "cos(x) - x",
     defaultX0: 1.8,
     defaultAnchorA: 0.5,
@@ -44,7 +44,7 @@ const NEWTON_PRESETS: NewtonPreset[] = [
   },
   {
     id: "stationary-trap",
-    label: "Stationary Trap & Cycle: x³ - 2x + 2",
+    label: "x³ − 2x + 2 (2-Cycle Trap)",
     expr: "x^3 - 2*x + 2",
     defaultX0: 0.05,
     defaultAnchorA: 0.8,
@@ -153,69 +153,50 @@ export function NewtonRaphsonLab() {
       .join(" ");
 
   return (
-    <section className="border border-[var(--border-strong)] bg-[var(--bg-panel)] p-6 space-y-6">
-      <div className="flex flex-wrap items-start justify-between gap-4 border-b border-[var(--border-subtle)] pb-4">
-        <div className="space-y-1 max-w-3xl">
+    <section className="border border-[var(--border-strong)] bg-[var(--bg-panel)] p-4 space-y-3.5">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--border-subtle)] pb-2.5">
+        <div className="space-y-0.5 max-w-2xl">
           <div className="flex items-center gap-2 text-xs font-tabular-mono uppercase tracking-wider text-[var(--math-ink-sweep)]">
             <span>Lab 1.2.2A</span>
             <span>•</span>
             <span>Local Linearity &amp; Root Shooting</span>
           </div>
-          <h2 className="text-xl font-serif font-semibold text-[var(--text-primary)]">
+          <h2 className="text-lg font-serif font-semibold text-[var(--text-primary)]">
             Differential Error (<KaTeXMath math="\Delta y \approx dy" />) &amp;
             Newton-Raphson Iteration Lab
           </h2>
-          <p className="text-sm text-[var(--text-secondary)] font-serif">
-            Compare the tangent differential{" "}
-            <KaTeXMath math="dy = f'(a)\,\Delta x" /> against true increment{" "}
-            <KaTeXMath math="\Delta y" /> (Left), and step through tangent-line
-            root finding <KaTeXMath math="x_{n+1} = x_n - f(x_n)/f'(x_n)" />{" "}
-            (Right).
+          <p className="text-xs text-[var(--text-secondary)] font-serif">
+            Compare <KaTeXMath math="dy = f'(a)\,\Delta x" /> against{" "}
+            <KaTeXMath math="\Delta y" /> (Left), and step through{" "}
+            <KaTeXMath math="x_{n+1} = x_n - f(x_n)/f'(x_n)" /> (Right).
           </p>
         </div>
 
-        <div className="flex items-center gap-2">
-          <button
-            type="button"
-            onClick={() => setMaxIters((m) => Math.min(8, m + 1))}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-sans border border-[var(--math-ink-z)] bg-[var(--bg-canvas)] text-[var(--math-ink-z)]"
-          >
-            <StepForward className="w-3.5 h-3.5" aria-hidden="true" /> Add Newton Step
-          </button>
-          <button
-            type="button"
-            onClick={() => handleSelectPreset(preset)}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-sans border border-[var(--border-subtle)] bg-[var(--bg-canvas)] text-[var(--text-secondary)]"
-          >
-            <RotateCcw className="w-3.5 h-3.5" aria-hidden="true" /> Reset
-          </button>
+        {/* Presets */}
+        <div className="flex flex-wrap gap-1.5">
+          {NEWTON_PRESETS.map((p) => {
+            const active = !isCustom && p.id === preset.id;
+            return (
+              <button
+                key={p.id}
+                type="button"
+                aria-pressed={active}
+                onClick={() => handleSelectPreset(p)}
+                className={`px-2.5 py-1 text-xs font-sans border transition-colors ${
+                  active
+                    ? "border-[var(--math-ink-sweep)] bg-[var(--bg-canvas)] text-[var(--math-ink-sweep)] font-medium"
+                    : "border-[var(--border-subtle)] bg-[var(--bg-canvas)] text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
+                }`}
+              >
+                {p.label}
+              </button>
+            );
+          })}
         </div>
       </div>
 
-      {/* Presets */}
-      <div className="flex flex-wrap gap-2">
-        {NEWTON_PRESETS.map((p) => {
-          const active = !isCustom && p.id === preset.id;
-          return (
-            <button
-              key={p.id}
-              type="button"
-              aria-pressed={active}
-              onClick={() => handleSelectPreset(p)}
-              className={`px-3 py-1.5 text-xs font-sans border transition-colors ${
-                active
-                  ? "border-[var(--math-ink-sweep)] bg-[var(--bg-canvas)] text-[var(--math-ink-sweep)] font-medium"
-                  : "border-[var(--border-subtle)] bg-[var(--bg-canvas)] text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
-              }`}
-            >
-              {p.label}
-            </button>
-          );
-        })}
-      </div>
-
       {/* Controls */}
-      <div className="grid grid-cols-1 lg:grid-cols-4 gap-4 p-4 border border-[var(--border-subtle)] bg-[var(--bg-canvas)]">
+      <div className="grid grid-cols-1 lg:grid-cols-4 gap-3 p-3 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] items-center">
         <MathExpressionInput
           label="Function f(x)"
           prefixLatex="f(x) ="
@@ -267,7 +248,7 @@ export function NewtonRaphsonLab() {
 
         <div className="space-y-1">
           <div className="flex justify-between text-xs font-sans">
-            <span className="text-[var(--text-secondary)]">Newton Initial Seed x₀</span>
+            <span className="text-[var(--text-secondary)]">Newton Seed x₀</span>
             <span className="font-tabular-mono text-[var(--math-ink-sweep)]">
               x₀ = {x0.toFixed(2)}
             </span>
@@ -286,13 +267,15 @@ export function NewtonRaphsonLab() {
       </div>
 
       {/* Dual Viewports */}
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
         {/* Left: Differential dy vs Δy */}
-        <div className="space-y-2">
-          <span className="text-xs font-sans font-medium text-[var(--text-primary)] block">
-            1. Tangent Differential <KaTeXMath math="dy" /> vs. True Increment{" "}
-            <KaTeXMath math="\Delta y" />
-          </span>
+        <div className="space-y-1.5 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-2.5">
+          <div className="flex items-center justify-between text-xs font-sans">
+            <span className="font-medium text-[var(--text-primary)]">
+              1. Tangent Differential <KaTeXMath math="dy" /> vs. True Increment{" "}
+              <KaTeXMath math="\Delta y" />
+            </span>
+          </div>
           <SvgCoordinatePlane2D
             xRange={preset.xRange}
             yRange={preset.yRange}
@@ -303,7 +286,7 @@ export function NewtonRaphsonLab() {
             xColor="#8D9FCE"
             yColor="#96B898"
             ariaLabel="Comparison between linear differential dy and true increment delta y"
-            className="w-full h-64 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] select-none"
+            className="w-full h-[290px] border border-[var(--border-subtle)] bg-[var(--bg-panel)] select-none"
           >
             {({ toSvgX, toSvgY }) => {
               const xL = preset.xRange[0];
@@ -378,7 +361,7 @@ export function NewtonRaphsonLab() {
             }}
           </SvgCoordinatePlane2D>
 
-          <div className="grid grid-cols-3 gap-2 p-2.5 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] text-xs font-tabular-mono">
+          <div className="grid grid-cols-3 gap-2 p-2 border border-[var(--border-subtle)] bg-[var(--bg-panel)] text-xs font-tabular-mono">
             <div>
               Δy = <span className="text-[var(--math-ink-diff)]">{model.trueDeltaY.toFixed(4)}</span>
             </div>
@@ -392,10 +375,28 @@ export function NewtonRaphsonLab() {
         </div>
 
         {/* Right: Newton-Raphson Tangent Shooting */}
-        <div className="space-y-2">
-          <span className="text-xs font-sans font-medium text-[var(--text-primary)] block">
-            2. Newton-Raphson Tangent Steps ({maxIters} iterations)
-          </span>
+        <div className="space-y-1.5 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-2.5">
+          <div className="flex flex-wrap items-center justify-between gap-2 text-xs font-sans">
+            <span className="font-medium text-[var(--text-primary)]">
+              2. Newton-Raphson Tangent Steps ({maxIters} iters)
+            </span>
+            <div className="flex items-center gap-1.5">
+              <button
+                type="button"
+                onClick={() => setMaxIters((m) => Math.min(8, m + 1))}
+                className="inline-flex items-center gap-1 px-2 py-0.5 text-xs font-sans border border-[var(--math-ink-z)] bg-[var(--bg-panel)] text-[var(--math-ink-z)] cursor-pointer"
+              >
+                <StepForward className="w-3 h-3" aria-hidden="true" /> Step (+1)
+              </button>
+              <button
+                type="button"
+                onClick={() => handleSelectPreset(preset)}
+                className="inline-flex items-center gap-1 px-2 py-0.5 text-xs font-sans border border-[var(--border-subtle)] bg-[var(--bg-panel)] text-[var(--text-secondary)] cursor-pointer"
+              >
+                <RotateCcw className="w-3 h-3" aria-hidden="true" /> Reset
+              </button>
+            </div>
+          </div>
           <SvgCoordinatePlane2D
             xRange={preset.xRange}
             yRange={preset.yRange}
@@ -407,7 +408,7 @@ export function NewtonRaphsonLab() {
             yColor="#D35323"
             ariaLabel="Newton-Raphson tangent iterations converging toward zero crossing"
             onSelectPoint={(wx) => setX0(Number(wx.toFixed(2)))}
-            className="w-full h-64 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] select-none"
+            className="w-full h-[290px] border border-[var(--border-subtle)] bg-[var(--bg-panel)] select-none"
           >
             {({ toSvgX, toSvgY }) => (
               <>
@@ -472,23 +473,23 @@ export function NewtonRaphsonLab() {
             )}
           </SvgCoordinatePlane2D>
 
-          <div className="border border-[var(--border-subtle)] bg-[var(--bg-canvas)] max-h-28 overflow-y-auto">
+          <div className="border border-[var(--border-subtle)] bg-[var(--bg-panel)] max-h-24 overflow-y-auto">
             <table className="w-full text-left border-collapse text-[11px] font-tabular-mono">
-              <thead className="border-b border-[var(--border-subtle)] bg-[var(--bg-panel)] text-[var(--text-secondary)]">
+              <thead className="border-b border-[var(--border-subtle)] bg-[var(--bg-canvas)] text-[var(--text-secondary)] sticky top-0">
                 <tr>
-                  <th className="p-1.5">n</th>
-                  <th className="p-1.5">x_n</th>
-                  <th className="p-1.5">f(x_n)</th>
-                  <th className="p-1.5 text-[var(--math-ink-sweep)]">x_{"{n+1}"}</th>
+                  <th className="p-1">n</th>
+                  <th className="p-1">x_n</th>
+                  <th className="p-1">f(x_n)</th>
+                  <th className="p-1 text-[var(--math-ink-sweep)]">x_{"{n+1}"}</th>
                 </tr>
               </thead>
               <tbody>
                 {model.rows.map((r) => (
                   <tr key={r.n} className="border-b border-[var(--border-subtle)] last:border-b-0">
-                    <td className="p-1.5">{r.n}</td>
-                    <td className="p-1.5 text-[var(--math-ink-x)]">{r.xn.toFixed(6)}</td>
-                    <td className="p-1.5">{r.fxn.toExponential(2)}</td>
-                    <td className="p-1.5 text-[var(--math-ink-sweep)] font-semibold">
+                    <td className="p-1">{r.n}</td>
+                    <td className="p-1 text-[var(--math-ink-x)]">{r.xn.toFixed(6)}</td>
+                    <td className="p-1">{r.fxn.toExponential(2)}</td>
+                    <td className="p-1 text-[var(--math-ink-sweep)] font-semibold">
                       {r.xNext.toFixed(6)}
                     </td>
                   </tr>
@@ -500,7 +501,7 @@ export function NewtonRaphsonLab() {
       </div>
 
       {!isCustom && (
-        <div className="p-3.5 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] text-xs text-[var(--text-secondary)] font-serif">
+        <div className="px-3 py-2 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] text-xs text-[var(--text-secondary)] font-serif">
           <strong className="text-[var(--text-primary)] font-sans">
             Convergence Note:
           </strong>{" "}

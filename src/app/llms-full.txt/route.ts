@@ -30,7 +30,7 @@ export function GET() {
     "",
     `- **Canonical URL:** ${SITE_URL}`,
     `- **Summary Index:** ${absoluteUrl("/llms.txt")}`,
-    `- **Syllabus Matrix:** ${absoluteUrl("/roadmap")}`,
+    `- **All Topics:** ${absoluteUrl("/roadmap")}`,
     `- **Coverage:** ${volumes.length} Volumes, ${totalModules} Modules, ${totalChapters} Chapters, ${totalLabs} Interactive Labs`,
     `- **Author:** ${CREATOR.name} (${CREATOR.affiliation}) — ${CREATOR.githubUrl}`,
     `- **Repository:** ${REPO_URL}`,

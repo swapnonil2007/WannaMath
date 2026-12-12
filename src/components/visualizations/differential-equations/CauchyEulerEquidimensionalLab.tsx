@@ -211,23 +211,17 @@ export function CauchyEulerEquidimensionalLab() {
   return (
     <section
       id="cauchy-euler-equidimensional-lab"
-      className="border border-[var(--border-strong)] bg-[var(--bg-panel)] p-6 space-y-6"
+      className="border border-[var(--border-strong)] bg-[var(--bg-panel)] p-4 space-y-3.5"
     >
       {/* Header */}
-      <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b border-[var(--border-subtle)] pb-4">
-        <div className="space-y-1">
-          <span className="text-xs font-tabular-mono uppercase tracking-wider text-[var(--math-ink-z)] block">
+      <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-2 border-b border-[var(--border-subtle)] pb-2.5">
+        <div className="space-y-0.5">
+          <span className="text-[11px] font-tabular-mono uppercase tracking-wider text-[var(--math-ink-z)] block">
             Laboratory 4.2.5.1 • Equidimensional Scaling &amp; x = eᵗ Straightening
           </span>
-          <h2 className="font-math-serif text-2xl font-semibold text-[var(--text-primary)]">
+          <h2 className="font-math-serif text-lg sm:text-xl font-semibold text-[var(--text-primary)]">
             Cauchy–Euler Equations &amp; Log-Time Coordinate Equivalence Lab
           </h2>
-          <p className="text-sm font-math-serif text-[var(--text-secondary)]">
-            Tune parameters <KaTeXMath math="b" /> and <KaTeXMath math="c" /> in{" "}
-            <KaTeXMath math="x^2y'' + bxy' + cy = 0" /> (<KaTeXMath math="x &gt; 0" />) to cross
-            distinct-power, repeated-logarithm, and log-oscillatory regimes—and watch{" "}
-            <KaTeXMath math="t = \ln x" /> flatten every curve into constant-coefficient waves.
-          </p>
         </div>
 
         <button
@@ -245,7 +239,7 @@ export function CauchyEulerEquidimensionalLab() {
       </div>
 
       {/* Presets */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2">
         {CAUCHY_PRESETS.map((p) => {
           const selected =
             (model.matchedPreset?.id ?? presetId) === p.id &&
@@ -257,16 +251,16 @@ export function CauchyEulerEquidimensionalLab() {
               type="button"
               aria-pressed={selected}
               onClick={() => handleSelectPreset(p)}
-              className={`p-3 border text-left transition-colors ${
+              className={`px-2.5 py-1.5 border text-left transition-colors ${
                 selected
                   ? "border-[var(--math-ink-z)] bg-[var(--bg-canvas)]"
                   : "border-[var(--border-subtle)] bg-[var(--bg-canvas)]/60 hover:border-[var(--border-strong)]"
               }`}
             >
-              <span className="text-[11px] font-tabular-mono text-[var(--math-ink-z)] font-semibold block mb-1">
+              <span className="text-[10px] font-tabular-mono text-[var(--math-ink-z)] font-semibold block">
                 {p.badge}
               </span>
-              <div className="text-xs font-math-serif text-[var(--text-primary)] leading-snug">
+              <div className="text-xs font-math-serif text-[var(--text-primary)] leading-snug truncate">
                 {p.name}
               </div>
             </button>
@@ -275,21 +269,21 @@ export function CauchyEulerEquidimensionalLab() {
       </div>
 
       {/* Formulas Strip */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-4">
-        <div className="lg:col-span-4 p-3.5 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] overflow-x-auto space-y-1">
-          <span className="text-[11px] font-tabular-mono uppercase tracking-wider text-[var(--text-muted)] block">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-3">
+        <div className="lg:col-span-4 p-2.5 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] overflow-x-auto space-y-0.5 text-xs">
+          <span className="text-[10px] font-tabular-mono uppercase tracking-wider text-[var(--text-muted)] block">
             Equidimensional Equation &amp; Indicial Law
           </span>
           <KaTeXMath math={`${model.odeLatex} \\implies ${model.indicialLatex}`} block />
         </div>
-        <div className="lg:col-span-4 p-3.5 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] overflow-x-auto space-y-1">
-          <span className="text-[11px] font-tabular-mono uppercase tracking-wider text-[var(--text-muted)] block">
+        <div className="lg:col-span-4 p-2.5 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] overflow-x-auto space-y-0.5 text-xs">
+          <span className="text-[10px] font-tabular-mono uppercase tracking-wider text-[var(--text-muted)] block">
             Physical Solution y(x) on x &gt; 0
           </span>
           <KaTeXMath math={model.solXLatex} block />
         </div>
-        <div className="lg:col-span-4 p-3.5 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] overflow-x-auto space-y-1">
-          <span className="text-[11px] font-tabular-mono uppercase tracking-wider text-[var(--text-muted)] block">
+        <div className="lg:col-span-4 p-2.5 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] overflow-x-auto space-y-0.5 text-xs">
+          <span className="text-[10px] font-tabular-mono uppercase tracking-wider text-[var(--text-muted)] block">
             Constant-Coeff Equivalent Y(t) = y(eᵗ)
           </span>
           <KaTeXMath math={model.solTLatex} block />
@@ -297,8 +291,8 @@ export function CauchyEulerEquidimensionalLab() {
       </div>
 
       {/* Dual Synchronized Plots */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-        <div className="lg:col-span-6 space-y-2">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
+        <div className="lg:col-span-6 space-y-1.5">
           <div className="flex items-center justify-between text-xs font-tabular-mono text-[var(--text-muted)]">
             <span className="flex items-center gap-1.5">
               <Compass className="w-3.5 h-3.5 text-[var(--math-ink-sweep)]" aria-hidden="true" />
@@ -311,13 +305,13 @@ export function CauchyEulerEquidimensionalLab() {
             xRange={model.xRange}
             yRange={model.yRange}
             width={440}
-            height={300}
-            padding={36}
+            height={290}
+            padding={34}
             xLabel="x"
             yLabel="y(x)"
             ariaLabel="Cauchy Euler physical domain solution curve"
             onSelectPoint={(x) => setT0(Math.log(Math.max(0.16, x)))}
-            className="w-full h-[280px] border border-[var(--border-subtle)] bg-[var(--bg-canvas)] cursor-crosshair select-none"
+            className="w-full h-[290px] border border-[var(--border-subtle)] bg-[var(--bg-canvas)] cursor-crosshair select-none"
           >
             {({ toSvgX, toSvgY }) => (
               <g>
@@ -367,7 +361,7 @@ export function CauchyEulerEquidimensionalLab() {
           </SvgCoordinatePlane2D>
         </div>
 
-        <div className="lg:col-span-6 space-y-2">
+        <div className="lg:col-span-6 space-y-1.5">
           <div className="flex items-center justify-between text-xs font-tabular-mono text-[var(--text-muted)]">
             <span className="flex items-center gap-1.5">
               <ArrowRightLeft className="w-3.5 h-3.5 text-[var(--math-ink-z)]" aria-hidden="true" />
@@ -380,13 +374,13 @@ export function CauchyEulerEquidimensionalLab() {
             xRange={model.tRange}
             yRange={model.yRange}
             width={440}
-            height={300}
-            padding={36}
+            height={290}
+            padding={34}
             xLabel="t = ln x"
             yLabel="Y(t)"
             ariaLabel="Transformed constant-coefficient solution in log-time coordinate t"
             onSelectPoint={(t) => setT0(t)}
-            className="w-full h-[280px] border border-[var(--border-subtle)] bg-[var(--bg-canvas)] cursor-crosshair select-none"
+            className="w-full h-[290px] border border-[var(--border-subtle)] bg-[var(--bg-canvas)] cursor-crosshair select-none"
           >
             {({ toSvgX, toSvgY }) => (
               <g>
@@ -438,7 +432,7 @@ export function CauchyEulerEquidimensionalLab() {
       </div>
 
       {/* Controls & Regime Readout */}
-      <div className="p-4 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] space-y-4">
+      <div className="p-3 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] space-y-2.5">
         <div className="flex flex-wrap items-center justify-between gap-2 text-xs font-tabular-mono">
           <span className="flex items-center gap-1.5 font-semibold text-[var(--text-primary)]">
             <Activity className="w-3.5 h-3.5 text-[var(--math-ink-sweep)]" aria-hidden="true" />
@@ -451,7 +445,7 @@ export function CauchyEulerEquidimensionalLab() {
           </span>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2.5">
           <div className="space-y-1">
             <div className="flex justify-between text-xs font-tabular-mono">
               <label htmlFor="ce-b-slider" className="text-[var(--math-ink-x)]">

@@ -133,15 +133,15 @@ export function ConfidenceIntervalCoverageLab() {
   return (
     <section
       aria-label="100-Sample Confidence Interval Coverage Simulator"
-      className="border border-[var(--border-strong)] bg-[var(--bg-panel)] p-4 sm:p-6 space-y-5"
+      className="border border-[var(--border-strong)] bg-[var(--bg-panel)] p-4 space-y-3.5"
     >
       {/* Header + Confidence Level */}
-      <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3 border-b border-[var(--border-subtle)] pb-4">
+      <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3 border-b border-[var(--border-subtle)] pb-2.5">
         <div>
-          <span className="text-xs font-tabular-mono uppercase tracking-wider text-[var(--math-ink-grid)] block">
+          <span className="text-[11px] font-tabular-mono uppercase tracking-wider text-[var(--math-ink-grid)] block">
             Interactive Laboratory S.4.2 • Fixed True μ = 50 vs. Dancing Random Intervals
           </span>
-          <h2 className="font-math-serif text-xl sm:text-2xl font-semibold text-[var(--text-primary)]">
+          <h2 className="font-math-serif text-lg sm:text-xl font-semibold text-[var(--text-primary)]">
             100-Sample Confidence Interval Coverage Simulator
           </h2>
         </div>
@@ -153,7 +153,7 @@ export function ConfidenceIntervalCoverageLab() {
               type="button"
               aria-pressed={confLevel === lvl}
               onClick={() => setConfLevel(lvl)}
-              className={`px-2.5 py-1.5 border text-xs font-tabular-mono cursor-pointer ${
+              className={`px-2.5 py-1 border text-xs font-tabular-mono cursor-pointer ${
                 confLevel === lvl
                   ? "border-[var(--math-ink-y)] bg-[#96B898]/20 text-[var(--text-primary)] font-semibold"
                   : "border-[var(--border-subtle)] bg-[var(--bg-canvas)] text-[var(--text-secondary)]"
@@ -166,11 +166,11 @@ export function ConfidenceIntervalCoverageLab() {
       </div>
 
       {/* Parameter Sliders + Method Switch */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-4">
-        <label className="lg:col-span-3 p-3 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] space-y-1.5 block">
-          <div className="flex justify-between text-xs font-tabular-mono">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-3">
+        <label className="lg:col-span-3 p-2.5 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] space-y-1 block">
+          <div className="flex justify-between text-xs font-tabular-mono tabular-nums">
             <span className="text-[var(--math-ink-x)] font-semibold">Sample Size (n)</span>
-            <span className="tabular-nums font-semibold">n = {n}</span>
+            <span className="font-semibold">n = {n}</span>
           </div>
           <input
             type="range"
@@ -182,15 +182,15 @@ export function ConfidenceIntervalCoverageLab() {
             aria-label="Sample size n"
             className="w-full accent-[#8D9FCE] cursor-pointer"
           />
-          <span className="text-[11px] font-tabular-mono text-[var(--text-muted)] block">
-            Try n = 4 vs n = 64 (4× width cut at 16× n!)
+          <span className="text-[10px] font-tabular-mono text-[var(--text-muted)] block">
+            Try n = 4 vs n = 64 (4× width cut)
           </span>
         </label>
 
-        <label className="lg:col-span-3 p-3 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] space-y-1.5 block">
-          <div className="flex justify-between text-xs font-tabular-mono">
+        <label className="lg:col-span-3 p-2.5 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] space-y-1 block">
+          <div className="flex justify-between text-xs font-tabular-mono tabular-nums">
             <span className="text-[var(--math-ink-sweep)] font-semibold">True Pop SD (σ)</span>
-            <span className="tabular-nums font-semibold">σ = {sigma}</span>
+            <span className="font-semibold">σ = {sigma}</span>
           </div>
           <input
             type="range"
@@ -202,12 +202,18 @@ export function ConfidenceIntervalCoverageLab() {
             aria-label="Population standard deviation sigma"
             className="w-full accent-[#D35323] cursor-pointer"
           />
+          <span className="text-[10px] font-tabular-mono tabular-nums text-[var(--text-muted)] block">
+            Crit Multiplier: {criticalValue.toFixed(3)}
+          </span>
         </label>
 
-        <div className="lg:col-span-6 p-3 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] flex flex-col justify-between gap-2">
+        <div className="lg:col-span-6 p-2.5 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] flex flex-col justify-between gap-1.5">
+          <span className="text-[11px] font-tabular-mono text-[var(--text-muted)]">
+            Interval Estimator Formula
+          </span>
           <div className="flex flex-wrap gap-1.5">
             {[
-              { id: "student_t" as const, label: "Student's t (s estimated)" },
+              { id: "student_t" as const, label: "Student's t (s est.)" },
               { id: "z_known" as const, label: "Normal Z (σ known)" },
               { id: "naive_z_trap" as const, label: "Naive Z with s (Trap!)" },
             ].map((m) => (
@@ -216,7 +222,7 @@ export function ConfidenceIntervalCoverageLab() {
                 type="button"
                 aria-pressed={method === m.id}
                 onClick={() => setMethod(m.id)}
-                className={`px-2.5 py-1 border text-[11px] font-tabular-mono cursor-pointer ${
+                className={`px-2.5 py-1 border text-xs font-tabular-mono cursor-pointer ${
                   method === m.id
                     ? "border-[var(--math-ink-z)] bg-[#029091]/20 text-[var(--text-primary)] font-semibold"
                     : "border-[var(--border-subtle)] bg-[var(--bg-panel)] text-[var(--text-secondary)]"
@@ -226,48 +232,49 @@ export function ConfidenceIntervalCoverageLab() {
               </button>
             ))}
           </div>
-
-          <div className="flex flex-wrap items-center justify-between gap-2">
-            <div className="flex flex-wrap gap-1.5">
-              <button
-                type="button"
-                onClick={() => generateBatch(100, true)}
-                className="px-3 py-1 border border-[var(--math-ink-y)] bg-[#96B898]/15 text-xs font-tabular-mono font-semibold text-[var(--math-ink-y)] cursor-pointer"
-              >
-                Draw 100 Samples
-              </button>
-              <button
-                type="button"
-                onClick={() => generateBatch(500, false)}
-                className="px-2.5 py-1 border border-[var(--border-subtle)] bg-[var(--bg-panel)] hover:border-[var(--math-ink-x)] text-xs font-tabular-mono cursor-pointer"
-              >
-                +500 Long-Run
-              </button>
-            </div>
-            <span className="text-xs font-tabular-mono tabular-nums text-[var(--text-secondary)]">
-              Critical Mult: <strong>{criticalValue.toFixed(3)}</strong>
-            </span>
-          </div>
         </div>
       </div>
 
       {/* Main 100-Interval Coverage Stack + Readouts */}
-      <div className="grid grid-cols-1 xl:grid-cols-12 gap-4">
+      <div className="grid grid-cols-1 xl:grid-cols-12 gap-3.5">
         <div className="xl:col-span-8 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-3 space-y-2">
           <div className="flex flex-wrap items-center justify-between gap-2 text-xs font-tabular-mono tabular-nums">
             <span className="text-[var(--text-secondary)]">
-              100 Independent Confidence Intervals (Sage = Captures μ, Crimson = Misses)
+              100 Intervals (Sage = Hit μ, Crimson = Miss) •{" "}
+              <strong className="text-[var(--math-ink-y)]">
+                {visibleHits}/{intervals.length} ({intervals.length > 0 ? Math.round((visibleHits / intervals.length) * 100) : 0}%)
+              </strong>
             </span>
-            <span className="font-semibold text-[var(--math-ink-y)]">
-              Visible Hits: {visibleHits}/{intervals.length} ({intervals.length > 0 ? Math.round((visibleHits / intervals.length) * 100) : 0}%)
-            </span>
+            <div className="flex flex-wrap items-center gap-1.5">
+              <button
+                type="button"
+                onClick={() => generateBatch(100, true)}
+                className="px-2.5 py-0.5 border border-[var(--math-ink-y)] bg-[#96B898]/15 text-[11px] font-tabular-mono font-semibold text-[var(--math-ink-y)] cursor-pointer"
+              >
+                Draw 100
+              </button>
+              <button
+                type="button"
+                onClick={() => generateBatch(500, false)}
+                className="px-2.5 py-0.5 border border-[var(--border-subtle)] bg-[var(--bg-panel)] hover:border-[var(--math-ink-x)] text-[11px] font-tabular-mono cursor-pointer"
+              >
+                +500 Long-Run
+              </button>
+              <button
+                type="button"
+                onClick={resetAndSeed}
+                className="px-2 py-0.5 border border-[var(--border-subtle)] bg-[var(--bg-panel)] text-[11px] font-tabular-mono text-[var(--text-muted)] hover:text-[var(--text-primary)] cursor-pointer"
+              >
+                Reset
+              </button>
+            </div>
           </div>
 
           <svg
             viewBox={`0 0 ${svgW} ${svgH}`}
             role="img"
             aria-label={`100 simulated confidence intervals around fixed true mean 50 showing ${visibleHits} captures and ${intervals.length - visibleHits} misses.`}
-            className="w-full h-auto block border border-[var(--border-subtle)] bg-[var(--bg-panel)]"
+            className="w-full h-[290px] block border border-[var(--border-subtle)] bg-[var(--bg-panel)]"
           >
             {/* Axis Grid */}
             {[30, 40, 50, 60, 70].map((tick) => {
@@ -330,13 +337,13 @@ export function ConfidenceIntervalCoverageLab() {
         </div>
 
         {/* Right 4 Cols: Coverage Audit & Anatomy */}
-        <div className="xl:col-span-4 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-3.5 space-y-3 flex flex-col justify-between">
-          <div className="space-y-3">
-            <div className="p-3 border border-[var(--border-subtle)] bg-[var(--bg-panel)] space-y-1">
+        <div className="xl:col-span-4 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-3 space-y-2.5 flex flex-col justify-between">
+          <div className="space-y-2">
+            <div className="p-2.5 border border-[var(--border-subtle)] bg-[var(--bg-panel)] space-y-0.5">
               <span className="text-[10px] font-tabular-mono uppercase tracking-wider text-[var(--text-muted)] block">
                 Cumulative Long-Run Capture Rate
               </span>
-              <div className="text-xl font-tabular-mono tabular-nums font-semibold text-[var(--text-primary)]">
+              <div className="text-lg font-tabular-mono tabular-nums font-semibold text-[var(--text-primary)]">
                 {cumulativeTotal > 0
                   ? `${((cumulativeHits / cumulativeTotal) * 100).toFixed(1)}%`
                   : "—"}{" "}
@@ -344,12 +351,12 @@ export function ConfidenceIntervalCoverageLab() {
                   ({cumulativeHits}/{cumulativeTotal})
                 </span>
               </div>
-              <span className="text-[11px] font-tabular-mono text-[var(--math-ink-y)] block">
+              <span className="text-[11px] font-tabular-mono tabular-nums text-[var(--math-ink-y)] block">
                 Nominal Target: {Math.round(confLevel * 100)}.0%
               </span>
             </div>
 
-            <div className="p-3 border border-[var(--border-subtle)] bg-[var(--bg-panel)] space-y-1.5">
+            <div className="p-2.5 border border-[var(--border-subtle)] bg-[var(--bg-panel)] space-y-1">
               <span className="text-[10px] font-tabular-mono uppercase tracking-wider text-[var(--math-ink-x)] block">
                 Top Interval Breakdown (#1)
               </span>
@@ -371,16 +378,13 @@ export function ConfidenceIntervalCoverageLab() {
                   "—"
                 )}
               </div>
-              <div className="text-xs overflow-x-auto pt-1">
-                <KaTeXMath
-                  math={`\\text{Avg Half-Width (ME)} \\approx ${fmt(avgHalfWidth, 2)}`}
-                  block
-                />
+              <div className="text-xs font-tabular-mono tabular-nums text-[var(--text-secondary)]">
+                Avg Half-Width (ME) ≈ <strong>{fmt(avgHalfWidth, 2)}</strong>
               </div>
             </div>
           </div>
 
-          <div className="p-3 border border-[var(--border-subtle)] bg-[var(--bg-panel)] text-xs font-math-serif text-[var(--text-secondary)] space-y-1.5 leading-relaxed">
+          <div className="p-2.5 border border-[var(--border-subtle)] bg-[var(--bg-panel)] text-xs font-math-serif text-[var(--text-secondary)] space-y-1 leading-snug">
             <span className="text-[11px] font-tabular-mono font-semibold text-[var(--math-ink-sweep)] block">
               {method === "naive_z_trap"
                 ? "TRAP EXPOSED: WHY Z FAILS AT SMALL n"
@@ -388,8 +392,8 @@ export function ConfidenceIntervalCoverageLab() {
             </span>
             <p>
               {method === "naive_z_trap"
-                ? "Notice how plugging noisy sample s into a Z multiplier under-covers true μ when n is small (try n = 4!). Switching to Student's t widens the multiplier from 1.96 to 3.18 so coverage snaps right back to 95%!"
-                : "True μ = 50 never moves! What fluctuates is each new random sample's center x̄ and width. Over repeated experiments, ~95% of those random brackets trap the stationary target."}
+                ? "Plugging noisy sample s into Z under-covers μ at small n (try n = 4). Switching to Student's t widens the multiplier so coverage snaps back!"
+                : "True μ = 50 never moves—each random sample's center x̄ and width dance around it, trapping the target in ~95% of runs."}
             </p>
           </div>
         </div>

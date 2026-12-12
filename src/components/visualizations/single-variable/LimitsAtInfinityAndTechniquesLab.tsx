@@ -24,7 +24,7 @@ interface InfinityPreset {
 const INFINITY_PRESETS: InfinityPreset[] = [
   {
     id: "rational-pdf",
-    label: "Rational Dominance (PDF): (3x² − 4)/(5x − 2x²)",
+    label: "(3x²−4)/(5x−2x²)",
     expr: "(3*x^2 - 4)/(5*x - 2*x^2)",
     yRange: [-4.0, 4.0],
     asymLeft: -1.5,
@@ -36,7 +36,7 @@ const INFINITY_PRESETS: InfinityPreset[] = [
   },
   {
     id: "radical-sign-trap",
-    label: "Radical Sign Trap: √(4x² + 1)/x",
+    label: "√(4x²+1)/x (Sign Trap)",
     expr: "sqrt(4*x^2 + 1)/x",
     yRange: [-3.5, 3.5],
     asymLeft: -2.0,
@@ -48,7 +48,7 @@ const INFINITY_PRESETS: InfinityPreset[] = [
   },
   {
     id: "exponential-asym",
-    label: "Exponential Asymmetry: exp(0.15x)",
+    label: "exp(0.15x)",
     expr: "exp(0.15*x)",
     yRange: [-1.0, 8.0],
     asymLeft: 0.0,
@@ -60,7 +60,7 @@ const INFINITY_PRESETS: InfinityPreset[] = [
   },
   {
     id: "euler-compound",
-    label: "Euler's Constant e: (1 + 1/x)^x",
+    label: "(1 + 1/x)^x → e",
     expr: "(1 + 1/x)^x",
     yRange: [0.0, 4.5],
     asymLeft: Math.E,
@@ -72,7 +72,7 @@ const INFINITY_PRESETS: InfinityPreset[] = [
   },
   {
     id: "squeeze-infinity",
-    label: "Squeeze Decay: 2·sin(x)/x",
+    label: "2·sin(x)/x (Squeeze)",
     expr: "2*sin(x)/x",
     yRange: [-2.5, 2.5],
     asymLeft: 0.0,
@@ -244,44 +244,34 @@ export function LimitsAtInfinityAndTechniquesLab() {
   }, [horizonM, preset, isCustom, evalF, compiledEnv]);
 
   const width = 620;
-  const height = 310;
+  const height = 300;
 
   return (
     <section
       id="limits-at-infinity-techniques"
-      className="scroll-mt-24 border border-[var(--border-strong)] bg-[var(--bg-panel)] p-6 space-y-6"
+      className="scroll-mt-24 border border-[var(--border-strong)] bg-[var(--bg-panel)] p-4 space-y-3.5"
     >
       {/* Header */}
-      <div className="flex flex-wrap items-start justify-between gap-4 border-b border-[var(--border-subtle)] pb-4">
-        <div className="space-y-1 max-w-3xl">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--border-subtle)] pb-2.5">
+        <div className="space-y-0.5 max-w-3xl">
           <div className="flex items-center gap-2 text-xs font-tabular-mono uppercase tracking-wider text-[var(--math-ink-z)]">
             <span>Lab 1.1.1B</span>
             <span>•</span>
             <span>Limits at ±∞ &amp; Horizontal Asymptotes</span>
           </div>
-          <h2 className="text-xl font-math-serif font-semibold text-[var(--text-primary)]">
+          <h2 className="text-lg font-math-serif font-semibold text-[var(--text-primary)]">
             End Behavior (<KaTeXMath math="x \to \pm\infty" />) &amp; Algebraic
             Technique Workbench
           </h2>
-          <p className="text-sm text-[var(--text-secondary)] font-math-serif">
+          <p className="text-xs text-[var(--text-secondary)] font-math-serif">
             Zoom outward across <KaTeXMath math="[-M, M]" /> to watch leading-term
-            dominance, square-root sign flips, exponential asymmetry, and Squeeze
-            envelopes govern horizontal asymptotes.
+            dominance, square-root sign flips, exponential asymmetry, and Squeeze envelopes.
           </p>
         </div>
-
-        <button
-          type="button"
-          onClick={() => handleSelectPreset(preset)}
-          className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-sans border border-[var(--border-subtle)] bg-[var(--bg-canvas)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] cursor-pointer"
-        >
-          <RotateCcw className="w-3.5 h-3.5" aria-hidden="true" />
-          <span>Reset</span>
-        </button>
       </div>
 
       {/* Presets */}
-      <div className="flex flex-wrap gap-2">
+      <div className="flex flex-wrap gap-1.5">
         {INFINITY_PRESETS.map((p) => {
           const active = !isCustom && p.id === preset.id;
           return (
@@ -290,7 +280,7 @@ export function LimitsAtInfinityAndTechniquesLab() {
               type="button"
               aria-pressed={active}
               onClick={() => handleSelectPreset(p)}
-              className={`px-3 py-1.5 text-xs font-sans border transition-colors cursor-pointer ${
+              className={`px-2.5 py-1 text-xs font-sans border transition-colors cursor-pointer ${
                 active
                   ? "border-[var(--math-ink-z)] bg-[var(--bg-canvas)] text-[var(--math-ink-z)] font-medium"
                   : "border-[var(--border-subtle)] bg-[var(--bg-canvas)] text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
@@ -303,8 +293,8 @@ export function LimitsAtInfinityAndTechniquesLab() {
       </div>
 
       {/* Custom Input & Horizon Slider */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 p-4 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] items-center">
-        <div className="lg:col-span-7">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-3 p-3 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] items-center">
+        <div className="lg:col-span-6">
           <MathExpressionInput
             label="Function f(x)"
             prefixLatex="f(x) ="
@@ -319,7 +309,7 @@ export function LimitsAtInfinityAndTechniquesLab() {
           />
         </div>
 
-        <div className="lg:col-span-5 space-y-2">
+        <div className="lg:col-span-5 space-y-1">
           <div className="flex justify-between text-xs font-sans">
             <span className="text-[var(--text-secondary)]">
               Horizontal Horizon <KaTeXMath math="M" />
@@ -343,10 +333,21 @@ export function LimitsAtInfinityAndTechniquesLab() {
             <span>Far Field [−100, +100]</span>
           </div>
         </div>
+
+        <div className="lg:col-span-1 flex justify-end">
+          <button
+            type="button"
+            onClick={() => handleSelectPreset(preset)}
+            className="inline-flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-sans border border-[var(--border-subtle)] bg-[var(--bg-panel)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] cursor-pointer"
+          >
+            <RotateCcw className="w-3.5 h-3.5" aria-hidden="true" />
+            <span>Reset</span>
+          </button>
+        </div>
       </div>
 
       {/* Plot + Tail Readouts */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
         <div className="lg:col-span-8">
           <SvgCoordinatePlane2D
             xRange={plotData.xRange}
@@ -358,7 +359,7 @@ export function LimitsAtInfinityAndTechniquesLab() {
             xColor="var(--math-ink-x)"
             yColor="var(--math-ink-y)"
             ariaLabel="Wide-horizon plot showing function end behavior and horizontal asymptotes as x approaches negative and positive infinity"
-            className="w-full h-72 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] select-none"
+            className="w-full h-[300px] border border-[var(--border-subtle)] bg-[var(--bg-canvas)] select-none"
           >
             {({ toSvgX, toSvgY }) => {
               const [yMin, yMax] = plotData.yRange;
@@ -470,9 +471,9 @@ export function LimitsAtInfinityAndTechniquesLab() {
           </SvgCoordinatePlane2D>
         </div>
 
-        {/* Telemetry Readout Cards */}
-        <div className="lg:col-span-4 space-y-3 font-tabular-mono text-xs">
-          <div className="p-3.5 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] space-y-1.5">
+        {/* Telemetry Readout Cards + Technique */}
+        <div className="lg:col-span-4 space-y-2.5 font-tabular-mono text-xs">
+          <div className="p-3 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] space-y-1">
             <span className="text-[11px] uppercase tracking-wider text-[var(--math-ink-x)] block">
               Left Tail (x → −∞)
             </span>
@@ -492,7 +493,7 @@ export function LimitsAtInfinityAndTechniquesLab() {
             </div>
           </div>
 
-          <div className="p-3.5 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] space-y-1.5">
+          <div className="p-3 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] space-y-1">
             <span className="text-[11px] uppercase tracking-wider text-[var(--math-ink-y)] block">
               Right Tail (x → +∞)
             </span>
@@ -511,18 +512,17 @@ export function LimitsAtInfinityAndTechniquesLab() {
               </span>
             </div>
           </div>
+
+          {!isCustom && (
+            <div className="p-3 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] text-xs text-[var(--text-secondary)] font-math-serif leading-relaxed">
+              <strong className="text-[var(--text-primary)] font-sans mr-1 block mb-0.5">
+                Algebraic Technique:
+              </strong>
+              <MathRichText text={preset.technique} />
+            </div>
+          )}
         </div>
       </div>
-
-      {/* Algebraic Technique Note */}
-      {!isCustom && (
-        <div className="p-3.5 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] text-xs sm:text-sm text-[var(--text-secondary)] font-math-serif leading-relaxed">
-          <strong className="text-[var(--text-primary)] font-sans mr-1.5">
-            Algebraic Technique:
-          </strong>
-          <MathRichText text={preset.technique} />
-        </div>
-      )}
     </section>
   );
 }

@@ -25,7 +25,7 @@ interface BetaPreset {
 const BETA_PRESETS: BetaPreset[] = [
   {
     id: "arcsine",
-    label: "p = 0.5, q = 0.5 (Arcsine / π)",
+    label: "p=0.5, q=0.5 (π)",
     p: 0.5,
     q: 0.5,
     exactLatex: "\\mathrm{B}\\!\\left(\\tfrac{1}{2},\\tfrac{1}{2}\\right) = \\frac{\\Gamma(1/2)^2}{\\Gamma(1)} = \\pi",
@@ -33,7 +33,7 @@ const BETA_PRESETS: BetaPreset[] = [
   },
   {
     id: "asym-3-2",
-    label: "p = 3, q = 2 (Skewed Polynomial)",
+    label: "p=3, q=2 (1/12)",
     p: 3.0,
     q: 2.0,
     exactLatex: "\\mathrm{B}(3, 2) = \\frac{2!\\,1!}{4!} = \\frac{1}{12} \\approx 0.08333",
@@ -41,7 +41,7 @@ const BETA_PRESETS: BetaPreset[] = [
   },
   {
     id: "wallis",
-    label: "p = 2.5, q = 1.5 (Wallis Trig Integral)",
+    label: "p=2.5, q=1.5 (Wallis)",
     p: 2.5,
     q: 1.5,
     exactLatex: "2\\int_0^{\\pi/2} \\sin^4\\theta\\cos^2\\theta\\,d\\theta = \\mathrm{B}\\!\\left(\\tfrac{5}{2},\\tfrac{3}{2}\\right) = \\frac{\\pi}{16}",
@@ -49,7 +49,7 @@ const BETA_PRESETS: BetaPreset[] = [
   },
   {
     id: "bell-2-2",
-    label: "p = 2, q = 2 (Symmetric Bell)",
+    label: "p=2, q=2 (Bell)",
     p: 2.0,
     q: 2.0,
     exactLatex: "\\mathrm{B}(2, 2) = \\int_0^1 t(1-t)\\,dt = \\frac{1}{6} \\approx 0.16667",
@@ -303,14 +303,14 @@ export function BetaFunctionLab() {
   return (
     <section
       aria-label="Beta Function and Gamma-Beta Polar Bridge Laboratory"
-      className="border border-[var(--border-strong)] bg-[var(--bg-panel)]"
+      className="border border-[var(--border-strong)] bg-[var(--bg-panel)] p-4 space-y-3"
     >
       {/* Header */}
-      <div className="border-b border-[var(--border-subtle)] px-6 py-4 flex flex-wrap items-center justify-between gap-3 bg-[var(--bg-elevated)]">
-        <div className="space-y-1">
-          <div className="flex items-center gap-2">
+      <div className="border-b border-[var(--border-subtle)] pb-2.5 flex flex-wrap items-center justify-between gap-2">
+        <div className="space-y-0.5">
+          <div className="flex flex-wrap items-center gap-2">
             <span className="px-2 py-0.5 text-[11px] font-tabular-mono uppercase tracking-wider border border-[var(--math-ink-x)] text-[var(--math-ink-x)] bg-[var(--bg-canvas)]">
-              LAB 3.2.6B • THE BETA FUNCTION &amp; Γ(p)Γ(q) BRIDGE
+              LAB 3.2.6B • BETA FUNCTION &amp; Γ(p)Γ(q) BRIDGE
             </span>
             <span className="px-2 py-0.5 text-[11px] font-tabular-mono border border-[var(--math-ink-y)] text-[var(--math-ink-y)] bg-[#96B898]/10">
               Symmetry: B(p, q) = B(q, p)
@@ -321,29 +321,8 @@ export function BetaFunctionLab() {
           </h3>
         </div>
 
-        <div className="flex items-center gap-2">
-          <button
-            type="button"
-            onClick={swapPQ}
-            className="px-3 py-1.5 text-xs font-sans border border-[var(--math-ink-x)] text-[var(--math-ink-x)] hover:bg-[#8D9FCE]/15 bg-[var(--bg-canvas)] inline-flex items-center gap-1.5"
-          >
-            <ArrowLeftRight className="w-3.5 h-3.5" aria-hidden="true" />
-            Swap p ↔ q
-          </button>
-          <button
-            type="button"
-            onClick={resetDefaults}
-            className="px-3 py-1.5 text-xs font-sans border border-[var(--border-subtle)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] bg-[var(--bg-canvas)] inline-flex items-center gap-1.5"
-          >
-            <RotateCcw className="w-3.5 h-3.5" aria-hidden="true" />
-            Reset
-          </button>
-        </div>
-      </div>
-
-      {/* Presets & Sliders */}
-      <div className="border-b border-[var(--border-subtle)] px-6 py-4 space-y-4 bg-[var(--bg-canvas)]">
-        <div className="flex flex-wrap gap-2">
+        {/* Presets */}
+        <div className="flex flex-wrap gap-1.5">
           {BETA_PRESETS.map((preset) => {
             const selected = activePresetId === preset.id;
             return (
@@ -352,10 +331,10 @@ export function BetaFunctionLab() {
                 type="button"
                 aria-pressed={selected}
                 onClick={() => applyPreset(preset)}
-                className={`px-3 py-1.5 text-xs font-sans border transition-colors ${
+                className={`px-2.5 py-1 text-xs font-sans border transition-colors cursor-pointer ${
                   selected
-                    ? "border-[var(--math-ink-x)] bg-[#8D9FCE]/15 text-[var(--text-primary)]"
-                    : "border-[var(--border-subtle)] bg-[var(--bg-panel)] text-[var(--text-secondary)] hover:border-[var(--border-strong)]"
+                    ? "border-[var(--math-ink-x)] bg-[#8D9FCE]/15 text-[var(--text-primary)] font-medium"
+                    : "border-[var(--border-subtle)] bg-[var(--bg-canvas)] text-[var(--text-secondary)] hover:border-[var(--border-strong)]"
                 }`}
               >
                 {preset.label}
@@ -363,306 +342,327 @@ export function BetaFunctionLab() {
             );
           })}
         </div>
+      </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-          <div className="p-3 border border-[var(--border-subtle)] bg-[var(--bg-panel)] space-y-1.5">
-            <div className="flex items-center justify-between text-xs font-sans">
-              <span className="text-[var(--text-secondary)]">
-                First Parameter <strong className="text-[var(--math-ink-x)] font-mono">p</strong>
-              </span>
-              <span className="font-tabular-mono text-[var(--math-ink-x)]">
-                p = {pParam.toFixed(2)}
-              </span>
-            </div>
-            <input
-              type="range"
-              min={0.4}
-              max={5.0}
-              step={0.1}
-              value={pParam}
-              aria-label="Beta parameter p"
-              onChange={(e) => {
-                setPParam(parseFloat(e.target.value));
-                setActivePresetId("custom");
-              }}
-              className="w-full accent-[#8D9FCE]"
-            />
+      {/* Sliders + Action Transport */}
+      <div className="grid grid-cols-1 md:grid-cols-12 gap-3 p-2.5 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] items-center">
+        <div className="md:col-span-3 space-y-1">
+          <div className="flex items-center justify-between text-xs font-sans">
+            <span className="text-[var(--text-secondary)]">
+              Param <strong className="text-[var(--math-ink-x)] font-mono">p</strong>
+            </span>
+            <span className="font-tabular-mono text-[var(--math-ink-x)]">
+              p = {pParam.toFixed(2)}
+            </span>
           </div>
+          <input
+            type="range"
+            min={0.4}
+            max={5.0}
+            step={0.1}
+            value={pParam}
+            aria-label="Beta parameter p"
+            onChange={(e) => {
+              setPParam(parseFloat(e.target.value));
+              setActivePresetId("custom");
+            }}
+            className="w-full accent-[#8D9FCE]"
+          />
+        </div>
 
-          <div className="p-3 border border-[var(--border-subtle)] bg-[var(--bg-panel)] space-y-1.5">
-            <div className="flex items-center justify-between text-xs font-sans">
-              <span className="text-[var(--text-secondary)]">
-                Second Parameter <strong className="text-[var(--math-ink-y)] font-mono">q</strong>
-              </span>
-              <span className="font-tabular-mono text-[var(--math-ink-y)]">
-                q = {qParam.toFixed(2)}
-              </span>
-            </div>
-            <input
-              type="range"
-              min={0.4}
-              max={5.0}
-              step={0.1}
-              value={qParam}
-              aria-label="Beta parameter q"
-              onChange={(e) => {
-                setQParam(parseFloat(e.target.value));
-                setActivePresetId("custom");
-              }}
-              className="w-full accent-[#96B898]"
-            />
+        <div className="md:col-span-3 space-y-1">
+          <div className="flex items-center justify-between text-xs font-sans">
+            <span className="text-[var(--text-secondary)]">
+              Param <strong className="text-[var(--math-ink-y)] font-mono">q</strong>
+            </span>
+            <span className="font-tabular-mono text-[var(--math-ink-y)]">
+              q = {qParam.toFixed(2)}
+            </span>
           </div>
+          <input
+            type="range"
+            min={0.4}
+            max={5.0}
+            step={0.1}
+            value={qParam}
+            aria-label="Beta parameter q"
+            onChange={(e) => {
+              setQParam(parseFloat(e.target.value));
+              setActivePresetId("custom");
+            }}
+            className="w-full accent-[#96B898]"
+          />
+        </div>
 
-          <div className="p-3 border border-[var(--border-subtle)] bg-[var(--bg-panel)] space-y-1.5">
-            <div className="flex items-center justify-between text-xs font-sans">
-              <span className="text-[var(--text-secondary)]">
-                3D Polar Ray Angle <strong className="text-[var(--math-ink-sweep)] font-mono">θ₀</strong>
-              </span>
-              <span className="font-tabular-mono text-[var(--math-ink-sweep)]">
-                θ₀ = {((sliceTheta * 180) / Math.PI).toFixed(0)}°
-              </span>
-            </div>
-            <input
-              type="range"
-              min={0.12}
-              max={1.45}
-              step={0.03}
-              value={sliceTheta}
-              aria-label="Polar radial slice angle"
-              onChange={(e) => setSliceTheta(parseFloat(e.target.value))}
-              className="w-full accent-[#D35323]"
-            />
+        <div className="md:col-span-3 space-y-1">
+          <div className="flex items-center justify-between text-xs font-sans">
+            <span className="text-[var(--text-secondary)]">
+              Polar Ray <strong className="text-[var(--math-ink-sweep)] font-mono">θ₀</strong>
+            </span>
+            <span className="font-tabular-mono text-[var(--math-ink-sweep)]">
+              θ₀ = {((sliceTheta * 180) / Math.PI).toFixed(0)}°
+            </span>
           </div>
+          <input
+            type="range"
+            min={0.12}
+            max={1.45}
+            step={0.03}
+            value={sliceTheta}
+            aria-label="Polar radial slice angle"
+            onChange={(e) => setSliceTheta(parseFloat(e.target.value))}
+            className="w-full accent-[#D35323]"
+          />
+        </div>
+
+        <div className="md:col-span-3 flex flex-wrap items-center justify-end gap-1.5">
+          <button
+            type="button"
+            onClick={swapPQ}
+            className="px-2.5 py-1.5 text-xs font-sans border border-[var(--math-ink-x)] text-[var(--math-ink-x)] hover:bg-[#8D9FCE]/15 bg-[var(--bg-panel)] inline-flex items-center gap-1 cursor-pointer"
+          >
+            <ArrowLeftRight className="w-3.5 h-3.5" aria-hidden="true" />
+            Swap p↔q
+          </button>
+          <button
+            type="button"
+            onClick={resetDefaults}
+            className="px-2.5 py-1.5 text-xs font-sans border border-[var(--border-subtle)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] bg-[var(--bg-panel)] inline-flex items-center gap-1 cursor-pointer"
+          >
+            <RotateCcw className="w-3.5 h-3.5" aria-hidden="true" />
+            Reset
+          </button>
         </div>
       </div>
 
-      {/* Dual 2D Forms: Algebraic [0,1] and Trigonometric [0, π/2] */}
-      <div className="grid grid-cols-1 lg:grid-cols-2 divide-y lg:divide-y-0 lg:divide-x divide-[var(--border-subtle)]">
-        <div className="p-5 space-y-3">
-          <div className="flex items-center justify-between">
-            <span className="text-xs font-sans font-semibold text-[var(--text-primary)]">
-              1. Algebraic Form:{" "}
-              <KaTeXMath math="\int_0^1 t^{p-1}(1-t)^{q-1}\,dt" />
-            </span>
-            <span className="text-[11px] font-tabular-mono text-[var(--math-ink-x)]">
-              t ∈ [0, 1]
-            </span>
+      {/* Main Split: Dual 2D Forms (Left) + 3D Polar Proof (Right) */}
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
+        <div className="lg:col-span-6 space-y-2.5">
+          <div className="space-y-1">
+            <div className="flex items-center justify-between">
+              <span className="text-xs font-sans font-semibold text-[var(--text-primary)]">
+                1. Algebraic Form:{" "}
+                <KaTeXMath math="\int_0^1 t^{p-1}(1-t)^{q-1}\,dt" />
+              </span>
+              <span className="text-[11px] font-tabular-mono text-[var(--math-ink-x)]">
+                t ∈ [0, 1]
+              </span>
+            </div>
+
+            <SvgCoordinatePlane2D
+              xRange={[-0.08, 1.08]}
+              yRange={[-0.08, data.algYCap]}
+              width={480}
+              height={172}
+              padding={24}
+              xLabel="t"
+              yLabel="t^(p-1)(1-t)^(q-1)"
+              xColor="#8D9FCE"
+              yColor="#FBEAA4"
+              ariaLabel="Algebraic Beta integrand plot"
+              className="w-full h-[170px] border border-[var(--border-subtle)] bg-[var(--bg-canvas)] select-none"
+            >
+              {({ toSvgX, toSvgY }) => {
+                const polyStr =
+                  data.algPlotPts.length >= 2
+                    ? [
+                        `${toSvgX(data.algPlotPts[0][0]).toFixed(1)},${toSvgY(0).toFixed(1)}`,
+                        ...data.algPlotPts.map(
+                          ([px, py]) =>
+                            `${toSvgX(px).toFixed(1)},${toSvgY(py).toFixed(1)}`
+                        ),
+                        `${toSvgX(
+                          data.algPlotPts[data.algPlotPts.length - 1][0]
+                        ).toFixed(1)},${toSvgY(0).toFixed(1)}`,
+                      ].join(" ")
+                    : "";
+                const lineStr = data.algPlotPts
+                  .map(
+                    ([px, py]) =>
+                      `${toSvgX(px).toFixed(1)},${toSvgY(py).toFixed(1)}`
+                  )
+                  .join(" ");
+
+                return (
+                  <>
+                    {polyStr && (
+                      <polygon points={polyStr} fill="#8D9FCE" fillOpacity={0.25} />
+                    )}
+                    {lineStr && (
+                      <polyline
+                        points={lineStr}
+                        fill="none"
+                        stroke="#FBEAA4"
+                        strokeWidth={2.2}
+                      />
+                    )}
+                    {data.hasInteriorMode && Number.isFinite(data.tMode) && (
+                      <line
+                        x1={toSvgX(data.tMode)}
+                        y1={toSvgY(0)}
+                        x2={toSvgX(data.tMode)}
+                        y2={toSvgY(data.algYCap * 0.85)}
+                        stroke="#96B898"
+                        strokeDasharray="4 3"
+                        strokeWidth={1.2}
+                      />
+                    )}
+                  </>
+                );
+              }}
+            </SvgCoordinatePlane2D>
           </div>
 
-          <SvgCoordinatePlane2D
-            xRange={[-0.08, 1.08]}
-            yRange={[-0.08, data.algYCap]}
-            width={480}
-            height={270}
-            xLabel="t"
-            yLabel="t^(p-1)(1-t)^(q-1)"
-            xColor="#8D9FCE"
-            yColor="#FBEAA4"
-            ariaLabel="Algebraic Beta integrand plot"
-          >
-            {({ toSvgX, toSvgY }) => {
-              const polyStr =
-                data.algPlotPts.length >= 2
-                  ? [
-                      `${toSvgX(data.algPlotPts[0][0]).toFixed(1)},${toSvgY(0).toFixed(1)}`,
-                      ...data.algPlotPts.map(
-                        ([px, py]) =>
-                          `${toSvgX(px).toFixed(1)},${toSvgY(py).toFixed(1)}`
-                      ),
-                      `${toSvgX(
-                        data.algPlotPts[data.algPlotPts.length - 1][0]
-                      ).toFixed(1)},${toSvgY(0).toFixed(1)}`,
-                    ].join(" ")
-                  : "";
-              const lineStr = data.algPlotPts
-                .map(
-                  ([px, py]) =>
-                    `${toSvgX(px).toFixed(1)},${toSvgY(py).toFixed(1)}`
-                )
-                .join(" ");
+          <div className="space-y-1">
+            <div className="flex items-center justify-between">
+              <span className="text-xs font-sans font-semibold text-[var(--text-primary)]">
+                2. Trigonometric (<KaTeXMath math="t = \sin^2\theta" />):{" "}
+                <KaTeXMath math="2\int_0^{\pi/2}\sin^{2p-1}\theta\cos^{2q-1}\theta\,d\theta" />
+              </span>
+              <span className="text-[11px] font-tabular-mono text-[var(--math-ink-y)]">
+                θ ∈ [0, π/2]
+              </span>
+            </div>
 
-              return (
-                <>
-                  {polyStr && (
-                    <polygon points={polyStr} fill="#8D9FCE" fillOpacity={0.25} />
-                  )}
-                  {lineStr && (
-                    <polyline
-                      points={lineStr}
-                      fill="none"
-                      stroke="#FBEAA4"
-                      strokeWidth={2.2}
-                    />
-                  )}
-                  {data.hasInteriorMode && Number.isFinite(data.tMode) && (
+            <SvgCoordinatePlane2D
+              xRange={[-0.1, Math.PI / 2 + 0.1]}
+              yRange={[-0.08, data.trigYCap]}
+              width={480}
+              height={172}
+              padding={24}
+              xLabel="θ"
+              yLabel="2sin^(2p-1)cos^(2q-1)"
+              xColor="#96B898"
+              yColor="#D35323"
+              ariaLabel="Trigonometric Beta integrand plot"
+              className="w-full h-[170px] border border-[var(--border-subtle)] bg-[var(--bg-canvas)] select-none"
+            >
+              {({ toSvgX, toSvgY }) => {
+                const polyStr =
+                  data.trigPlotPts.length >= 2
+                    ? [
+                        `${toSvgX(data.trigPlotPts[0][0]).toFixed(1)},${toSvgY(0).toFixed(1)}`,
+                        ...data.trigPlotPts.map(
+                          ([px, py]) =>
+                            `${toSvgX(px).toFixed(1)},${toSvgY(py).toFixed(1)}`
+                        ),
+                        `${toSvgX(
+                          data.trigPlotPts[data.trigPlotPts.length - 1][0]
+                        ).toFixed(1)},${toSvgY(0).toFixed(1)}`,
+                      ].join(" ")
+                    : "";
+                const lineStr = data.trigPlotPts
+                  .map(
+                    ([px, py]) =>
+                      `${toSvgX(px).toFixed(1)},${toSvgY(py).toFixed(1)}`
+                  )
+                  .join(" ");
+
+                return (
+                  <>
+                    {polyStr && (
+                      <polygon points={polyStr} fill="#96B898" fillOpacity={0.25} />
+                    )}
+                    {lineStr && (
+                      <polyline
+                        points={lineStr}
+                        fill="none"
+                        stroke="#96B898"
+                        strokeWidth={2.2}
+                      />
+                    )}
+                    {/* Current θ₀ slice marker */}
                     <line
-                      x1={toSvgX(data.tMode)}
+                      x1={toSvgX(sliceTheta)}
                       y1={toSvgY(0)}
-                      x2={toSvgX(data.tMode)}
-                      y2={toSvgY(data.algYCap * 0.85)}
-                      stroke="#96B898"
+                      x2={toSvgX(sliceTheta)}
+                      y2={toSvgY(data.trigYCap * 0.9)}
+                      stroke="#D35323"
                       strokeDasharray="4 3"
-                      strokeWidth={1.2}
+                      strokeWidth={1.6}
                     />
-                  )}
-                </>
-              );
-            }}
-          </SvgCoordinatePlane2D>
+                  </>
+                );
+              }}
+            </SvgCoordinatePlane2D>
+          </div>
         </div>
 
-        <div className="p-5 space-y-3">
-          <div className="flex items-center justify-between">
-            <span className="text-xs font-sans font-semibold text-[var(--text-primary)]">
-              2. Trigonometric Form (
-              <KaTeXMath math="t = \sin^2\theta" />):{" "}
-              <KaTeXMath math="2\int_0^{\pi/2}\sin^{2p-1}\theta\cos^{2q-1}\theta\,d\theta" />
-            </span>
-            <span className="text-[11px] font-tabular-mono text-[var(--math-ink-y)]">
-              θ ∈ [0, π/2]
+        {/* Right: 3D Polar Bridge Viewport */}
+        <div className="lg:col-span-6 space-y-1">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <h4 className="text-xs font-sans font-semibold text-[var(--text-primary)]">
+              3. 3D Polar Proof:{" "}
+              <KaTeXMath math="\Gamma(p)\Gamma(q) = \Gamma(p+q)\mathrm{B}(p,q)" />
+            </h4>
+            <span className="text-[11px] font-serif text-[var(--text-secondary)]">
+              Radial <KaTeXMath math="\Gamma(p+q)" /> curtain (orange) × angular{" "}
+              <KaTeXMath math="\mathrm{B}(p,q)" />
             </span>
           </div>
 
-          <SvgCoordinatePlane2D
-            xRange={[-0.1, Math.PI / 2 + 0.1]}
-            yRange={[-0.08, data.trigYCap]}
-            width={480}
-            height={270}
-            xLabel="θ"
-            yLabel="2sin^(2p-1)cos^(2q-1)"
-            xColor="#96B898"
-            yColor="#D35323"
-            ariaLabel="Trigonometric Beta integrand plot"
-          >
-            {({ toSvgX, toSvgY }) => {
-              const polyStr =
-                data.trigPlotPts.length >= 2
-                  ? [
-                      `${toSvgX(data.trigPlotPts[0][0]).toFixed(1)},${toSvgY(0).toFixed(1)}`,
-                      ...data.trigPlotPts.map(
-                        ([px, py]) =>
-                          `${toSvgX(px).toFixed(1)},${toSvgY(py).toFixed(1)}`
-                      ),
-                      `${toSvgX(
-                        data.trigPlotPts[data.trigPlotPts.length - 1][0]
-                      ).toFixed(1)},${toSvgY(0).toFixed(1)}`,
-                    ].join(" ")
-                  : "";
-              const lineStr = data.trigPlotPts
-                .map(
-                  ([px, py]) =>
-                    `${toSvgX(px).toFixed(1)},${toSvgY(py).toFixed(1)}`
-                )
-                .join(" ");
-
-              return (
-                <>
-                  {polyStr && (
-                    <polygon points={polyStr} fill="#96B898" fillOpacity={0.25} />
-                  )}
-                  {lineStr && (
-                    <polyline
-                      points={lineStr}
-                      fill="none"
-                      stroke="#96B898"
-                      strokeWidth={2.2}
-                    />
-                  )}
-                  {/* Current θ₀ slice marker */}
-                  <line
-                    x1={toSvgX(sliceTheta)}
-                    y1={toSvgY(0)}
-                    x2={toSvgX(sliceTheta)}
-                    y2={toSvgY(data.trigYCap * 0.9)}
-                    stroke="#D35323"
-                    strokeDasharray="4 3"
-                    strokeWidth={1.6}
-                  />
-                </>
-              );
+          <ThreeOrbitViewport
+            heightClassName="h-[340px]"
+            cameraPosition={[2.9, 2.35, 2.9]}
+            cameraTarget={[0.6, 0.4, -0.6]}
+            titleBadge="First-Quadrant Density z = x^(2p-1) y^(2q-1) e^(-(x²+y²))"
+            axesOptions={{
+              gridExtent: 5,
+              gridDivisions: 10,
+              axisLength: 2.6,
             }}
-          </SvgCoordinatePlane2D>
+            onBuildScene={buildPolarProofScene}
+            sceneDeps={[buildPolarProofScene]}
+            footerSlot={
+              <div className="flex flex-wrap items-center justify-between gap-2 text-xs font-tabular-mono">
+                <span className="text-[var(--math-ink-z)]">
+                  4·Vol = Γ(p)Γ(q) = {(data.gammaP * data.gammaQ).toFixed(4)}
+                </span>
+                <span className="text-[var(--math-ink-diff)]">
+                  Γ(p+q)·B(p,q) = {data.gammaPQ.toFixed(3)} × {data.betaIdentity.toFixed(4)} ={" "}
+                  {(data.gammaPQ * data.betaIdentity).toFixed(4)}
+                </span>
+              </div>
+            }
+          />
         </div>
       </div>
 
-      {/* 3D Polar Bridge Viewport */}
-      <div className="border-t border-[var(--border-subtle)] p-5 space-y-4">
-        <div className="flex flex-wrap items-center justify-between gap-2">
-          <div className="space-y-0.5">
-            <h4 className="text-sm font-sans font-semibold text-[var(--text-primary)]">
-              3. Geometric 3D Proof of{" "}
-              <KaTeXMath math="\Gamma(p)\Gamma(q) = \Gamma(p+q)\mathrm{B}(p,q)" />{" "}
-              via Polar Coordinates (Chapter 3.2.3)
-            </h4>
-            <p className="text-xs font-serif text-[var(--text-secondary)]">
-              Writing{" "}
-              <KaTeXMath math="\Gamma(p)\Gamma(q) = 4\int_0^\infty\int_0^\infty x^{2p-1}y^{2q-1}e^{-(x^2+y^2)}\,dx\,dy" />{" "}
-              and converting to polar coordinates splits the 2D volume cleanly into a radial{" "}
-              <KaTeXMath math="\Gamma(p+q)" /> curtain (orange) multiplied by an angular{" "}
-              <KaTeXMath math="\mathrm{B}(p,q)" /> weight!
-            </p>
-          </div>
-        </div>
-
-        <ThreeOrbitViewport
-          heightClassName="h-[340px]"
-          cameraPosition={[2.9, 2.35, 2.9]}
-          cameraTarget={[0.6, 0.4, -0.6]}
-          titleBadge="First-Quadrant Density z = x^(2p-1) y^(2q-1) e^(-(x²+y²))"
-          axesOptions={{
-            gridExtent: 5,
-            gridDivisions: 10,
-            axisLength: 2.6,
-          }}
-          onBuildScene={buildPolarProofScene}
-          sceneDeps={[buildPolarProofScene]}
-          footerSlot={
-            <div className="flex flex-wrap items-center justify-between gap-3 text-xs font-tabular-mono">
-              <span className="text-[var(--math-ink-z)]">
-                4·Volume = Γ(p)Γ(q) = {(data.gammaP * data.gammaQ).toFixed(4)}
-              </span>
-              <span className="text-[var(--math-ink-diff)]">
-                Γ(p+q)·B(p,q) = {data.gammaPQ.toFixed(3)} × {data.betaIdentity.toFixed(4)} ={" "}
-                {(data.gammaPQ * data.betaIdentity).toFixed(4)}
-              </span>
+      {/* Compact Identity Verification Readouts + Active Preset Formula */}
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-3 items-stretch">
+        <div className="lg:col-span-6 grid grid-cols-3 gap-2">
+          <div className="p-2.5 border border-[var(--border-subtle)] bg-[var(--bg-canvas)]">
+            <div className="text-[10px] font-sans uppercase tracking-wider text-[var(--text-muted)]">
+              Integral B(p, q)
             </div>
-          }
-        />
-
-        {/* Identity Verification Readout Cards */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
-          <div className="p-3 border border-[var(--border-subtle)] bg-[var(--bg-canvas)]">
-            <div className="text-[11px] font-sans uppercase tracking-wider text-[var(--text-muted)]">
-              Gauss-Legendre Integral B(p, q)
-            </div>
-            <div className="mt-1 text-base font-tabular-mono text-[var(--math-ink-x)]">
+            <div className="mt-0.5 text-sm font-tabular-mono text-[var(--math-ink-x)]">
               {data.betaNumeric.toFixed(6)}
             </div>
           </div>
 
-          <div className="p-3 border border-[var(--border-subtle)] bg-[var(--bg-canvas)]">
-            <div className="text-[11px] font-sans uppercase tracking-wider text-[var(--text-muted)]">
-              Γ(p)·Γ(q) / Γ(p + q)
+          <div className="p-2.5 border border-[var(--border-subtle)] bg-[var(--bg-canvas)]">
+            <div className="text-[10px] font-sans uppercase tracking-wider text-[var(--text-muted)]">
+              Γ(p)Γ(q)/Γ(p+q)
             </div>
-            <div className="mt-1 text-base font-tabular-mono text-[var(--math-ink-y)]">
+            <div className="mt-0.5 text-sm font-tabular-mono text-[var(--math-ink-y)]">
               {data.betaIdentity.toFixed(6)}
             </div>
           </div>
 
-          <div className="p-3 border border-[var(--border-subtle)] bg-[var(--bg-canvas)]">
-            <div className="text-[11px] font-sans uppercase tracking-wider text-[var(--text-muted)]">
-              Numerical Agreement |Δ|
+          <div className="p-2.5 border border-[var(--border-subtle)] bg-[var(--bg-canvas)]">
+            <div className="text-[10px] font-sans uppercase tracking-wider text-[var(--text-muted)]">
+              Agreement |Δ|
             </div>
-            <div className="mt-1 text-base font-tabular-mono text-[var(--math-ink-diff)]">
+            <div className="mt-0.5 text-sm font-tabular-mono text-[var(--math-ink-diff)]">
               {Math.abs(data.betaNumeric - data.betaIdentity).toExponential(2)}
             </div>
           </div>
         </div>
 
         {activePreset && (
-          <div className="p-3 border border-[var(--math-ink-x)]/40 bg-[var(--bg-canvas)] flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-            <div className="space-y-1">
-              <div className="text-xs font-sans font-semibold text-[var(--math-ink-x)] inline-flex items-center gap-1.5">
+          <div className="lg:col-span-6 px-3 py-2 border border-[var(--math-ink-x)]/40 bg-[var(--bg-canvas)] flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div className="space-y-0.5">
+              <div className="text-xs font-sans font-semibold text-[var(--math-ink-x)] inline-flex items-center gap-1">
                 <Sparkles className="w-3.5 h-3.5" aria-hidden="true" />
                 {activePreset.label}
               </div>
@@ -670,7 +670,7 @@ export function BetaFunctionLab() {
                 {activePreset.note}
               </p>
             </div>
-            <div className="shrink-0 px-3 py-1.5 border border-[var(--border-subtle)] bg-[var(--bg-panel)]">
+            <div className="shrink-0 px-2.5 py-1 border border-[var(--border-subtle)] bg-[var(--bg-panel)]">
               <KaTeXMath math={activePreset.exactLatex} />
             </div>
           </div>

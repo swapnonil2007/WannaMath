@@ -280,9 +280,9 @@ export function OLSRegressionAnscombeLab() {
   const yHatSpan = Math.max(2, yHatMax - yHatMin);
 
   return (
-    <div className="border border-[var(--border-subtle)] bg-[var(--bg-panel)] p-4 sm:p-5 space-y-5">
+    <div className="border border-[var(--border-subtle)] bg-[var(--bg-panel)] p-4 space-y-3.5">
       {/* Preset Bar */}
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--border-subtle)] pb-3">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--border-subtle)] pb-2.5">
         <div className="space-y-0.5">
           <span className="text-[11px] font-tabular-mono uppercase tracking-wider text-[var(--math-ink-z)] font-semibold block">
             Interactive OLS Least-Squares &amp; Anscombe&apos;s Quartet Lab
@@ -299,7 +299,7 @@ export function OLSRegressionAnscombeLab() {
             type="button"
             aria-pressed={preset === "sandbox"}
             onClick={() => selectPreset("sandbox")}
-            className={`px-2.5 py-1 text-xs font-tabular-mono border ${
+            className={`px-2.5 py-1 text-xs font-tabular-mono border cursor-pointer ${
               preset === "sandbox"
                 ? "border-[var(--accent-primary)] bg-[var(--accent-primary)] text-[var(--bg-canvas)] font-semibold"
                 : "border-[var(--border-subtle)] bg-[var(--bg-canvas)] text-[var(--text-secondary)]"
@@ -315,7 +315,7 @@ export function OLSRegressionAnscombeLab() {
               type="button"
               aria-pressed={preset === key}
               onClick={() => selectPreset(key)}
-              className={`px-2.5 py-1 text-xs font-tabular-mono border ${
+              className={`px-2.5 py-1 text-xs font-tabular-mono border cursor-pointer ${
                 preset === key
                   ? "border-[var(--accent-primary)] bg-[var(--accent-primary)] text-[var(--bg-canvas)] font-semibold"
                   : "border-[var(--border-subtle)] bg-[var(--bg-canvas)] text-[var(--text-secondary)]"
@@ -327,91 +327,60 @@ export function OLSRegressionAnscombeLab() {
         </div>
       </div>
 
-      {/* Controls & Sandbox Actions */}
-      <div className="flex flex-wrap items-center justify-between gap-3 text-xs font-tabular-mono">
-        <div className="flex flex-wrap items-center gap-3">
-          <label className="inline-flex items-center gap-1.5 cursor-pointer">
-            <input
-              type="checkbox"
-              checked={showSquares}
-              onChange={(e) => setShowSquares(e.target.checked)}
-              className="accent-[#D35323]"
-            />
-            <span>Squared Residuals ∑eᵢ²</span>
-          </label>
-          <label className="inline-flex items-center gap-1.5 cursor-pointer">
-            <input
-              type="checkbox"
-              checked={showConfBand}
-              onChange={(e) => setShowConfBand(e.target.checked)}
-              className="accent-[#029091]"
-            />
-            <span>95% Confidence Band</span>
-          </label>
-          <label className="inline-flex items-center gap-1.5 cursor-pointer">
-            <input
-              type="checkbox"
-              checked={showPredBand}
-              onChange={(e) => setShowPredBand(e.target.checked)}
-              className="accent-[#8D9FCE]"
-            />
-            <span>95% Prediction Band</span>
-          </label>
-          <label className="inline-flex items-center gap-1.5 cursor-pointer text-[var(--math-ink-sweep)] font-semibold">
-            <input
-              type="checkbox"
-              checked={manualSlopeEnabled}
-              onChange={(e) => {
-                const next = e.target.checked;
-                setManualSlopeEnabled(next);
-                if (next) setManualSlope(Math.round((stats.olsSlope - 0.35) * 100) / 100);
-              }}
-              className="accent-[#D35323]"
-            />
-            <span>Manual Slope Challenge</span>
-          </label>
-        </div>
-
-        <div className="flex flex-wrap gap-2">
-          <button
-            type="button"
-            onClick={() => {
-              setPreset("sandbox");
-              setPoints((prev) => [...prev, { x: 19.0, y: 2.8 }]);
+      {/* Layer Checkboxes */}
+      <div className="flex flex-wrap items-center gap-3 text-xs font-tabular-mono px-1">
+        <label className="inline-flex items-center gap-1.5 cursor-pointer">
+          <input
+            type="checkbox"
+            checked={showSquares}
+            onChange={(e) => setShowSquares(e.target.checked)}
+            className="accent-[#D35323]"
+          />
+          <span>Squared Residuals ∑eᵢ²</span>
+        </label>
+        <label className="inline-flex items-center gap-1.5 cursor-pointer">
+          <input
+            type="checkbox"
+            checked={showConfBand}
+            onChange={(e) => setShowConfBand(e.target.checked)}
+            className="accent-[#029091]"
+          />
+          <span>95% Confidence Band</span>
+        </label>
+        <label className="inline-flex items-center gap-1.5 cursor-pointer">
+          <input
+            type="checkbox"
+            checked={showPredBand}
+            onChange={(e) => setShowPredBand(e.target.checked)}
+            className="accent-[#8D9FCE]"
+          />
+          <span>95% Prediction Band</span>
+        </label>
+        <label className="inline-flex items-center gap-1.5 cursor-pointer text-[var(--math-ink-sweep)] font-semibold">
+          <input
+            type="checkbox"
+            checked={manualSlopeEnabled}
+            onChange={(e) => {
+              const next = e.target.checked;
+              setManualSlopeEnabled(next);
+              if (next) setManualSlope(Math.round((stats.olsSlope - 0.35) * 100) / 100);
             }}
-            className="px-2.5 py-1 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] hover:border-[var(--math-ink-sweep)] text-[var(--math-ink-sweep)]"
-          >
-            + Add Leverage Outlier
-          </button>
-          <button
-            type="button"
-            disabled={points.length <= 3}
-            onClick={() => setPoints((prev) => prev.slice(0, -1))}
-            className="px-2.5 py-1 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] disabled:opacity-40"
-          >
-            Remove Last
-          </button>
-          <button
-            type="button"
-            onClick={() => selectPreset(preset)}
-            className="px-2.5 py-1 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] text-[var(--text-muted)]"
-          >
-            Reset
-          </button>
-        </div>
+            className="accent-[#D35323]"
+          />
+          <span>Manual Slope Challenge</span>
+        </label>
       </div>
 
       {/* Optional Manual Slope Challenge Slider */}
       {manualSlopeEnabled && (
-        <div className="p-3 border border-[#D35323] bg-[#D35323]/10 flex flex-wrap items-center justify-between gap-4">
+        <div className="p-2.5 border border-[#D35323] bg-[#D35323]/10 flex flex-wrap items-center justify-between gap-3">
           <label className="flex-1 min-w-[220px] space-y-1 block">
             <div className="flex justify-between text-xs font-tabular-mono tabular-nums">
               <span className="font-semibold text-[var(--math-ink-sweep)]">
-                Try Tilting Slope Manually: b₁ = {manualSlope.toFixed(2)} (OLS optimal:{" "}
-                {stats.olsSlope.toFixed(2)})
+                Manual Slope: b₁ = {manualSlope.toFixed(2)} (OLS: {stats.olsSlope.toFixed(2)})
               </span>
               <span>
-                Your ∑eᵢ² = <strong>{fmt(stats.sseActive, 1)}</strong> vs. OLS Minimum ={" "}
+                ∑eᵢ² = <strong>{fmt(stats.sseActive, 1)}</strong> vs. Min{" "}
                 <strong className="text-[var(--math-ink-z)]">{fmt(stats.sseOls, 1)}</strong>
               </span>
             </div>
@@ -429,7 +398,7 @@ export function OLSRegressionAnscombeLab() {
           <button
             type="button"
             onClick={() => setManualSlope(Number(stats.olsSlope.toFixed(2)))}
-            className="px-3 py-1.5 text-xs font-tabular-mono border border-[#029091] bg-[#029091]/15 text-[var(--math-ink-z)] font-semibold"
+            className="px-2.5 py-1 text-xs font-tabular-mono border border-[#029091] bg-[#029091]/15 text-[var(--math-ink-z)] font-semibold cursor-pointer"
           >
             Snap to OLS Best Fit
           </button>
@@ -437,13 +406,46 @@ export function OLSRegressionAnscombeLab() {
       )}
 
       {/* Main Split View: Scatter + Residual Diagnostics */}
-      <div className="grid grid-cols-1 xl:grid-cols-12 gap-4">
+      <div className="grid grid-cols-1 xl:grid-cols-12 gap-3.5">
         {/* Scatter + Squared Residual Boxes */}
         <div className="xl:col-span-7 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-3 space-y-2">
+          <div className="flex flex-wrap items-center justify-between gap-2 text-xs font-tabular-mono">
+            <span className="text-[var(--text-secondary)]">
+              Scatter &amp; Squared Residuals (Drag/click points)
+            </span>
+            <div className="flex flex-wrap gap-1.5">
+              <button
+                type="button"
+                onClick={() => {
+                  setPreset("sandbox");
+                  setPoints((prev) => [...prev, { x: 19.0, y: 2.8 }]);
+                }}
+                className="px-2 py-0.5 text-[11px] border border-[var(--border-subtle)] bg-[var(--bg-panel)] hover:border-[var(--math-ink-sweep)] text-[var(--math-ink-sweep)] cursor-pointer"
+              >
+                + Leverage Outlier
+              </button>
+              <button
+                type="button"
+                disabled={points.length <= 3}
+                onClick={() => setPoints((prev) => prev.slice(0, -1))}
+                className="px-2 py-0.5 text-[11px] border border-[var(--border-subtle)] bg-[var(--bg-panel)] disabled:opacity-40 cursor-pointer"
+              >
+                Remove Last
+              </button>
+              <button
+                type="button"
+                onClick={() => selectPreset(preset)}
+                className="px-2 py-0.5 text-[11px] border border-[var(--border-subtle)] bg-[var(--bg-panel)] text-[var(--text-muted)] hover:text-[var(--text-primary)] cursor-pointer"
+              >
+                Reset
+              </button>
+            </div>
+          </div>
+
           <svg
             ref={svgRef}
             viewBox={`0 0 ${svgW} ${svgH}`}
-            className="w-full h-auto block select-none cursor-crosshair"
+            className="w-full h-[290px] block select-none cursor-crosshair border border-[var(--border-subtle)] bg-[var(--bg-panel)]"
             role="img"
             aria-label={`OLS regression scatterplot with ${stats.n} points, slope ${fmt(
               stats.activeSlope
@@ -637,9 +639,9 @@ export function OLSRegressionAnscombeLab() {
         </div>
 
         {/* Right Column: Live Readouts + Residual Plot */}
-        <div className="xl:col-span-5 flex flex-col justify-between gap-3">
+        <div className="xl:col-span-5 flex flex-col justify-between gap-2.5">
           {/* Metrics */}
-          <div className="border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-3.5 space-y-2.5">
+          <div className="border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-3 space-y-2">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <span className="text-[11px] font-tabular-mono uppercase tracking-wider text-[var(--math-ink-z)] font-semibold">
                 OLS Fit Summary (n = {stats.n})
@@ -651,14 +653,14 @@ export function OLSRegressionAnscombeLab() {
               </span>
             </div>
 
-            <div className="grid grid-cols-2 sm:grid-cols-4 xl:grid-cols-2 gap-2 text-xs font-tabular-mono tabular-nums">
-              <div className="p-2 border border-[var(--border-subtle)] bg-[var(--bg-panel)]">
+            <div className="grid grid-cols-2 sm:grid-cols-4 xl:grid-cols-2 gap-1.5 text-xs font-tabular-mono tabular-nums">
+              <div className="p-1.5 border border-[var(--border-subtle)] bg-[var(--bg-panel)]">
                 <span className="block text-[var(--text-muted)] text-[10px]">
                   Correlation r
                 </span>
                 <strong>{fmt(stats.r, 3)}</strong>
               </div>
-              <div className="p-2 border border-[var(--border-subtle)] bg-[var(--bg-panel)]">
+              <div className="p-1.5 border border-[var(--border-subtle)] bg-[var(--bg-panel)]">
                 <span className="block text-[var(--text-muted)] text-[10px]">
                   OLS R² (Explained)
                 </span>
@@ -666,7 +668,7 @@ export function OLSRegressionAnscombeLab() {
                   {(stats.rSquaredOls * 100).toFixed(1)}%
                 </strong>
               </div>
-              <div className="p-2 border border-[var(--border-subtle)] bg-[var(--bg-panel)]">
+              <div className="p-1.5 border border-[var(--border-subtle)] bg-[var(--bg-panel)]">
                 <span className="block text-[var(--text-muted)] text-[10px]">
                   Total Squared Error ∑eᵢ²
                 </span>
@@ -674,7 +676,7 @@ export function OLSRegressionAnscombeLab() {
                   {fmt(stats.sseActive, 2)}
                 </strong>
               </div>
-              <div className="p-2 border border-[var(--border-subtle)] bg-[var(--bg-panel)]">
+              <div className="p-1.5 border border-[var(--border-subtle)] bg-[var(--bg-panel)]">
                 <span className="block text-[var(--text-muted)] text-[10px]">
                   Means (x̄, ȳ)
                 </span>
@@ -689,13 +691,13 @@ export function OLSRegressionAnscombeLab() {
           <div className="border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-3 space-y-1.5">
             <div className="flex justify-between text-[11px] font-tabular-mono">
               <span className="uppercase tracking-wider text-[var(--math-ink-sweep)] font-semibold">
-                Residual Diagnostic Plot (eᵢ vs. Fitted ŷᵢ)
+                Residual Diagnostic (eᵢ vs. ŷᵢ)
               </span>
               <span className="text-[var(--text-muted)]">Goal: Random cloud</span>
             </div>
             <svg
               viewBox={`0 0 ${resW} ${resH}`}
-              className="w-full h-auto block"
+              className="w-full h-[160px] block border border-[var(--border-subtle)] bg-[var(--bg-panel)]"
               role="img"
               aria-label="Residual diagnostic scatter plot showing residuals versus fitted values"
             >

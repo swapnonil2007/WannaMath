@@ -158,15 +158,15 @@ export function MeanMedianSeesawLab() {
     <section
       id="mean-median-seesaw-balance"
       aria-label="Center-of-Mass Seesaw and L1/L2 Loss Minimizer Lab"
-      className="border border-[var(--border-strong)] bg-[var(--bg-panel)] p-5 sm:p-6 space-y-6"
+      className="border border-[var(--border-strong)] bg-[var(--bg-panel)] p-4 space-y-3.5"
     >
       {/* Header & Presets */}
-      <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b border-[var(--border-subtle)] pb-4">
-        <div className="space-y-1">
-          <span className="text-xs font-tabular-mono uppercase tracking-wider text-[var(--math-ink-z)] block">
+      <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3 border-b border-[var(--border-subtle)] pb-2.5">
+        <div className="space-y-0.5">
+          <span className="text-[11px] font-tabular-mono uppercase tracking-wider text-[var(--math-ink-z)] block">
             LAB S.1.2 • CENTER OF MASS VS. MIDDLE RANK
           </span>
-          <h2 className="font-math-serif text-2xl font-semibold text-[var(--text-primary)]">
+          <h2 className="font-math-serif text-lg sm:text-xl font-semibold text-[var(--text-primary)]">
             The Mean Seesaw &amp; L₁ / L₂ Error Geometry Lab
           </h2>
           <p className="text-xs text-[var(--text-secondary)] font-math-serif">
@@ -181,7 +181,7 @@ export function MeanMedianSeesawLab() {
               type="button"
               aria-pressed={presetId === p.id}
               onClick={() => applyPreset(p.id)}
-              className={`px-3 py-1.5 text-xs font-tabular-mono border transition-colors cursor-pointer ${
+              className={`px-2.5 py-1 text-xs font-tabular-mono border transition-colors cursor-pointer ${
                 presetId === p.id
                   ? "bg-[var(--bg-canvas)] text-[var(--text-primary)] border-[var(--border-strong)] font-semibold"
                   : "bg-[var(--bg-panel-elevated)] text-[var(--text-secondary)] border-[var(--border-subtle)] hover:text-[var(--text-primary)]"
@@ -194,10 +194,10 @@ export function MeanMedianSeesawLab() {
       </div>
 
       {/* Interactive Controls */}
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-4 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-4">
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-3 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-2.5">
         {/* Persimmon Outlier Drag Slider */}
-        <div className="space-y-2">
-          <div className="flex items-center justify-between text-xs font-tabular-mono">
+        <div className="space-y-1">
+          <div className="flex items-center justify-between text-xs font-tabular-mono tabular-nums">
             <label htmlFor="s12-outlier" className="text-[var(--math-ink-sweep)] font-semibold">
               Outlier Weight Position
             </label>
@@ -227,15 +227,15 @@ export function MeanMedianSeesawLab() {
           />
           <p className="text-[11px] text-[var(--text-muted)] font-math-serif">
             Lever arm from mean:{" "}
-            <span className="font-tabular-mono text-[var(--math-ink-sweep)]">
+            <span className="font-tabular-mono tabular-nums text-[var(--math-ink-sweep)]">
               {outlierEnabled ? `${outlierVal - stats.mean >= 0 ? "+" : ""}${fmt(outlierVal - stats.mean, 2)}` : "—"}
             </span>
           </p>
         </div>
 
         {/* Candidate Center c Scrubber */}
-        <div className="space-y-2">
-          <div className="flex items-center justify-between text-xs font-tabular-mono">
+        <div className="space-y-1">
+          <div className="flex items-center justify-between text-xs font-tabular-mono tabular-nums">
             <label htmlFor="s12-cand" className="text-[var(--text-secondary)]">
               Test Guess <span className="text-[var(--math-ink-lower)]">c</span>
             </label>
@@ -253,15 +253,15 @@ export function MeanMedianSeesawLab() {
             onChange={(e) => setCandidateC(Number(e.target.value))}
             className="w-full accent-[#D5658B] cursor-pointer"
           />
-          <div className="flex justify-between text-[11px] font-tabular-mono text-[var(--text-muted)]">
+          <div className="flex justify-between text-[11px] font-tabular-mono tabular-nums text-[var(--text-muted)]">
             <span>L₁(c): {fmt(stats.candL1, 2)}</span>
             <span>L₂(c): {fmt(stats.candL2, 2)}</span>
           </div>
         </div>
 
-        {/* Trimmed Mean & Sample Actions */}
-        <div className="space-y-2">
-          <div className="flex items-center justify-between text-xs font-tabular-mono">
+        {/* Trimmed Mean */}
+        <div className="space-y-1">
+          <div className="flex items-center justify-between text-xs font-tabular-mono tabular-nums">
             <label htmlFor="s12-trim" className="text-[var(--text-secondary)]">
               Trim Proportion
             </label>
@@ -279,54 +279,56 @@ export function MeanMedianSeesawLab() {
             onChange={(e) => setTrimPct(Number(e.target.value))}
             className="w-full accent-[#96B898] cursor-pointer"
           />
-          <div className="flex flex-wrap gap-1.5 pt-0.5">
-            <button
-              type="button"
-              onClick={() =>
-                setBasePoints((prev) => (prev.length > 2 ? prev.slice(0, -1) : prev))
-              }
-              className="px-2.5 py-1 text-[11px] font-tabular-mono border border-[var(--border-subtle)] bg-[var(--bg-panel)] text-[var(--text-primary)] hover:border-[var(--border-strong)] cursor-pointer"
-            >
-              Remove Last
-            </button>
-            <button
-              type="button"
-              onClick={() => applyPreset(presetId)}
-              className="px-2.5 py-1 text-[11px] font-tabular-mono border border-[var(--border-subtle)] bg-[var(--bg-panel)] text-[var(--text-primary)] hover:border-[var(--border-strong)] cursor-pointer"
-            >
-              Reset Beam
-            </button>
+          <div className="flex justify-between text-[11px] font-tabular-mono tabular-nums text-[var(--text-muted)]">
+            <span>0% (Full Mean)</span>
+            <span>25% (Mid-Half)</span>
           </div>
         </div>
       </div>
 
-      {/* Top Panel: Physical Seesaw Balance Beam */}
-      <div className="border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-4 space-y-3">
-        <div className="flex flex-wrap items-center justify-between gap-2 text-xs font-tabular-mono">
-          <span className="text-[var(--text-primary)] font-semibold">
-            1. Physical Balance Beam (Click anywhere along [0, 25] to drop a 1-unit block)
-          </span>
-          <div className="flex flex-wrap items-center gap-3 text-[11px]">
-            <span className="text-[var(--math-ink-z)]">▲ Mean Fulcrum</span>
-            <span className="text-[var(--math-ink-grid)]">◆ Median</span>
-            <span className="text-[var(--math-ink-y)]">● Trimmed Mean</span>
-            <span className="text-[var(--math-ink-sweep)]">■ Outlier</span>
+      {/* Dual Side-by-Side Stage: Seesaw Beam + L1/L2 Optimization */}
+      <div className="grid grid-cols-1 xl:grid-cols-12 gap-3.5 items-stretch">
+        {/* Left: Physical Seesaw Balance Beam */}
+        <div className="xl:col-span-7 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-3 space-y-2">
+          <div className="flex flex-wrap items-center justify-between gap-2 text-xs font-tabular-mono">
+            <span className="text-[var(--text-primary)] font-semibold">
+              1. Balance Beam (Click [0, 25] to drop block)
+            </span>
+            <div className="flex flex-wrap items-center gap-1.5">
+              <span className="text-[10px] text-[var(--math-ink-z)]">▲ Mean</span>
+              <span className="text-[10px] text-[var(--math-ink-grid)]">◆ Med</span>
+              <button
+                type="button"
+                onClick={() =>
+                  setBasePoints((prev) => (prev.length > 2 ? prev.slice(0, -1) : prev))
+                }
+                className="px-2 py-0.5 text-[11px] font-tabular-mono border border-[var(--border-subtle)] bg-[var(--bg-panel)] text-[var(--text-primary)] hover:border-[var(--border-strong)] cursor-pointer"
+              >
+                Remove Last
+              </button>
+              <button
+                type="button"
+                onClick={() => applyPreset(presetId)}
+                className="px-2 py-0.5 text-[11px] font-tabular-mono border border-[var(--border-subtle)] bg-[var(--bg-panel)] text-[var(--text-muted)] hover:text-[var(--text-primary)] cursor-pointer"
+              >
+                Reset
+              </button>
+            </div>
           </div>
-        </div>
 
-        <SvgCoordinatePlane2D
-          xRange={[0, 25]}
-          yRange={[-1.4, 5.2]}
-          width={920}
-          height={240}
-          padding={34}
-          xLabel="x"
-          yLabel=""
-          gridDivisions={10}
-          ariaLabel="Physical seesaw balance beam showing stacked data blocks, the mean fulcrum balancing left and right torques, median diamond, trimmed mean, and draggable outlier"
-          onSelectPoint={handleBeamClick}
-          className="w-full h-56 border border-[var(--border-subtle)] bg-[var(--bg-panel)] select-none"
-        >
+          <SvgCoordinatePlane2D
+            xRange={[0, 25]}
+            yRange={[-1.4, 5.2]}
+            width={620}
+            height={255}
+            padding={32}
+            xLabel="x"
+            yLabel=""
+            gridDivisions={10}
+            ariaLabel="Physical seesaw balance beam showing stacked data blocks, the mean fulcrum balancing left and right torques, median diamond, trimmed mean, and draggable outlier"
+            onSelectPoint={handleBeamClick}
+            className="w-full h-[255px] border border-[var(--border-subtle)] bg-[var(--bg-panel)] select-none"
+          >
           {({ toSvgX, toSvgY }) => {
             const beamY = toSvgY(0);
             const meanX = toSvgX(stats.mean);
@@ -466,29 +468,28 @@ export function MeanMedianSeesawLab() {
         </SvgCoordinatePlane2D>
       </div>
 
-      {/* Bottom Panel: L2 (Mean) vs L1 (Median) Loss Curves */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
-        <div className="lg:col-span-8 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-4 space-y-3">
+        {/* Right: L2 (Mean) vs L1 (Median) Loss Curves */}
+        <div className="xl:col-span-5 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-3 space-y-2">
           <div className="flex flex-wrap items-center justify-between gap-2 text-xs font-tabular-mono">
             <span className="text-[var(--text-primary)] font-semibold">
-              2. Optimization Proof: Why Mean Minimizes L₂ and Median Minimizes L₁
+              2. L₂ (Mean) vs. L₁ (Median) Loss
             </span>
-            <div className="flex items-center gap-3 text-[11px]">
-              <span className="text-[var(--math-ink-z)]">━ L₂(c) Squared Loss</span>
-              <span className="text-[var(--math-ink-grid)]">━ L₁(c) Absolute Loss</span>
+            <div className="flex items-center gap-2.5 text-[10px]">
+              <span className="text-[var(--math-ink-z)]">━ L₂(c)</span>
+              <span className="text-[var(--math-ink-grid)]">━ L₁(c)</span>
             </div>
           </div>
 
           <SvgCoordinatePlane2D
             xRange={[0, 25]}
             yRange={[0, 1.08]}
-            width={620}
-            height={220}
-            padding={34}
+            width={480}
+            height={255}
+            padding={32}
             xLabel="c"
-            yLabel="Norm. Loss"
+            yLabel="Loss"
             ariaLabel="Normalized L2 squared loss curve bottoming at the mean and L1 absolute loss curve bottoming at the median"
-            className="w-full h-52 border border-[var(--border-subtle)] bg-[var(--bg-panel)] select-none"
+            className="w-full h-[255px] border border-[var(--border-subtle)] bg-[var(--bg-panel)] select-none"
           >
             {({ toSvgX, toSvgY }) => {
               const l2Path = stats.gridC
@@ -552,69 +553,58 @@ export function MeanMedianSeesawLab() {
             }}
           </SvgCoordinatePlane2D>
         </div>
+      </div>
 
-        {/* Live Telemetry & Torque Proof Card */}
-        <div className="lg:col-span-4 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-4 flex flex-col justify-between gap-3">
-          <div className="space-y-2.5">
-            <span className="text-xs font-tabular-mono uppercase tracking-wider text-[var(--text-muted)] block">
-              Live Center Telemetry (n = {allPoints.length})
-            </span>
-
-            <div className="grid grid-cols-2 gap-2">
-              <div className="p-2.5 border border-[var(--border-subtle)] bg-[var(--bg-panel)]">
-                <span className="text-[10px] font-tabular-mono text-[var(--text-muted)] block">
-                  Mean (Fulcrum)
-                </span>
-                <span className="text-sm font-tabular-mono font-semibold text-[var(--math-ink-z)]">
-                  {fmt(stats.mean, 2)}
-                </span>
-              </div>
-              <div className="p-2.5 border border-[var(--border-subtle)] bg-[var(--bg-panel)]">
-                <span className="text-[10px] font-tabular-mono text-[var(--text-muted)] block">
-                  Median (50%)
-                </span>
-                <span className="text-sm font-tabular-mono font-semibold text-[var(--math-ink-grid)]">
-                  {fmt(stats.median, 2)}
-                </span>
-              </div>
-              <div className="p-2.5 border border-[var(--border-subtle)] bg-[var(--bg-panel)]">
-                <span className="text-[10px] font-tabular-mono text-[var(--text-muted)] block">
-                  {Math.round(trimPct * 100)}% Trimmed Mean
-                </span>
-                <span className="text-sm font-tabular-mono font-semibold text-[var(--math-ink-y)]">
-                  {fmt(stats.trim, 2)}
-                </span>
-              </div>
-              <div className="p-2.5 border border-[var(--border-subtle)] bg-[var(--bg-panel)]">
-                <span className="text-[10px] font-tabular-mono text-[var(--text-muted)] block">
-                  Est. Mode (Peak)
-                </span>
-                <span className="text-sm font-tabular-mono font-semibold text-[var(--math-ink-lower)]">
-                  {fmt(stats.mode, 2)}
-                </span>
-              </div>
-            </div>
-          </div>
-
-          <div className="p-3 border border-[var(--border-subtle)] bg-[var(--bg-panel)] space-y-1.5 text-xs font-tabular-mono">
-            <span className="text-[10px] uppercase text-[var(--text-muted)] block">
-              Torque Balance Proof <KaTeXMath math="\sum(x_i - \bar{x}) = 0" />
-            </span>
-            <div className="flex justify-between">
-              <span className="text-[var(--math-ink-x)]">Left Σ(xᵢ − x̄):</span>
-              <span>{fmt(stats.leftTorque, 2)}</span>
-            </div>
-            <div className="flex justify-between">
-              <span className="text-[var(--math-ink-sweep)]">Right Σ(xᵢ − x̄):</span>
-              <span>+{fmt(stats.rightTorque, 2)}</span>
-            </div>
-            <div className="flex justify-between border-t border-[var(--border-subtle)] pt-1 font-semibold">
-              <span>Net Torque:</span>
-              <span className="text-[var(--math-ink-z)]">
-                {fmt(stats.netTorque, 4)}
-              </span>
-            </div>
-          </div>
+      {/* Compact Bottom Telemetry & Torque Proof Row */}
+      <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5 font-tabular-mono tabular-nums">
+        <div className="p-2 border border-[var(--border-subtle)] bg-[var(--bg-canvas)]">
+          <span className="text-[10px] text-[var(--text-muted)] block">
+            Mean (n={allPoints.length})
+          </span>
+          <span className="text-sm font-semibold text-[var(--math-ink-z)]">
+            {fmt(stats.mean, 2)}
+          </span>
+        </div>
+        <div className="p-2 border border-[var(--border-subtle)] bg-[var(--bg-canvas)]">
+          <span className="text-[10px] text-[var(--text-muted)] block">
+            Median (50%)
+          </span>
+          <span className="text-sm font-semibold text-[var(--math-ink-grid)]">
+            {fmt(stats.median, 2)}
+          </span>
+        </div>
+        <div className="p-2 border border-[var(--border-subtle)] bg-[var(--bg-canvas)]">
+          <span className="text-[10px] text-[var(--text-muted)] block">
+            {Math.round(trimPct * 100)}% Trimmed Mean
+          </span>
+          <span className="text-sm font-semibold text-[var(--math-ink-y)]">
+            {fmt(stats.trim, 2)}
+          </span>
+        </div>
+        <div className="p-2 border border-[var(--border-subtle)] bg-[var(--bg-canvas)]">
+          <span className="text-[10px] text-[var(--text-muted)] block">
+            Est. Mode (Peak)
+          </span>
+          <span className="text-sm font-semibold text-[var(--math-ink-lower)]">
+            {fmt(stats.mode, 2)}
+          </span>
+        </div>
+        <div className="p-2 border border-[var(--border-subtle)] bg-[var(--bg-canvas)]">
+          <span className="text-[10px] text-[var(--text-muted)] block">
+            Left / Right Torque
+          </span>
+          <span className="text-xs font-semibold text-[var(--text-primary)]">
+            <span className="text-[var(--math-ink-x)]">{fmt(stats.leftTorque, 1)}</span> /{" "}
+            <span className="text-[var(--math-ink-sweep)]">+{fmt(stats.rightTorque, 1)}</span>
+          </span>
+        </div>
+        <div className="p-2 border border-[var(--border-subtle)] bg-[var(--bg-canvas)]">
+          <span className="text-[10px] text-[var(--text-muted)] block">
+            Net Torque Σ(xᵢ−x̄)
+          </span>
+          <span className="text-sm font-semibold text-[var(--math-ink-z)]">
+            {fmt(stats.netTorque, 4)}
+          </span>
         </div>
       </div>
     </section>

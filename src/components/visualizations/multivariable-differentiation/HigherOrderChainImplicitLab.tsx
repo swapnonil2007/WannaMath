@@ -192,14 +192,14 @@ export function HigherOrderChainImplicitLab() {
       className="border border-[var(--border-strong)] bg-[var(--bg-panel)]"
     >
       {/* Header */}
-      <div className="border-b border-[var(--border-subtle)] px-6 py-4 flex flex-wrap items-center justify-between gap-3 bg-[var(--bg-elevated)]">
-        <div className="space-y-1">
+      <div className="border-b border-[var(--border-subtle)] px-4 py-2.5 flex flex-wrap items-center justify-between gap-2 bg-[var(--bg-elevated)]">
+        <div className="space-y-0.5">
           <div className="flex items-center gap-2">
             <span className="px-2 py-0.5 text-[11px] font-tabular-mono uppercase tracking-wider border border-[var(--math-ink-y)] text-[var(--math-ink-y)] bg-[var(--bg-canvas)]">
               LAB 3.1.2B • HIGHER-ORDER PARTIALS, CHAIN RULE &amp; IMPLICIT SURFACES
             </span>
           </div>
-          <h3 className="text-lg font-serif font-semibold text-[var(--text-primary)]">
+          <h3 className="text-base sm:text-lg font-serif font-semibold text-[var(--text-primary)]">
             Deep Dive: Mixed Partials, Dependency Trees &amp; Implicit Slopes −Fₓ / F_z
           </h3>
         </div>
@@ -219,9 +219,9 @@ export function HigherOrderChainImplicitLab() {
                 type="button"
                 aria-pressed={active}
                 onClick={() => setMode(tab.id as LabMode)}
-                className={`px-3 py-1.5 text-xs font-sans border inline-flex items-center gap-1.5 ${
+                className={`px-2.5 py-1 text-xs font-sans border inline-flex items-center gap-1.5 cursor-pointer ${
                   active
-                    ? "border-[var(--math-ink-y)] bg-[#96B898]/15 text-[var(--text-primary)]"
+                    ? "border-[var(--math-ink-y)] bg-[#96B898]/15 text-[var(--text-primary)] font-medium"
                     : "border-[var(--border-subtle)] bg-[var(--bg-canvas)] text-[var(--text-secondary)]"
                 }`}
               >
@@ -235,8 +235,8 @@ export function HigherOrderChainImplicitLab() {
 
       {/* Mode 1: Mixed Partials & Clairaut Symmetry */}
       {mode === "mixed-partials" && (
-        <div className="p-6 space-y-5">
-          <div className="flex flex-wrap items-center justify-between gap-3 p-4 border border-[var(--border-subtle)] bg-[var(--bg-canvas)]">
+        <div className="p-4 space-y-3.5">
+          <div className="flex flex-wrap items-center justify-between gap-2.5 p-3 border border-[var(--border-subtle)] bg-[var(--bg-canvas)]">
             <div className="space-y-1">
               <div className="text-xs font-sans font-semibold text-[var(--text-primary)]">
                 Surface Selection:{" "}
@@ -286,8 +286,8 @@ export function HigherOrderChainImplicitLab() {
             </div>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            <div className="p-3 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] space-y-1.5">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+            <div className="px-3 py-2 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] space-y-1">
               <div className="flex justify-between text-xs font-sans">
                 <span className="text-[var(--text-secondary)]">Probe x₀</span>
                 <span className="font-tabular-mono text-[var(--math-ink-x)]">
@@ -306,7 +306,7 @@ export function HigherOrderChainImplicitLab() {
               />
             </div>
 
-            <div className="p-3 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] space-y-1.5">
+            <div className="px-3 py-2 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] space-y-1">
               <div className="flex justify-between text-xs font-sans">
                 <span className="text-[var(--text-secondary)]">Probe y₀</span>
                 <span className="font-tabular-mono text-[var(--math-ink-y)]">
@@ -326,32 +326,32 @@ export function HigherOrderChainImplicitLab() {
             </div>
           </div>
 
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-            <div className="p-3 border border-[var(--border-subtle)] bg-[var(--bg-canvas)]">
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+            <div className="p-2.5 border border-[var(--border-subtle)] bg-[var(--bg-canvas)]">
               <div className="text-[11px] text-[var(--text-muted)]">f_xx</div>
-              <div className="mt-1 text-base font-tabular-mono text-[var(--math-ink-x)]">
+              <div className="mt-0.5 text-base font-tabular-mono text-[var(--math-ink-x)]">
                 {mixedStats.fxx.toFixed(4)}
               </div>
             </div>
-            <div className="p-3 border border-[var(--border-subtle)] bg-[var(--bg-canvas)]">
+            <div className="p-2.5 border border-[var(--border-subtle)] bg-[var(--bg-canvas)]">
               <div className="text-[11px] text-[var(--text-muted)]">f_yy</div>
-              <div className="mt-1 text-base font-tabular-mono text-[var(--math-ink-y)]">
+              <div className="mt-0.5 text-base font-tabular-mono text-[var(--math-ink-y)]">
                 {mixedStats.fyy.toFixed(4)}
               </div>
             </div>
-            <div className="p-3 border border-[var(--border-subtle)] bg-[var(--bg-canvas)]">
+            <div className="p-2.5 border border-[var(--border-subtle)] bg-[var(--bg-canvas)]">
               <div className="text-[11px] text-[var(--text-muted)]">
                 Mixed f_xy = ∂/∂y(f_x)
               </div>
-              <div className="mt-1 text-base font-tabular-mono text-[var(--math-ink-sweep)]">
+              <div className="mt-0.5 text-base font-tabular-mono text-[var(--math-ink-sweep)]">
                 {mixedStats.fxy.toFixed(4)}
               </div>
             </div>
-            <div className="p-3 border border-[var(--border-subtle)] bg-[var(--bg-canvas)]">
+            <div className="p-2.5 border border-[var(--border-subtle)] bg-[var(--bg-canvas)]">
               <div className="text-[11px] text-[var(--text-muted)]">
                 Mixed f_yx = ∂/∂x(f_y)
               </div>
-              <div className="mt-1 text-base font-tabular-mono text-[var(--math-ink-diff)]">
+              <div className="mt-0.5 text-base font-tabular-mono text-[var(--math-ink-diff)]">
                 {mixedStats.fyx.toFixed(4)}
               </div>
             </div>
@@ -361,9 +361,9 @@ export function HigherOrderChainImplicitLab() {
 
       {/* Mode 2: Multivariable Chain Rule Tree */}
       {mode === "chain-rule" && (
-        <div className="p-6 grid grid-cols-1 lg:grid-cols-12 gap-6">
-          <div className="lg:col-span-5 space-y-3">
-            <div className="flex items-center justify-between">
+        <div className="p-4 grid grid-cols-1 lg:grid-cols-12 gap-4">
+          <div className="lg:col-span-5 space-y-2.5">
+            <div className="flex flex-wrap items-center justify-between gap-2">
               <span className="text-xs font-sans font-semibold text-[var(--text-primary)]">
                 Trajectory (x(t), y(t)) in Domain
               </span>
@@ -372,7 +372,7 @@ export function HigherOrderChainImplicitLab() {
                   type="button"
                   aria-pressed={chainPreset === "circle"}
                   onClick={() => setChainPreset("circle")}
-                  className={`px-2.5 py-1 text-xs font-sans border ${
+                  className={`px-2 py-1 text-xs font-sans border cursor-pointer ${
                     chainPreset === "circle"
                       ? "border-[var(--math-ink-x)] bg-[#8D9FCE]/15 text-[var(--text-primary)]"
                       : "border-[var(--border-subtle)] text-[var(--text-secondary)]"
@@ -384,7 +384,7 @@ export function HigherOrderChainImplicitLab() {
                   type="button"
                   aria-pressed={chainPreset === "spiral"}
                   onClick={() => setChainPreset("spiral")}
-                  className={`px-2.5 py-1 text-xs font-sans border ${
+                  className={`px-2 py-1 text-xs font-sans border cursor-pointer ${
                     chainPreset === "spiral"
                       ? "border-[var(--math-ink-x)] bg-[#8D9FCE]/15 text-[var(--text-primary)]"
                       : "border-[var(--border-subtle)] text-[var(--text-secondary)]"
@@ -399,12 +399,13 @@ export function HigherOrderChainImplicitLab() {
               xRange={[-1.5, 1.5]}
               yRange={[-1.5, 1.5]}
               width={360}
-              height={280}
+              height={285}
               xLabel="x"
               yLabel="y"
               xColor="#8D9FCE"
               yColor="#96B898"
               ariaLabel="Parametric trajectory in xy-plane"
+              className="w-full h-[285px] border border-[var(--border-subtle)] bg-[var(--bg-canvas)] select-none"
             >
               {({ toSvgX, toSvgY }) => {
                 const poly = chainStats.curvePts
@@ -441,7 +442,7 @@ export function HigherOrderChainImplicitLab() {
               }}
             </SvgCoordinatePlane2D>
 
-            <div className="p-3 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] space-y-1.5">
+            <div className="px-3 py-2 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] space-y-1">
               <div className="flex justify-between text-xs font-sans">
                 <span className="text-[var(--text-secondary)]">Parameter t</span>
                 <span className="font-tabular-mono text-[var(--math-ink-sweep)]">
@@ -461,19 +462,19 @@ export function HigherOrderChainImplicitLab() {
             </div>
           </div>
 
-          <div className="lg:col-span-7 space-y-4">
+          <div className="lg:col-span-7 space-y-3">
             <h4 className="text-xs font-tabular-mono uppercase tracking-wider text-[var(--text-muted)]">
               Live Chain Rule Dependency Tree: z = 0.5x² − 0.3y² + 0.4xy
             </h4>
 
             {/* Visual Tree Card */}
-            <div className="p-4 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] space-y-4">
-              <div className="p-2.5 border border-[var(--border-subtle)] bg-[var(--bg-panel)] text-center text-xs overflow-x-auto">
+            <div className="p-3 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] space-y-3">
+              <div className="p-2 border border-[var(--border-subtle)] bg-[var(--bg-panel)] text-center text-xs overflow-x-auto">
                 <KaTeXMath math="\frac{dz}{dt} = \color{#8D9FCE}{\frac{\partial z}{\partial x}\frac{dx}{dt}} + \color{#96B898}{\frac{\partial z}{\partial y}\frac{dy}{dt}}" />
               </div>
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs font-tabular-mono">
-                <div className="p-3 border border-[var(--math-ink-x)]/50 bg-[var(--bg-panel)] space-y-1">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs font-tabular-mono">
+                <div className="p-2.5 border border-[var(--math-ink-x)]/50 bg-[var(--bg-panel)] space-y-1">
                   <div className="text-[var(--math-ink-x)] font-semibold">
                     x-Channel Contribution
                   </div>
@@ -484,7 +485,7 @@ export function HigherOrderChainImplicitLab() {
                   </div>
                 </div>
 
-                <div className="p-3 border border-[var(--math-ink-y)]/50 bg-[var(--bg-panel)] space-y-1">
+                <div className="p-2.5 border border-[var(--math-ink-y)]/50 bg-[var(--bg-panel)] space-y-1">
                   <div className="text-[var(--math-ink-y)] font-semibold">
                     y-Channel Contribution
                   </div>
@@ -496,7 +497,7 @@ export function HigherOrderChainImplicitLab() {
                 </div>
               </div>
 
-              <div className="p-3 border border-[var(--math-ink-sweep)]/60 bg-[var(--bg-panel)] flex items-center justify-between font-tabular-mono text-sm">
+              <div className="p-2.5 border border-[var(--math-ink-sweep)]/60 bg-[var(--bg-panel)] flex items-center justify-between font-tabular-mono text-sm">
                 <span className="text-[var(--text-secondary)]">
                   Total Rate dz/dt =
                 </span>
@@ -511,10 +512,10 @@ export function HigherOrderChainImplicitLab() {
 
       {/* Mode 3: Implicit Surface F(x,y,z) = 0 */}
       {mode === "implicit" && (
-        <div className="p-6 grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <div className="p-4 grid grid-cols-1 lg:grid-cols-12 gap-4">
           <div className="lg:col-span-7">
             <ThreeOrbitViewport
-              heightClassName="h-[320px]"
+              heightClassName="h-[335px]"
               cameraPosition={[2.6, 2.1, 2.6]}
               cameraTarget={[0, 0, 0]}
               titleBadge="Implicit Ellipsoid 0.7x² + 0.9y² + z² = 1.44 (Crimson Equator: F_z = 0)"
@@ -528,16 +529,16 @@ export function HigherOrderChainImplicitLab() {
             />
           </div>
 
-          <div className="lg:col-span-5 space-y-4">
-            <div className="p-3 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] text-xs overflow-x-auto">
+          <div className="lg:col-span-5 space-y-3">
+            <div className="p-2.5 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] text-xs overflow-x-auto">
               <KaTeXMath
                 math="\frac{\partial z}{\partial x} = -\frac{F_x}{F_z}, \qquad \frac{\partial z}{\partial y} = -\frac{F_y}{F_z} \quad (F_z \neq 0)"
                 block
               />
             </div>
 
-            <div className="space-y-3">
-              <div className="p-3 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] space-y-1">
+            <div className="space-y-2.5">
+              <div className="px-3 py-2 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] space-y-1">
                 <div className="flex justify-between text-xs font-sans">
                   <span className="text-[var(--text-secondary)]">x coordinate</span>
                   <span className="font-tabular-mono text-[var(--math-ink-x)]">

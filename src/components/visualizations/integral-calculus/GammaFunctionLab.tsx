@@ -20,14 +20,14 @@ interface GammaPreset {
 const GAMMA_PRESETS: GammaPreset[] = [
   {
     id: "half",
-    label: "z = 1/2 (Gaussian √π)",
+    label: "z = 1/2 (√π)",
     z: 0.5,
     note: "Substituting t = u² transforms ∫₀^∞ t^(-1/2)e^(-t) dt into 2∫₀^∞ e^(-u²) du = √π ≈ 1.7725.",
     exactLatex: "\\Gamma\\!\\left(\\tfrac{1}{2}\\right) = \\sqrt{\\pi} \\approx 1.77245",
   },
   {
     id: "three-halves",
-    label: "z = 3/2 (Half-Factorial)",
+    label: "z = 3/2 (√π/2)",
     z: 1.5,
     note: "Using recurrence Γ(3/2) = (1/2)Γ(1/2) = √π / 2 ≈ 0.8862.",
     exactLatex: "\\Gamma\\!\\left(\\tfrac{3}{2}\\right) = \\tfrac{1}{2}\\sqrt{\\pi} \\approx 0.88623",
@@ -48,7 +48,7 @@ const GAMMA_PRESETS: GammaPreset[] = [
   },
   {
     id: "neg-half",
-    label: "z = -1/2 (Analytic Continuation)",
+    label: "z = −1/2 (Analytic)",
     z: -0.5,
     note: "For z ≤ 0, the Euler integral diverges at t = 0⁺, so Γ(-1/2) is defined by Γ(1/2) / (-1/2) = -2√π ≈ -3.5449.",
     exactLatex: "\\Gamma\\!\\left(-\\tfrac{1}{2}\\right) = \\frac{\\Gamma(1/2)}{-1/2} = -2\\sqrt{\\pi} \\approx -3.54491",
@@ -187,12 +187,12 @@ export function GammaFunctionLab() {
   return (
     <section
       aria-label="Gamma Function Euler Integral and Analytic Continuation Laboratory"
-      className="border border-[var(--border-strong)] bg-[var(--bg-panel)]"
+      className="border border-[var(--border-strong)] bg-[var(--bg-panel)] p-4 space-y-3"
     >
       {/* Header */}
-      <div className="border-b border-[var(--border-subtle)] px-6 py-4 flex flex-wrap items-center justify-between gap-3 bg-[var(--bg-elevated)]">
-        <div className="space-y-1">
-          <div className="flex items-center gap-2">
+      <div className="border-b border-[var(--border-subtle)] pb-2.5 flex flex-wrap items-center justify-between gap-2">
+        <div className="space-y-0.5">
+          <div className="flex flex-wrap items-center gap-2">
             <span className="px-2 py-0.5 text-[11px] font-tabular-mono uppercase tracking-wider border border-[var(--math-ink-sweep)] text-[var(--math-ink-sweep)] bg-[var(--bg-canvas)]">
               LAB 3.2.6A • THE GAMMA FUNCTION Γ(z)
             </span>
@@ -217,19 +217,7 @@ export function GammaFunctionLab() {
           </h3>
         </div>
 
-        <button
-          type="button"
-          onClick={resetDefaults}
-          className="px-3 py-1.5 text-xs font-sans border border-[var(--border-subtle)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:border-[var(--border-strong)] bg-[var(--bg-canvas)] inline-flex items-center gap-1.5"
-        >
-          <RotateCcw className="w-3.5 h-3.5" aria-hidden="true" />
-          Reset z = 2.5
-        </button>
-      </div>
-
-      {/* Controls & Presets */}
-      <div className="border-b border-[var(--border-subtle)] px-6 py-4 space-y-4 bg-[var(--bg-canvas)]">
-        <div className="flex flex-wrap gap-2">
+        <div className="flex flex-wrap gap-1.5">
           {GAMMA_PRESETS.map((preset) => {
             const selected = activePresetId === preset.id;
             return (
@@ -238,10 +226,10 @@ export function GammaFunctionLab() {
                 type="button"
                 aria-pressed={selected}
                 onClick={() => selectPreset(preset)}
-                className={`px-3 py-1.5 text-xs font-sans border transition-colors ${
+                className={`px-2.5 py-1 text-xs font-sans border transition-colors cursor-pointer ${
                   selected
-                    ? "border-[var(--math-ink-sweep)] bg-[#D35323]/15 text-[var(--text-primary)]"
-                    : "border-[var(--border-subtle)] bg-[var(--bg-panel)] text-[var(--text-secondary)] hover:border-[var(--border-strong)]"
+                    ? "border-[var(--math-ink-sweep)] bg-[#D35323]/15 text-[var(--text-primary)] font-medium"
+                    : "border-[var(--border-subtle)] bg-[var(--bg-canvas)] text-[var(--text-secondary)] hover:border-[var(--border-strong)]"
                 }`}
               >
                 {preset.label}
@@ -249,74 +237,86 @@ export function GammaFunctionLab() {
             );
           })}
         </div>
+      </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 pt-1">
-          <div className="p-3 border border-[var(--border-subtle)] bg-[var(--bg-panel)] space-y-2">
-            <div className="flex items-center justify-between text-xs font-sans">
-              <span className="text-[var(--text-secondary)]">
-                Argument <strong className="text-[var(--math-ink-sweep)] font-mono">z</strong>
-              </span>
-              <span className="font-tabular-mono text-[var(--math-ink-sweep)] font-medium">
-                z = {zParam.toFixed(2)}
-              </span>
-            </div>
-            <input
-              type="range"
-              min={-3.25}
-              max={4.25}
-              step={0.05}
-              value={zParam}
-              aria-label="Gamma argument z"
-              onChange={(e) => {
-                setZParam(parseFloat(e.target.value));
-                setActivePresetId("custom");
-              }}
-              className="w-full accent-[#D35323]"
-            />
-            <div className="flex justify-between text-[11px] font-tabular-mono text-[var(--text-muted)]">
-              <span>-3.25 (poles)</span>
-              <span>0.00</span>
-              <span>+4.25 (3.25!)</span>
-            </div>
+      {/* Sliders + Reset */}
+      <div className="grid grid-cols-1 md:grid-cols-12 gap-3 p-2.5 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] items-center">
+        <div className="md:col-span-5 space-y-1">
+          <div className="flex items-center justify-between text-xs font-sans">
+            <span className="text-[var(--text-secondary)]">
+              Argument <strong className="text-[var(--math-ink-sweep)] font-mono">z</strong>
+            </span>
+            <span className="font-tabular-mono text-[var(--math-ink-sweep)] font-medium">
+              z = {zParam.toFixed(2)}
+            </span>
           </div>
+          <input
+            type="range"
+            min={-3.25}
+            max={4.25}
+            step={0.05}
+            value={zParam}
+            aria-label="Gamma argument z"
+            onChange={(e) => {
+              setZParam(parseFloat(e.target.value));
+              setActivePresetId("custom");
+            }}
+            className="w-full accent-[#D35323]"
+          />
+          <div className="flex justify-between text-[10px] font-tabular-mono text-[var(--text-muted)]">
+            <span>-3.25 (poles)</span>
+            <span>0.00</span>
+            <span>+4.25 (3.25!)</span>
+          </div>
+        </div>
 
-          <div className="p-3 border border-[var(--border-subtle)] bg-[var(--bg-panel)] space-y-2">
-            <div className="flex items-center justify-between text-xs font-sans">
-              <span className="text-[var(--text-secondary)]">
-                Upper Integration Cutoff <strong className="text-[var(--math-ink-x)] font-mono">T</strong>
-              </span>
-              <span className="font-tabular-mono text-[var(--math-ink-x)] font-medium">
-                T = {cutoffT.toFixed(1)}
-              </span>
-            </div>
-            <input
-              type="range"
-              min={0.5}
-              max={10.0}
-              step={0.25}
-              value={cutoffT}
-              disabled={!computed.integralConverges}
-              aria-label="Upper cutoff T"
-              onChange={(e) => setCutoffT(parseFloat(e.target.value))}
-              className="w-full accent-[#8D9FCE] disabled:opacity-40"
-            />
-            <div className="flex justify-between text-[11px] font-tabular-mono text-[var(--text-muted)]">
-              <span>T = 0.5</span>
-              <span>
-                {computed.integralConverges
-                  ? `${computed.completionPct.toFixed(1)}% of Γ(z) captured`
-                  : "Euler integral diverges near t = 0⁺"}
-              </span>
-              <span>T = 10.0</span>
-            </div>
+        <div className="md:col-span-5 space-y-1">
+          <div className="flex items-center justify-between text-xs font-sans">
+            <span className="text-[var(--text-secondary)]">
+              Upper Cutoff <strong className="text-[var(--math-ink-x)] font-mono">T</strong>
+            </span>
+            <span className="font-tabular-mono text-[var(--math-ink-x)] font-medium">
+              T = {cutoffT.toFixed(1)}
+            </span>
           </div>
+          <input
+            type="range"
+            min={0.5}
+            max={10.0}
+            step={0.25}
+            value={cutoffT}
+            disabled={!computed.integralConverges}
+            aria-label="Upper cutoff T"
+            onChange={(e) => setCutoffT(parseFloat(e.target.value))}
+            className="w-full accent-[#8D9FCE] disabled:opacity-40"
+          />
+          <div className="flex justify-between text-[10px] font-tabular-mono text-[var(--text-muted)]">
+            <span>T = 0.5</span>
+            <span>
+              {computed.integralConverges
+                ? `${computed.completionPct.toFixed(1)}% of Γ(z) captured`
+                : "Euler integral diverges at t = 0⁺"}
+            </span>
+            <span>T = 10.0</span>
+          </div>
+        </div>
+
+        <div className="md:col-span-2 flex justify-end">
+          <button
+            type="button"
+            onClick={resetDefaults}
+            className="px-2.5 py-1.5 text-xs font-sans border border-[var(--border-subtle)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:border-[var(--border-strong)] bg-[var(--bg-panel)] inline-flex items-center gap-1 cursor-pointer"
+          >
+            <RotateCcw className="w-3.5 h-3.5" aria-hidden="true" />
+            Reset z = 2.5
+          </button>
         </div>
       </div>
 
       {/* Dual Synchronized 2D Planes */}
-      <div className="grid grid-cols-1 lg:grid-cols-2 divide-y lg:divide-y-0 lg:divide-x divide-[var(--border-subtle)]">
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
         {/* Left: Euler Integrand t^{z-1} e^{-t} */}
-        <div className="p-5 space-y-3">
+        <div className="space-y-1.5">
           <div className="flex items-center justify-between">
             <span className="text-xs font-sans font-semibold text-[var(--text-primary)]">
               1. Euler Integrand{" "}
@@ -326,8 +326,8 @@ export function GammaFunctionLab() {
               {zParam > 1
                 ? `Peak at t = z − 1 = ${(zParam - 1).toFixed(2)}`
                 : zParam > 0
-                ? "Unbounded integrable spike at t → 0⁺"
-                : "Non-integrable singularity at t = 0⁺"}
+                ? "Integrable spike at t → 0⁺"
+                : "Non-integrable at t = 0⁺"}
             </span>
           </div>
 
@@ -335,12 +335,13 @@ export function GammaFunctionLab() {
             xRange={[-0.4, 10.2]}
             yRange={[-0.15, computed.integrandYMax]}
             width={480}
-            height={300}
+            height={290}
             xLabel="t"
             yLabel="t^(z-1)e^(-t)"
             xColor="#8D9FCE"
             yColor="#029091"
             ariaLabel="Euler Gamma integrand plot"
+            className="w-full h-[290px] border border-[var(--border-subtle)] bg-[var(--bg-canvas)] select-none"
           >
             {({ toSvgX, toSvgY }) => {
               const polyStr =
@@ -439,17 +440,15 @@ export function GammaFunctionLab() {
             }}
           </SvgCoordinatePlane2D>
 
-          <p className="text-xs font-serif text-[var(--text-secondary)] leading-relaxed">
-            Notice the power-vs-exponential duel: <KaTeXMath math="t^{z-1}" />{" "}
-            pulls the peak rightward as <KaTeXMath math="z" /> grows, while{" "}
-            <KaTeXMath math="e^{-t}" /> crushes the right tail for any finite{" "}
-            <KaTeXMath math="z" />. When <KaTeXMath math="0 < z < 1" />,
-            the integrand blows up near <KaTeXMath math="t=0^+" /> yet encloses finite area!
+          <p className="text-xs font-serif text-[var(--text-secondary)] leading-snug">
+            Power-vs-exponential duel: <KaTeXMath math="t^{z-1}" /> pulls the
+            peak right while <KaTeXMath math="e^{-t}" /> crushes the tail; for{" "}
+            <KaTeXMath math="0 < z < 1" /> the spike at <KaTeXMath math="t=0^+" /> stays integrable.
           </p>
         </div>
 
         {/* Right: Analytic Continuation Curve Γ(x) */}
-        <div className="p-5 space-y-3">
+        <div className="space-y-1.5">
           <div className="flex items-center justify-between">
             <span className="text-xs font-sans font-semibold text-[var(--text-primary)]">
               2. Full Real Graph <KaTeXMath math="y = \Gamma(x)" /> &amp; Factorial Points
@@ -463,12 +462,13 @@ export function GammaFunctionLab() {
             xRange={[-3.4, 4.5]}
             yRange={[-6.0, 8.0]}
             width={480}
-            height={300}
+            height={290}
             xLabel="x"
             yLabel="Γ(x)"
             xColor="#8D9FCE"
             yColor="#D35323"
             ariaLabel="Gamma function analytic continuation plot"
+            className="w-full h-[290px] border border-[var(--border-subtle)] bg-[var(--bg-canvas)] select-none"
           >
             {({ toSvgX, toSvgY }) => (
               <>
@@ -554,46 +554,46 @@ export function GammaFunctionLab() {
             )}
           </SvgCoordinatePlane2D>
 
-          <p className="text-xs font-serif text-[var(--text-secondary)] leading-relaxed">
+          <p className="text-xs font-serif text-[var(--text-secondary)] leading-snug">
             Solving <KaTeXMath math="\Gamma(z) = \Gamma(z+1)/z" /> steps backward
-            across <KaTeXMath math="x=0" />, alternating sign between negative integers and
-            creating simple poles wherever division by <KaTeXMath math="z+k=0" /> occurs.
+            across <KaTeXMath math="x=0" />, flipping sign between poles at{" "}
+            <KaTeXMath math="z \in \{0,-1,-2,\dots\}" />.
           </p>
         </div>
       </div>
 
       {/* Readout Ladder & Explanatory Note */}
-      <div className="border-t border-[var(--border-subtle)] px-6 py-4 bg-[var(--bg-elevated)] space-y-4">
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
-          <div className="p-3 border border-[var(--border-subtle)] bg-[var(--bg-canvas)]">
-            <div className="text-[11px] font-sans uppercase tracking-wider text-[var(--text-muted)]">
+      <div className="border-t border-[var(--border-subtle)] pt-3 space-y-2.5">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-2.5">
+          <div className="p-2.5 border border-[var(--border-subtle)] bg-[var(--bg-canvas)]">
+            <div className="text-[10px] font-sans uppercase tracking-wider text-[var(--text-muted)]">
               Partial Integral I(T)
             </div>
-            <div className="mt-1 text-base font-tabular-mono text-[var(--math-ink-z)]">
+            <div className="mt-0.5 text-sm font-tabular-mono text-[var(--math-ink-z)]">
               {computed.integralConverges && Number.isFinite(computed.partialIntegral)
                 ? computed.partialIntegral.toFixed(5)
                 : "Diverges at t = 0⁺"}
             </div>
           </div>
 
-          <div className="p-3 border border-[var(--border-subtle)] bg-[var(--bg-canvas)]">
-            <div className="text-[11px] font-sans uppercase tracking-wider text-[var(--text-muted)]">
+          <div className="p-2.5 border border-[var(--border-subtle)] bg-[var(--bg-canvas)]">
+            <div className="text-[10px] font-sans uppercase tracking-wider text-[var(--text-muted)]">
               Exact / Continued Γ(z)
             </div>
-            <div className="mt-1 text-base font-tabular-mono text-[var(--math-ink-sweep)]">
+            <div className="mt-0.5 text-sm font-tabular-mono text-[var(--math-ink-sweep)]">
               {computed.isNearPole || !Number.isFinite(computed.gammaZ)
                 ? "±∞ (Pole)"
                 : computed.gammaZ.toFixed(5)}
             </div>
           </div>
 
-          <div className="p-3 border border-[var(--border-subtle)] bg-[var(--bg-canvas)]">
-            <div className="text-[11px] font-sans uppercase tracking-wider text-[var(--text-muted)] flex items-center gap-1">
+          <div className="p-2.5 border border-[var(--border-subtle)] bg-[var(--bg-canvas)]">
+            <div className="text-[10px] font-sans uppercase tracking-wider text-[var(--text-muted)] flex items-center gap-1">
               <span>Recurrence</span>
               <ArrowRight className="w-3 h-3 text-[var(--math-ink-diff)]" aria-hidden="true" />
               <span>Γ(z + 1) = z·Γ(z)</span>
             </div>
-            <div className="mt-1 text-sm font-tabular-mono text-[var(--math-ink-diff)]">
+            <div className="mt-0.5 text-xs font-tabular-mono text-[var(--math-ink-diff)]">
               {computed.isNearPole || !Number.isFinite(computed.gammaZPlus1)
                 ? "Undefined at pole"
                 : `${zParam.toFixed(2)} × (${computed.gammaZ.toFixed(3)}) = ${computed.gammaZPlus1.toFixed(4)}`}
@@ -602,8 +602,8 @@ export function GammaFunctionLab() {
         </div>
 
         {activePreset && (
-          <div className="p-3 border border-[var(--math-ink-diff)]/40 bg-[var(--bg-canvas)] flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-            <div className="space-y-1">
+          <div className="px-3 py-2 border border-[var(--math-ink-diff)]/40 bg-[var(--bg-canvas)] flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div className="space-y-0.5">
               <div className="text-xs font-sans font-semibold text-[var(--math-ink-diff)] inline-flex items-center gap-1.5">
                 <Sparkles className="w-3.5 h-3.5" aria-hidden="true" />
                 {activePreset.label}
@@ -612,7 +612,7 @@ export function GammaFunctionLab() {
                 {activePreset.note}
               </p>
             </div>
-            <div className="shrink-0 px-3 py-1.5 border border-[var(--border-subtle)] bg-[var(--bg-panel)]">
+            <div className="shrink-0 px-2.5 py-1 border border-[var(--border-subtle)] bg-[var(--bg-panel)]">
               <KaTeXMath math={activePreset.exactLatex} />
             </div>
           </div>

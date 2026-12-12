@@ -34,7 +34,7 @@ interface LagrangePreset {
 const LAGRANGE_PRESETS: LagrangePreset[] = [
   {
     id: "cubic-two",
-    label: "Smooth Cubic (2 Points): x³ − 3x + 1 on [−1.5, 2]",
+    label: "x³ − 3x + 1 [−1.5, 2]",
     expr: "x^3 - 3*x + 1",
     defaultA: -1.5,
     defaultB: 2.0,
@@ -47,7 +47,7 @@ const LAGRANGE_PRESETS: LagrangePreset[] = [
   },
   {
     id: "natural-log",
-    label: "Natural Log: ln(x) on [1, e]",
+    label: "ln(x) [1, e]",
     expr: "ln(x)",
     defaultA: 1.0,
     defaultB: 2.72,
@@ -60,7 +60,7 @@ const LAGRANGE_PRESETS: LagrangePreset[] = [
   },
   {
     id: "parabola-midpoint",
-    label: "Parabolic Midpoint Law: 0.5x² − x + 1 on [−1, 3]",
+    label: "0.5x² − x + 1 [−1, 3]",
     expr: "0.5*x^2 - x + 1",
     defaultA: -1.0,
     defaultB: 3.0,
@@ -73,7 +73,7 @@ const LAGRANGE_PRESETS: LagrangePreset[] = [
   },
   {
     id: "cusp-fail",
-    label: "Failure (Cusp): (x²)^(1/3) on [−1, 2]",
+    label: "Cusp: (x²)^(1/3) [−1, 2]",
     expr: "(x^2)^(1/3)",
     defaultA: -1.0,
     defaultB: 2.0,
@@ -86,7 +86,7 @@ const LAGRANGE_PRESETS: LagrangePreset[] = [
   },
   {
     id: "corner-fail",
-    label: "Failure (Corner): |x − 0.5| on [−1, 2]",
+    label: "Corner: |x − 0.5| [−1, 2]",
     expr: "abs(x - 0.5)",
     defaultA: -1.0,
     defaultB: 2.0,
@@ -421,9 +421,9 @@ export function LagrangeMVTLab() {
     };
   }, [evalF, boundA, boundB, probeX0, plotBounds]);
 
-  const width = 620;
-  const height = 320;
-  const auxHeight = 205;
+  const width = 480;
+  const height = 290;
+  const auxHeight = 290;
 
   const handleSnapToC = () => {
     if (analysis.parallelPoints.length === 0) return;
@@ -440,93 +440,34 @@ export function LagrangeMVTLab() {
   return (
     <section
       id="lagrange-parallel-tangent"
-      className="scroll-mt-24 border border-[var(--border-strong)] bg-[var(--bg-panel)] p-6 space-y-6"
+      className="scroll-mt-24 border border-[var(--border-strong)] bg-[var(--bg-panel)] p-4 space-y-3.5"
     >
       {/* Header */}
-      <div className="flex flex-wrap items-start justify-between gap-4 border-b border-[var(--border-subtle)] pb-4">
-        <div className="space-y-1 max-w-3xl">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--border-subtle)] pb-2.5">
+        <div className="space-y-0.5 max-w-3xl">
           <div className="flex items-center gap-2 text-xs font-tabular-mono uppercase tracking-wider text-[var(--math-ink-z)]">
             <span>Lab 1.2.5b</span>
             <span>•</span>
             <span>Lagrange&apos;s Mean Value Theorem</span>
           </div>
-          <h2 className="text-xl font-math-serif font-semibold text-[var(--text-primary)]">
+          <h2 className="text-lg font-math-serif font-semibold text-[var(--text-primary)]">
             Lagrange&apos;s MVT Parallel Tangent &amp; Auxiliary Rolle Function Lab
           </h2>
-          <p className="text-sm text-[var(--text-secondary)] font-math-serif">
+          <p className="text-xs text-[var(--text-secondary)] font-math-serif">
             Translate the{" "}
             <span className="text-[var(--math-ink-x)] font-semibold">
               secant chord
             </span>{" "}
-            (<KaTeXMath math="m_{\text{sec}}" />) along the curve until the
-            moving tangent matches its exact slope, and see how the auxiliary
-            Rolle gap <KaTeXMath math="h(x) = f(x) - L_{\text{sec}}(x)" /> turns
-            tilted chords back into horizontal extrema.
+            (<KaTeXMath math="m_{\text{sec}}" />) until the tangent matches its
+            slope, and watch{" "}
+            <KaTeXMath math="h(x) = f(x) - L_{\text{sec}}(x)" /> turn tilted chords
+            into horizontal extrema.
           </p>
-        </div>
-
-        <div className="flex flex-wrap items-center gap-2">
-          <button
-            type="button"
-            aria-pressed={isAnimating}
-            onClick={() => {
-              if (!isAnimating && probeX0 >= boundB - 0.02) {
-                setProbeX0(boundA);
-              }
-              setIsAnimating((prev) => !prev);
-            }}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-sans font-medium border border-[var(--math-ink-z)] bg-[var(--bg-canvas)] text-[var(--math-ink-z)] hover:bg-[var(--bg-panel-elevated)] cursor-pointer"
-          >
-            {isAnimating ? (
-              <>
-                <Pause className="w-3.5 h-3.5" aria-hidden="true" />
-                <span>Pause Sweep</span>
-              </>
-            ) : (
-              <>
-                <Play className="w-3.5 h-3.5" aria-hidden="true" />
-                <span>Sweep x₀</span>
-              </>
-            )}
-          </button>
-
-          <button
-            type="button"
-            onClick={handleSnapToC}
-            disabled={analysis.parallelPoints.length === 0}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-sans font-medium border border-[var(--math-ink-diff)] bg-[var(--bg-canvas)] text-[var(--math-ink-diff)] disabled:opacity-40 cursor-pointer"
-          >
-            <Crosshair className="w-3.5 h-3.5" aria-hidden="true" />
-            <span>Snap to c</span>
-          </button>
-
-          <button
-            type="button"
-            onClick={() => setShowAuxPlot((prev) => !prev)}
-            aria-pressed={showAuxPlot}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-sans border border-[var(--border-strong)] bg-[var(--bg-canvas)] text-[var(--text-primary)] hover:bg-[var(--bg-panel-elevated)] cursor-pointer"
-          >
-            {showAuxPlot ? (
-              <EyeOff className="w-3.5 h-3.5" aria-hidden="true" />
-            ) : (
-              <Eye className="w-3.5 h-3.5" aria-hidden="true" />
-            )}
-            <span>{showAuxPlot ? "Hide h(x) Proof Plot" : "Show h(x) Proof Plot"}</span>
-          </button>
-
-          <button
-            type="button"
-            onClick={() => handleSelectPreset(preset)}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-sans border border-[var(--border-subtle)] bg-[var(--bg-canvas)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] cursor-pointer"
-          >
-            <RotateCcw className="w-3.5 h-3.5" aria-hidden="true" />
-            <span>Reset</span>
-          </button>
         </div>
       </div>
 
       {/* Presets */}
-      <div className="flex flex-wrap gap-2">
+      <div className="flex flex-wrap gap-1.5">
         {LAGRANGE_PRESETS.map((p) => {
           const active = !isCustom && p.id === preset.id;
           return (
@@ -535,7 +476,7 @@ export function LagrangeMVTLab() {
               type="button"
               aria-pressed={active}
               onClick={() => handleSelectPreset(p)}
-              className={`px-3 py-1.5 text-xs font-sans border transition-colors cursor-pointer ${
+              className={`px-2.5 py-1 text-xs font-sans border transition-colors cursor-pointer ${
                 active
                   ? "border-[var(--math-ink-z)] bg-[var(--bg-canvas)] text-[var(--math-ink-z)] font-medium"
                   : "border-[var(--border-subtle)] bg-[var(--bg-canvas)] text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
@@ -548,7 +489,7 @@ export function LagrangeMVTLab() {
       </div>
 
       {/* Controls */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 p-4 border border-[var(--border-subtle)] bg-[var(--bg-canvas)]">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-3 p-3 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] items-center">
         <div className="lg:col-span-5">
           <MathExpressionInput
             label="Function f(x)"
@@ -564,7 +505,7 @@ export function LagrangeMVTLab() {
           />
         </div>
 
-        <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-3 gap-4 items-center">
+        <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-3 gap-3 items-center">
           <div className="space-y-1">
             <div className="flex justify-between text-xs font-sans">
               <span className="text-[var(--text-secondary)]">Left Bound a</span>
@@ -616,7 +557,7 @@ export function LagrangeMVTLab() {
           <div className="space-y-1">
             <div className="flex justify-between text-xs font-sans">
               <span className="text-[var(--text-secondary)]">
-                Tangent Probe <KaTeXMath math="x_0" />
+                Probe <KaTeXMath math="x_0" />
               </span>
               <span className="font-tabular-mono font-semibold text-[var(--math-ink-sweep)]">
                 x₀ = {probeX0.toFixed(2)}
@@ -639,89 +580,116 @@ export function LagrangeMVTLab() {
         </div>
       </div>
 
-      {/* 2-Hypothesis Strip */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs font-sans">
-        <div
-          className={`p-3 border flex items-center gap-2.5 ${
-            analysis.isContinuous
-              ? "border-[var(--math-ink-z)] bg-[#029091]/10"
-              : "border-[var(--math-ink-sweep)] bg-[#D35323]/10"
-          }`}
-        >
-          {analysis.isContinuous ? (
-            <CheckCircle2
-              className="w-4 h-4 text-[var(--math-ink-z)] shrink-0"
-              aria-hidden="true"
-            />
-          ) : (
-            <XCircle
-              className="w-4 h-4 text-[var(--math-ink-sweep)] shrink-0"
-              aria-hidden="true"
-            />
-          )}
-          <div>
-            <span className="font-tabular-mono font-semibold text-[var(--text-primary)] block">
-              1. Continuous on [a, b]
+      {/* Slim Attached Transport Toolbar + Plots + Telemetry */}
+      <div className="border border-[var(--border-subtle)] bg-[var(--bg-canvas)]">
+        <div className="px-3 py-2 border-b border-[var(--border-subtle)] bg-[var(--bg-panel)] flex flex-wrap items-center justify-between gap-2">
+          <div className="flex flex-wrap items-center gap-3 text-xs font-sans">
+            <span className="inline-flex items-center gap-1.5">
+              {analysis.isContinuous ? (
+                <CheckCircle2 className="w-3.5 h-3.5 text-[var(--math-ink-z)]" aria-hidden="true" />
+              ) : (
+                <XCircle className="w-3.5 h-3.5 text-[var(--math-ink-sweep)]" aria-hidden="true" />
+              )}
+              <span className="font-tabular-mono font-semibold text-[var(--text-primary)]">
+                1. Continuous [a,b]
+              </span>
             </span>
-            <span className="text-[var(--text-secondary)]">
-              {analysis.isContinuous
-                ? "Verified across closed interval"
-                : "Jump, hole, or domain violation detected"}
+            <span className="inline-flex items-center gap-1.5">
+              {analysis.isDifferentiable ? (
+                <CheckCircle2 className="w-3.5 h-3.5 text-[var(--math-ink-z)]" aria-hidden="true" />
+              ) : (
+                <XCircle className="w-3.5 h-3.5 text-[var(--math-ink-sweep)]" aria-hidden="true" />
+              )}
+              <span className="font-tabular-mono font-semibold text-[var(--text-primary)]">
+                2. Differentiable (a,b)
+              </span>
             </span>
           </div>
-        </div>
 
-        <div
-          className={`p-3 border flex items-center gap-2.5 ${
-            analysis.isDifferentiable
-              ? "border-[var(--math-ink-z)] bg-[#029091]/10"
-              : "border-[var(--math-ink-sweep)] bg-[#D35323]/10"
-          }`}
-        >
-          {analysis.isDifferentiable ? (
-            <CheckCircle2
-              className="w-4 h-4 text-[var(--math-ink-z)] shrink-0"
-              aria-hidden="true"
-            />
-          ) : (
-            <XCircle
-              className="w-4 h-4 text-[var(--math-ink-sweep)] shrink-0"
-              aria-hidden="true"
-            />
-          )}
-          <div>
-            <span className="font-tabular-mono font-semibold text-[var(--text-primary)] block">
-              2. Differentiable on (a, b)
-            </span>
-            <span className="text-[var(--text-secondary)]">
-              {analysis.isDifferentiable
-                ? "Smooth tangent slope at every interior point"
-                : "Corner or vertical cusp breaks differentiability"}
-            </span>
-          </div>
-        </div>
-      </div>
-
-      {/* Main Plots + Telemetry */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-        <div className="lg:col-span-8 space-y-4">
-          {/* Primary Plot */}
-          <div className="space-y-1.5">
-            <span className="text-xs font-tabular-mono text-[var(--text-muted)] block">
-              1. Secant Chord Slope vs. Instantaneous Tangent Slope
-            </span>
-            <SvgCoordinatePlane2D
-              xRange={plotBounds.xRange}
-              yRange={plotBounds.yRange}
-              width={width}
-              height={height}
-              xLabel="x"
-              yLabel="f(x)"
-              xColor="var(--math-ink-x)"
-              yColor="var(--math-ink-y)"
-              ariaLabel="Lagrange Mean Value Theorem coordinate plane showing secant chord, moving tangent line, and parallel tangent solutions"
-              className="w-full h-76 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] select-none"
+          <div className="flex flex-wrap items-center gap-1.5">
+            <button
+              type="button"
+              aria-pressed={isAnimating}
+              onClick={() => {
+                if (!isAnimating && probeX0 >= boundB - 0.02) {
+                  setProbeX0(boundA);
+                }
+                setIsAnimating((prev) => !prev);
+              }}
+              className="inline-flex items-center gap-1.5 px-2.5 py-1 text-xs font-sans font-medium border border-[var(--math-ink-z)] bg-[var(--bg-canvas)] text-[var(--math-ink-z)] hover:bg-[var(--bg-panel-elevated)] cursor-pointer"
             >
+              {isAnimating ? (
+                <>
+                  <Pause className="w-3.5 h-3.5" aria-hidden="true" />
+                  <span>Pause Sweep</span>
+                </>
+              ) : (
+                <>
+                  <Play className="w-3.5 h-3.5" aria-hidden="true" />
+                  <span>Sweep x₀</span>
+                </>
+              )}
+            </button>
+
+            <button
+              type="button"
+              onClick={handleSnapToC}
+              disabled={analysis.parallelPoints.length === 0}
+              className="inline-flex items-center gap-1.5 px-2.5 py-1 text-xs font-sans font-medium border border-[var(--math-ink-diff)] bg-[var(--bg-canvas)] text-[var(--math-ink-diff)] disabled:opacity-40 cursor-pointer"
+            >
+              <Crosshair className="w-3.5 h-3.5" aria-hidden="true" />
+              <span>Snap to c</span>
+            </button>
+
+            <button
+              type="button"
+              onClick={() => setShowAuxPlot((prev) => !prev)}
+              aria-pressed={showAuxPlot}
+              className="inline-flex items-center gap-1.5 px-2.5 py-1 text-xs font-sans border border-[var(--border-strong)] bg-[var(--bg-canvas)] text-[var(--text-primary)] hover:bg-[var(--bg-panel-elevated)] cursor-pointer"
+            >
+              {showAuxPlot ? (
+                <EyeOff className="w-3.5 h-3.5" aria-hidden="true" />
+              ) : (
+                <Eye className="w-3.5 h-3.5" aria-hidden="true" />
+              )}
+              <span>{showAuxPlot ? "Hide h(x)" : "Show h(x)"}</span>
+            </button>
+
+            <button
+              type="button"
+              onClick={() => handleSelectPreset(preset)}
+              className="inline-flex items-center gap-1.5 px-2.5 py-1 text-xs font-sans border border-[var(--border-subtle)] bg-[var(--bg-canvas)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] cursor-pointer"
+            >
+              <RotateCcw className="w-3.5 h-3.5" aria-hidden="true" />
+              <span>Reset</span>
+            </button>
+          </div>
+        </div>
+
+        {/* Main Plots + Telemetry */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 p-3 items-start">
+          <div
+            className={`lg:col-span-9 grid grid-cols-1 ${
+              showAuxPlot ? "md:grid-cols-2" : ""
+            } gap-3`}
+          >
+            {/* Primary Plot */}
+            <div className="space-y-1">
+              <span className="text-xs font-tabular-mono text-[var(--text-muted)] block">
+                1. Secant Chord vs. Tangent Slope
+              </span>
+              <SvgCoordinatePlane2D
+                xRange={plotBounds.xRange}
+                yRange={plotBounds.yRange}
+                width={width}
+                height={height}
+                xLabel="x"
+                yLabel="f(x)"
+                xColor="var(--math-ink-x)"
+                yColor="var(--math-ink-y)"
+                ariaLabel="Lagrange Mean Value Theorem coordinate plane showing secant chord, moving tangent line, and parallel tangent solutions"
+                className="w-full h-[290px] border border-[var(--border-subtle)] bg-[var(--bg-panel)] select-none"
+              >
               {({ toSvgX, toSvgY }) => {
                 const [yMin, yMax] = plotBounds.yRange;
                 const clampY = (y: number) =>
@@ -920,9 +888,9 @@ export function LagrangeMVTLab() {
 
           {/* Toggleable Auxiliary Rolle Gap Function h(x) */}
           {showAuxPlot && (
-            <div className="space-y-1.5">
+            <div className="space-y-1">
               <span className="text-xs font-tabular-mono text-[var(--text-muted)] block">
-                2. Auxiliary Rolle Function h(x) = f(x) − [f(a) + m_sec(x − a)] (h(a) = h(b) = 0)
+                2. Auxiliary Rolle Gap h(x) (h(a)=h(b)=0)
               </span>
               <SvgCoordinatePlane2D
                 xRange={plotBounds.xRange}
@@ -934,7 +902,7 @@ export function LagrangeMVTLab() {
                 xColor="var(--math-ink-x)"
                 yColor="var(--math-ink-diff)"
                 ariaLabel="Auxiliary Rolle gap function h(x) showing h(a)=h(b)=0 and horizontal tangents aligned vertically with c"
-                className="w-full h-52 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] select-none"
+                className="w-full h-[290px] border border-[var(--border-subtle)] bg-[var(--bg-panel)] select-none"
               >
                 {({ toSvgX, toSvgY }) => {
                   const [yMin, yMax] = analysis.auxYRange;
@@ -1029,13 +997,13 @@ export function LagrangeMVTLab() {
         </div>
 
         {/* Kinematics & MVT Telemetry */}
-        <div className="lg:col-span-4 space-y-3 font-tabular-mono text-xs">
-          <div className="p-4 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] space-y-2">
+        <div className="lg:col-span-3 space-y-2.5 font-tabular-mono text-xs">
+          <div className="p-3 border border-[var(--border-subtle)] bg-[var(--bg-panel)] space-y-1.5">
             <span className="text-[11px] uppercase tracking-wider text-[var(--math-ink-x)] block">
-              Average vs. Instantaneous Rate
+              Average vs. Instantaneous
             </span>
             <div className="flex justify-between text-[var(--text-secondary)]">
-              <span>Secant Slope m_sec:</span>
+              <span>Secant m_sec:</span>
               <span className="text-[var(--math-ink-x)] font-semibold">
                 {Number.isFinite(analysis.mSec)
                   ? analysis.mSec.toFixed(4)
@@ -1043,15 +1011,15 @@ export function LagrangeMVTLab() {
               </span>
             </div>
             <div className="flex justify-between text-[var(--text-secondary)]">
-              <span>Instantaneous f&apos;(x₀):</span>
+              <span>Tangent f&apos;(x₀):</span>
               <span className="text-[var(--math-ink-sweep)] font-semibold">
                 {analysis.probeDeriv.isDifferentiable
                   ? analysis.probeDeriv.cDiff.toFixed(4)
-                  : "DNE (Corner/Cusp)"}
+                  : "DNE (Cusp)"}
               </span>
             </div>
             <div className="flex justify-between text-[var(--text-secondary)] pt-1 border-t border-[var(--border-subtle)]">
-              <span>Gap f&apos;(x₀) − m_sec:</span>
+              <span>f&apos;(x₀) − m_sec:</span>
               <span className="text-[var(--text-primary)] font-semibold">
                 {analysis.probeDeriv.isDifferentiable &&
                 Number.isFinite(analysis.mSec)
@@ -1060,7 +1028,7 @@ export function LagrangeMVTLab() {
               </span>
             </div>
             <div className="flex justify-between text-[var(--text-secondary)]">
-              <span>Vertical Gap h(x₀):</span>
+              <span>Gap h(x₀):</span>
               <span className="text-[var(--math-ink-lower)] font-semibold">
                 {Number.isFinite(analysis.auxH(probeX0))
                   ? analysis.auxH(probeX0).toFixed(4)
@@ -1069,9 +1037,9 @@ export function LagrangeMVTLab() {
             </div>
           </div>
 
-          <div className="p-4 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] space-y-2">
+          <div className="p-3 border border-[var(--border-subtle)] bg-[var(--bg-panel)] space-y-1.5">
             <span className="text-[11px] uppercase tracking-wider text-[var(--math-ink-diff)] block">
-              Verified Points f&apos;(c) = m_sec
+              Points f&apos;(c) = m_sec
             </span>
             {analysis.parallelPoints.length > 0 ? (
               <div className="flex flex-wrap gap-1.5">
@@ -1083,7 +1051,7 @@ export function LagrangeMVTLab() {
                       setIsAnimating(false);
                       setProbeX0(Number(cVal.toFixed(3)));
                     }}
-                    className="px-2 py-1 border border-[var(--math-ink-diff)] bg-[var(--bg-panel)] text-[var(--math-ink-diff)] hover:bg-[var(--bg-panel-elevated)] cursor-pointer"
+                    className="px-2 py-1 border border-[var(--math-ink-diff)] bg-[var(--bg-canvas)] text-[var(--math-ink-diff)] hover:bg-[var(--bg-panel-elevated)] cursor-pointer"
                   >
                     c{analysis.parallelPoints.length > 1 ? idx + 1 : ""} ≈{" "}
                     {cVal.toFixed(4)}
@@ -1092,19 +1060,20 @@ export function LagrangeMVTLab() {
               </div>
             ) : (
               <p className="text-[var(--math-ink-sweep)]">
-                None found inside (a, b) —{" "}
+                None in (a, b) —{" "}
                 {analysis.allHypothesesMet
-                  ? "check interval bounds"
+                  ? "check bounds"
                   : "hypothesis violated!"}
               </p>
             )}
           </div>
         </div>
+        </div>
       </div>
 
       {/* Diagnostic Note */}
       {!isCustom && (
-        <div className="p-3.5 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] text-xs sm:text-sm text-[var(--text-secondary)] font-math-serif leading-relaxed">
+        <div className="px-3 py-2 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] text-xs text-[var(--text-secondary)] font-math-serif leading-relaxed">
           <strong className="text-[var(--text-primary)] font-sans mr-1.5">
             Theorem Diagnostic:
           </strong>

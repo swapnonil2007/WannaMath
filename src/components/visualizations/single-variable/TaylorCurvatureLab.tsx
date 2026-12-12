@@ -20,7 +20,7 @@ interface TaylorCurvPreset {
 const TAYLOR_CURV_PRESETS: TaylorCurvPreset[] = [
   {
     id: "sin",
-    label: "sin(x) (Infinite Radius R = ∞)",
+    label: "sin(x) (R = ∞)",
     xRange: [-4.5, 4.5],
     yRange: [-2.2, 2.2],
     defaultA: 0.6,
@@ -36,7 +36,7 @@ const TAYLOR_CURV_PRESETS: TaylorCurvPreset[] = [
   },
   {
     id: "exp",
-    label: "e^(0.7x) (Positive Concavity)",
+    label: "e^(0.7x)",
     xRange: [-2.5, 3.0],
     yRange: [-0.5, 5.0],
     defaultA: 0.5,
@@ -46,7 +46,7 @@ const TAYLOR_CURV_PRESETS: TaylorCurvPreset[] = [
   },
   {
     id: "witch",
-    label: "Witch of Agnesi: 1/(1 + x²) (Radius Barrier)",
+    label: "1/(1 + x²) (R = 1)",
     xRange: [-2.5, 2.5],
     yRange: [-0.6, 1.8],
     defaultA: 0.0,
@@ -74,7 +74,7 @@ const TAYLOR_CURV_PRESETS: TaylorCurvPreset[] = [
   },
   {
     id: "ln",
-    label: "ln(1.5 + x) (Pole at x = -1.5)",
+    label: "ln(1.5 + x) (Pole)",
     xRange: [-1.3, 3.2],
     yRange: [-2.0, 2.5],
     defaultA: 0.5,
@@ -197,64 +197,51 @@ export function TaylorCurvatureLab() {
       .join(" ");
 
   return (
-    <section className="border border-[var(--border-strong)] bg-[var(--bg-panel)] p-6 space-y-6">
-      <div className="flex flex-wrap items-start justify-between gap-4 border-b border-[var(--border-subtle)] pb-4">
-        <div className="space-y-1 max-w-3xl">
+    <section className="border border-[var(--border-strong)] bg-[var(--bg-panel)] p-4 space-y-3.5">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--border-subtle)] pb-2.5">
+        <div className="space-y-0.5 max-w-2xl">
           <div className="flex items-center gap-2 text-xs font-tabular-mono uppercase tracking-wider text-[var(--math-ink-upper)]">
             <span>Lab 1.2.4A</span>
             <span>•</span>
             <span>Osculating Polynomials &amp; Curvature</span>
           </div>
-          <h2 className="text-xl font-serif font-semibold text-[var(--text-primary)]">
+          <h2 className="text-lg font-serif font-semibold text-[var(--text-primary)]">
             Taylor Degree Scrubber (<KaTeXMath math="n \in [1, 12]" />) &amp;
             Osculating Circle Inspector
           </h2>
-          <p className="text-sm text-[var(--text-secondary)] font-serif">
-            Increase degree <KaTeXMath math="n" /> to see higher derivatives lock{" "}
-            <KaTeXMath math="P_n(x)" /> onto <KaTeXMath math="f(x)" />, while the
-            2nd-order osculating circle visualizes curvature{" "}
+          <p className="text-xs text-[var(--text-secondary)] font-serif">
+            Increase <KaTeXMath math="n" /> to lock <KaTeXMath math="P_n(x)" />{" "}
+            onto <KaTeXMath math="f(x)" />, while the osculating circle shows{" "}
             <KaTeXMath math="\kappa(a) = 1/R" />.
           </p>
         </div>
 
-        <button
-          type="button"
-          onClick={() => {
-            setDegreeN(3);
-            setCenterA(preset.defaultA);
-            setShowOsculating(true);
-          }}
-          className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-sans border border-[var(--border-subtle)] bg-[var(--bg-canvas)] text-[var(--text-secondary)]"
-        >
-          <RotateCcw className="w-3.5 h-3.5" aria-hidden="true" /> Reset
-        </button>
-      </div>
-
-      {/* Presets */}
-      <div className="flex flex-wrap gap-2">
-        {TAYLOR_CURV_PRESETS.map((p) => {
-          const active = p.id === preset.id;
-          return (
-            <button
-              key={p.id}
-              type="button"
-              aria-pressed={active}
-              onClick={() => handleSelectPreset(p)}
-              className={`px-3 py-1.5 text-xs font-sans border transition-colors ${
-                active
-                  ? "border-[var(--math-ink-upper)] bg-[var(--bg-canvas)] text-[var(--math-ink-upper)] font-medium"
-                  : "border-[var(--border-subtle)] bg-[var(--bg-canvas)] text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
-              }`}
-            >
-              {p.label}
-            </button>
-          );
-        })}
+        {/* Presets */}
+        <div className="flex flex-wrap gap-1.5">
+          {TAYLOR_CURV_PRESETS.map((p) => {
+            const active = p.id === preset.id;
+            return (
+              <button
+                key={p.id}
+                type="button"
+                aria-pressed={active}
+                onClick={() => handleSelectPreset(p)}
+                className={`px-2.5 py-1 text-xs font-sans border transition-colors ${
+                  active
+                    ? "border-[var(--math-ink-upper)] bg-[var(--bg-canvas)] text-[var(--math-ink-upper)] font-medium"
+                    : "border-[var(--border-subtle)] bg-[var(--bg-canvas)] text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
+                }`}
+              >
+                {p.label}
+              </button>
+            );
+          })}
+        </div>
       </div>
 
       {/* Controls */}
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-4 p-4 border border-[var(--border-subtle)] bg-[var(--bg-canvas)]">
-        <div className="space-y-1">
+      <div className="grid grid-cols-1 md:grid-cols-12 gap-3 p-3 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] items-center">
+        <div className="md:col-span-4 space-y-1">
           <div className="flex justify-between text-xs font-sans">
             <span className="text-[var(--text-secondary)]">Polynomial Degree n</span>
             <span className="font-tabular-mono font-semibold text-[var(--math-ink-sweep)]">
@@ -273,7 +260,7 @@ export function TaylorCurvatureLab() {
           />
         </div>
 
-        <div className="space-y-1">
+        <div className="md:col-span-4 space-y-1">
           <div className="flex justify-between text-xs font-sans">
             <span className="text-[var(--text-secondary)]">Expansion Center a</span>
             <span className="font-tabular-mono text-[var(--math-ink-x)]">
@@ -292,7 +279,7 @@ export function TaylorCurvatureLab() {
           />
         </div>
 
-        <div className="flex items-center">
+        <div className="md:col-span-4 flex flex-wrap items-center justify-between gap-2">
           <label className="inline-flex items-center gap-2 text-xs font-sans text-[var(--text-primary)] cursor-pointer">
             <input
               type="checkbox"
@@ -301,16 +288,27 @@ export function TaylorCurvatureLab() {
               className="accent-[#029091]"
             />
             <span>
-              Overlay Osculating Circle (<KaTeXMath math="R = 1/\kappa(a)" />)
+              Osculating Circle (<KaTeXMath math="R = 1/\kappa" />)
             </span>
           </label>
+          <button
+            type="button"
+            onClick={() => {
+              setDegreeN(3);
+              setCenterA(preset.defaultA);
+              setShowOsculating(true);
+            }}
+            className="inline-flex items-center gap-1 px-2.5 py-1 text-xs font-sans border border-[var(--border-subtle)] bg-[var(--bg-panel)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] cursor-pointer"
+          >
+            <RotateCcw className="w-3.5 h-3.5" aria-hidden="true" /> Reset
+          </button>
         </div>
       </div>
 
       {/* Dual Viewports */}
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
         {/* Left: Function + Taylor P_n + Osculating Circle */}
-        <div className="space-y-2">
+        <div className="space-y-1">
           <span className="text-xs font-sans font-medium text-[var(--text-primary)] block">
             1. Function <KaTeXMath math="f(x)" />, Taylor{" "}
             <KaTeXMath math={`P_{${degreeN}}(x)`} /> &amp; Osculating Circle
@@ -319,14 +317,14 @@ export function TaylorCurvatureLab() {
             xRange={preset.xRange}
             yRange={preset.yRange}
             width={460}
-            height={300}
+            height={295}
             xLabel="x"
             yLabel="y"
             xColor="#8D9FCE"
             yColor="#D35323"
             ariaLabel="Taylor polynomial approximation and osculating curvature circle"
             onSelectPoint={(wx) => setCenterA(Number(wx.toFixed(2)))}
-            className="w-full h-72 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] select-none"
+            className="w-full h-[295px] border border-[var(--border-subtle)] bg-[var(--bg-canvas)] select-none"
           >
             {({ toSvgX, toSvgY }) => (
               <>
@@ -389,7 +387,7 @@ export function TaylorCurvatureLab() {
         </div>
 
         {/* Right: Remainder Error |R_n(x)| */}
-        <div className="space-y-2">
+        <div className="space-y-1">
           <span className="text-xs font-sans font-medium text-[var(--text-primary)] block">
             2. Pointwise Remainder Error{" "}
             <KaTeXMath math={`|R_{${degreeN}}(x)| = |f(x) - P_{${degreeN}}(x)|`} />
@@ -398,13 +396,13 @@ export function TaylorCurvatureLab() {
             xRange={preset.xRange}
             yRange={[-0.1, 2.2]}
             width={460}
-            height={300}
+            height={295}
             xLabel="x"
             yLabel="|R_n(x)|"
             xColor="#8D9FCE"
             yColor="#B95869"
             ariaLabel="Pointwise Taylor remainder error curve"
-            className="w-full h-72 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] select-none"
+            className="w-full h-[295px] border border-[var(--border-subtle)] bg-[var(--bg-canvas)] select-none"
           >
             {({ toSvgX, toSvgY }) => (
               <>
@@ -429,7 +427,7 @@ export function TaylorCurvatureLab() {
       </div>
 
       {/* Live Curvature & Derivatives Readout */}
-      <div className="grid grid-cols-2 md:grid-cols-4 gap-3 p-4 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] text-xs font-tabular-mono">
+      <div className="grid grid-cols-2 md:grid-cols-4 gap-3 px-3 py-2 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] text-xs font-tabular-mono">
         <div>
           <span className="text-[var(--text-secondary)] block font-sans">
             Slope f&apos;(a)
@@ -464,7 +462,7 @@ export function TaylorCurvatureLab() {
         </div>
       </div>
 
-      <div className="p-3.5 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] text-xs text-[var(--text-secondary)] font-serif">
+      <div className="px-3 py-2 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] text-xs text-[var(--text-secondary)] font-serif">
         <strong className="text-[var(--text-primary)] font-sans">
           Osculation Insight:
         </strong>{" "}

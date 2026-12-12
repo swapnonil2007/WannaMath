@@ -277,19 +277,19 @@ export function ConvergenceTestsTutorialLab() {
       className="border border-[var(--border-strong)] bg-[var(--bg-panel)]"
     >
       {/* Header + Test Selector Tabs */}
-      <div className="border-b border-[var(--border-subtle)] px-6 py-4 space-y-3 bg-[var(--bg-elevated)]">
-        <div className="flex flex-wrap items-center justify-between gap-3">
-          <div className="space-y-1">
+      <div className="border-b border-[var(--border-subtle)] px-4 py-2.5 space-y-2 bg-[var(--bg-elevated)]">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <div className="space-y-0.5">
             <span className="px-2 py-0.5 text-[11px] font-tabular-mono uppercase tracking-wider border border-[var(--math-ink-diff)] text-[var(--math-ink-diff)] bg-[var(--bg-canvas)]">
               LAB 3.2.5B • CONVERGENCE TEST TUTORIALS &amp; SEQUENCE VISUALIZER
             </span>
-            <h2 className="font-math-serif text-xl sm:text-2xl font-semibold text-[var(--text-primary)]">
+            <h2 className="font-math-serif text-lg sm:text-xl font-semibold text-[var(--text-primary)]">
               Complete Convergence Decision Toolkit: Six Classical Tests with Live Visualizations
             </h2>
           </div>
 
           <span
-            className={`px-3 py-1 text-xs font-tabular-mono border inline-flex items-center gap-1.5 ${
+            className={`px-2.5 py-1 text-xs font-tabular-mono border inline-flex items-center gap-1.5 ${
               seriesData.verdict === "converges"
                 ? "border-[var(--math-ink-y)] text-[var(--math-ink-y)] bg-[#96B898]/15"
                 : seriesData.verdict === "diverges"
@@ -315,7 +315,7 @@ export function ConvergenceTestsTutorialLab() {
                 type="button"
                 aria-pressed={active}
                 onClick={() => handleSelectTest(spec)}
-                className={`px-3 py-1.5 text-xs font-tabular-mono border transition-colors ${
+                className={`px-2.5 py-1 text-xs font-tabular-mono border transition-colors cursor-pointer ${
                   active
                     ? "bg-[var(--bg-canvas)] text-[var(--text-primary)] font-semibold"
                     : "border-[var(--border-subtle)] bg-[var(--bg-panel)] text-[var(--text-secondary)] hover:border-[var(--border-strong)]"
@@ -336,8 +336,8 @@ export function ConvergenceTestsTutorialLab() {
       {/* Main Content Split */}
       <div className="grid grid-cols-1 lg:grid-cols-12">
         {/* Left: Detailed Tutorial & Worked Proof */}
-        <div className="lg:col-span-6 border-b lg:border-b-0 lg:border-r border-[var(--border-subtle)] p-6 space-y-5 bg-[var(--bg-canvas)]">
-          <div className="space-y-1.5">
+        <div className="lg:col-span-6 border-b lg:border-b-0 lg:border-r border-[var(--border-subtle)] p-4 space-y-2.5 bg-[var(--bg-canvas)]">
+          <div className="space-y-1">
             <div
               className="flex items-center gap-2 text-xs font-tabular-mono"
               style={{ color: getAdaptiveAccentInk(activeSpec.accentHex) }}
@@ -345,26 +345,26 @@ export function ConvergenceTestsTutorialLab() {
               <BookOpen className="w-3.5 h-3.5" aria-hidden="true" />
               <span>STEP-BY-STEP TEST TUTORIAL</span>
             </div>
-            <h3 className="font-math-serif text-xl font-semibold text-[var(--text-primary)]">
+            <h3 className="font-math-serif text-lg font-semibold text-[var(--text-primary)]">
               {activeSpec.fullTitle}
             </h3>
-            <p className="font-math-serif text-sm text-[var(--text-secondary)] leading-relaxed">
+            <p className="font-math-serif text-xs text-[var(--text-secondary)] leading-relaxed">
               <strong>When to Use:</strong> {activeSpec.whenToUse}
             </p>
           </div>
 
           {/* Hypothesis & Theorem Verdict Box */}
-          <div className="p-4 border border-[var(--border-subtle)] bg-[var(--bg-panel)] space-y-3">
+          <div className="p-3 border border-[var(--border-subtle)] bg-[var(--bg-panel)] space-y-2">
             <div>
-              <span className="text-[10px] font-tabular-mono uppercase tracking-wider text-[var(--text-muted)] block mb-1">
+              <span className="text-[10px] font-tabular-mono uppercase tracking-wider text-[var(--text-muted)] block mb-0.5">
                 REQUIRED HYPOTHESIS / LIMIT
               </span>
               <div className="overflow-x-auto">
                 <KaTeXMath math={activeSpec.hypothesisLatex} block />
               </div>
             </div>
-            <div className="pt-2 border-t border-[var(--border-subtle)]">
-              <span className="text-[10px] font-tabular-mono uppercase tracking-wider text-[var(--math-ink-y)] block mb-1">
+            <div className="pt-1.5 border-t border-[var(--border-subtle)]">
+              <span className="text-[10px] font-tabular-mono uppercase tracking-wider text-[var(--math-ink-y)] block mb-0.5">
                 CONCLUSION RULE
               </span>
               <div className="overflow-x-auto">
@@ -374,13 +374,13 @@ export function ConvergenceTestsTutorialLab() {
           </div>
 
           {/* Worked Example */}
-          <div className="p-4 border border-[var(--border-subtle)] bg-[var(--bg-panel)] space-y-2.5">
+          <div className="p-3 border border-[var(--border-subtle)] bg-[var(--bg-panel)] space-y-1.5">
             <span className="text-xs font-tabular-mono font-semibold text-[var(--math-ink-diff)] block">
               {activeSpec.workedExampleTitle}
             </span>
-            <div className="space-y-2 overflow-x-auto">
+            <div className="space-y-1.5 overflow-x-auto">
               {activeSpec.workedStepsLatex.map((st, idx) => (
-                <div key={idx} className="p-2 border border-[var(--border-subtle)] bg-[var(--bg-canvas)]">
+                <div key={idx} className="px-2 py-1 border border-[var(--border-subtle)] bg-[var(--bg-canvas)]">
                   <KaTeXMath math={st} block />
                 </div>
               ))}
@@ -388,16 +388,16 @@ export function ConvergenceTestsTutorialLab() {
           </div>
 
           {/* Pitfall / Common Mistake Callout */}
-          <div className="p-3.5 border border-[var(--math-ink-sweep)]/60 bg-[#D35323]/10 flex items-start gap-2.5">
+          <div className="p-2.5 border border-[var(--math-ink-sweep)]/60 bg-[#D35323]/10 flex items-start gap-2">
             <HelpCircle className="w-4 h-4 text-[var(--math-ink-sweep)] shrink-0 mt-0.5" aria-hidden="true" />
-            <p className="font-math-serif text-xs text-[var(--text-primary)] leading-relaxed">
+            <p className="font-math-serif text-xs text-[var(--text-primary)] leading-snug">
               {activeSpec.pitfallWarning}
             </p>
           </div>
         </div>
 
         {/* Right: Interactive Sequence & Partial-Sum Visualizer */}
-        <div className="lg:col-span-6 p-6 space-y-4 bg-[var(--bg-panel)]">
+        <div className="lg:col-span-6 p-4 space-y-2.5 bg-[var(--bg-panel)]">
           <div className="flex flex-wrap items-center justify-between gap-2 text-xs font-tabular-mono">
             <span className="text-[var(--math-ink-x)]">
               Bars = Terms <KaTeXMath math="a_n" /> • Step Curve = Partial Sums <KaTeXMath math="S_N" />
@@ -412,8 +412,9 @@ export function ConvergenceTestsTutorialLab() {
             yRange={[seriesData.yMin, seriesData.yMax]}
             xLabel="n"
             yLabel="aₙ / Sₙ"
-            height={305}
+            height={300}
             ariaLabel="Interactive Partial Sums and Term Decay Visualizer"
+            className="w-full h-[300px] border border-[var(--border-subtle)] bg-[var(--bg-canvas)] select-none"
           >
             {({ toSvgX, toSvgY }) => {
               const sumPath = seriesData.terms
@@ -489,7 +490,7 @@ export function ConvergenceTestsTutorialLab() {
           </SvgCoordinatePlane2D>
 
           {/* Parameter & Horizon Sliders */}
-          <div className="p-4 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] space-y-3">
+          <div className="p-3 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] space-y-2">
             <div className="space-y-1">
               <div className="flex justify-between text-xs font-tabular-mono text-[var(--math-ink-diff)]">
                 <span>{activeSpec.paramLabel}</span>
@@ -507,7 +508,7 @@ export function ConvergenceTestsTutorialLab() {
               />
             </div>
 
-            <div className="space-y-1 pt-2 border-t border-[var(--border-subtle)]">
+            <div className="space-y-1 pt-1.5 border-t border-[var(--border-subtle)]">
               <div className="flex justify-between text-xs font-tabular-mono text-[var(--math-ink-x)]">
                 <span>Number of Partial Sum Terms N</span>
                 <span>N = {maxN}</span>
@@ -526,7 +527,7 @@ export function ConvergenceTestsTutorialLab() {
           </div>
 
           {/* Live Diagnostic Readout */}
-          <div className="p-3 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] text-xs font-tabular-mono flex flex-wrap items-center justify-between gap-2">
+          <div className="px-3 py-2 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] text-xs font-tabular-mono flex flex-wrap items-center justify-between gap-2">
             <span className="text-[var(--text-secondary)]">
               {activeSpec.metricLabel(maxN, paramVal)}
             </span>

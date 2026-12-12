@@ -29,7 +29,7 @@ interface USubPreset {
 const USUB_PRESETS: USubPreset[] = [
   {
     id: "poly-root",
-    label: "u = x² + 1: ∫ 2x √(x² + 1) dx",
+    label: "∫ 2x √(x² + 1) dx",
     a: 0.2,
     b: 1.8,
     g: (x) => x * x + 1,
@@ -45,7 +45,7 @@ const USUB_PRESETS: USubPreset[] = [
   },
   {
     id: "gaussian-trig",
-    label: "u = sin(x): ∫ cos(x) e^{sin x} dx",
+    label: "∫ cos(x) e^{sin x} dx",
     a: 0.0,
     b: 1.45,
     g: (x) => Math.sin(x),
@@ -76,7 +76,7 @@ interface IbpPreset {
 const IBP_PRESETS: IbpPreset[] = [
   {
     id: "x-exp",
-    label: "∫ x e^x dx (u = x, dv = e^x dx)",
+    label: "∫ x e^x dx",
     tStart: 0.0,
     tEnd: 1.2,
     u: (t) => t,
@@ -87,7 +87,7 @@ const IBP_PRESETS: IbpPreset[] = [
   },
   {
     id: "ln-x",
-    label: "∫ ln(x) dx (u = ln x, dv = dx)",
+    label: "∫ ln(x) dx",
     tStart: 1.0,
     tEnd: 3.2,
     u: (t) => Math.log(t),
@@ -98,7 +98,7 @@ const IBP_PRESETS: IbpPreset[] = [
   },
   {
     id: "sin-cos",
-    label: "∫ x sin(x) dx (u = x, dv = sin x dx)",
+    label: "∫ x sin(x) dx",
     tStart: 0.0,
     tEnd: 2.3,
     u: (t) => t,
@@ -245,19 +245,19 @@ export function SubstitutionIBPLab() {
       .join(" ");
 
   return (
-    <section className="border border-[var(--border-strong)] bg-[var(--bg-panel)] p-6 space-y-6">
-      <div className="flex flex-wrap items-start justify-between gap-4 border-b border-[var(--border-subtle)] pb-4">
-        <div className="space-y-1 max-w-3xl">
+    <section className="border border-[var(--border-strong)] bg-[var(--bg-panel)] p-4 space-y-3.5">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--border-subtle)] pb-2.5">
+        <div className="space-y-0.5 max-w-2xl">
           <div className="flex items-center gap-2 text-xs font-tabular-mono uppercase tracking-wider text-[var(--math-ink-y)]">
             <span>Lab 1.3.3A</span>
             <span>•</span>
             <span>Integration Techniques Geometry</span>
           </div>
-          <h2 className="text-xl font-serif font-semibold text-[var(--text-primary)]">
+          <h2 className="text-lg font-serif font-semibold text-[var(--text-primary)]">
             1D Domain Stretch (<KaTeXMath math="u" />-Sub) &amp;{" "}
             <KaTeXMath math="(u,v)" /> Area Partition (IBP) Lab
           </h2>
-          <p className="text-sm text-[var(--text-secondary)] font-serif">
+          <p className="text-xs text-[var(--text-secondary)] font-serif">
             Toggle between <strong>Integration by Parts</strong> rectangular area
             complementarity and <strong>u-Substitution</strong> domain rescaling.
           </p>
@@ -268,7 +268,7 @@ export function SubstitutionIBPLab() {
             type="button"
             aria-pressed={mode === "ibp"}
             onClick={() => setMode("ibp")}
-            className={`px-3 py-1.5 text-xs font-sans transition-colors ${
+            className={`px-3 py-1.5 text-xs font-sans transition-colors cursor-pointer ${
               mode === "ibp"
                 ? "bg-[#96B898] text-[#1E1F22] font-semibold"
                 : "text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
@@ -280,7 +280,7 @@ export function SubstitutionIBPLab() {
             type="button"
             aria-pressed={mode === "usub"}
             onClick={() => setMode("usub")}
-            className={`px-3 py-1.5 text-xs font-sans transition-colors ${
+            className={`px-3 py-1.5 text-xs font-sans transition-colors cursor-pointer ${
               mode === "usub"
                 ? "bg-[#016869] text-[#FFFBE4] font-semibold"
                 : "text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
@@ -292,16 +292,16 @@ export function SubstitutionIBPLab() {
       </div>
 
       {mode === "ibp" ? (
-        <div className="space-y-6">
+        <div className="space-y-3">
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <div className="flex flex-wrap gap-2">
+            <div className="flex flex-wrap gap-1.5">
               {IBP_PRESETS.map((p) => (
                 <button
                   key={p.id}
                   type="button"
                   aria-pressed={p.id === ibpPreset.id}
                   onClick={() => selectIbpPreset(p)}
-                  className={`px-3 py-1.5 text-xs font-sans border transition-colors ${
+                  className={`px-2.5 py-1 text-xs font-sans border transition-colors ${
                     p.id === ibpPreset.id
                       ? "border-[var(--math-ink-y)] bg-[var(--bg-canvas)] text-[var(--math-ink-y)] font-medium"
                       : "border-[var(--border-subtle)] bg-[var(--bg-canvas)] text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
@@ -311,50 +311,53 @@ export function SubstitutionIBPLab() {
                 </button>
               ))}
             </div>
+          </div>
+
+          <div className="p-3 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] flex flex-wrap items-center gap-3">
+            <div className="flex-1 min-w-[240px] space-y-1">
+              <div className="flex justify-between text-xs font-sans">
+                <span className="text-[var(--text-secondary)]">
+                  Upper Parameter <KaTeXMath math="t_1" /> ({ibpPreset.uLabel},{" "}
+                  {ibpPreset.vLabel})
+                </span>
+                <span className="font-tabular-mono text-[var(--math-ink-sweep)]">
+                  t₁ = {tUpper.toFixed(2)}
+                </span>
+              </div>
+              <input
+                type="range"
+                min={ibpPreset.tStart + 0.25}
+                max={ibpPreset.tEnd + 0.5}
+                step={0.05}
+                value={tUpper}
+                onChange={(e) => setTUpper(Number(e.target.value))}
+                aria-label="Upper parameter bound t1"
+                className="w-full accent-[#D35323]"
+              />
+            </div>
+
             <button
               type="button"
               onClick={() => selectIbpPreset(ibpPreset)}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-sans border border-[var(--border-subtle)] bg-[var(--bg-canvas)] text-[var(--text-secondary)]"
+              className="inline-flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-sans border border-[var(--border-subtle)] bg-[var(--bg-panel)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] cursor-pointer shrink-0"
             >
               <RotateCcw className="w-3.5 h-3.5" aria-hidden="true" /> Reset
             </button>
           </div>
 
-          <div className="p-4 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] space-y-2">
-            <div className="flex justify-between text-xs font-sans">
-              <span className="text-[var(--text-secondary)]">
-                Upper Parameter <KaTeXMath math="t_1" /> ({ibpPreset.uLabel},{" "}
-                {ibpPreset.vLabel})
-              </span>
-              <span className="font-tabular-mono text-[var(--math-ink-sweep)]">
-                t₁ = {tUpper.toFixed(2)}
-              </span>
-            </div>
-            <input
-              type="range"
-              min={ibpPreset.tStart + 0.25}
-              max={ibpPreset.tEnd + 0.5}
-              step={0.05}
-              value={tUpper}
-              onChange={(e) => setTUpper(Number(e.target.value))}
-              aria-label="Upper parameter bound t1"
-              className="w-full accent-[#D35323]"
-            />
-          </div>
-
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-4">
             <div className="lg:col-span-7">
               <SvgCoordinatePlane2D
                 xRange={ibpModel.uRange}
                 yRange={ibpModel.vRange}
                 width={520}
-                height={330}
+                height={305}
                 xLabel="u"
                 yLabel="v"
                 xColor="#8D9FCE"
                 yColor="#029091"
                 ariaLabel="Integration by parts rectangular partition in (u, v) plane"
-                className="w-full h-72 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] select-none"
+                className="w-full h-[305px] border border-[var(--border-subtle)] bg-[var(--bg-canvas)] select-none"
               >
                 {({ toSvgX, toSvgY }) => {
                   const ox = toSvgX(0);
@@ -424,8 +427,8 @@ export function SubstitutionIBPLab() {
               </SvgCoordinatePlane2D>
             </div>
 
-            <div className="lg:col-span-5 space-y-3">
-              <div className="p-4 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] space-y-2 text-xs font-tabular-mono">
+            <div className="lg:col-span-5 space-y-2.5">
+              <div className="p-3 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] space-y-1.5 text-xs font-tabular-mono">
                 <span className="font-sans uppercase tracking-wider text-[var(--text-secondary)] block">
                   Rectangular Area Balance
                 </span>
@@ -435,7 +438,7 @@ export function SubstitutionIBPLab() {
                 <div className="text-[var(--math-ink-x)]">
                   ∫ v du (Periwinkle) = {ibpModel.intVdu.toFixed(5)}
                 </div>
-                <div className="border-t border-[var(--border-subtle)] pt-2 text-[var(--math-ink-diff)] font-semibold">
+                <div className="border-t border-[var(--border-subtle)] pt-1.5 text-[var(--math-ink-diff)] font-semibold">
                   Sum = {(ibpModel.intUdv + ibpModel.intVdu).toFixed(5)}
                 </div>
                 <div className="text-[var(--math-ink-sweep)] font-semibold">
@@ -443,22 +446,22 @@ export function SubstitutionIBPLab() {
                 </div>
               </div>
 
-              <div className="p-3.5 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] text-xs text-[var(--text-secondary)] font-serif">
+              <div className="p-3 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] text-xs text-[var(--text-secondary)] font-serif">
                 {ibpPreset.note}
               </div>
             </div>
           </div>
         </div>
       ) : (
-        <div className="space-y-6">
-          <div className="flex flex-wrap gap-2">
+        <div className="space-y-3">
+          <div className="flex flex-wrap gap-1.5">
             {USUB_PRESETS.map((p) => (
               <button
                 key={p.id}
                 type="button"
                 aria-pressed={p.id === uSubPreset.id}
                 onClick={() => selectUSubPreset(p)}
-                className={`px-3 py-1.5 text-xs font-sans border transition-colors ${
+                className={`px-2.5 py-1 text-xs font-sans border transition-colors ${
                   p.id === uSubPreset.id
                     ? "border-[var(--math-ink-z)] bg-[var(--bg-canvas)] text-[var(--math-ink-z)] font-medium"
                     : "border-[var(--border-subtle)] bg-[var(--bg-canvas)] text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
@@ -469,31 +472,41 @@ export function SubstitutionIBPLab() {
             ))}
           </div>
 
-          <div className="p-4 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] space-y-2">
-            <div className="flex flex-wrap justify-between gap-2 text-xs font-sans">
-              <span>
-                Strip Cursor <KaTeXMath math="x_0 \in [a, b]" /> → Mapped{" "}
-                <KaTeXMath math="u_0 = g(x_0)" />
-              </span>
-              <span className="font-tabular-mono text-[var(--math-ink-sweep)]">
-                dx = {uSubModel.dx.toFixed(2)} → du = g&apos;(x₀)dx ={" "}
-                {uSubModel.du.toFixed(3)}
-              </span>
+          <div className="p-3 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] flex flex-wrap items-center gap-3">
+            <div className="flex-1 min-w-[240px] space-y-1">
+              <div className="flex flex-wrap justify-between gap-2 text-xs font-sans">
+                <span>
+                  Strip Cursor <KaTeXMath math="x_0 \in [a, b]" /> → Mapped{" "}
+                  <KaTeXMath math="u_0 = g(x_0)" />
+                </span>
+                <span className="font-tabular-mono text-[var(--math-ink-sweep)]">
+                  dx = {uSubModel.dx.toFixed(2)} → du = g&apos;(x₀)dx ={" "}
+                  {uSubModel.du.toFixed(3)}
+                </span>
+              </div>
+              <input
+                type="range"
+                min={uSubPreset.a}
+                max={uSubPreset.b - 0.1}
+                step={0.02}
+                value={probeX}
+                onChange={(e) => setProbeX(Number(e.target.value))}
+                aria-label="Strip cursor x0"
+                className="w-full accent-[#D35323]"
+              />
             </div>
-            <input
-              type="range"
-              min={uSubPreset.a}
-              max={uSubPreset.b - 0.1}
-              step={0.02}
-              value={probeX}
-              onChange={(e) => setProbeX(Number(e.target.value))}
-              aria-label="Strip cursor x0"
-              className="w-full accent-[#D35323]"
-            />
+
+            <button
+              type="button"
+              onClick={() => selectUSubPreset(uSubPreset)}
+              className="inline-flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-sans border border-[var(--border-subtle)] bg-[var(--bg-panel)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] cursor-pointer shrink-0"
+            >
+              <RotateCcw className="w-3.5 h-3.5" aria-hidden="true" /> Reset
+            </button>
           </div>
 
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-            <div className="space-y-2">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
+            <div className="space-y-1">
               <div className="flex justify-between text-xs font-sans">
                 <span className="font-medium text-[var(--text-primary)]">
                   1. Original Domain <KaTeXMath math="[a, b]" />
@@ -506,13 +519,13 @@ export function SubstitutionIBPLab() {
                 xRange={uSubPreset.xRange}
                 yRange={uSubPreset.yRangeX}
                 width={460}
-                height={280}
+                height={295}
                 xLabel="x"
                 yLabel="f(g(x))g'(x)"
                 xColor="#8D9FCE"
                 yColor="#D35323"
                 ariaLabel="Original x-domain integrand"
-                className="w-full h-64 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] select-none"
+                className="w-full h-[295px] border border-[var(--border-subtle)] bg-[var(--bg-canvas)] select-none"
               >
                 {({ toSvgX, toSvgY }) => {
                   const zy = toSvgY(0);
@@ -539,7 +552,7 @@ export function SubstitutionIBPLab() {
               </SvgCoordinatePlane2D>
             </div>
 
-            <div className="space-y-2">
+            <div className="space-y-1">
               <div className="flex justify-between text-xs font-sans">
                 <span className="font-medium text-[var(--text-primary)]">
                   2. Substituted Domain <KaTeXMath math="[g(a), g(b)]" />
@@ -552,13 +565,13 @@ export function SubstitutionIBPLab() {
                 xRange={uSubPreset.uRange}
                 yRange={uSubPreset.yRangeU}
                 width={460}
-                height={280}
+                height={295}
                 xLabel="u"
                 yLabel="f(u)"
                 xColor="#029091"
                 yColor="#96B898"
                 ariaLabel="Substituted u-domain integrand"
-                className="w-full h-64 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] select-none"
+                className="w-full h-[295px] border border-[var(--border-subtle)] bg-[var(--bg-canvas)] select-none"
               >
                 {({ toSvgX, toSvgY }) => {
                   const zy = toSvgY(0);
@@ -591,7 +604,7 @@ export function SubstitutionIBPLab() {
             </div>
           </div>
 
-          <div className="p-3.5 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] text-xs text-[var(--text-secondary)] font-serif">
+          <div className="px-3 py-2 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] text-xs text-[var(--text-secondary)] font-serif">
             {uSubPreset.note}
           </div>
         </div>

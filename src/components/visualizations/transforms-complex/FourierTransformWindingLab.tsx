@@ -180,24 +180,24 @@ export function FourierTransformWindingLab() {
   };
 
   return (
-    <div className="space-y-5">
-      {/* Control Header */}
-      <div className="rounded-xl border border-[#35383F] bg-[#26282C] p-4">
-        <div className="flex flex-wrap items-center justify-between gap-3">
+    <div className="space-y-3">
+      {/* Control Header (Presets) */}
+      <div className="rounded-xl border border-[#35383F] bg-[#26282C] p-3">
+        <div className="flex flex-wrap items-center justify-between gap-2">
           <div>
             <p className="font-sans text-xs font-semibold uppercase tracking-wider text-[#96B898]">
               Complex Winding Machine & Time–Frequency Uncertainty
             </p>
-            <p className="mt-1 font-serif text-sm text-[#D6DAE2]">{preset.note}</p>
+            <p className="mt-0.5 font-serif text-xs text-[#D6DAE2]">{preset.note}</p>
           </div>
-          <div className="flex flex-wrap gap-2">
+          <div className="flex flex-wrap gap-1.5">
             {PRESETS.map((p) => (
               <button
                 key={p.id}
                 type="button"
                 aria-pressed={presetId === p.id}
                 onClick={() => applyPreset(p)}
-                className={`rounded-lg border px-3 py-1.5 font-sans text-xs font-medium transition-colors ${
+                className={`rounded-lg border px-2.5 py-1 font-sans text-xs font-medium transition-colors ${
                   presetId === p.id
                     ? "border-[#96B898] bg-[#96B898]/15 text-[#F6F0D0]"
                     : "border-[#35383F] bg-[#1E1F22] text-[#A2AAB8] hover:border-[#96B898]/60 hover:text-[#F6F0D0]"
@@ -208,86 +208,88 @@ export function FourierTransformWindingLab() {
             ))}
           </div>
         </div>
+      </div>
 
-        <div className="mt-4 grid gap-3 md:grid-cols-3">
-          <div className="rounded-lg border border-[#35383F] bg-[#1E1F22] p-3">
-            <div className="flex items-center justify-between font-mono text-xs text-[#EF7547]">
-              <span>Winding Freq ω = {fmt(omega, 2)} rad/s</span>
-              <button
-                type="button"
-                aria-pressed={isSweeping}
-                onClick={() => setIsSweeping((s) => !s)}
-                className="rounded border border-[#D35323] bg-[#D35323]/20 px-2 py-0.5 font-sans text-[11px] font-semibold text-[#FBEAA4]"
-              >
-                {isSweeping ? "Pause" : "Sweep ω"}
-              </button>
-            </div>
-            <input
-              type="range"
-              min={0}
-              max={preset.maxFreq}
-              step={0.05}
-              value={omega}
-              onChange={(e) => {
-                setIsSweeping(false);
-                setOmega(parseFloat(e.target.value));
-              }}
-              className="mt-2 w-full accent-[#D35323]"
-              aria-label="Winding frequency ω (rad/s)"
-            />
+      {/* Canvas-Adjacent Sweep Transport & Sliders */}
+      <div className="grid gap-2.5 md:grid-cols-3 rounded-xl border border-[#35383F] bg-[#26282C] p-2.5">
+        <div className="rounded-lg border border-[#35383F] bg-[#1E1F22] px-3 py-2">
+          <div className="flex items-center justify-between font-mono text-xs text-[#EF7547]">
+            <span>Winding Freq ω = {fmt(omega, 2)} rad/s</span>
+            <button
+              type="button"
+              aria-pressed={isSweeping}
+              onClick={() => setIsSweeping((s) => !s)}
+              className="rounded border border-[#D35323] bg-[#D35323]/20 px-2 py-0.5 font-sans text-[11px] font-semibold text-[#FBEAA4]"
+            >
+              {isSweeping ? "Pause" : "Sweep ω"}
+            </button>
           </div>
+          <input
+            type="range"
+            min={0}
+            max={preset.maxFreq}
+            step={0.05}
+            value={omega}
+            onChange={(e) => {
+              setIsSweeping(false);
+              setOmega(parseFloat(e.target.value));
+            }}
+            className="mt-1.5 w-full accent-[#D35323]"
+            aria-label="Winding frequency ω (rad/s)"
+          />
+        </div>
 
-          <label className="rounded-lg border border-[#35383F] bg-[#1E1F22] p-3">
-            <div className="flex justify-between font-mono text-xs text-[#8D9FCE]">
-              <span>Pulse Width Scale a</span>
-              <span>{fmt(widthScale, 2)} s</span>
-            </div>
-            <input
-              type="range"
-              min={0.45}
-              max={2.8}
-              step={0.05}
-              value={widthScale}
-              onChange={(e) => setWidthScale(parseFloat(e.target.value))}
-              className="mt-2 w-full accent-[#8D9FCE]"
-            />
-          </label>
+        <label className="rounded-lg border border-[#35383F] bg-[#1E1F22] px-3 py-2">
+          <div className="flex justify-between font-mono text-xs text-[#8D9FCE]">
+            <span>Pulse Width Scale a</span>
+            <span>{fmt(widthScale, 2)} s</span>
+          </div>
+          <input
+            type="range"
+            min={0.45}
+            max={2.8}
+            step={0.05}
+            value={widthScale}
+            onChange={(e) => setWidthScale(parseFloat(e.target.value))}
+            className="mt-1.5 w-full accent-[#8D9FCE]"
+          />
+        </label>
 
-          <div className="rounded-lg border border-[#35383F] bg-[#1E1F22] p-3 font-mono text-xs tabular-nums">
-            <div className="flex justify-between">
-              <span className="text-[#96B898]">Time Spread Δt:</span>
-              <span>{fmt(ft.deltaT, 3)} s</span>
-            </div>
-            <div className="mt-1 flex justify-between">
-              <span className="text-[#28B7B8]">Bandwidth Δω:</span>
-              <span>{fmt(ft.deltaW, 3)} rad/s</span>
-            </div>
-            <div className="mt-1 flex justify-between text-[#FBEAA4]">
-              <span>Δt · Δω (≥ 0.5):</span>
-              <span>{fmt(ft.uncertaintyProduct, 3)}</span>
-            </div>
+        <div className="rounded-lg border border-[#35383F] bg-[#1E1F22] px-3 py-1.5 font-mono text-xs tabular-nums flex flex-col justify-center">
+          <div className="flex justify-between">
+            <span className="text-[#96B898]">Time Spread Δt:</span>
+            <span>{fmt(ft.deltaT, 3)} s</span>
+          </div>
+          <div className="flex justify-between">
+            <span className="text-[#28B7B8]">Bandwidth Δω:</span>
+            <span>{fmt(ft.deltaW, 3)} rad/s</span>
+          </div>
+          <div className="flex justify-between text-[#FBEAA4]">
+            <span>Δt · Δω (≥ 0.5):</span>
+            <span>{fmt(ft.uncertaintyProduct, 3)}</span>
           </div>
         </div>
       </div>
 
       {/* Three Synchronized Panels: Time Signal -> Winding Coil -> Frequency Spectrum */}
-      <div className="grid gap-5 lg:grid-cols-3">
+      <div className="grid gap-4 lg:grid-cols-3">
         {/* Time Domain */}
-        <div className="rounded-xl border border-[#35383F] bg-[#26282C] p-4">
+        <div className="rounded-xl border border-[#35383F] bg-[#26282C] p-3">
           <h3 className="font-sans text-sm font-semibold text-[#F6F0D0]">
             1. Time Signal <KaTeXMath math="f(t)" />
           </h3>
-          <p className="mb-2 font-sans text-xs text-[#A2AAB8]">
+          <p className="mb-1.5 font-sans text-[11px] text-[#A2AAB8]">
             Adjust pulse width <KaTeXMath math="a" /> to stretch or squeeze time duration.
           </p>
           <SvgCoordinatePlane2D
             xRange={[-6.0, 6.0]}
             yRange={[-1.25, 1.25]}
             width={340}
-            height={280}
+            height={290}
             xLabel="t"
             yLabel="f(t)"
             ariaLabel="Time Domain Signal"
+            className="w-full h-[290px] border border-[#35383F] bg-[#1E1F22] select-none"
           >
             {({ toSvgX, toSvgY }) => {
               const pathD = ft.timePts
@@ -299,21 +301,22 @@ export function FourierTransformWindingLab() {
         </div>
 
         {/* Complex Winding Machine */}
-        <div className="rounded-xl border border-[#35383F] bg-[#26282C] p-4">
+        <div className="rounded-xl border border-[#35383F] bg-[#26282C] p-3">
           <h3 className="font-sans text-sm font-semibold text-[#F6F0D0]">
             2. Winding Coil <KaTeXMath math="f(t)e^{-i\omega t}" />
           </h3>
-          <p className="mb-2 font-sans text-xs text-[#A2AAB8]">
+          <p className="mb-1.5 font-sans text-[11px] text-[#A2AAB8]">
             Gold centroid vector tracks integral <KaTeXMath math="\hat{f}(\omega)" />.
           </p>
           <SvgCoordinatePlane2D
             xRange={[-1.2, 1.2]}
             yRange={[-1.2, 1.2]}
             width={340}
-            height={280}
+            height={290}
             xLabel="Re"
             yLabel="Im"
             ariaLabel="Complex Winding Coil"
+            className="w-full h-[290px] border border-[#35383F] bg-[#1E1F22] select-none"
           >
             {({ toSvgX, toSvgY }) => {
               const ox = toSvgX(0);
@@ -335,21 +338,22 @@ export function FourierTransformWindingLab() {
         </div>
 
         {/* Continuous Magnitude Spectrum */}
-        <div className="rounded-xl border border-[#35383F] bg-[#26282C] p-4">
+        <div className="rounded-xl border border-[#35383F] bg-[#26282C] p-3">
           <h3 className="font-sans text-sm font-semibold text-[#F6F0D0]">
             3. Spectrum <KaTeXMath math="|\hat{f}(\omega)|" />
           </h3>
-          <p className="mb-2 font-sans text-xs text-[#A2AAB8]">
+          <p className="mb-1.5 font-sans text-[11px] text-[#A2AAB8]">
             Click spectrum to snap winding rate <KaTeXMath math="\omega" /> to any peak.
           </p>
           <SvgCoordinatePlane2D
             xRange={[0, preset.maxFreq]}
             yRange={[-0.2, Math.max(2.6, ...ft.specPts.map((p) => p.mag)) * 1.1]}
             width={340}
-            height={280}
+            height={290}
             xLabel="ω"
             yLabel="|f̂(ω)|"
             ariaLabel="Fourier Transform Spectrum"
+            className="w-full h-[290px] border border-[#35383F] bg-[#1E1F22] cursor-crosshair select-none"
             onSelectPoint={(w) => {
               setIsSweeping(false);
               setOmega(Math.max(0, Math.min(preset.maxFreq, Math.round(w * 20) / 20)));
@@ -385,7 +389,7 @@ export function FourierTransformWindingLab() {
         </div>
       </div>
 
-      <div className="rounded-xl border border-[#35383F] bg-[#26282C] p-4 flex flex-wrap items-center justify-between gap-3">
+      <div className="rounded-xl border border-[#35383F] bg-[#26282C] px-3 py-2 flex flex-wrap items-center justify-between gap-2">
         <div className="text-sm text-[#F6F0D0]">
           <KaTeXMath math={preset.fnLatex} />
         </div>

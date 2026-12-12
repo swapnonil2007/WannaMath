@@ -252,26 +252,21 @@ export function TraceDeterminantPhaseLab() {
   return (
     <section
       id="poincare-trace-det-explorer"
-      className="border border-[var(--border-strong)] bg-[var(--bg-panel)] p-6 space-y-6"
+      className="border border-[var(--border-strong)] bg-[var(--bg-panel)] p-4 space-y-3.5"
     >
       {/* Header */}
-      <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b border-[var(--border-subtle)] pb-4">
-        <div className="space-y-1">
-          <span className="text-xs font-tabular-mono uppercase tracking-wider text-[var(--math-ink-z)] block">
+      <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-2 border-b border-[var(--border-subtle)] pb-2.5">
+        <div className="space-y-0.5">
+          <span className="text-[11px] font-tabular-mono uppercase tracking-wider text-[var(--math-ink-z)] block">
             Laboratory 4.3.1.1 • Dual Interactive Poincaré (τ, Δ) Diagram &amp; Linear Phase Portrait
           </span>
-          <h2 className="font-math-serif text-2xl font-semibold text-[var(--text-primary)]">
+          <h2 className="font-math-serif text-lg sm:text-xl font-semibold text-[var(--text-primary)]">
             Trace-Determinant Bifurcation Plane &amp; Eigenvector Phase Explorer
           </h2>
-          <p className="text-sm font-math-serif text-[var(--text-secondary)]">
-            Click anywhere inside the Poincaré <KaTeXMath math="(\tau, \Delta)" /> bifurcation map
-            to jump across nodes, saddles, spirals, and centers—or tune entries of{" "}
-            <KaTeXMath math="A" /> directly and watch eigenvector lines &amp; trajectories morph.
-          </p>
         </div>
 
         <span
-          className="px-3 py-1.5 border border-[var(--border-strong)] bg-[var(--bg-canvas)] text-xs font-tabular-mono font-semibold shrink-0"
+          className="px-3 py-1 border border-[var(--border-strong)] bg-[var(--bg-canvas)] text-xs font-tabular-mono font-semibold shrink-0"
           style={{ color: getAdaptiveAccentInk(analysis.regimeColor) }}
         >
           {analysis.regimeLabel}
@@ -279,7 +274,7 @@ export function TraceDeterminantPhaseLab() {
       </div>
 
       {/* Presets */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2.5">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2">
         {MATRIX_PRESETS.map((p) => {
           const selected = presetId === p.id;
           return (
@@ -288,16 +283,16 @@ export function TraceDeterminantPhaseLab() {
               type="button"
               aria-pressed={selected}
               onClick={() => handleSelectPreset(p)}
-              className={`p-3 border text-left transition-colors ${
+              className={`px-2.5 py-1.5 border text-left transition-colors ${
                 selected
                   ? "border-[var(--math-ink-z)] bg-[var(--bg-canvas)]"
                   : "border-[var(--border-subtle)] bg-[var(--bg-canvas)]/60 hover:border-[var(--border-strong)]"
               }`}
             >
-              <span className="text-[11px] font-tabular-mono text-[var(--math-ink-z)] font-semibold block mb-1">
+              <span className="text-[10px] font-tabular-mono text-[var(--math-ink-z)] font-semibold block">
                 {p.badge}
               </span>
-              <div className="text-xs font-math-serif text-[var(--text-primary)] leading-snug">
+              <div className="text-xs font-math-serif text-[var(--text-primary)] leading-snug truncate">
                 {p.name}
               </div>
             </button>
@@ -306,8 +301,8 @@ export function TraceDeterminantPhaseLab() {
       </div>
 
       {/* Matrix Sliders + Telemetry */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 items-center">
-        <div className="lg:col-span-6 p-4 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] grid grid-cols-2 gap-4">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-3 items-center">
+        <div className="lg:col-span-6 p-2.5 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] grid grid-cols-2 gap-2.5">
           {[
             { label: "a (dx/dt coeff of x)", val: a, set: setA, color: "#8D9FCE" },
             { label: "b (dx/dt coeff of y)", val: b, set: setB, color: "#D5658B" },
@@ -339,14 +334,14 @@ export function TraceDeterminantPhaseLab() {
           ))}
         </div>
 
-        <div className="lg:col-span-6 p-4 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] space-y-2.5">
+        <div className="lg:col-span-6 p-2.5 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] space-y-1.5">
           <div className="text-xs overflow-x-auto">
             <KaTeXMath
               math={`A = \\begin{bmatrix} ${a.toFixed(2)} & ${b.toFixed(2)} \\\\ ${c.toFixed(2)} & ${d.toFixed(2)} \\end{bmatrix}, \\qquad \\tau = ${analysis.tau.toFixed(2)}, \\; \\Delta = ${analysis.delta.toFixed(2)}`}
               block
             />
           </div>
-          <p className="text-xs font-math-serif text-[var(--text-secondary)]">
+          <p className="text-[11px] font-math-serif text-[var(--text-secondary)] leading-snug">
             {presetId === "custom"
               ? "Notice how every 2D linear system with the same (τ, Δ) shares identical eigenvalues and qualitative topology up to a change of basis."
               : activePreset.note}
@@ -355,9 +350,9 @@ export function TraceDeterminantPhaseLab() {
       </div>
 
       {/* Dual 2D Synchronized Planes */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
         {/* Left: Poincaré (τ, Δ) Plane */}
-        <div className="lg:col-span-6 space-y-2.5">
+        <div className="lg:col-span-6 space-y-2">
           <div className="flex items-center justify-between text-xs font-tabular-mono text-[var(--text-muted)]">
             <span className="flex items-center gap-1.5 text-[var(--math-ink-diff)]">
               <Compass className="w-3.5 h-3.5" aria-hidden="true" />
@@ -372,12 +367,12 @@ export function TraceDeterminantPhaseLab() {
             xLabel="τ = tr(A)"
             yLabel="Δ = det(A)"
             width={440}
-            height={360}
+            height={310}
             ariaLabel="Poincare Trace-Determinant bifurcation plane with parabola delta equals tau squared over four"
             onSelectPoint={(tauClick, deltaClick) =>
               handleSelectTauDelta(tauClick, deltaClick)
             }
-            className="w-full h-[360px] border border-[var(--border-subtle)] bg-[var(--bg-canvas)] cursor-crosshair select-none"
+            className="w-full h-[310px] border border-[var(--border-subtle)] bg-[var(--bg-canvas)] cursor-crosshair select-none"
           >
             {({ toSvgX, toSvgY }) => {
               const zeroX = toSvgX(0);
@@ -460,7 +455,7 @@ export function TraceDeterminantPhaseLab() {
         </div>
 
         {/* Right: Live (x, y) Phase Portrait */}
-        <div className="lg:col-span-6 space-y-2.5">
+        <div className="lg:col-span-6 space-y-2">
           <div className="flex items-center justify-between text-xs font-tabular-mono text-[var(--text-muted)]">
             <span className="flex items-center gap-1.5 text-[var(--math-ink-sweep)]">
               <Crosshair className="w-3.5 h-3.5" aria-hidden="true" />
@@ -475,13 +470,13 @@ export function TraceDeterminantPhaseLab() {
             xLabel="x"
             yLabel="y"
             width={440}
-            height={360}
+            height={310}
             ariaLabel="2D linear system phase portrait showing vector field, eigenvectors, and trajectories"
             onSelectPoint={(sx, sy) => {
               const pt: [number, number] = [Number(sx.toFixed(2)), Number(sy.toFixed(2))];
               setCustomSeeds((prev) => [pt, prev[0] ?? [1.45, 0.9]]);
             }}
-            className="w-full h-[360px] border border-[var(--border-subtle)] bg-[var(--bg-canvas)] cursor-crosshair select-none"
+            className="w-full h-[310px] border border-[var(--border-subtle)] bg-[var(--bg-canvas)] cursor-crosshair select-none"
           >
             {({ toSvgX, toSvgY }) => {
               const pathStr = (pts: [number, number][]) =>

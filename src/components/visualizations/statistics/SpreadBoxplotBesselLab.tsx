@@ -194,15 +194,15 @@ export function SpreadBoxplotBesselLab() {
     <section
       id="spread-boxplot-bessel-simulator"
       aria-label="Deviation Squares, Tukey Boxplot and Bessel n-1 Simulator"
-      className="border border-[var(--border-strong)] bg-[var(--bg-panel)] p-5 sm:p-6 space-y-6"
+      className="border border-[var(--border-strong)] bg-[var(--bg-panel)] p-4 space-y-3.5"
     >
       {/* Header & Presets */}
-      <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b border-[var(--border-subtle)] pb-4">
-        <div className="space-y-1">
-          <span className="text-xs font-tabular-mono uppercase tracking-wider text-[var(--math-ink-sweep)] block">
+      <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3 border-b border-[var(--border-subtle)] pb-2.5">
+        <div className="space-y-0.5">
+          <span className="text-[11px] font-tabular-mono uppercase tracking-wider text-[var(--math-ink-sweep)] block">
             LAB S.1.3 • MEASURING SPREAD &amp; DEGREES OF FREEDOM
           </span>
-          <h2 className="font-math-serif text-2xl font-semibold text-[var(--text-primary)]">
+          <h2 className="font-math-serif text-lg sm:text-xl font-semibold text-[var(--text-primary)]">
             Deviation Squares, Tukey Boxplots &amp; Bessel&apos;s (n − 1) Simulator
           </h2>
           <p className="text-xs text-[var(--text-secondary)] font-math-serif">
@@ -217,7 +217,7 @@ export function SpreadBoxplotBesselLab() {
               type="button"
               aria-pressed={presetId === p.id}
               onClick={() => selectPreset(p.id)}
-              className={`px-3 py-1.5 text-xs font-tabular-mono border transition-colors cursor-pointer ${
+              className={`px-2.5 py-1 text-xs font-tabular-mono border transition-colors cursor-pointer ${
                 presetId === p.id
                   ? "bg-[var(--bg-canvas)] text-[var(--text-primary)] border-[var(--border-strong)] font-semibold"
                   : "bg-[var(--bg-panel-elevated)] text-[var(--text-secondary)] border-[var(--border-subtle)] hover:text-[var(--text-primary)]"
@@ -229,78 +229,75 @@ export function SpreadBoxplotBesselLab() {
         </div>
       </div>
 
-      {/* Part 1: Deviation Squares & Aligned Boxplot */}
-      <div className="space-y-4 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-4">
-        <div className="flex flex-wrap items-center justify-between gap-3">
-          <div className="space-y-0.5">
-            <span className="text-xs font-tabular-mono font-semibold text-[var(--text-primary)] block">
-              1. Geometric Variance Squares &amp; Aligned 1.5×IQR Boxplot (Click axis to add point)
+      {/* Side-by-Side Studio Stage: Part 1 (Deviation Squares + Boxplot) & Part 2 (Bessel Simulator) */}
+      <div className="grid grid-cols-1 xl:grid-cols-12 gap-3.5 items-stretch">
+        {/* Part 1: Deviation Squares & Aligned Boxplot */}
+        <div className="xl:col-span-7 flex flex-col justify-between space-y-2.5 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-3">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <span className="text-xs font-tabular-mono font-semibold text-[var(--text-primary)]">
+              1. Variance Squares &amp; 1.5×IQR Boxplot (Click to add)
             </span>
-            <span className="text-[11px] font-tabular-mono text-[var(--text-muted)]">
-              Squares above axis show (xᵢ − x̄)² • Boxplot below shows Q1, Median, Q3, 1.5×IQR fences &amp; outliers
-            </span>
-          </div>
 
-          <div className="flex flex-wrap items-center gap-2">
-            <div className="flex border border-[var(--border-subtle)] bg-[var(--bg-panel)]">
+            <div className="flex flex-wrap items-center gap-1.5">
+              <div className="flex border border-[var(--border-subtle)] bg-[var(--bg-panel)]">
+                <button
+                  type="button"
+                  aria-pressed={divisorMode === "n-1"}
+                  onClick={() => setDivisorMode("n-1")}
+                  className={`px-2 py-0.5 text-[11px] font-tabular-mono cursor-pointer ${
+                    divisorMode === "n-1"
+                      ? "bg-[var(--bg-panel-elevated)] text-[var(--math-ink-y)] font-semibold"
+                      : "text-[var(--text-muted)]"
+                  }`}
+                >
+                  ÷(n−1)
+                </button>
+                <button
+                  type="button"
+                  aria-pressed={divisorMode === "n"}
+                  onClick={() => setDivisorMode("n")}
+                  className={`px-2 py-0.5 text-[11px] font-tabular-mono cursor-pointer ${
+                    divisorMode === "n"
+                      ? "bg-[var(--bg-panel-elevated)] text-[var(--math-ink-upper)] font-semibold"
+                      : "text-[var(--text-muted)]"
+                  }`}
+                >
+                  ÷n
+                </button>
+              </div>
               <button
                 type="button"
-                aria-pressed={divisorMode === "n-1"}
-                onClick={() => setDivisorMode("n-1")}
-                className={`px-2.5 py-1 text-xs font-tabular-mono cursor-pointer ${
-                  divisorMode === "n-1"
-                    ? "bg-[var(--bg-panel-elevated)] text-[var(--math-ink-y)] font-semibold"
-                    : "text-[var(--text-muted)]"
-                }`}
+                onClick={() =>
+                  setPoints((prev) => (prev.length > 3 ? prev.slice(0, -1) : prev))
+                }
+                className="px-2 py-0.5 text-[11px] font-tabular-mono border border-[var(--border-subtle)] bg-[var(--bg-panel)] text-[var(--text-primary)] hover:border-[var(--border-strong)] cursor-pointer"
               >
-                Sample ÷(n−1)
+                Undo
               </button>
               <button
                 type="button"
-                aria-pressed={divisorMode === "n"}
-                onClick={() => setDivisorMode("n")}
-                className={`px-2.5 py-1 text-xs font-tabular-mono cursor-pointer ${
-                  divisorMode === "n"
-                    ? "bg-[var(--bg-panel-elevated)] text-[var(--math-ink-upper)] font-semibold"
-                    : "text-[var(--text-muted)]"
-                }`}
+                onClick={() => selectPreset(presetId)}
+                className="px-2 py-0.5 text-[11px] font-tabular-mono border border-[var(--border-subtle)] bg-[var(--bg-panel)] text-[var(--text-muted)] hover:text-[var(--text-primary)] cursor-pointer"
               >
-                Biased ÷n
+                Reset
               </button>
             </div>
-            <button
-              type="button"
-              onClick={() =>
-                setPoints((prev) => (prev.length > 3 ? prev.slice(0, -1) : prev))
-              }
-              className="px-2.5 py-1 text-xs font-tabular-mono border border-[var(--border-subtle)] bg-[var(--bg-panel)] text-[var(--text-primary)] hover:border-[var(--border-strong)] cursor-pointer"
-            >
-              Undo
-            </button>
-            <button
-              type="button"
-              onClick={() => selectPreset(presetId)}
-              className="px-2.5 py-1 text-xs font-tabular-mono border border-[var(--border-subtle)] bg-[var(--bg-panel)] text-[var(--text-primary)] hover:border-[var(--border-strong)] cursor-pointer"
-            >
-              Reset
-            </button>
           </div>
-        </div>
 
-        {/* Equal aspect-ratio plane [0,20] x [-5.5, 9.5] so |x_i - xbar| makes true geometric squares */}
-        <SvgCoordinatePlane2D
-          xRange={[0, 20]}
-          yRange={[-5.2, 8.2]}
-          width={900}
-          height={360}
-          padding={36}
-          xLabel="x"
-          yLabel="|x−x̄|"
-          gridDivisions={10}
-          ariaLabel="Geometric variance squares of side |x_i - x_bar| drawn above an aligned Tukey boxplot showing Q1, median, Q3, whiskers, and 1.5xIQR outliers"
-          onSelectPoint={handleAddPoint}
-          className="w-full h-80 border border-[var(--border-subtle)] bg-[var(--bg-panel)] select-none"
-        >
+          {/* Equal aspect-ratio plane [0,20] x [-5.5, 9.5] so |x_i - xbar| makes true geometric squares */}
+          <SvgCoordinatePlane2D
+            xRange={[0, 20]}
+            yRange={[-5.2, 8.2]}
+            width={900}
+            height={360}
+            padding={34}
+            xLabel="x"
+            yLabel="|x−x̄|"
+            gridDivisions={10}
+            ariaLabel="Geometric variance squares of side |x_i - x_bar| drawn above an aligned Tukey boxplot showing Q1, median, Q3, whiskers, and 1.5xIQR outliers"
+            onSelectPoint={handleAddPoint}
+            className="w-full h-[265px] border border-[var(--border-subtle)] bg-[var(--bg-panel)] select-none"
+          >
           {({ toSvgX, toSvgY, innerWidth, innerHeight }) => {
             const xScale = innerWidth / 20;
             const yScale = innerHeight / 13.4;
@@ -528,132 +525,122 @@ export function SpreadBoxplotBesselLab() {
           }}
         </SvgCoordinatePlane2D>
 
-        {/* Telemetry Readout Row */}
-        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5">
-          <div className="p-2.5 border border-[var(--border-subtle)] bg-[var(--bg-panel)]">
-            <span className="text-[10px] font-tabular-mono text-[var(--text-muted)] block">
-              {divisorMode === "n-1" ? "Sample Var s² (n−1)" : "Biased Var σ̂² (n)"}
-            </span>
-            <span className="text-sm font-tabular-mono font-semibold text-[var(--math-ink-z)]">
-              {fmt(stats.activeVar, 2)}
-            </span>
-          </div>
-          <div className="p-2.5 border border-[var(--border-subtle)] bg-[var(--bg-panel)]">
-            <span className="text-[10px] font-tabular-mono text-[var(--text-muted)] block">
-              Std. Dev. ({divisorMode === "n-1" ? "s" : "σ̂"})
-            </span>
-            <span className="text-sm font-tabular-mono font-semibold text-[var(--math-ink-x)]">
-              {fmt(stats.activeSd, 2)}
-            </span>
-          </div>
-          <div className="p-2.5 border border-[var(--border-subtle)] bg-[var(--bg-panel)]">
-            <span className="text-[10px] font-tabular-mono text-[var(--text-muted)] block">
-              IQR (Q3 − Q1)
-            </span>
-            <span className="text-sm font-tabular-mono font-semibold text-[var(--math-ink-grid)]">
-              {fmt(stats.fiveNum.iqr, 2)}
-            </span>
-          </div>
-          <div className="p-2.5 border border-[var(--border-subtle)] bg-[var(--bg-panel)]">
-            <span className="text-[10px] font-tabular-mono text-[var(--text-muted)] block">
-              Full Range
-            </span>
-            <span className="text-sm font-tabular-mono font-semibold text-[var(--text-primary)]">
-              {fmt(stats.fiveNum.max - stats.fiveNum.min, 2)}
-            </span>
-          </div>
-          <div className="p-2.5 border border-[var(--border-subtle)] bg-[var(--bg-panel)]">
-            <span className="text-[10px] font-tabular-mono text-[var(--text-muted)] block">
-              Skewness (γ₁)
-            </span>
-            <span className="text-sm font-tabular-mono font-semibold text-[var(--math-ink-sweep)]">
-              {stats.skew >= 0 ? "+" : ""}
-              {fmt(stats.skew, 2)}
-            </span>
-          </div>
-          <div className="p-2.5 border border-[var(--border-subtle)] bg-[var(--bg-panel)]">
-            <span className="text-[10px] font-tabular-mono text-[var(--text-muted)] block">
-              Excess Kurtosis (γ₂)
-            </span>
-            <span className="text-sm font-tabular-mono font-semibold text-[var(--math-ink-lower)]">
-              {stats.kurt >= 0 ? "+" : ""}
-              {fmt(stats.kurt, 2)}
-            </span>
-          </div>
-        </div>
-      </div>
-
-      {/* Part 2: Bessel's (n - 1) Bias Simulator */}
-      <div className="border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-4 space-y-4">
-        <div className="flex flex-col md:flex-row md:items-center justify-between gap-3 border-b border-[var(--border-subtle)] pb-3">
-          <div className="space-y-1">
-            <span className="text-xs font-tabular-mono uppercase tracking-wider text-[var(--math-ink-y)] block">
-              2. BESSEL&apos;S CORRECTION SIMULATOR • WHY WE DIVIDE BY (n − 1)
-            </span>
-            <p className="text-xs font-math-serif text-[var(--text-secondary)]">
-              True population is <KaTeXMath math="\mathcal{N}(10,\; \sigma^2 = 4.00)" />. Because sample mean{" "}
-              <KaTeXMath math="\bar{x}" /> hugs its own sample closer than true{" "}
-              <KaTeXMath math="\mu" />, dividing by <KaTeXMath math="n" /> systematically underestimates{" "}
-              <KaTeXMath math="\sigma^2" /> by factor <KaTeXMath math="(n-1)/n" />!
-            </p>
-          </div>
-
-          <div className="flex flex-wrap items-center gap-2 shrink-0">
-            <button
-              type="button"
-              onClick={() => appendSamples(1)}
-              className="px-3 py-1.5 text-xs font-tabular-mono border border-[var(--border-strong)] bg-[var(--bg-panel)] hover:bg-[var(--bg-panel-elevated)] text-[var(--text-primary)] cursor-pointer"
-            >
-              Draw 1 Sample
-            </button>
-            <button
-              type="button"
-              onClick={() => appendSamples(50)}
-              className="px-3 py-1.5 text-xs font-tabular-mono border border-[var(--math-ink-y)] bg-[var(--bg-panel)] text-[var(--math-ink-y)] hover:bg-[var(--bg-panel-elevated)] font-semibold cursor-pointer"
-            >
-              Simulate +50
-            </button>
-            <button
-              type="button"
-              onClick={() => appendSamples(250)}
-              className="px-3 py-1.5 text-xs font-tabular-mono border border-[var(--border-subtle)] bg-[var(--bg-panel)] text-[var(--text-primary)] hover:border-[var(--border-strong)] cursor-pointer"
-            >
-              +250
-            </button>
-            <button
-              type="button"
-              onClick={() => appendSamples(15, simN)}
-              className="px-2.5 py-1.5 text-xs font-tabular-mono border border-[var(--border-subtle)] bg-[var(--bg-panel)] text-[var(--text-muted)] hover:text-[var(--text-primary)] cursor-pointer"
-            >
-              Reset
-            </button>
-          </div>
-        </div>
-
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-center">
-          {/* Convergence Chart */}
-          <div className="lg:col-span-8 space-y-2">
-            <div className="flex flex-wrap items-center justify-between text-xs font-tabular-mono">
-              <span className="text-[var(--text-secondary)]">
-                Running Average Variance over {simRuns.length} Samples (n = {simN} each)
+          {/* Telemetry Readout Row */}
+          <div className="grid grid-cols-3 sm:grid-cols-6 gap-2 font-tabular-mono tabular-nums">
+            <div className="p-2 border border-[var(--border-subtle)] bg-[var(--bg-panel)]">
+              <span className="text-[10px] text-[var(--text-muted)] block">
+                {divisorMode === "n-1" ? "Var s² (n−1)" : "Biased σ̂² (n)"}
               </span>
-              <div className="flex items-center gap-3 text-[11px]">
-                <span className="text-[var(--math-ink-grid)]">┆ True σ² = 4.00</span>
-                <span className="text-[var(--math-ink-y)]">━ Avg s² (÷ n−1)</span>
-                <span className="text-[var(--math-ink-upper)]">━ Avg σ̂² (÷ n)</span>
+              <span className="text-xs font-semibold text-[var(--math-ink-z)]">
+                {fmt(stats.activeVar, 2)}
+              </span>
+            </div>
+            <div className="p-2 border border-[var(--border-subtle)] bg-[var(--bg-panel)]">
+              <span className="text-[10px] text-[var(--text-muted)] block">
+                SD ({divisorMode === "n-1" ? "s" : "σ̂"})
+              </span>
+              <span className="text-xs font-semibold text-[var(--math-ink-x)]">
+                {fmt(stats.activeSd, 2)}
+              </span>
+            </div>
+            <div className="p-2 border border-[var(--border-subtle)] bg-[var(--bg-panel)]">
+              <span className="text-[10px] text-[var(--text-muted)] block">
+                IQR (Q3−Q1)
+              </span>
+              <span className="text-xs font-semibold text-[var(--math-ink-grid)]">
+                {fmt(stats.fiveNum.iqr, 2)}
+              </span>
+            </div>
+            <div className="p-2 border border-[var(--border-subtle)] bg-[var(--bg-panel)]">
+              <span className="text-[10px] text-[var(--text-muted)] block">
+                Range
+              </span>
+              <span className="text-xs font-semibold text-[var(--text-primary)]">
+                {fmt(stats.fiveNum.max - stats.fiveNum.min, 2)}
+              </span>
+            </div>
+            <div className="p-2 border border-[var(--border-subtle)] bg-[var(--bg-panel)]">
+              <span className="text-[10px] text-[var(--text-muted)] block">
+                Skew (γ₁)
+              </span>
+              <span className="text-xs font-semibold text-[var(--math-ink-sweep)]">
+                {stats.skew >= 0 ? "+" : ""}
+                {fmt(stats.skew, 2)}
+              </span>
+            </div>
+            <div className="p-2 border border-[var(--border-subtle)] bg-[var(--bg-panel)]">
+              <span className="text-[10px] text-[var(--text-muted)] block">
+                Kurtosis (γ₂)
+              </span>
+              <span className="text-xs font-semibold text-[var(--math-ink-lower)]">
+                {stats.kurt >= 0 ? "+" : ""}
+                {fmt(stats.kurt, 2)}
+              </span>
+            </div>
+          </div>
+        </div>
+
+        {/* Part 2: Bessel's (n - 1) Bias Simulator */}
+        <div className="xl:col-span-5 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-3 flex flex-col justify-between space-y-2.5">
+          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border-subtle)] pb-2">
+            <span className="text-xs font-tabular-mono uppercase tracking-wider text-[var(--math-ink-y)] font-semibold">
+              2. Bessel&apos;s (n − 1) Simulator
+            </span>
+
+            <div className="flex flex-wrap items-center gap-1.5">
+              <button
+                type="button"
+                onClick={() => appendSamples(1)}
+                className="px-2 py-0.5 text-[11px] font-tabular-mono border border-[var(--border-strong)] bg-[var(--bg-panel)] hover:bg-[var(--bg-panel-elevated)] text-[var(--text-primary)] cursor-pointer"
+              >
+                Draw 1
+              </button>
+              <button
+                type="button"
+                onClick={() => appendSamples(50)}
+                className="px-2 py-0.5 text-[11px] font-tabular-mono border border-[var(--math-ink-y)] bg-[var(--bg-panel)] text-[var(--math-ink-y)] hover:bg-[var(--bg-panel-elevated)] font-semibold cursor-pointer"
+              >
+                +50
+              </button>
+              <button
+                type="button"
+                onClick={() => appendSamples(250)}
+                className="px-2 py-0.5 text-[11px] font-tabular-mono border border-[var(--border-subtle)] bg-[var(--bg-panel)] text-[var(--text-primary)] hover:border-[var(--border-strong)] cursor-pointer"
+              >
+                +250
+              </button>
+              <button
+                type="button"
+                onClick={() => appendSamples(15, simN)}
+                className="px-2 py-0.5 text-[11px] font-tabular-mono border border-[var(--border-subtle)] bg-[var(--bg-panel)] text-[var(--text-muted)] hover:text-[var(--text-primary)] cursor-pointer"
+              >
+                Reset
+              </button>
+            </div>
+          </div>
+
+          <div className="space-y-1.5">
+            <div className="flex flex-wrap items-center justify-between text-[11px] font-tabular-mono tabular-nums">
+              <span className="text-[var(--text-secondary)]">
+                Avg Var over {simRuns.length} runs (n={simN})
+              </span>
+              <div className="flex items-center gap-2 text-[10px]">
+                <span className="text-[var(--math-ink-grid)]">┆ σ²=4</span>
+                <span className="text-[var(--math-ink-y)]">━ ÷(n−1)</span>
+                <span className="text-[var(--math-ink-upper)]">━ ÷n</span>
               </div>
             </div>
 
             <SvgCoordinatePlane2D
               xRange={[1, Math.max(15, simRuns.length)]}
               yRange={[0, 7.5]}
-              width={600}
-              height={210}
-              padding={34}
+              width={520}
+              height={250}
+              padding={32}
               xLabel="Runs"
               yLabel="Avg Var"
               ariaLabel="Convergence chart comparing running average of unbiased sample variance divided by n-1 against biased variance divided by n"
-              className="w-full h-52 border border-[var(--border-subtle)] bg-[var(--bg-panel)] select-none"
+              className="w-full h-[250px] border border-[var(--border-subtle)] bg-[var(--bg-panel)] select-none"
             >
               {({ toSvgX, toSvgY }) => {
                 const maxRun = Math.max(15, simRuns.length);
@@ -720,14 +707,14 @@ export function SpreadBoxplotBesselLab() {
           </div>
 
           {/* Sample Size Slider & Running Readouts */}
-          <div className="lg:col-span-4 space-y-3">
-            <div className="p-3 border border-[var(--border-subtle)] bg-[var(--bg-panel)] space-y-2">
-              <div className="flex justify-between text-xs font-tabular-mono">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 items-stretch">
+            <div className="p-2 border border-[var(--border-subtle)] bg-[var(--bg-panel)] space-y-1">
+              <div className="flex justify-between text-xs font-tabular-mono tabular-nums">
                 <label htmlFor="s13-sim-n" className="text-[var(--text-secondary)]">
-                  Sample Size <span className="text-[var(--math-ink-x)]">n</span>
+                  Sample <span className="text-[var(--math-ink-x)]">n</span>
                 </label>
                 <span className="font-semibold text-[var(--text-primary)]">
-                  n = {simN} (df = {simN - 1})
+                  n={simN} (df={simN - 1})
                 </span>
               </div>
               <input
@@ -740,37 +727,30 @@ export function SpreadBoxplotBesselLab() {
                 onChange={(e) => handleSimNChange(Number(e.target.value))}
                 className="w-full accent-[#96B898] cursor-pointer"
               />
-              <p className="text-[11px] font-math-serif text-[var(--text-muted)]">
-                At <KaTeXMath math={`n=${simN}`} />, dividing by <KaTeXMath math="n" /> loses{" "}
-                <span className="font-tabular-mono text-[var(--math-ink-upper)] font-semibold">
-                  {Math.round((1 / simN) * 100)}%
-                </span>{" "}
-                of true variance (<KaTeXMath math={`E[\\hat{\\sigma}^2]=${fmt(expectedBiased, 2)}`} />).
+              <p className="text-[10px] font-tabular-mono tabular-nums text-[var(--math-ink-upper)]">
+                ÷n bias: −{Math.round((1 / simN) * 100)}% (E={fmt(expectedBiased, 2)})
               </p>
             </div>
 
             {latestSim && (
-              <div className="p-3 border border-[var(--border-subtle)] bg-[var(--bg-panel)] space-y-2 text-xs font-tabular-mono">
+              <div className="p-2 border border-[var(--border-subtle)] bg-[var(--bg-panel)] space-y-1 text-[11px] font-tabular-mono tabular-nums">
                 <div className="flex justify-between">
-                  <span className="text-[var(--text-muted)]">True Pop. σ²:</span>
+                  <span className="text-[var(--text-muted)]">True σ²:</span>
                   <span className="text-[var(--math-ink-grid)] font-semibold">
                     {fmt(TRUE_POP_VAR, 2)}
                   </span>
                 </div>
                 <div className="flex justify-between">
-                  <span className="text-[var(--math-ink-y)]">Running Avg (÷ n−1):</span>
+                  <span className="text-[var(--math-ink-y)]">Avg ÷(n−1):</span>
                   <span className="text-[var(--math-ink-y)] font-semibold">
                     {fmt(latestSim.runningAvgN1, 3)}
                   </span>
                 </div>
                 <div className="flex justify-between">
-                  <span className="text-[var(--math-ink-upper)]">Running Avg (÷ n):</span>
+                  <span className="text-[var(--math-ink-upper)]">Avg ÷n:</span>
                   <span className="text-[var(--math-ink-upper)] font-semibold">
                     {fmt(latestSim.runningAvgN, 3)}
                   </span>
-                </div>
-                <div className="pt-1.5 border-t border-[var(--border-subtle)] text-[11px] text-[var(--text-muted)]">
-                  Latest sample x̄ = {fmt(latestSim.sampleMeanVal, 2)} (vs μ = 10.00)
                 </div>
               </div>
             )}

@@ -170,12 +170,14 @@ export function VariationOfParametersCauchyEulerLab() {
   }, [vPreset, compiledG]);
 
   // Mode B: Cauchy-Euler a x^2 y'' + b x y' + c y = 0 -> a r^2 + (b - a) r + c = 0
+  const [cauchyPresetId, setCauchyPresetId] = useState<string>("complex");
   const [ceA, setCeA] = useState<number>(1);
   const [ceB, setCeB] = useState<number>(1);
   const [ceC, setCeC] = useState<number>(9);
   const [xProbe, setXProbe] = useState<number>(2.0);
 
   const selectCauchyPreset = (cp: CauchyPreset) => {
+    setCauchyPresetId(cp.id);
     setCeA(cp.a);
     setCeB(cp.b);
     setCeC(cp.c);
@@ -273,24 +275,17 @@ export function VariationOfParametersCauchyEulerLab() {
       .join(" ");
 
   return (
-    <section className="border border-[var(--border-strong)] bg-[var(--bg-panel)] p-6 space-y-6">
-      <div className="flex flex-wrap items-start justify-between gap-4 border-b border-[var(--border-subtle)] pb-4">
-        <div className="space-y-1 max-w-3xl">
-          <div className="flex items-center gap-2 text-xs font-tabular-mono uppercase tracking-wider text-[var(--math-ink-z)]">
+    <section className="border border-[var(--border-strong)] bg-[var(--bg-panel)] p-4 space-y-3.5">
+      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border-subtle)] pb-2.5">
+        <div className="space-y-0.5 max-w-3xl">
+          <div className="flex items-center gap-2 text-[11px] font-tabular-mono uppercase tracking-wider text-[var(--math-ink-z)]">
             <span>Lab 3.1.11B</span>
             <span>•</span>
             <span>General Forcing &amp; Equidimensional Pullback</span>
           </div>
-          <h2 className="text-xl font-serif font-semibold text-[var(--text-primary)]">
+          <h2 className="text-base sm:text-lg font-serif font-semibold text-[var(--text-primary)]">
             Variation of Parameters &amp; Cauchy-Euler Log-Pullback Lab
           </h2>
-          <p className="text-sm text-[var(--text-secondary)] font-serif">
-            Switch between <strong>Variation of Parameters</strong> (integrating
-            non-elementary forcings like <KaTeXMath math="\sec x" /> or{" "}
-            <KaTeXMath math="e^x/x" /> via <KaTeXMath math="u_1, u_2" />) and{" "}
-            <strong>Cauchy-Euler</strong> equidimensional equations pulled back via{" "}
-            <KaTeXMath math="t = \ln x" />.
-          </p>
         </div>
 
         <div className="inline-flex border border-[var(--border-strong)] bg-[var(--bg-canvas)]">
@@ -298,7 +293,7 @@ export function VariationOfParametersCauchyEulerLab() {
             type="button"
             aria-pressed={mode === "variation"}
             onClick={() => setMode("variation")}
-            className={`px-3 py-1.5 text-xs font-sans transition-colors ${
+            className={`px-2.5 py-1 text-xs font-sans transition-colors cursor-pointer ${
               mode === "variation"
                 ? "bg-[#D5658B] text-[#1E1F22] font-semibold"
                 : "text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
@@ -310,7 +305,7 @@ export function VariationOfParametersCauchyEulerLab() {
             type="button"
             aria-pressed={mode === "cauchy-euler"}
             onClick={() => setMode("cauchy-euler")}
-            className={`px-3 py-1.5 text-xs font-sans transition-colors ${
+            className={`px-2.5 py-1 text-xs font-sans transition-colors cursor-pointer ${
               mode === "cauchy-euler"
                 ? "bg-[#016869] text-[#FFFBE4] font-semibold"
                 : "text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
@@ -322,16 +317,16 @@ export function VariationOfParametersCauchyEulerLab() {
       </div>
 
       {mode === "variation" ? (
-        <div className="space-y-6">
-          <div className="flex flex-wrap items-center justify-between gap-3">
-            <div className="flex flex-wrap gap-2">
+        <div className="space-y-3.5">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <div className="flex flex-wrap gap-1.5">
               {VARIATION_PRESETS.map((p) => (
                 <button
                   key={p.id}
                   type="button"
                   aria-pressed={p.id === vPreset.id}
                   onClick={() => selectVariationPreset(p)}
-                  className={`px-3 py-1.5 text-xs font-sans border transition-colors ${
+                  className={`px-2.5 py-1 text-xs font-sans border transition-colors cursor-pointer ${
                     p.id === vPreset.id
                       ? "border-[var(--math-ink-lower)] bg-[var(--bg-canvas)] text-[var(--math-ink-lower)] font-medium"
                       : "border-[var(--border-subtle)] bg-[var(--bg-canvas)] text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
@@ -344,27 +339,28 @@ export function VariationOfParametersCauchyEulerLab() {
             <button
               type="button"
               onClick={() => selectVariationPreset(vPreset)}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-sans border border-[var(--border-subtle)] bg-[var(--bg-canvas)] text-[var(--text-secondary)]"
+              className="inline-flex items-center gap-1.5 px-2.5 py-1 text-xs font-sans border border-[var(--border-subtle)] bg-[var(--bg-canvas)] text-[var(--text-secondary)] cursor-pointer"
             >
               <RotateCcw className="w-3.5 h-3.5" aria-hidden="true" /> Reset g(x)
             </button>
           </div>
 
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 p-4 border border-[var(--border-subtle)] bg-[var(--bg-canvas)]">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-3 p-3 border border-[var(--border-subtle)] bg-[var(--bg-canvas)]">
             <MathExpressionInput
               label="Custom Continuous Forcing g(x)"
               prefixLatex="g(x) ="
               value={gExpr}
               onChange={setGExpr}
               allowedVars={["x"]}
+              compact
             />
-            <div className="p-2.5 border border-[var(--border-subtle)] bg-[var(--bg-panel)] text-xs overflow-x-auto flex items-center">
+            <div className="p-2 border border-[var(--border-subtle)] bg-[var(--bg-panel)] text-xs overflow-x-auto flex items-center">
               <KaTeXMath math={vPreset.odeLatex} block />
             </div>
           </div>
 
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-            <div className="space-y-2">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
+            <div className="space-y-1.5">
               <div className="flex items-center justify-between text-xs font-sans">
                 <span className="font-medium text-[var(--text-primary)]">
                   1. Varying Parameters <KaTeXMath math="u_1(x)" /> &amp;{" "}
@@ -378,13 +374,13 @@ export function VariationOfParametersCauchyEulerLab() {
                 xRange={vPreset.xRange}
                 yRange={[-2.5, 2.5]}
                 width={460}
-                height={280}
+                height={285}
                 xLabel="x"
                 yLabel="u_k(x)"
                 xColor="#8D9FCE"
                 yColor="#96B898"
                 ariaLabel="Integrated parameter envelopes u1(x) and u2(x)"
-                className="w-full h-64 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] select-none"
+                className="w-full h-[285px] border border-[var(--border-subtle)] bg-[var(--bg-canvas)] select-none"
               >
                 {({ toSvgX, toSvgY }) => (
                   <>
@@ -419,7 +415,7 @@ export function VariationOfParametersCauchyEulerLab() {
               </div>
             </div>
 
-            <div className="space-y-2">
+            <div className="space-y-1.5">
               <div className="flex items-center justify-between text-xs font-sans">
                 <span className="font-medium text-[var(--text-primary)]">
                   2. Particular Solution <KaTeXMath math="y_p = u_1 y_1 + u_2 y_2" />{" "}
@@ -430,13 +426,13 @@ export function VariationOfParametersCauchyEulerLab() {
                 xRange={vPreset.xRange}
                 yRange={vPreset.yRange}
                 width={460}
-                height={280}
+                height={285}
                 xLabel="x"
                 yLabel="y_p / g"
                 xColor="#8D9FCE"
                 yColor="#D5658B"
                 ariaLabel="Synthesized particular integral y_p(x) and residual ODE verification"
-                className="w-full h-64 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] select-none"
+                className="w-full h-[285px] border border-[var(--border-subtle)] bg-[var(--bg-canvas)] select-none"
               >
                 {({ toSvgX, toSvgY }) => (
                   <>
@@ -493,7 +489,7 @@ export function VariationOfParametersCauchyEulerLab() {
             </div>
           </div>
 
-          <div className="p-3.5 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] text-xs text-[var(--text-secondary)] font-serif">
+          <div className="p-2.5 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] text-xs text-[var(--text-secondary)] font-serif">
             <strong className="text-[var(--text-primary)] font-sans">
               Method Note:
             </strong>{" "}
@@ -501,23 +497,31 @@ export function VariationOfParametersCauchyEulerLab() {
           </div>
         </div>
       ) : (
-        <div className="space-y-6">
-          <div className="flex flex-wrap gap-2">
-            {CAUCHY_PRESETS.map((cp) => (
-              <button
-                key={cp.id}
-                type="button"
-                onClick={() => selectCauchyPreset(cp)}
-                className="px-3 py-1.5 text-xs font-sans border border-[var(--border-subtle)] bg-[var(--bg-canvas)] text-[var(--text-secondary)] hover:border-[var(--math-ink-z)] hover:text-[var(--text-primary)] transition-colors"
-              >
-                {cp.label}
-              </button>
-            ))}
+        <div className="space-y-3.5">
+          <div className="flex flex-wrap gap-1.5">
+            {CAUCHY_PRESETS.map((cp) => {
+              const active = cauchyPresetId === cp.id;
+              return (
+                <button
+                  key={cp.id}
+                  type="button"
+                  aria-pressed={active}
+                  onClick={() => selectCauchyPreset(cp)}
+                  className={`px-2.5 py-1 text-xs font-sans border transition-colors cursor-pointer ${
+                    active
+                      ? "border-[var(--math-ink-z)] bg-[var(--bg-canvas)] text-[var(--math-ink-z)] font-medium"
+                      : "border-[var(--border-subtle)] bg-[var(--bg-canvas)] text-[var(--text-secondary)] hover:border-[var(--math-ink-z)] hover:text-[var(--text-primary)]"
+                  }`}
+                >
+                  {cp.label}
+                </button>
+              );
+            })}
           </div>
 
           {/* Sliders */}
-          <div className="grid grid-cols-1 md:grid-cols-4 gap-4 p-4 border border-[var(--border-subtle)] bg-[var(--bg-canvas)]">
-            <div className="space-y-1">
+          <div className="grid grid-cols-1 md:grid-cols-4 gap-3 px-3 py-2 border border-[var(--border-subtle)] bg-[var(--bg-canvas)]">
+            <div className="space-y-0.5">
               <div className="flex justify-between text-xs font-sans">
                 <span className="text-[var(--text-secondary)]">a (x²y&apos;&apos;)</span>
                 <span className="font-tabular-mono text-[var(--math-ink-x)]">
@@ -530,13 +534,16 @@ export function VariationOfParametersCauchyEulerLab() {
                 max={2.5}
                 step={0.5}
                 value={ceA}
-                onChange={(e) => setCeA(Number(e.target.value))}
+                onChange={(e) => {
+                  setCauchyPresetId("custom");
+                  setCeA(Number(e.target.value));
+                }}
                 aria-label="Cauchy-Euler coefficient a"
                 className="w-full accent-[#8D9FCE]"
               />
             </div>
 
-            <div className="space-y-1">
+            <div className="space-y-0.5">
               <div className="flex justify-between text-xs font-sans">
                 <span className="text-[var(--text-secondary)]">b (xy&apos;)</span>
                 <span className="font-tabular-mono text-[var(--math-ink-y)]">
@@ -549,13 +556,16 @@ export function VariationOfParametersCauchyEulerLab() {
                 max={5.0}
                 step={0.5}
                 value={ceB}
-                onChange={(e) => setCeB(Number(e.target.value))}
+                onChange={(e) => {
+                  setCauchyPresetId("custom");
+                  setCeB(Number(e.target.value));
+                }}
                 aria-label="Cauchy-Euler coefficient b"
                 className="w-full accent-[#96B898]"
               />
             </div>
 
-            <div className="space-y-1">
+            <div className="space-y-0.5">
               <div className="flex justify-between text-xs font-sans">
                 <span className="text-[var(--text-secondary)]">c (y)</span>
                 <span className="font-tabular-mono text-[var(--math-ink-z)]">
@@ -568,13 +578,16 @@ export function VariationOfParametersCauchyEulerLab() {
                 max={12.0}
                 step={0.5}
                 value={ceC}
-                onChange={(e) => setCeC(Number(e.target.value))}
+                onChange={(e) => {
+                  setCauchyPresetId("custom");
+                  setCeC(Number(e.target.value));
+                }}
                 aria-label="Cauchy-Euler coefficient c"
                 className="w-full accent-[#029091]"
               />
             </div>
 
-            <div className="space-y-1">
+            <div className="space-y-0.5">
               <div className="flex justify-between text-xs font-sans">
                 <span className="text-[var(--text-secondary)]">
                   Synced Probe <KaTeXMath math="x_0 = e^{t_0}" />
@@ -597,7 +610,7 @@ export function VariationOfParametersCauchyEulerLab() {
           </div>
 
           {/* Indicial Transformation Readout */}
-          <div className="p-3.5 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] flex flex-wrap items-center justify-between gap-4">
+          <div className="px-3 py-2 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] flex flex-wrap items-center justify-between gap-3">
             <div className="text-xs overflow-x-auto">
               <KaTeXMath
                 math={`${ceA.toFixed(1)}r^2 + (${cauchyModel.bEff.toFixed(
@@ -621,8 +634,8 @@ export function VariationOfParametersCauchyEulerLab() {
           </div>
 
           {/* Dual Physical x vs Log-Pulled t Planes */}
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-            <div className="space-y-2">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
+            <div className="space-y-1.5">
               <span className="text-xs font-sans font-medium text-[var(--text-primary)] block">
                 1. Physical Domain (<KaTeXMath math="x > 0" />): Stretched
                 Equidimensional Waves
@@ -631,13 +644,13 @@ export function VariationOfParametersCauchyEulerLab() {
                 xRange={[0.15, 6.0]}
                 yRange={[-4.5, 4.5]}
                 width={460}
-                height={280}
+                height={285}
                 xLabel="x"
                 yLabel="y(x)"
                 xColor="#D35323"
                 yColor="#8D9FCE"
                 ariaLabel="Cauchy-Euler basis functions in physical x coordinate"
-                className="w-full h-64 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] select-none"
+                className="w-full h-[285px] border border-[var(--border-subtle)] bg-[var(--bg-canvas)] select-none"
               >
                 {({ toSvgX, toSvgY }) => (
                   <>
@@ -671,7 +684,7 @@ export function VariationOfParametersCauchyEulerLab() {
               </SvgCoordinatePlane2D>
             </div>
 
-            <div className="space-y-2">
+            <div className="space-y-1.5">
               <span className="text-xs font-sans font-medium text-[var(--text-primary)] block">
                 2. Log-Pulled Domain (<KaTeXMath math="t = \ln x" />): Uniform
                 Constant-Coefficient Modes
@@ -680,13 +693,13 @@ export function VariationOfParametersCauchyEulerLab() {
                 xRange={[cauchyModel.tMin, cauchyModel.tMax]}
                 yRange={[-4.5, 4.5]}
                 width={460}
-                height={280}
+                height={285}
                 xLabel="t = ln x"
                 yLabel="y(e^t)"
                 xColor="#029091"
                 yColor="#96B898"
                 ariaLabel="Pulled-back constant-coefficient solutions in logarithmic coordinate t"
-                className="w-full h-64 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] select-none"
+                className="w-full h-[285px] border border-[var(--border-subtle)] bg-[var(--bg-canvas)] select-none"
               >
                 {({ toSvgX, toSvgY }) => (
                   <>
@@ -694,7 +707,7 @@ export function VariationOfParametersCauchyEulerLab() {
                       x1={toSvgX(cauchyModel.tProbe)}
                       y1={32}
                       x2={toSvgX(cauchyModel.tProbe)}
-                      y2={280 - 32}
+                      y2={285 - 32}
                       stroke="#FBEAA4"
                       strokeDasharray="4 3"
                     />
@@ -721,7 +734,7 @@ export function VariationOfParametersCauchyEulerLab() {
             </div>
           </div>
 
-          <div className="p-3.5 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] text-xs text-[var(--text-secondary)] font-serif">
+          <div className="p-2.5 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] text-xs text-[var(--text-secondary)] font-serif">
             <strong className="text-[var(--text-primary)] font-sans">
               Isomorphism Proof:
             </strong>{" "}

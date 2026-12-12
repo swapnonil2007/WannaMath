@@ -25,7 +25,7 @@ interface IVTPreset {
 const IVT_PRESETS: IVTPreset[] = [
   {
     id: "golden-cubic",
-    label: "Continuous Cubic: x³ - 2x - 1",
+    label: "x³ − 2x − 1",
     expr: "x^3 - 2*x - 1",
     defaultA: 1.0,
     defaultB: 2.2,
@@ -37,7 +37,7 @@ const IVT_PRESETS: IVTPreset[] = [
   },
   {
     id: "dottie-cos",
-    label: "Transcendental: cos(x) - x",
+    label: "cos(x) − x",
     expr: "cos(x) - x",
     defaultA: 0.0,
     defaultB: 1.5,
@@ -49,7 +49,7 @@ const IVT_PRESETS: IVTPreset[] = [
   },
   {
     id: "multi-root",
-    label: "Oscillating: sin(3x) - 0.15x",
+    label: "sin(3x) − 0.15x",
     expr: "sin(3*x) - 0.15*x",
     defaultA: 0.2,
     defaultB: 2.6,
@@ -61,7 +61,7 @@ const IVT_PRESETS: IVTPreset[] = [
   },
   {
     id: "jump-counter",
-    label: "Jump Trap (IVT Fails): Jump at x = 1.3",
+    label: "Jump Trap (x=1.3)",
     expr: "x - 2",
     defaultA: 0.4,
     defaultB: 2.1,
@@ -75,7 +75,7 @@ const IVT_PRESETS: IVTPreset[] = [
   },
   {
     id: "asymptote-counter",
-    label: "Vertical Asymptote Trap: 1/(x - 1.2)",
+    label: "Asymptote: 1/(x−1.2)",
     expr: "1 / (x - 1.2)",
     defaultA: 0.2,
     defaultB: 2.2,
@@ -234,56 +234,28 @@ export function IVTBisectionLab() {
   return (
     <section
       id="ivt-bisection-bracketing"
-      className="scroll-mt-24 border border-[var(--border-strong)] bg-[var(--bg-panel)] p-6 space-y-6"
+      className="scroll-mt-24 border border-[var(--border-strong)] bg-[var(--bg-panel)] p-4 space-y-3.5"
     >
-      <div className="flex flex-wrap items-start justify-between gap-4 border-b border-[var(--border-subtle)] pb-4">
-        <div className="space-y-1 max-w-3xl">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--border-subtle)] pb-2.5">
+        <div className="space-y-0.5 max-w-3xl">
           <div className="flex items-center gap-2 text-xs font-tabular-mono uppercase tracking-wider text-[var(--math-ink-x)]">
             <span>Lab 1.1.3A</span>
             <span>•</span>
             <span>Continuity, IVT &amp; Bisection</span>
           </div>
-          <h2 className="text-xl font-serif font-semibold text-[var(--text-primary)]">
+          <h2 className="text-lg font-serif font-semibold text-[var(--text-primary)]">
             Intermediate Value Theorem &amp; Bisection Bracketing Lab
           </h2>
-          <p className="text-sm text-[var(--text-secondary)] font-serif">
-            Test why continuity on <KaTeXMath math="[a, b]" /> guarantees at least
-            one crossing <KaTeXMath math="f(c) = N" /> whenever{" "}
-            <KaTeXMath math="N" /> lies between <KaTeXMath math="f(a)" /> and{" "}
-            <KaTeXMath math="f(b)" />—and watch how bisection fails into traps on
-            jump discontinuities and vertical asymptotes.
+          <p className="text-xs text-[var(--text-secondary)] font-serif">
+            Test why continuity on <KaTeXMath math="[a, b]" /> guarantees{" "}
+            <KaTeXMath math="f(c) = N" /> when <KaTeXMath math="N" /> lies between{" "}
+            <KaTeXMath math="f(a)" /> and <KaTeXMath math="f(b)" />—and how jump/asymptote traps break bisection.
           </p>
-        </div>
-
-        <div className="flex items-center gap-2">
-          <button
-            type="button"
-            onClick={() => setBisectionSteps((s) => Math.min(12, s + 1))}
-            disabled={!bisection.hasSignFlip || bisectionSteps >= 12}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-sans border border-[var(--math-ink-z)] bg-[var(--bg-canvas)] text-[var(--math-ink-z)] disabled:opacity-40"
-          >
-            <StepForward className="w-3.5 h-3.5" aria-hidden="true" /> Step (+1)
-          </button>
-          <button
-            type="button"
-            onClick={() => setBisectionSteps(9)}
-            disabled={!bisection.hasSignFlip}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-sans border border-[var(--border-strong)] bg-[var(--bg-canvas)] text-[var(--text-primary)] disabled:opacity-40"
-          >
-            <FastForward className="w-3.5 h-3.5 text-[var(--math-ink-sweep)]" aria-hidden="true" /> Run 9 Steps
-          </button>
-          <button
-            type="button"
-            onClick={() => handleSelectPreset(preset)}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-sans border border-[var(--border-subtle)] bg-[var(--bg-canvas)] text-[var(--text-secondary)]"
-          >
-            <RotateCcw className="w-3.5 h-3.5" aria-hidden="true" /> Reset
-          </button>
         </div>
       </div>
 
       {/* Presets */}
-      <div className="flex flex-wrap gap-2">
+      <div className="flex flex-wrap gap-1.5">
         {IVT_PRESETS.map((p) => {
           const active = !isCustom && p.id === preset.id;
           return (
@@ -292,7 +264,7 @@ export function IVTBisectionLab() {
               type="button"
               aria-pressed={active}
               onClick={() => handleSelectPreset(p)}
-              className={`px-3 py-1.5 text-xs font-sans border transition-colors ${
+              className={`px-2.5 py-1 text-xs font-sans border transition-colors ${
                 active
                   ? "border-[var(--math-ink-x)] bg-[var(--bg-canvas)] text-[var(--math-ink-x)] font-medium"
                   : "border-[var(--border-subtle)] bg-[var(--bg-canvas)] text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
@@ -305,7 +277,7 @@ export function IVTBisectionLab() {
       </div>
 
       {/* Controls */}
-      <div className="grid grid-cols-1 lg:grid-cols-4 gap-4 p-4 border border-[var(--border-subtle)] bg-[var(--bg-canvas)]">
+      <div className="grid grid-cols-1 lg:grid-cols-4 gap-3 p-3 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] items-center">
         <div className="lg:col-span-1">
           <MathExpressionInput
             label="Function f(x)"
@@ -386,230 +358,252 @@ export function IVTBisectionLab() {
         </div>
       </div>
 
-      {/* Diagnostic Banner */}
-      <div
-        className={`p-3.5 border flex flex-wrap items-center justify-between gap-3 ${
-          !bisection.hasSignFlip
-            ? "border-[var(--math-ink-grid)] bg-[var(--bg-canvas)]"
-            : !isCustom && !preset.isContinuous
-              ? "border-[var(--math-ink-upper)] bg-[#B95869]/10"
-              : "border-[var(--math-ink-z)] bg-[#029091]/10"
-        }`}
-      >
-        <div className="flex items-center gap-2 text-xs font-sans">
-          {!bisection.hasSignFlip ? (
-            <AlertTriangle className="w-4 h-4 text-[var(--math-ink-grid)]" aria-hidden="true" />
-          ) : !isCustom && !preset.isContinuous ? (
-            <AlertTriangle className="w-4 h-4 text-[var(--math-ink-upper)]" aria-hidden="true" />
-          ) : (
-            <CheckCircle2 className="w-4 h-4 text-[var(--math-ink-z)]" aria-hidden="true" />
-          )}
-          <span className="font-semibold text-[var(--text-primary)]">
-            {!bisection.hasSignFlip
-              ? `No IVT Bracket: f(a) - N (${bisection.fa0.toFixed(
-                  2
-                )}) and f(b) - N (${bisection.fb0.toFixed(
-                  2
-                )}) share the same sign.`
+      {/* Attached Diagnostic + Transport Toolbar + Visual & Iteration Table */}
+      <div className="border border-[var(--border-subtle)] bg-[var(--bg-canvas)]">
+        <div
+          className={`px-3 py-2 border-b border-[var(--border-subtle)] flex flex-wrap items-center justify-between gap-2 ${
+            !bisection.hasSignFlip
+              ? "bg-[var(--bg-panel)]"
               : !isCustom && !preset.isContinuous
-                ? `DISCONTINUITY TRAP: Sign flips across [${bisection.a0.toFixed(
+                ? "bg-[#B95869]/10"
+                : "bg-[#029091]/10"
+          }`}
+        >
+          <div className="flex items-center gap-2 text-xs font-sans">
+            {!bisection.hasSignFlip ? (
+              <AlertTriangle className="w-4 h-4 text-[var(--math-ink-grid)] shrink-0" aria-hidden="true" />
+            ) : !isCustom && !preset.isContinuous ? (
+              <AlertTriangle className="w-4 h-4 text-[var(--math-ink-upper)] shrink-0" aria-hidden="true" />
+            ) : (
+              <CheckCircle2 className="w-4 h-4 text-[var(--math-ink-z)] shrink-0" aria-hidden="true" />
+            )}
+            <span className="font-semibold text-[var(--text-primary)]">
+              {!bisection.hasSignFlip
+                ? `No IVT Bracket: f(a)−N (${bisection.fa0.toFixed(
                     2
-                  )}, ${bisection.b0.toFixed(
-                    2
-                  )}], but IVT fails because f has a ${
-                    preset.discontinuityKind === "jump"
-                      ? "jump discontinuity"
-                      : "vertical asymptote"
-                  }!`
-                : `IVT GUARANTEED CROSSING: Current bracket [${bisection.curA.toFixed(
-                    4
-                  )}, ${bisection.curB.toFixed(4)}], midpoint c ≈ ${bisection.mid.toFixed(
-                    5
-                  )}.`}
-          </span>
+                  )}) and f(b)−N (${bisection.fb0.toFixed(2)}) share same sign.`
+                : !isCustom && !preset.isContinuous
+                  ? `DISCONTINUITY TRAP: Sign flips on [${bisection.a0.toFixed(
+                      2
+                    )}, ${bisection.b0.toFixed(2)}], but f has a ${
+                      preset.discontinuityKind === "jump"
+                        ? "jump discontinuity"
+                        : "vertical asymptote"
+                    }!`
+                  : `IVT CROSSING: [${bisection.curA.toFixed(
+                      4
+                    )}, ${bisection.curB.toFixed(4)}], c ≈ ${bisection.mid.toFixed(
+                      5
+                    )} (Step ${bisectionSteps}, w=${(
+                      bisection.curB - bisection.curA
+                    ).toExponential(1)})`}
+            </span>
+          </div>
+
+          <div className="flex items-center gap-1.5">
+            <button
+              type="button"
+              onClick={() => setBisectionSteps((s) => Math.min(12, s + 1))}
+              disabled={!bisection.hasSignFlip || bisectionSteps >= 12}
+              className="inline-flex items-center gap-1 px-2.5 py-1 text-xs font-sans border border-[var(--math-ink-z)] bg-[var(--bg-panel)] text-[var(--math-ink-z)] disabled:opacity-40 cursor-pointer"
+            >
+              <StepForward className="w-3.5 h-3.5" aria-hidden="true" /> Step (+1)
+            </button>
+            <button
+              type="button"
+              onClick={() => setBisectionSteps(9)}
+              disabled={!bisection.hasSignFlip}
+              className="inline-flex items-center gap-1 px-2.5 py-1 text-xs font-sans border border-[var(--border-strong)] bg-[var(--bg-panel)] text-[var(--text-primary)] disabled:opacity-40 cursor-pointer"
+            >
+              <FastForward className="w-3.5 h-3.5 text-[var(--math-ink-sweep)]" aria-hidden="true" /> Run 9 Steps
+            </button>
+            <button
+              type="button"
+              onClick={() => handleSelectPreset(preset)}
+              className="inline-flex items-center gap-1 px-2.5 py-1 text-xs font-sans border border-[var(--border-subtle)] bg-[var(--bg-panel)] text-[var(--text-secondary)] cursor-pointer"
+            >
+              <RotateCcw className="w-3.5 h-3.5" aria-hidden="true" /> Reset
+            </button>
+          </div>
         </div>
-        <span className="font-tabular-mono text-xs text-[var(--text-secondary)]">
-          Step {bisectionSteps} • Width = {(bisection.curB - bisection.curA).toExponential(2)}
-        </span>
-      </div>
 
-      {/* Visual + Iteration Table */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-        <div className="lg:col-span-7 space-y-2">
-          <span className="text-xs font-sans font-medium text-[var(--text-primary)] block">
-            1. Function Curve, Target <KaTeXMath math={`y = ${targetN.toFixed(2)}`} />, and
-            Active Bisection Window
-          </span>
-          <SvgCoordinatePlane2D
-            xRange={preset.xRange}
-            yRange={preset.yRange}
-            width={500}
-            height={320}
-            xLabel="x"
-            yLabel="f(x)"
-            xColor="#8D9FCE"
-            yColor="#96B898"
-            ariaLabel="Intermediate Value Theorem function plot and bisection bracket"
-            className="w-full h-72 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] select-none"
-          >
-            {({ toSvgX, toSvgY }) => {
-              const bx1 = toSvgX(bisection.curA);
-              const bx2 = toSvgX(bisection.curB);
-              const mx = toSvgX(bisection.mid);
-              const ny = toSvgY(targetN);
+        {/* Visual + Iteration Table */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 p-3">
+          <div className="lg:col-span-7 space-y-1">
+            <span className="text-xs font-sans font-medium text-[var(--text-primary)] block">
+              1. Curve, Target <KaTeXMath math={`y = ${targetN.toFixed(2)}`} />, and Active Bracket
+            </span>
+            <SvgCoordinatePlane2D
+              xRange={preset.xRange}
+              yRange={preset.yRange}
+              width={500}
+              height={295}
+              xLabel="x"
+              yLabel="f(x)"
+              xColor="#8D9FCE"
+              yColor="#96B898"
+              ariaLabel="Intermediate Value Theorem function plot and bisection bracket"
+              className="w-full h-[295px] border border-[var(--border-subtle)] bg-[var(--bg-panel)] select-none"
+            >
+              {({ toSvgX, toSvgY }) => {
+                const bx1 = toSvgX(bisection.curA);
+                const bx2 = toSvgX(bisection.curB);
+                const mx = toSvgX(bisection.mid);
+                const ny = toSvgY(targetN);
 
-              return (
-                <>
-                  {/* Active narrowed bracket highlight */}
-                  {bisection.hasSignFlip && (
-                    <rect
-                      x={Math.min(bx1, bx2)}
-                      y={32}
-                      width={Math.max(2, Math.abs(bx2 - bx1))}
-                      height={320 - 64}
-                      fill="rgba(2, 144, 145, 0.16)"
-                      stroke="#029091"
-                      strokeWidth={1.2}
-                    />
-                  )}
+                return (
+                  <>
+                    {/* Active narrowed bracket highlight */}
+                    {bisection.hasSignFlip && (
+                      <rect
+                        x={Math.min(bx1, bx2)}
+                        y={32}
+                        width={Math.max(2, Math.abs(bx2 - bx1))}
+                        height={295 - 64}
+                        fill="rgba(2, 144, 145, 0.16)"
+                        stroke="#029091"
+                        strokeWidth={1.2}
+                      />
+                    )}
 
-                  {/* Target y = N horizontal line */}
-                  <line
-                    x1={32}
-                    y1={ny}
-                    x2={500 - 32}
-                    y2={ny}
-                    stroke="#D35323"
-                    strokeWidth={1.6}
-                    strokeDasharray="6 3"
-                  />
-
-                  {/* Discontinuity vertical indicator if applicable */}
-                  {!isCustom && preset.discontinuityKind === "asymptote" && (
+                    {/* Target y = N horizontal line */}
                     <line
-                      x1={toSvgX(1.2)}
-                      y1={32}
-                      x2={toSvgX(1.2)}
-                      y2={320 - 32}
-                      stroke="#B95869"
-                      strokeWidth={1.5}
-                      strokeDasharray="3 3"
-                    />
-                  )}
-
-                  {/* Curve segments */}
-                  {bisection.segments.map((seg, idx) => (
-                    <polyline
-                      key={idx}
-                      fill="none"
-                      stroke="#FBEAA4"
-                      strokeWidth={2.2}
-                      points={toPoly(seg, toSvgX, toSvgY, preset.yRange)}
-                    />
-                  ))}
-
-                  {/* Initial endpoints */}
-                  {Number.isFinite(evalF(bisection.a0)) && (
-                    <circle
-                      cx={toSvgX(bisection.a0)}
-                      cy={toSvgY(
-                        Math.max(
-                          preset.yRange[0],
-                          Math.min(preset.yRange[1], evalF(bisection.a0))
-                        )
-                      )}
-                      r={4.2}
-                      fill="#8D9FCE"
-                      stroke="#1E1F22"
-                      strokeWidth={1.2}
-                    />
-                  )}
-                  {Number.isFinite(evalF(bisection.b0)) && (
-                    <circle
-                      cx={toSvgX(bisection.b0)}
-                      cy={toSvgY(
-                        Math.max(
-                          preset.yRange[0],
-                          Math.min(preset.yRange[1], evalF(bisection.b0))
-                        )
-                      )}
-                      r={4.2}
-                      fill="#96B898"
-                      stroke="#1E1F22"
-                      strokeWidth={1.2}
-                    />
-                  )}
-
-                  {/* Midpoint marker */}
-                  {bisection.hasSignFlip && (
-                    <line
-                      x1={mx}
-                      y1={32}
-                      x2={mx}
-                      y2={320 - 32}
+                      x1={32}
+                      y1={ny}
+                      x2={500 - 32}
+                      y2={ny}
                       stroke="#D35323"
-                      strokeWidth={1.5}
+                      strokeWidth={1.6}
+                      strokeDasharray="6 3"
                     />
-                  )}
-                </>
-              );
-            }}
-          </SvgCoordinatePlane2D>
-        </div>
 
-        {/* Iteration Table */}
-        <div className="lg:col-span-5 space-y-2">
-          <span className="text-xs font-sans font-medium text-[var(--text-primary)] block">
-            2. Bisection Convergence Trace (<KaTeXMath math="\text{width} = \frac{b-a}{2^k}" />)
-          </span>
-          <div className="border border-[var(--border-subtle)] bg-[var(--bg-canvas)] max-h-72 overflow-y-auto">
-            <table className="w-full text-left border-collapse text-xs font-tabular-mono">
-              <thead className="border-b border-[var(--border-subtle)] bg-[var(--bg-panel)] text-[var(--text-secondary)] sticky top-0">
-                <tr>
-                  <th className="p-2">k</th>
-                  <th className="p-2">a_k</th>
-                  <th className="p-2">b_k</th>
-                  <th className="p-2 text-[var(--math-ink-sweep)]">m_k</th>
-                  <th className="p-2">f(m_k)-N</th>
-                </tr>
-              </thead>
-              <tbody>
-                {bisection.history.length === 0 ? (
+                    {/* Discontinuity vertical indicator if applicable */}
+                    {!isCustom && preset.discontinuityKind === "asymptote" && (
+                      <line
+                        x1={toSvgX(1.2)}
+                        y1={32}
+                        x2={toSvgX(1.2)}
+                        y2={295 - 32}
+                        stroke="#B95869"
+                        strokeWidth={1.5}
+                        strokeDasharray="3 3"
+                      />
+                    )}
+
+                    {/* Curve segments */}
+                    {bisection.segments.map((seg, idx) => (
+                      <polyline
+                        key={idx}
+                        fill="none"
+                        stroke="#FBEAA4"
+                        strokeWidth={2.2}
+                        points={toPoly(seg, toSvgX, toSvgY, preset.yRange)}
+                      />
+                    ))}
+
+                    {/* Initial endpoints */}
+                    {Number.isFinite(evalF(bisection.a0)) && (
+                      <circle
+                        cx={toSvgX(bisection.a0)}
+                        cy={toSvgY(
+                          Math.max(
+                            preset.yRange[0],
+                            Math.min(preset.yRange[1], evalF(bisection.a0))
+                          )
+                        )}
+                        r={4.2}
+                        fill="#8D9FCE"
+                        stroke="#1E1F22"
+                        strokeWidth={1.2}
+                      />
+                    )}
+                    {Number.isFinite(evalF(bisection.b0)) && (
+                      <circle
+                        cx={toSvgX(bisection.b0)}
+                        cy={toSvgY(
+                          Math.max(
+                            preset.yRange[0],
+                            Math.min(preset.yRange[1], evalF(bisection.b0))
+                          )
+                        )}
+                        r={4.2}
+                        fill="#96B898"
+                        stroke="#1E1F22"
+                        strokeWidth={1.2}
+                      />
+                    )}
+
+                    {/* Midpoint marker */}
+                    {bisection.hasSignFlip && (
+                      <line
+                        x1={mx}
+                        y1={32}
+                        x2={mx}
+                        y2={295 - 32}
+                        stroke="#D35323"
+                        strokeWidth={1.5}
+                      />
+                    )}
+                  </>
+                );
+              }}
+            </SvgCoordinatePlane2D>
+          </div>
+
+          {/* Iteration Table */}
+          <div className="lg:col-span-5 space-y-1">
+            <span className="text-xs font-sans font-medium text-[var(--text-primary)] block">
+              2. Bisection Trace (<KaTeXMath math="\text{width} = \frac{b-a}{2^k}" />)
+            </span>
+            <div className="border border-[var(--border-subtle)] bg-[var(--bg-panel)] h-[295px] overflow-y-auto">
+              <table className="w-full text-left border-collapse text-xs font-tabular-mono">
+                <thead className="border-b border-[var(--border-subtle)] bg-[var(--bg-canvas)] text-[var(--text-secondary)] sticky top-0">
                   <tr>
-                    <td
-                      colSpan={5}
-                      className="p-4 text-center font-sans text-[var(--text-secondary)]"
-                    >
-                      Adjust endpoints [a, b] or target N so f(a) - N and f(b) - N
-                      have opposite signs.
-                    </td>
+                    <th className="p-1.5">k</th>
+                    <th className="p-1.5">a_k</th>
+                    <th className="p-1.5">b_k</th>
+                    <th className="p-1.5 text-[var(--math-ink-sweep)]">m_k</th>
+                    <th className="p-1.5">f(m_k)-N</th>
                   </tr>
-                ) : (
-                  bisection.history.map((row) => (
-                    <tr
-                      key={row.iter}
-                      className="border-b border-[var(--border-subtle)] last:border-b-0"
-                    >
-                      <td className="p-2 text-[var(--text-secondary)]">{row.iter}</td>
-                      <td className="p-2 text-[var(--math-ink-x)]">{row.a.toFixed(4)}</td>
-                      <td className="p-2 text-[var(--math-ink-y)]">{row.b.toFixed(4)}</td>
-                      <td className="p-2 text-[var(--math-ink-sweep)] font-semibold">
-                        {row.m.toFixed(4)}
-                      </td>
-                      <td className="p-2 text-[var(--text-primary)]">
-                        {row.errVal.toFixed(4)}
+                </thead>
+                <tbody>
+                  {bisection.history.length === 0 ? (
+                    <tr>
+                      <td
+                        colSpan={5}
+                        className="p-4 text-center font-sans text-[var(--text-secondary)]"
+                      >
+                        Adjust endpoints [a, b] or target N so f(a) - N and f(b) - N
+                        have opposite signs.
                       </td>
                     </tr>
-                  ))
-                )}
-              </tbody>
-            </table>
+                  ) : (
+                    bisection.history.map((row) => (
+                      <tr
+                        key={row.iter}
+                        className="border-b border-[var(--border-subtle)] last:border-b-0"
+                      >
+                        <td className="p-1.5 text-[var(--text-secondary)]">{row.iter}</td>
+                        <td className="p-1.5 text-[var(--math-ink-x)]">{row.a.toFixed(4)}</td>
+                        <td className="p-1.5 text-[var(--math-ink-y)]">{row.b.toFixed(4)}</td>
+                        <td className="p-1.5 text-[var(--math-ink-sweep)] font-semibold">
+                          {row.m.toFixed(4)}
+                        </td>
+                        <td className="p-1.5 text-[var(--text-primary)]">
+                          {row.errVal.toFixed(4)}
+                        </td>
+                      </tr>
+                    ))
+                  )}
+                </tbody>
+              </table>
+            </div>
           </div>
         </div>
       </div>
 
       {!isCustom && (
-        <div className="p-3.5 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] text-xs text-[var(--text-secondary)] font-serif">
+        <div className="px-3 py-2 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] text-xs text-[var(--text-secondary)] font-serif">
           <strong className="text-[var(--text-primary)] font-sans">
             Continuity Takeaway:
           </strong>{" "}

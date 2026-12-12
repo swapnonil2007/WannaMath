@@ -308,15 +308,15 @@ export function VennProbabilityAreaLab() {
   return (
     <section
       aria-label="Unit-Area Venn Sample Space and Independence Explorer"
-      className="border border-[var(--border-strong)] bg-[var(--bg-panel)] p-4 sm:p-6 space-y-5"
+      className="border border-[var(--border-strong)] bg-[var(--bg-panel)] p-4 space-y-3.5"
     >
       {/* Top Header + Presets */}
-      <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3 border-b border-[var(--border-subtle)] pb-4">
+      <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3 border-b border-[var(--border-subtle)] pb-2.5">
         <div>
-          <span className="text-xs font-tabular-mono uppercase tracking-wider text-[var(--math-ink-y)] block">
+          <span className="text-[11px] font-tabular-mono uppercase tracking-wider text-[var(--math-ink-y)] block">
             Interactive Laboratory S.2.1 • Probability as Normalized Area
           </span>
-          <h2 className="font-math-serif text-xl sm:text-2xl font-semibold text-[var(--text-primary)]">
+          <h2 className="font-math-serif text-lg sm:text-xl font-semibold text-[var(--text-primary)]">
             Venn Sample Space (<KaTeXMath math="P(\Omega) = 1" />), Set Logic &amp; Independence
           </h2>
         </div>
@@ -332,7 +332,7 @@ export function VennProbabilityAreaLab() {
               key={preset.id}
               type="button"
               onClick={() => applyPreset(preset.id)}
-              className="px-2.5 py-1.5 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] hover:border-[var(--math-ink-y)] text-xs font-tabular-mono text-[var(--text-primary)] cursor-pointer transition-colors"
+              className="px-2.5 py-1 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] hover:border-[var(--math-ink-y)] text-xs font-tabular-mono text-[var(--text-primary)] cursor-pointer transition-colors"
             >
               {preset.label}
             </button>
@@ -341,13 +341,13 @@ export function VennProbabilityAreaLab() {
       </div>
 
       {/* Controls Grid */}
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-        <label className="p-3 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] space-y-1.5 block">
-          <div className="flex items-center justify-between text-xs font-tabular-mono">
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
+        <label className="p-2.5 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] space-y-1 block">
+          <div className="flex items-center justify-between text-xs font-tabular-mono tabular-nums">
             <span className="text-[var(--math-ink-x)] font-semibold">
               Event A Area: P(A)
             </span>
-            <span className="tabular-nums text-[var(--text-primary)] font-semibold">
+            <span className="text-[var(--text-primary)] font-semibold">
               {fmt(pA, 2)} ({Math.round(pA * 100)}%)
             </span>
           </div>
@@ -363,12 +363,12 @@ export function VennProbabilityAreaLab() {
           />
         </label>
 
-        <label className="p-3 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] space-y-1.5 block">
-          <div className="flex items-center justify-between text-xs font-tabular-mono">
+        <label className="p-2.5 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] space-y-1 block">
+          <div className="flex items-center justify-between text-xs font-tabular-mono tabular-nums">
             <span className="text-[var(--math-ink-y)] font-semibold">
               Event B Area: P(B)
             </span>
-            <span className="tabular-nums text-[var(--text-primary)] font-semibold">
+            <span className="text-[var(--text-primary)] font-semibold">
               {fmt(pB, 2)} ({Math.round(pB * 100)}%)
             </span>
           </div>
@@ -384,12 +384,12 @@ export function VennProbabilityAreaLab() {
           />
         </label>
 
-        <div className="p-3 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] space-y-1.5">
-          <div className="flex items-center justify-between text-xs font-tabular-mono">
+        <div className="p-2.5 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] space-y-1">
+          <div className="flex items-center justify-between text-xs font-tabular-mono tabular-nums">
             <span className="text-[var(--math-ink-z)] font-semibold">
               Overlap: P(A ∩ B)
             </span>
-            <span className="tabular-nums text-[var(--text-primary)] font-semibold">
+            <span className="text-[var(--text-primary)] font-semibold">
               {fmt(clampedPAB, 3)}
             </span>
           </div>
@@ -403,7 +403,7 @@ export function VennProbabilityAreaLab() {
             aria-label="Overlap probability P of A intersect B"
             className="w-full accent-[#029091] cursor-pointer"
           />
-          <div className="flex items-center justify-between text-[11px] font-tabular-mono text-[var(--text-muted)]">
+          <div className="flex items-center justify-between text-[11px] font-tabular-mono tabular-nums text-[var(--text-muted)]">
             <span>
               Bounds: [{fmt(minOverlap, 2)}, {fmt(maxOverlap, 2)}]
             </span>
@@ -418,87 +418,44 @@ export function VennProbabilityAreaLab() {
         </div>
       </div>
 
-      {/* Set Expression Selector + Monte Carlo Buttons */}
-      <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3 p-3 border border-[var(--border-subtle)] bg-[var(--bg-canvas)]">
-        <div className="flex flex-wrap items-center gap-1.5">
-          <span className="text-[11px] font-tabular-mono uppercase tracking-wider text-[var(--text-muted)] mr-1">
-            Inspect Region:
-          </span>
-          {(Object.keys(SET_EXPR_META) as SetExpr[]).map((expr) => {
-            const active = selectedExpr === expr;
-            return (
-              <button
-                key={expr}
-                type="button"
-                aria-pressed={active}
-                onClick={() => setSelectedExpr(expr)}
-                className={`px-2.5 py-1 border text-xs font-tabular-mono cursor-pointer transition-colors ${
-                  active
-                    ? "border-[var(--math-ink-z)] bg-[#029091]/20 text-[var(--text-primary)] font-semibold"
-                    : "border-[var(--border-subtle)] bg-[var(--bg-panel)] text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
-                }`}
-              >
-                {SET_EXPR_META[expr].label}
-              </button>
-            );
-          })}
-        </div>
-
-        <div className="flex flex-wrap items-center gap-1.5">
-          <button
-            type="button"
-            onClick={() => throwDarts(1)}
-            className="px-2.5 py-1 border border-[var(--border-subtle)] bg-[var(--bg-panel)] hover:border-[var(--math-ink-sweep)] text-xs font-tabular-mono text-[var(--text-primary)] cursor-pointer"
-          >
-            +1 Dart
-          </button>
-          <button
-            type="button"
-            onClick={() => throwDarts(50)}
-            className="px-2.5 py-1 border border-[var(--border-subtle)] bg-[var(--bg-panel)] hover:border-[var(--math-ink-sweep)] text-xs font-tabular-mono text-[var(--text-primary)] cursor-pointer"
-          >
-            +50 Darts
-          </button>
-          <button
-            type="button"
-            onClick={() => setIsAnimatingDarts((v) => !v)}
-            className="px-2.5 py-1 border border-[var(--math-ink-sweep)] bg-[#D35323]/15 text-xs font-tabular-mono text-[var(--math-ink-sweep)] font-semibold cursor-pointer"
-          >
-            {isAnimatingDarts ? "Pause Rain" : "Animate Rain (500)"}
-          </button>
-          {darts.length > 0 && (
-            <button
-              type="button"
-              onClick={() => {
-                setIsAnimatingDarts(false);
-                setDarts([]);
-              }}
-              className="px-2 py-1 border border-[var(--border-subtle)] bg-[var(--bg-panel)] text-xs font-tabular-mono text-[var(--text-muted)] hover:text-[var(--text-primary)] cursor-pointer"
-            >
-              Clear
-            </button>
-          )}
-        </div>
-      </div>
-
       {/* Dual Synchronized Canvases: Venn Diagram + Exact Unit-Square Sample Space */}
-      <div className="grid grid-cols-1 xl:grid-cols-2 gap-4">
+      <div className="grid grid-cols-1 xl:grid-cols-2 gap-3.5">
         {/* Left SVG: Classic Venn Circles with Boolean Region Highlight */}
         <div className="border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-3 space-y-2">
-          <div className="flex items-center justify-between text-xs font-tabular-mono">
+          <div className="flex flex-wrap items-center justify-between gap-2 text-xs font-tabular-mono">
             <span className="text-[var(--text-secondary)]">
-              1. Classic Venn Set Logic (<KaTeXMath math={SET_EXPR_META[selectedExpr].latex} />)
+              1. Venn Logic (<KaTeXMath math={SET_EXPR_META[selectedExpr].latex} />)
             </span>
-            <span className="tabular-nums font-semibold text-[var(--math-ink-z)]">
-              P = {fmt(selectedProb, 3)}
-            </span>
+            <div className="flex flex-wrap items-center gap-1">
+              {(Object.keys(SET_EXPR_META) as SetExpr[]).map((expr) => {
+                const active = selectedExpr === expr;
+                return (
+                  <button
+                    key={expr}
+                    type="button"
+                    aria-pressed={active}
+                    onClick={() => setSelectedExpr(expr)}
+                    className={`px-2 py-0.5 border text-[11px] font-tabular-mono cursor-pointer transition-colors ${
+                      active
+                        ? "border-[var(--math-ink-z)] bg-[#029091]/20 text-[var(--text-primary)] font-semibold"
+                        : "border-[var(--border-subtle)] bg-[var(--bg-panel)] text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
+                    }`}
+                  >
+                    {SET_EXPR_META[expr].label}
+                  </button>
+                );
+              })}
+              <span className="tabular-nums font-semibold text-[var(--math-ink-z)] ml-1">
+                P={fmt(selectedProb, 3)}
+              </span>
+            </div>
           </div>
 
           <svg
             viewBox={`0 0 ${vennW} ${vennH}`}
             role="img"
             aria-label={`Venn diagram for events A and B showing P(A)=${fmt(pA, 2)}, P(B)=${fmt(pB, 2)}, P(A intersect B)=${fmt(clampedPAB, 3)}, highlighted region ${SET_EXPR_META[selectedExpr].label} with probability ${fmt(selectedProb, 3)}.`}
-            className="w-full h-auto block border border-[var(--border-subtle)] bg-[var(--bg-panel)]"
+            className="w-full h-[255px] block border border-[var(--border-subtle)] bg-[var(--bg-panel)]"
           >
             <defs>
               <clipPath id={clipAId}>
@@ -688,22 +645,58 @@ export function VennProbabilityAreaLab() {
 
         {/* Right SVG: Exact Area Unit Square Ω + Monte Carlo Darts */}
         <div className="border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-3 space-y-2">
-          <div className="flex items-center justify-between text-xs font-tabular-mono">
-            <span className="text-[var(--text-secondary)]">
-              2. Exact 1×1 Unit Square Ω &amp; Monte Carlo Darts
+          <div className="flex flex-wrap items-center justify-between gap-2 text-xs font-tabular-mono">
+            <span className="text-[var(--text-secondary)] tabular-nums">
+              2. 1×1 Unit Square Ω •{" "}
+              <span className="text-[var(--math-ink-sweep)] font-semibold">
+                {dartStats.total > 0
+                  ? `Hits ${dartStats.hits}/${dartStats.total} = ${fmt(dartStats.empirical, 3)}`
+                  : "Drop darts"}
+              </span>
             </span>
-            <span className="tabular-nums text-[var(--math-ink-sweep)] font-semibold">
-              {dartStats.total > 0
-                ? `Hits: ${dartStats.hits}/${dartStats.total} = ${fmt(dartStats.empirical, 3)}`
-                : "Drop darts to test area!"}
-            </span>
+            <div className="flex flex-wrap items-center gap-1">
+              <button
+                type="button"
+                onClick={() => throwDarts(1)}
+                className="px-2 py-0.5 border border-[var(--border-subtle)] bg-[var(--bg-panel)] hover:border-[var(--math-ink-sweep)] text-[11px] font-tabular-mono text-[var(--text-primary)] cursor-pointer"
+              >
+                +1 Dart
+              </button>
+              <button
+                type="button"
+                onClick={() => throwDarts(50)}
+                className="px-2 py-0.5 border border-[var(--border-subtle)] bg-[var(--bg-panel)] hover:border-[var(--math-ink-sweep)] text-[11px] font-tabular-mono text-[var(--text-primary)] cursor-pointer"
+              >
+                +50
+              </button>
+              <button
+                type="button"
+                aria-pressed={isAnimatingDarts}
+                onClick={() => setIsAnimatingDarts((v) => !v)}
+                className="px-2 py-0.5 border border-[var(--math-ink-sweep)] bg-[#D35323]/15 text-[11px] font-tabular-mono text-[var(--math-ink-sweep)] font-semibold cursor-pointer"
+              >
+                {isAnimatingDarts ? "Pause" : "Animate"}
+              </button>
+              {darts.length > 0 && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    setIsAnimatingDarts(false);
+                    setDarts([]);
+                  }}
+                  className="px-2 py-0.5 border border-[var(--border-subtle)] bg-[var(--bg-panel)] text-[11px] font-tabular-mono text-[var(--text-muted)] hover:text-[var(--text-primary)] cursor-pointer"
+                >
+                  Reset
+                </button>
+              )}
+            </div>
           </div>
 
           <svg
             viewBox="0 0 340 230"
             role="img"
             aria-label={`Exact unit-square partition of probability space showing P(A)=${fmt(pA, 2)}, P(B|A)=${fmt(pBGivenA, 2)}, P(B|not A)=${fmt(pBGivenNotA, 2)}, and ${dartStats.total} Monte Carlo darts.`}
-            className="w-full h-auto block border border-[var(--border-subtle)] bg-[var(--bg-panel)]"
+            className="w-full h-[255px] block border border-[var(--border-subtle)] bg-[var(--bg-panel)]"
           >
             {/* 4 Exact-Area Rectangles */}
             {/* Atom 1: A \ B (top-left) */}
@@ -842,18 +835,17 @@ export function VennProbabilityAreaLab() {
       </div>
 
       {/* Bottom Readout Cards: Inclusion-Exclusion + Independence Verdict */}
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
-        <div className="p-4 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] space-y-2">
-          <span className="text-[11px] font-tabular-mono uppercase tracking-wider text-[var(--math-ink-x)] block">
-            Inclusion–Exclusion Audit ({SET_EXPR_META[selectedExpr].english})
-          </span>
-          <div className="p-2 border border-[var(--border-subtle)] bg-[var(--bg-panel)] text-xs overflow-x-auto">
-            <KaTeXMath
-              math={`P(A \\cup B) = ${fmt(pA, 2)} + ${fmt(pB, 2)} - ${fmt(clampedPAB, 3)} = ${fmt(pUnion, 3)}`}
-              block
-            />
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-3">
+        <div className="p-2.5 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] space-y-1.5">
+          <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] font-tabular-mono tabular-nums">
+            <span className="uppercase tracking-wider text-[var(--math-ink-x)]">
+              Inclusion–Exclusion ({SET_EXPR_META[selectedExpr].english})
+            </span>
+            <span className="text-[var(--text-primary)] font-semibold">
+              P(A∪B) = {fmt(pA, 2)} + {fmt(pB, 2)} − {fmt(clampedPAB, 3)} = {fmt(pUnion, 3)}
+            </span>
           </div>
-          <div className="grid grid-cols-4 gap-2 text-center text-xs font-tabular-mono tabular-nums pt-1">
+          <div className="grid grid-cols-4 gap-2 text-center text-xs font-tabular-mono tabular-nums">
             <div className="p-1.5 border border-[var(--border-subtle)] bg-[var(--bg-panel)]">
               <div className="text-[10px] text-[var(--text-muted)]">A \ B</div>
               <div className="font-semibold text-[var(--math-ink-x)]">{fmt(pAOnly, 3)}</div>
@@ -873,7 +865,7 @@ export function VennProbabilityAreaLab() {
           </div>
         </div>
 
-        <div className="p-4 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] space-y-2">
+        <div className="p-2.5 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] space-y-1.5">
           <div className="flex items-center justify-between gap-2">
             <span className="text-[11px] font-tabular-mono uppercase tracking-wider text-[var(--text-muted)]">
               Independence Check
@@ -883,16 +875,16 @@ export function VennProbabilityAreaLab() {
             </span>
           </div>
           <div className="grid grid-cols-2 gap-2 text-xs font-tabular-mono tabular-nums">
-            <div className="p-2 border border-[var(--border-subtle)] bg-[var(--bg-panel)]">
-              <span className="text-[10px] text-[var(--text-muted)] block">Actual Overlap P(A ∩ B)</span>
+            <div className="p-1.5 border border-[var(--border-subtle)] bg-[var(--bg-panel)] flex items-center justify-between">
+              <span className="text-[10px] text-[var(--text-muted)]">Actual P(A∩B)</span>
               <span className="font-semibold text-[var(--text-primary)]">{fmt(clampedPAB, 3)}</span>
             </div>
-            <div className="p-2 border border-[var(--border-subtle)] bg-[var(--bg-panel)]">
-              <span className="text-[10px] text-[var(--text-muted)] block">If Independent: P(A)·P(B)</span>
+            <div className="p-1.5 border border-[var(--border-subtle)] bg-[var(--bg-panel)] flex items-center justify-between">
+              <span className="text-[10px] text-[var(--text-muted)]">Indep P(A)·P(B)</span>
               <span className="font-semibold text-[var(--text-primary)]">{fmt(pIndepProduct, 3)}</span>
             </div>
           </div>
-          <p className="text-xs font-math-serif text-[var(--text-secondary)] leading-relaxed">
+          <p className="text-xs font-math-serif text-[var(--text-secondary)] leading-snug">
             {relationshipStatus.detail}
           </p>
         </div>

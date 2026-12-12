@@ -258,15 +258,15 @@ export function NormalZScoreQQPlotLab() {
   return (
     <section
       aria-label="Normal Bell Curve, Z-Score Standardization and Q-Q Plot Laboratory"
-      className="border border-[var(--border-strong)] bg-[var(--bg-panel)] p-4 sm:p-6 space-y-5"
+      className="border border-[var(--border-strong)] bg-[var(--bg-panel)] p-4 space-y-3.5"
     >
       {/* Header + Presets */}
-      <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3 border-b border-[var(--border-subtle)] pb-4">
+      <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3 border-b border-[var(--border-subtle)] pb-2.5">
         <div>
-          <span className="text-xs font-tabular-mono uppercase tracking-wider text-[var(--math-ink-x)] block">
+          <span className="text-[11px] font-tabular-mono uppercase tracking-wider text-[var(--math-ink-x)] block">
             Interactive Laboratory S.3.1 • Unitless Ruler &amp; Normality Diagnostics
           </span>
-          <h2 className="font-math-serif text-xl sm:text-2xl font-semibold text-[var(--text-primary)]">
+          <h2 className="font-math-serif text-lg sm:text-xl font-semibold text-[var(--text-primary)]">
             Normal Curve (<KaTeXMath math="\mu, \sigma" />), Z-Scores &amp; Q-Q Plots
           </h2>
         </div>
@@ -278,7 +278,7 @@ export function NormalZScoreQQPlotLab() {
               type="button"
               aria-pressed={curvePreset === id}
               onClick={() => handleSelectCurvePreset(id)}
-              className={`px-2.5 py-1.5 border text-xs font-tabular-mono cursor-pointer transition-colors ${
+              className={`px-2.5 py-1 border text-xs font-tabular-mono cursor-pointer transition-colors ${
                 curvePreset === id
                   ? "border-[var(--math-ink-x)] bg-[#8D9FCE]/20 text-[var(--text-primary)] font-semibold"
                   : "border-[var(--border-subtle)] bg-[var(--bg-canvas)] text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
@@ -291,15 +291,15 @@ export function NormalZScoreQQPlotLab() {
       </div>
 
       {/* Main Split: Left (X <-> Z Standardization) + Right (Q-Q Diagnostic) */}
-      <div className="grid grid-cols-1 xl:grid-cols-12 gap-5">
+      <div className="grid grid-cols-1 xl:grid-cols-12 gap-3.5">
         {/* Left 7 Cols: Dual X & Z Bell Curves */}
-        <div className="xl:col-span-7 space-y-3">
+        <div className="xl:col-span-7 space-y-2.5">
           {/* Controls */}
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
-            <label className="p-2.5 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] space-y-1 block">
-              <div className="flex justify-between text-[11px] font-tabular-mono">
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
+            <label className="p-2 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] space-y-1 block">
+              <div className="flex justify-between text-[11px] font-tabular-mono tabular-nums">
                 <span className="text-[var(--math-ink-x)] font-semibold">Mean μ</span>
-                <span className="tabular-nums">{fmt(mu, 1)}</span>
+                <span>{fmt(mu, 1)}</span>
               </div>
               <input
                 type="range"
@@ -313,10 +313,10 @@ export function NormalZScoreQQPlotLab() {
               />
             </label>
 
-            <label className="p-2.5 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] space-y-1 block">
-              <div className="flex justify-between text-[11px] font-tabular-mono">
+            <label className="p-2 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] space-y-1 block">
+              <div className="flex justify-between text-[11px] font-tabular-mono tabular-nums">
                 <span className="text-[var(--math-ink-y)] font-semibold">SD σ</span>
-                <span className="tabular-nums">{fmt(sigma, 1)}</span>
+                <span>{fmt(sigma, 1)}</span>
               </div>
               <input
                 type="range"
@@ -330,10 +330,10 @@ export function NormalZScoreQQPlotLab() {
               />
             </label>
 
-            <label className="p-2.5 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] space-y-1 block">
-              <div className="flex justify-between text-[11px] font-tabular-mono">
+            <label className="p-2 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] space-y-1 block">
+              <div className="flex justify-between text-[11px] font-tabular-mono tabular-nums">
                 <span className="text-[var(--math-ink-sweep)] font-semibold">Lower z₁</span>
-                <span className="tabular-nums">{fmt(zLeft, 2)}σ</span>
+                <span>{fmt(zLeft, 2)}σ</span>
               </div>
               <input
                 type="range"
@@ -347,10 +347,10 @@ export function NormalZScoreQQPlotLab() {
               />
             </label>
 
-            <label className="p-2.5 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] space-y-1 block">
-              <div className="flex justify-between text-[11px] font-tabular-mono">
+            <label className="p-2 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] space-y-1 block">
+              <div className="flex justify-between text-[11px] font-tabular-mono tabular-nums">
                 <span className="text-[var(--math-ink-sweep)] font-semibold">Upper z₂</span>
-                <span className="tabular-nums">{fmt(zRight, 2)}σ</span>
+                <span>{fmt(zRight, 2)}σ</span>
               </div>
               <input
                 type="range"
@@ -365,40 +365,40 @@ export function NormalZScoreQQPlotLab() {
             </label>
           </div>
 
-          {/* 68-95-99.7 Quick Rule Buttons */}
-          <div className="flex flex-wrap items-center justify-between gap-2 p-2.5 border border-[var(--border-subtle)] bg-[var(--bg-canvas)]">
-            <div className="flex flex-wrap gap-1.5">
-              {[
-                { label: "±1σ (68.3%)", a: -1, b: 1 },
-                { label: "±2σ (95.4%)", a: -2, b: 2 },
-                { label: "±3σ (99.7%)", a: -3, b: 3 },
-                { label: "Right Tail Z ≥ 1.96 (2.5%)", a: 1.96, b: 3.6 },
-              ].map((btn) => (
-                <button
-                  key={btn.label}
-                  type="button"
-                  onClick={() => {
-                    setZLeft(btn.a);
-                    setZRight(btn.b);
-                  }}
-                  className="px-2 py-1 border border-[var(--border-subtle)] bg-[var(--bg-panel)] hover:border-[var(--math-ink-z)] text-[11px] font-tabular-mono text-[var(--text-primary)] cursor-pointer"
-                >
-                  {btn.label}
-                </button>
-              ))}
-            </div>
-            <span className="text-xs font-tabular-mono tabular-nums font-semibold text-[var(--math-ink-z)]">
-              Shaded Area = {(probMass * 100).toFixed(2)}%
-            </span>
-          </div>
-
-          {/* Synchronized SVG 1: Raw X Bell Curve */}
+          {/* Synchronized SVGs: Raw X + Standardized Z with Co-located Quick Rules */}
           <div className="border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-2.5 space-y-2">
-            <div className="flex items-center justify-between text-[11px] font-tabular-mono">
+            {/* 68-95-99.7 Quick Rule Toolbar inside visualization stage */}
+            <div className="flex flex-wrap items-center justify-between gap-1.5 pb-1.5 border-b border-[var(--border-subtle)]">
+              <div className="flex flex-wrap gap-1">
+                {[
+                  { label: "±1σ (68.3%)", a: -1, b: 1 },
+                  { label: "±2σ (95.4%)", a: -2, b: 2 },
+                  { label: "±3σ (99.7%)", a: -3, b: 3 },
+                  { label: "Z ≥ 1.96 (2.5%)", a: 1.96, b: 3.6 },
+                ].map((btn) => (
+                  <button
+                    key={btn.label}
+                    type="button"
+                    onClick={() => {
+                      setZLeft(btn.a);
+                      setZRight(btn.b);
+                    }}
+                    className="px-2 py-0.5 border border-[var(--border-subtle)] bg-[var(--bg-panel)] hover:border-[var(--math-ink-z)] text-[11px] font-tabular-mono text-[var(--text-primary)] cursor-pointer"
+                  >
+                    {btn.label}
+                  </button>
+                ))}
+              </div>
+              <span className="text-xs font-tabular-mono tabular-nums font-semibold text-[var(--math-ink-z)]">
+                Shaded = {(probMass * 100).toFixed(2)}%
+              </span>
+            </div>
+
+            <div className="flex items-center justify-between text-[11px] font-tabular-mono tabular-nums">
               <span className="text-[var(--math-ink-x)] font-semibold">
                 Raw Scale: X ~ N({fmt(mu, 1)}, {fmt(sigma, 1)}²) [{presetMeta.unit}]
               </span>
-              <span className="tabular-nums text-[var(--text-secondary)]">
+              <span className="text-[var(--text-secondary)]">
                 Interval [{fmt(xA, 1)}, {fmt(xB, 1)}] {presetMeta.unit}
               </span>
             </div>
@@ -407,7 +407,7 @@ export function NormalZScoreQQPlotLab() {
               viewBox={`0 0 ${w} ${hRaw}`}
               role="img"
               aria-label={`Raw Normal distribution curve centered at mu=${fmt(mu, 1)} with sigma=${fmt(sigma, 1)}, shading probability ${(probMass * 100).toFixed(2)}% between ${fmt(xA, 1)} and ${fmt(xB, 1)}.`}
-              className="w-full h-auto block border border-[var(--border-subtle)] bg-[var(--bg-panel)]"
+              className="w-full h-[138px] block border border-[var(--border-subtle)] bg-[var(--bg-panel)]"
             >
               {rawShadePath && (
                 <polygon points={rawShadePath} fill="#029091" fillOpacity={0.38} />
@@ -473,7 +473,7 @@ export function NormalZScoreQQPlotLab() {
               viewBox={`0 0 ${w} ${hStd}`}
               role="img"
               aria-label={`Standard Normal Z distribution curve with matching ${(probMass * 100).toFixed(2)}% shaded probability from Z=${fmt(zA, 2)} to ${fmt(zB, 2)}.`}
-              className="w-full h-auto block border border-[var(--border-subtle)] bg-[var(--bg-panel)]"
+              className="w-full h-[138px] block border border-[var(--border-subtle)] bg-[var(--bg-panel)]"
             >
               {stdShadePath && (
                 <polygon points={stdShadePath} fill="#029091" fillOpacity={0.38} />
@@ -526,29 +526,29 @@ export function NormalZScoreQQPlotLab() {
         </div>
 
         {/* Right 5 Cols: Normal Q-Q Plot Diagnostic */}
-        <div className="xl:col-span-5 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-3.5 space-y-3 flex flex-col justify-between">
-          <div className="space-y-2">
+        <div className="xl:col-span-5 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-3 space-y-2 flex flex-col justify-between">
+          <div className="space-y-1.5">
             <div className="flex items-center justify-between gap-2">
               <span className="text-xs font-tabular-mono uppercase tracking-wider text-[var(--math-ink-lower)] font-semibold">
-                Normal Q-Q Diagnostic Plot (n = 60)
+                Normal Q-Q Diagnostic (n = 60)
               </span>
               <button
                 type="button"
                 onClick={() => setQqSeed((s) => s + 1)}
-                className="px-2 py-1 border border-[var(--border-subtle)] bg-[var(--bg-panel)] hover:border-[var(--math-ink-x)] text-[11px] font-tabular-mono cursor-pointer"
+                className="px-2 py-0.5 border border-[var(--border-subtle)] bg-[var(--bg-panel)] hover:border-[var(--math-ink-x)] text-[11px] font-tabular-mono cursor-pointer"
               >
                 Resample
               </button>
             </div>
 
-            <div className="flex flex-wrap gap-1.5">
+            <div className="flex flex-wrap gap-1">
               {(Object.keys(QQ_SHAPES) as QQShapeId[]).map((shape) => (
                 <button
                   key={shape}
                   type="button"
                   aria-pressed={qqShape === shape}
                   onClick={() => setQqShape(shape)}
-                  className={`px-2 py-1 border text-[11px] font-tabular-mono cursor-pointer ${
+                  className={`px-2 py-0.5 border text-[11px] font-tabular-mono cursor-pointer ${
                     qqShape === shape
                       ? "border-[var(--math-ink-lower)] bg-[#D5658B]/15 text-[var(--text-primary)] font-semibold"
                       : "border-[var(--border-subtle)] bg-[var(--bg-panel)] text-[var(--text-secondary)]"
@@ -564,7 +564,7 @@ export function NormalZScoreQQPlotLab() {
             viewBox={`0 0 ${qqSize} ${qqSize}`}
             role="img"
             aria-label={`Normal Q-Q plot for ${QQ_SHAPES[qqShape].label} showing ${QQ_SHAPES[qqShape].signature}.`}
-            className="w-full max-w-[330px] mx-auto h-auto block border border-[var(--border-subtle)] bg-[var(--bg-panel)]"
+            className="w-full max-w-[270px] mx-auto h-[265px] block border border-[var(--border-subtle)] bg-[var(--bg-panel)]"
           >
             {/* Axes */}
             <line x1={qqPad} x2={qqSize - qqPad} y1={qqSize / 2} y2={qqSize / 2} stroke="var(--border-subtle)" strokeWidth={1} />
@@ -615,11 +615,11 @@ export function NormalZScoreQQPlotLab() {
             </text>
           </svg>
 
-          <div className="p-2.5 border border-[var(--border-subtle)] bg-[var(--bg-panel)] space-y-1">
+          <div className="p-2 border border-[var(--border-subtle)] bg-[var(--bg-panel)] space-y-0.5">
             <span className="text-[11px] font-tabular-mono font-semibold text-[var(--math-ink-sweep)] block">
               Pattern: {QQ_SHAPES[qqShape].signature}
             </span>
-            <p className="text-xs font-math-serif text-[var(--text-secondary)] leading-relaxed">
+            <p className="text-xs font-math-serif text-[var(--text-secondary)] leading-snug">
               {QQ_SHAPES[qqShape].explanation}
             </p>
           </div>

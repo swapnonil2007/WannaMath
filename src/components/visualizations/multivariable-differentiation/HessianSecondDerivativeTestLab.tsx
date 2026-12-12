@@ -177,9 +177,9 @@ export function HessianSecondDerivativeTestLab() {
       className="border border-[var(--border-strong)] bg-[var(--bg-panel)]"
     >
       {/* Header */}
-      <div className="border-b border-[var(--border-subtle)] px-6 py-4 flex flex-wrap items-center justify-between gap-3 bg-[var(--bg-elevated)]">
-        <div className="space-y-1">
-          <div className="flex items-center gap-2">
+      <div className="border-b border-[var(--border-subtle)] px-4 py-2.5 flex flex-wrap items-center justify-between gap-2 bg-[var(--bg-elevated)]">
+        <div className="space-y-0.5">
+          <div className="flex flex-wrap items-center gap-2">
             <span className="px-2 py-0.5 text-[11px] font-tabular-mono uppercase tracking-wider border border-[var(--math-ink-upper)] text-[var(--math-ink-upper)] bg-[var(--bg-canvas)]">
               LAB 3.1.8A • SECOND DERIVATIVE TEST (r, s, t &amp; D = rt − s²)
             </span>
@@ -193,7 +193,7 @@ export function HessianSecondDerivativeTestLab() {
               {stats.verdict}
             </span>
           </div>
-          <h3 className="text-lg font-serif font-semibold text-[var(--text-primary)]">
+          <h3 className="text-base sm:text-lg font-serif font-semibold text-[var(--text-primary)]">
             Critical Point Classifier, Hessian Discriminant &amp; Principal Curvatures
           </h3>
         </div>
@@ -201,7 +201,7 @@ export function HessianSecondDerivativeTestLab() {
         <button
           type="button"
           onClick={() => applyPreset(HESSIAN_PRESETS[3])}
-          className="px-3 py-1.5 text-xs font-sans border border-[var(--border-subtle)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] bg-[var(--bg-canvas)] inline-flex items-center gap-1.5"
+          className="px-2.5 py-1 text-xs font-sans border border-[var(--border-subtle)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] bg-[var(--bg-canvas)] inline-flex items-center gap-1.5 cursor-pointer"
         >
           <RotateCcw className="w-3.5 h-3.5" aria-hidden="true" />
           Reset
@@ -209,17 +209,17 @@ export function HessianSecondDerivativeTestLab() {
       </div>
 
       {/* Controls */}
-      <div className="border-b border-[var(--border-subtle)] px-6 py-4 space-y-4 bg-[var(--bg-canvas)]">
-        <div className="flex flex-wrap gap-2">
+      <div className="border-b border-[var(--border-subtle)] px-4 py-2.5 space-y-2.5 bg-[var(--bg-canvas)]">
+        <div className="flex flex-wrap gap-1.5">
           {HESSIAN_PRESETS.map((p) => (
             <button
               key={p.id}
               type="button"
               aria-pressed={p.id === presetId}
               onClick={() => applyPreset(p)}
-              className={`px-3 py-1.5 text-xs font-sans border transition-colors ${
+              className={`px-2.5 py-1 text-xs font-sans border transition-colors cursor-pointer ${
                 p.id === presetId
-                  ? "border-[var(--math-ink-upper)] bg-[#B95869]/15 text-[var(--text-primary)]"
+                  ? "border-[var(--math-ink-upper)] bg-[#B95869]/15 text-[var(--text-primary)] font-medium"
                   : "border-[var(--border-subtle)] bg-[var(--bg-panel)] text-[var(--text-secondary)] hover:border-[var(--border-strong)]"
               }`}
             >
@@ -240,8 +240,8 @@ export function HessianSecondDerivativeTestLab() {
           compact
         />
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-          <div className="p-3 border border-[var(--border-subtle)] bg-[var(--bg-panel)] space-y-1.5">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
+          <div className="px-3 py-2 border border-[var(--border-subtle)] bg-[var(--bg-panel)] space-y-1">
             <div className="flex justify-between text-xs font-sans">
               <span className="text-[var(--text-secondary)]">Probe x₀</span>
               <span className="font-tabular-mono text-[var(--math-ink-x)]">
@@ -260,7 +260,7 @@ export function HessianSecondDerivativeTestLab() {
             />
           </div>
 
-          <div className="p-3 border border-[var(--border-subtle)] bg-[var(--bg-panel)] space-y-1.5">
+          <div className="px-3 py-2 border border-[var(--border-subtle)] bg-[var(--bg-panel)] space-y-1">
             <div className="flex justify-between text-xs font-sans">
               <span className="text-[var(--text-secondary)]">Probe y₀</span>
               <span className="font-tabular-mono text-[var(--math-ink-y)]">
@@ -279,19 +279,19 @@ export function HessianSecondDerivativeTestLab() {
             />
           </div>
 
-          <div className="p-3 border border-[var(--border-subtle)] bg-[var(--bg-panel)] flex flex-col justify-between gap-2">
+          <div className="px-3 py-2 border border-[var(--border-subtle)] bg-[var(--bg-panel)] flex flex-col justify-between gap-1.5">
             <span className="text-xs font-sans text-[var(--text-secondary)] flex items-center gap-1.5">
               <Crosshair className="w-3.5 h-3.5 text-[var(--math-ink-diff)]" aria-hidden="true" />
               Quick Snap to Stationary Points
             </span>
-            <div className="flex gap-2">
+            <div className="flex gap-1.5">
               <button
                 type="button"
                 onClick={() => {
                   setX0(0);
                   setY0(0);
                 }}
-                className="flex-1 py-1 text-xs font-tabular-mono border border-[var(--border-subtle)] bg-[var(--bg-canvas)] text-[var(--text-primary)]"
+                className="flex-1 py-0.5 text-xs font-tabular-mono border border-[var(--border-subtle)] bg-[var(--bg-canvas)] text-[var(--text-primary)] cursor-pointer"
               >
                 (0, 0)
               </button>
@@ -301,7 +301,7 @@ export function HessianSecondDerivativeTestLab() {
                   setX0(1);
                   setY0(1);
                 }}
-                className="flex-1 py-1 text-xs font-tabular-mono border border-[var(--border-subtle)] bg-[var(--bg-canvas)] text-[var(--text-primary)]"
+                className="flex-1 py-0.5 text-xs font-tabular-mono border border-[var(--border-subtle)] bg-[var(--bg-canvas)] text-[var(--text-primary)] cursor-pointer"
               >
                 (1, 1)
               </button>
@@ -312,9 +312,9 @@ export function HessianSecondDerivativeTestLab() {
 
       {/* 3D Surface + Live Diagnostic Table */}
       <div className="grid grid-cols-1 lg:grid-cols-12 divide-y lg:divide-y-0 lg:divide-x divide-[var(--border-subtle)]">
-        <div className="lg:col-span-7 p-5">
+        <div className="lg:col-span-7 p-3.5">
           <ThreeOrbitViewport
-            heightClassName="h-[320px]"
+            heightClassName="h-[335px]"
             cameraPosition={[2.7, 2.3, 2.7]}
             cameraTarget={[0, 0.1, 0]}
             titleBadge="Surface z = f(x, y) & Critical Point Probe"
@@ -328,38 +328,38 @@ export function HessianSecondDerivativeTestLab() {
           />
         </div>
 
-        <div className="lg:col-span-5 p-5 space-y-4">
-          <div className="grid grid-cols-2 gap-3 text-xs font-tabular-mono">
-            <div className="p-3 border border-[var(--border-subtle)] bg-[var(--bg-canvas)]">
+        <div className="lg:col-span-5 p-3.5 space-y-2.5">
+          <div className="grid grid-cols-2 gap-2.5 text-xs font-tabular-mono">
+            <div className="p-2.5 border border-[var(--border-subtle)] bg-[var(--bg-canvas)]">
               <div className="text-[var(--text-muted)]">Gradient ‖∇f‖</div>
-              <div className="mt-1 text-sm text-[var(--math-ink-x)]">
+              <div className="mt-0.5 text-sm text-[var(--math-ink-x)]">
                 {stats.gradNorm.toFixed(4)}
               </div>
             </div>
-            <div className="p-3 border border-[var(--border-subtle)] bg-[var(--bg-canvas)]">
+            <div className="p-2.5 border border-[var(--border-subtle)] bg-[var(--bg-canvas)]">
               <div className="text-[var(--text-muted)]">Discriminant D = rt − s²</div>
               <div
-                className="mt-1 text-sm font-semibold"
+                className="mt-0.5 text-sm font-semibold"
                 style={{ color: getAdaptiveAccentInk(stats.badgeColor) }}
               >
                 {stats.D.toFixed(4)}
               </div>
             </div>
-            <div className="p-3 border border-[var(--border-subtle)] bg-[var(--bg-canvas)]">
+            <div className="p-2.5 border border-[var(--border-subtle)] bg-[var(--bg-canvas)]">
               <div className="text-[var(--text-muted)]">r = f_xx, s = f_xy, t = f_yy</div>
-              <div className="mt-1 text-xs text-[var(--math-ink-diff)]">
+              <div className="mt-0.5 text-xs text-[var(--math-ink-diff)]">
                 ({stats.r.toFixed(2)}, {stats.s.toFixed(2)}, {stats.t.toFixed(2)})
               </div>
             </div>
-            <div className="p-3 border border-[var(--border-subtle)] bg-[var(--bg-canvas)]">
+            <div className="p-2.5 border border-[var(--border-subtle)] bg-[var(--bg-canvas)]">
               <div className="text-[var(--text-muted)]">Eigen-Curvatures λ₁, λ₂</div>
-              <div className="mt-1 text-xs text-[var(--math-ink-z)]">
+              <div className="mt-0.5 text-xs text-[var(--math-ink-z)]">
                 {stats.lambda1.toFixed(2)}, {stats.lambda2.toFixed(2)}
               </div>
             </div>
           </div>
 
-          <div className="p-3 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] text-xs overflow-x-auto">
+          <div className="p-2.5 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] text-xs overflow-x-auto">
             <KaTeXMath
               math="D = rt - s^2 \begin{cases} >0,\, r>0 & \text{Local Min} \\ >0,\, r<0 & \text{Local Max} \\ <0 & \text{Saddle Point} \\ =0 & \text{Inconclusive} \end{cases}"
               block

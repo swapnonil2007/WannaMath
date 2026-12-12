@@ -144,8 +144,8 @@ export function MatrixTransformationLab() {
       className="border border-[var(--border-strong)] bg-[var(--bg-panel)]"
     >
       {/* Header */}
-      <div className="border-b border-[var(--border-subtle)] px-6 py-4 flex flex-wrap items-center justify-between gap-3 bg-[var(--bg-elevated)]">
-        <div className="space-y-1">
+      <div className="border-b border-[var(--border-subtle)] px-4 py-2.5 flex flex-wrap items-center justify-between gap-2 bg-[var(--bg-elevated)]">
+        <div className="space-y-0.5">
           <div className="flex flex-wrap items-center gap-2">
             <span className="px-2 py-0.5 text-[11px] font-tabular-mono uppercase tracking-wider border border-[var(--math-ink-sweep)] text-[var(--math-ink-sweep)] bg-[var(--bg-canvas)]">
               LAB 2.2.1 • MATRIX TRANSFORMATIONS &amp; COMPOSITION
@@ -154,7 +154,7 @@ export function MatrixTransformationLab() {
               det(A) = {detA.toFixed(2)}
             </span>
           </div>
-          <h2 className="font-math-serif text-xl sm:text-2xl font-semibold text-[var(--text-primary)]">
+          <h2 className="font-math-serif text-lg sm:text-xl font-semibold text-[var(--text-primary)]">
             Read Any Matrix <KaTeXMath math="A = [\mathbf{a}_1 \mid \mathbf{a}_2]" /> Where Basis
             Vectors Land
           </h2>
@@ -165,7 +165,7 @@ export function MatrixTransformationLab() {
             type="button"
             aria-pressed={mode === "homotopy"}
             onClick={() => setMode("homotopy")}
-            className={`px-3 py-1.5 text-xs font-tabular-mono transition-colors ${
+            className={`px-3 py-1 text-xs font-tabular-mono transition-colors ${
               mode === "homotopy"
                 ? "bg-[#9E360E] text-[#FFFBE4] font-semibold"
                 : "text-[var(--text-secondary)]"
@@ -177,7 +177,7 @@ export function MatrixTransformationLab() {
             type="button"
             aria-pressed={mode === "composition"}
             onClick={() => setMode("composition")}
-            className={`px-3 py-1.5 text-xs font-tabular-mono border-l border-[var(--border-subtle)] transition-colors ${
+            className={`px-3 py-1 text-xs font-tabular-mono border-l border-[var(--border-subtle)] transition-colors ${
               mode === "composition"
                 ? "bg-[#016869] text-[#FFFBE4] font-semibold"
                 : "text-[var(--text-secondary)]"
@@ -189,7 +189,7 @@ export function MatrixTransformationLab() {
       </div>
 
       {/* Controls */}
-      <div className="border-b border-[var(--border-subtle)] px-6 py-4 bg-[var(--bg-canvas)] space-y-4">
+      <div className="border-b border-[var(--border-subtle)] px-4 py-2 bg-[var(--bg-canvas)] space-y-2">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div className="flex flex-wrap gap-1.5">
             {MATRIX_PRESETS.map((p) => (
@@ -213,9 +213,71 @@ export function MatrixTransformationLab() {
               </button>
             ))}
           </div>
+        </div>
 
-          {mode === "homotopy" && (
-            <div className="flex items-center gap-2">
+        <div className={`grid grid-cols-1 ${mode === "composition" ? "md:grid-cols-2" : ""} gap-2.5`}>
+          <div className="p-2 border border-[var(--border-subtle)] bg-[var(--bg-panel)] flex flex-wrap items-center justify-between gap-2.5">
+            <span className="text-[11px] font-tabular-mono uppercase tracking-wider text-[var(--math-ink-sweep)] shrink-0">
+              Matrix A = [[a₁ₓ, a₂ₓ], [a₁ᵧ, a₂ᵧ]]
+            </span>
+            <div className="grid grid-cols-4 gap-2 flex-1 max-w-md">
+              {["a", "b", "c", "d"].map((lbl, idx) => (
+                <label key={lbl} className="flex items-center gap-1.5">
+                  <span className="text-[11px] font-tabular-mono text-[var(--text-muted)]">
+                    {lbl}
+                  </span>
+                  <input
+                    type="number"
+                    step="0.1"
+                    value={matA[idx]}
+                    onChange={(e) => {
+                      const next = [...matA] as [number, number, number, number];
+                      next[idx] = Number(e.target.value) || 0;
+                      setMatA(next);
+                    }}
+                    className="w-full px-1.5 py-0.5 text-xs font-tabular-mono bg-[var(--bg-canvas)] border border-[var(--border-subtle)]"
+                  />
+                </label>
+              ))}
+            </div>
+          </div>
+
+          {mode === "composition" && (
+            <div className="p-2 border border-[var(--border-subtle)] bg-[var(--bg-panel)] flex flex-wrap items-center justify-between gap-2.5">
+              <span className="text-[11px] font-tabular-mono uppercase tracking-wider text-[var(--math-ink-x)] shrink-0">
+                Matrix B (Default 90° CCW)
+              </span>
+              <div className="grid grid-cols-4 gap-2 flex-1 max-w-md">
+                {["b₁₁", "b₁₂", "b₂₁", "b₂₂"].map((lbl, idx) => (
+                  <label key={lbl} className="flex items-center gap-1.5">
+                    <span className="text-[10px] font-tabular-mono text-[var(--text-muted)]">
+                      {lbl}
+                    </span>
+                    <input
+                      type="number"
+                      step="0.1"
+                      value={matB[idx]}
+                      onChange={(e) => {
+                        const next = [...matB] as [number, number, number, number];
+                        next[idx] = Number(e.target.value) || 0;
+                        setMatB(next);
+                      }}
+                      className="w-full px-1.5 py-0.5 text-xs font-tabular-mono bg-[var(--bg-canvas)] border border-[var(--border-subtle)]"
+                    />
+                  </label>
+                ))}
+              </div>
+            </div>
+          )}
+        </div>
+      </div>
+
+      {/* Visualizations */}
+      {mode === "homotopy" ? (
+        <div className="grid grid-cols-1 lg:grid-cols-12">
+          <div className="lg:col-span-7 border-b lg:border-b-0 lg:border-r border-[var(--border-subtle)] p-3.5 space-y-2 bg-[var(--bg-canvas)]">
+            {/* Canvas-Adjacent Homotopy Transport & Scrubber */}
+            <div className="p-2 border border-[var(--border-subtle)] bg-[var(--bg-panel)] flex flex-wrap items-center gap-2.5">
               <button
                 type="button"
                 aria-pressed={isPlaying}
@@ -223,7 +285,7 @@ export function MatrixTransformationLab() {
                   if (homotopyT >= 0.99) setHomotopyT(0);
                   setIsPlaying((p) => !p);
                 }}
-                className="px-3 py-1 text-xs font-tabular-mono border border-[var(--math-ink-z)] bg-[#029091]/15 text-[var(--math-ink-z)] font-semibold flex items-center gap-1.5"
+                className="px-2.5 py-1 text-xs font-tabular-mono border border-[var(--math-ink-z)] bg-[#029091]/15 text-[var(--math-ink-z)] font-semibold flex items-center gap-1.5 shrink-0"
               >
                 {isPlaying ? (
                   <>
@@ -241,95 +303,30 @@ export function MatrixTransformationLab() {
                   setIsPlaying(false);
                   setHomotopyT(0);
                 }}
-                className="px-2.5 py-1 text-xs font-tabular-mono border border-[var(--border-subtle)] bg-[var(--bg-panel)] text-[var(--text-secondary)] flex items-center gap-1"
+                className="px-2 py-1 text-xs font-tabular-mono border border-[var(--border-subtle)] bg-[var(--bg-canvas)] text-[var(--text-secondary)] flex items-center gap-1 shrink-0"
               >
                 <RotateCcw className="w-3 h-3" aria-hidden="true" /> t = 0
               </button>
-            </div>
-          )}
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-          <div className="p-3 border border-[var(--border-subtle)] bg-[var(--bg-panel)] space-y-2">
-            <span className="text-[11px] font-tabular-mono uppercase tracking-wider text-[var(--math-ink-sweep)] block">
-              Matrix A = [[a₁ₓ, a₂ₓ], [a₁ᵧ, a₂ᵧ]]
-            </span>
-            <div className="grid grid-cols-4 gap-2">
-              {["a", "b", "c", "d"].map((lbl, idx) => (
-                <label key={lbl} className="block space-y-0.5">
-                  <span className="text-[10px] font-tabular-mono text-[var(--text-muted)] block">
-                    {lbl}
-                  </span>
-                  <input
-                    type="number"
-                    step="0.1"
-                    value={matA[idx]}
-                    onChange={(e) => {
-                      const next = [...matA] as [number, number, number, number];
-                      next[idx] = Number(e.target.value) || 0;
-                      setMatA(next);
-                    }}
-                    className="w-full px-2 py-1 text-xs font-tabular-mono bg-[var(--bg-canvas)] border border-[var(--border-subtle)]"
-                  />
-                </label>
-              ))}
-            </div>
-          </div>
-
-          {mode === "homotopy" ? (
-            <div className="p-3 border border-[var(--border-subtle)] bg-[var(--bg-panel)] space-y-2 flex flex-col justify-center">
-              <div className="flex justify-between text-xs font-tabular-mono">
-                <span className="text-[var(--math-ink-z)]">Homotopy Scrubber t (I → A)</span>
-                <span className="font-semibold">{homotopyT.toFixed(2)}</span>
-              </div>
-              <input
-                type="range"
-                min={0}
-                max={1}
-                step={0.01}
-                value={homotopyT}
-                onChange={(e) => {
-                  setIsPlaying(false);
-                  setHomotopyT(Number(e.target.value));
-                }}
-                className="w-full accent-[#029091]"
-                aria-label="Homotopy scrubber t from I to A"
-              />
-            </div>
-          ) : (
-            <div className="p-3 border border-[var(--border-subtle)] bg-[var(--bg-panel)] space-y-2">
-              <span className="text-[11px] font-tabular-mono uppercase tracking-wider text-[var(--math-ink-x)] block">
-                Second Matrix B = [[b₁₁, b₁₂], [b₂₁, b₂₂]] (Default: 90° CCW Rotation)
-              </span>
-              <div className="grid grid-cols-4 gap-2">
-                {["b₁₁", "b₁₂", "b₂₁", "b₂₂"].map((lbl, idx) => (
-                  <label key={lbl} className="block space-y-0.5">
-                    <span className="text-[10px] font-tabular-mono text-[var(--text-muted)] block">
-                      {lbl}
-                    </span>
-                    <input
-                      type="number"
-                      step="0.1"
-                      value={matB[idx]}
-                      onChange={(e) => {
-                        const next = [...matB] as [number, number, number, number];
-                        next[idx] = Number(e.target.value) || 0;
-                        setMatB(next);
-                      }}
-                      className="w-full px-2 py-1 text-xs font-tabular-mono bg-[var(--bg-canvas)] border border-[var(--border-subtle)]"
-                    />
-                  </label>
-                ))}
+              <div className="flex-1 min-w-[160px] flex items-center gap-2">
+                <span className="text-[11px] font-tabular-mono text-[var(--math-ink-z)] shrink-0">
+                  t = {homotopyT.toFixed(2)}
+                </span>
+                <input
+                  type="range"
+                  min={0}
+                  max={1}
+                  step={0.01}
+                  value={homotopyT}
+                  onChange={(e) => {
+                    setIsPlaying(false);
+                    setHomotopyT(Number(e.target.value));
+                  }}
+                  className="w-full accent-[#029091]"
+                  aria-label="Homotopy scrubber t from I to A"
+                />
               </div>
             </div>
-          )}
-        </div>
-      </div>
 
-      {/* Visualizations */}
-      {mode === "homotopy" ? (
-        <div className="grid grid-cols-1 lg:grid-cols-12">
-          <div className="lg:col-span-7 border-b lg:border-b-0 lg:border-r border-[var(--border-subtle)] p-5 space-y-3 bg-[var(--bg-canvas)]">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <span className="text-xs font-tabular-mono uppercase tracking-wider text-[var(--text-secondary)] flex items-center gap-1.5">
                 <Compass className="w-3.5 h-3.5 text-[var(--math-ink-sweep)]" aria-hidden="true" />
@@ -343,7 +340,8 @@ export function MatrixTransformationLab() {
             <SvgCoordinatePlane2D
               xRange={[-3.5, 3.5]}
               yRange={[-3.5, 3.5]}
-              height={340}
+              height={310}
+              className="w-full h-[310px] border border-[var(--border-subtle)] bg-[var(--bg-panel)] cursor-crosshair select-none"
               ariaLabel="2D linear transformation warping standard coordinate grid"
               onSelectPoint={(wx, wy) =>
                 setProbeX([Number(wx.toFixed(2)), Number(wy.toFixed(2))])
@@ -416,12 +414,12 @@ export function MatrixTransformationLab() {
             </SvgCoordinatePlane2D>
           </div>
 
-          <div className="lg:col-span-5 p-5 space-y-4 bg-[var(--bg-panel)] flex flex-col justify-between">
-            <div className="space-y-3">
+          <div className="lg:col-span-5 p-3.5 space-y-2.5 bg-[var(--bg-panel)] flex flex-col justify-between">
+            <div className="space-y-2.5">
               <span className="text-xs font-tabular-mono uppercase tracking-wider text-[var(--math-ink-sweep)] block">
                 Action on Standard Basis &amp; Test Vector x
               </span>
-              <div className="p-3.5 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] overflow-x-auto text-xs">
+              <div className="p-2.5 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] overflow-x-auto text-xs">
                 <KaTeXMath
                   math={`M(${homotopyT.toFixed(2)})\\begin{bmatrix}${probeX[0].toFixed(
                     2
@@ -450,7 +448,7 @@ export function MatrixTransformationLab() {
               </div>
             </div>
 
-            <p className="font-math-serif text-xs text-[var(--text-secondary)] leading-relaxed p-3.5 border border-[var(--border-subtle)] bg-[var(--bg-canvas)]">
+            <p className="font-math-serif text-xs text-[var(--text-secondary)] leading-snug p-2.5 border border-[var(--border-subtle)] bg-[var(--bg-canvas)]">
               {activePreset.note}
             </p>
           </div>
@@ -463,7 +461,7 @@ export function MatrixTransformationLab() {
           ].map((pane, idx) => (
             <div
               key={pane.title}
-              className={`lg:col-span-6 p-5 space-y-3 ${
+              className={`lg:col-span-6 p-3.5 space-y-2 ${
                 idx === 0 ? "border-b lg:border-b-0 lg:border-r border-[var(--border-subtle)] bg-[var(--bg-canvas)]" : "bg-[var(--bg-panel)]"
               }`}
             >
@@ -482,7 +480,8 @@ export function MatrixTransformationLab() {
               <SvgCoordinatePlane2D
                 xRange={[-3.2, 3.2]}
                 yRange={[-3.2, 3.2]}
-                height={295}
+                height={300}
+                className="w-full h-[300px] border border-[var(--border-subtle)] bg-[var(--bg-panel)] select-none"
                 ariaLabel={pane.title}
               >
                 {({ toSvgX, toSvgY }) => {

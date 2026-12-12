@@ -194,15 +194,15 @@ export function MaximumLikelihoodBiasVarianceLab() {
   return (
     <section
       aria-label="Maximum Likelihood Estimator and Bias-Variance Tradeoff Laboratory"
-      className="border border-[var(--border-strong)] bg-[var(--bg-panel)] p-4 sm:p-6 space-y-5"
+      className="border border-[var(--border-strong)] bg-[var(--bg-panel)] p-4 space-y-3.5"
     >
       {/* Header + Family Selector */}
-      <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3 border-b border-[var(--border-subtle)] pb-4">
+      <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3 border-b border-[var(--border-subtle)] pb-2.5">
         <div>
-          <span className="text-xs font-tabular-mono uppercase tracking-wider text-[var(--math-ink-x)] block">
+          <span className="text-[11px] font-tabular-mono uppercase tracking-wider text-[var(--math-ink-x)] block">
             Interactive Laboratory S.4.1 • Hold Data Fixed, Slide Model Parameters
           </span>
-          <h2 className="font-math-serif text-xl sm:text-2xl font-semibold text-[var(--text-primary)]">
+          <h2 className="font-math-serif text-lg sm:text-xl font-semibold text-[var(--text-primary)]">
             Maximum Likelihood (<KaTeXMath math="\ell(\theta)" />) &amp; Bias–Variance Dartboard
           </h2>
         </div>
@@ -212,7 +212,7 @@ export function MaximumLikelihoodBiasVarianceLab() {
             type="button"
             aria-pressed={family === "normal"}
             onClick={() => setFamily("normal")}
-            className={`px-3 py-1.5 border text-xs font-tabular-mono cursor-pointer ${
+            className={`px-2.5 py-1 border text-xs font-tabular-mono cursor-pointer ${
               family === "normal"
                 ? "border-[var(--math-ink-x)] bg-[#8D9FCE]/20 text-[var(--text-primary)] font-semibold"
                 : "border-[var(--border-subtle)] bg-[var(--bg-canvas)] text-[var(--text-secondary)]"
@@ -224,7 +224,7 @@ export function MaximumLikelihoodBiasVarianceLab() {
             type="button"
             aria-pressed={family === "bernoulli"}
             onClick={() => setFamily("bernoulli")}
-            className={`px-3 py-1.5 border text-xs font-tabular-mono cursor-pointer ${
+            className={`px-2.5 py-1 border text-xs font-tabular-mono cursor-pointer ${
               family === "bernoulli"
                 ? "border-[var(--math-ink-x)] bg-[#8D9FCE]/20 text-[var(--text-primary)] font-semibold"
                 : "border-[var(--border-subtle)] bg-[var(--bg-canvas)] text-[var(--text-secondary)]"
@@ -236,15 +236,15 @@ export function MaximumLikelihoodBiasVarianceLab() {
       </div>
 
       {/* Main Split: Left (MLE Climber) + Right (Bias-Variance Dartboard) */}
-      <div className="grid grid-cols-1 xl:grid-cols-12 gap-5">
+      <div className="grid grid-cols-1 xl:grid-cols-12 gap-3.5">
         {/* Left 7 Cols: Likelihood Climber */}
-        <div className="xl:col-span-7 space-y-3">
+        <div className="xl:col-span-7 space-y-2.5">
           {family === "normal" ? (
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
-              <label className="p-2.5 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] space-y-1 block">
-                <div className="flex justify-between text-xs font-tabular-mono">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              <label className="p-2 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] space-y-1 block">
+                <div className="flex justify-between text-xs font-tabular-mono tabular-nums">
                   <span className="text-[var(--math-ink-sweep)] font-semibold">Candidate μ</span>
-                  <span className="tabular-nums">{fmt(candMu, 2)}</span>
+                  <span>{fmt(candMu, 2)}</span>
                 </div>
                 <input
                   type="range"
@@ -258,10 +258,10 @@ export function MaximumLikelihoodBiasVarianceLab() {
                 />
               </label>
 
-              <label className="p-2.5 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] space-y-1 block">
-                <div className="flex justify-between text-xs font-tabular-mono">
+              <label className="p-2 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] space-y-1 block">
+                <div className="flex justify-between text-xs font-tabular-mono tabular-nums">
                   <span className="text-[var(--math-ink-x)] font-semibold">Candidate σ</span>
-                  <span className="tabular-nums">{fmt(candSigma, 2)}</span>
+                  <span>{fmt(candSigma, 2)}</span>
                 </div>
                 <input
                   type="range"
@@ -274,33 +274,13 @@ export function MaximumLikelihoodBiasVarianceLab() {
                   className="w-full accent-[#8D9FCE] cursor-pointer"
                 />
               </label>
-
-              <div className="p-2.5 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] flex flex-col justify-between gap-1.5">
-                <button
-                  type="button"
-                  onClick={() => {
-                    setCandMu(mleNormalMu);
-                    setCandSigma(mleNormalSigma);
-                  }}
-                  className="px-2 py-1 border border-[var(--math-ink-y)] bg-[#96B898]/15 text-xs font-tabular-mono font-semibold text-[var(--math-ink-y)] cursor-pointer"
-                >
-                  Snap Exact MLE (μ̂={fmt(mleNormalMu, 2)})
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setNormalPts(INITIAL_NORMAL_POINTS)}
-                  className="px-2 py-0.5 border border-[var(--border-subtle)] text-[11px] font-tabular-mono text-[var(--text-muted)] cursor-pointer"
-                >
-                  Reset Data ({normalPts.length} pts)
-                </button>
-              </div>
             </div>
           ) : (
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
-              <label className="p-2.5 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] space-y-1 block">
-                <div className="flex justify-between text-xs font-tabular-mono">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              <label className="p-2 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] space-y-1 block">
+                <div className="flex justify-between text-xs font-tabular-mono tabular-nums">
                   <span className="text-[var(--math-ink-x)] font-semibold">Observed Heads (k/n)</span>
-                  <span className="tabular-nums">
+                  <span>
                     {coinHeadsK}/{coinFlipsN}
                   </span>
                 </div>
@@ -316,10 +296,10 @@ export function MaximumLikelihoodBiasVarianceLab() {
                 />
               </label>
 
-              <label className="p-2.5 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] space-y-1 block">
-                <div className="flex justify-between text-xs font-tabular-mono">
+              <label className="p-2 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] space-y-1 block">
+                <div className="flex justify-between text-xs font-tabular-mono tabular-nums">
                   <span className="text-[var(--math-ink-sweep)] font-semibold">Candidate p</span>
-                  <span className="tabular-nums">{fmt(candP, 2)}</span>
+                  <span>{fmt(candP, 2)}</span>
                 </div>
                 <input
                   type="range"
@@ -332,48 +312,69 @@ export function MaximumLikelihoodBiasVarianceLab() {
                   className="w-full accent-[#D35323] cursor-pointer"
                 />
               </label>
-
-              <div className="p-2.5 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] flex flex-col justify-between gap-1.5">
-                <button
-                  type="button"
-                  onClick={() => setCandP(mleCoinP)}
-                  className="px-2 py-1 border border-[var(--math-ink-y)] bg-[#96B898]/15 text-xs font-tabular-mono font-semibold text-[var(--math-ink-y)] cursor-pointer"
-                >
-                  Snap MLE p̂ = {fmt(mleCoinP, 2)}
-                </button>
-                <div className="flex items-center justify-between text-[11px] font-tabular-mono">
-                  <span>Flips n:</span>
-                  <div className="flex gap-1">
-                    {[12, 24].map((nVal) => (
-                      <button
-                        key={nVal}
-                        type="button"
-                        onClick={() => {
-                          setCoinFlipsN(nVal);
-                          setCoinHeadsK(Math.round(nVal * 0.66));
-                        }}
-                        className="px-1.5 border border-[var(--border-subtle)] cursor-pointer"
-                      >
-                        n={nVal}
-                      </button>
-                    ))}
-                  </div>
-                </div>
-              </div>
             </div>
           )}
 
           {/* Stacked Likelihood Needles + Log-Likelihood Curve */}
           <div className="border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-2.5 space-y-2">
-            <div className="flex items-center justify-between text-[11px] font-tabular-mono">
+            {/* Co-located Action Toolbar above Likelihood Needles */}
+            <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] font-tabular-mono tabular-nums">
               <span className="text-[var(--text-secondary)]">
                 {family === "normal"
-                  ? "1. Point Density Needles f(xᵢ | μ, σ) (Click axis to add points)"
-                  : `1. Coin Flips Likelihood Bar (${coinHeadsK} Heads, ${coinFlipsN - coinHeadsK} Tails)`}
+                  ? `1. Density Needles (Click plot to add) • ℓ=${currentLogLik.toFixed(2)}`
+                  : `1. Coin Likelihood (${coinHeadsK}H/${coinFlipsN}) • ℓ=${currentLogLik.toFixed(2)}`}
               </span>
-              <span className="tabular-nums font-semibold text-[var(--math-ink-sweep)]">
-                ℓ(θ) = {currentLogLik.toFixed(2)} (Peak: {maxLogLik.toFixed(2)})
-              </span>
+              <div className="flex flex-wrap items-center gap-1">
+                {family === "normal" ? (
+                  <>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setCandMu(mleNormalMu);
+                        setCandSigma(mleNormalSigma);
+                      }}
+                      className="px-2 py-0.5 border border-[var(--math-ink-y)] bg-[#96B898]/15 text-[11px] font-tabular-mono font-semibold text-[var(--math-ink-y)] cursor-pointer"
+                    >
+                      Snap MLE (μ̂={fmt(mleNormalMu, 2)})
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setNormalPts(INITIAL_NORMAL_POINTS)}
+                      className="px-2 py-0.5 border border-[var(--border-subtle)] bg-[var(--bg-panel)] text-[11px] font-tabular-mono text-[var(--text-muted)] hover:text-[var(--text-primary)] cursor-pointer"
+                    >
+                      Reset ({normalPts.length})
+                    </button>
+                  </>
+                ) : (
+                  <>
+                    <button
+                      type="button"
+                      onClick={() => setCandP(mleCoinP)}
+                      className="px-2 py-0.5 border border-[var(--math-ink-y)] bg-[#96B898]/15 text-[11px] font-tabular-mono font-semibold text-[var(--math-ink-y)] cursor-pointer"
+                    >
+                      Snap MLE p̂={fmt(mleCoinP, 2)}
+                    </button>
+                    {[12, 24].map((nVal) => (
+                      <button
+                        key={nVal}
+                        type="button"
+                        aria-pressed={coinFlipsN === nVal}
+                        onClick={() => {
+                          setCoinFlipsN(nVal);
+                          setCoinHeadsK(Math.round(nVal * 0.66));
+                        }}
+                        className={`px-1.5 py-0.5 border text-[11px] cursor-pointer ${
+                          coinFlipsN === nVal
+                            ? "border-[var(--math-ink-x)] bg-[#8D9FCE]/15 text-[var(--text-primary)] font-semibold"
+                            : "border-[var(--border-subtle)] bg-[var(--bg-panel)] text-[var(--text-muted)]"
+                        }`}
+                      >
+                        n={nVal}
+                      </button>
+                    ))}
+                  </>
+                )}
+              </div>
             </div>
 
             <svg
@@ -381,7 +382,7 @@ export function MaximumLikelihoodBiasVarianceLab() {
               onClick={handleSvgAddPoint}
               role="img"
               aria-label={`Candidate probability fit with current log-likelihood ${currentLogLik.toFixed(2)}.`}
-              className={`w-full h-auto block border border-[var(--border-subtle)] bg-[var(--bg-panel)] ${
+              className={`w-full h-[142px] block border border-[var(--border-subtle)] bg-[var(--bg-panel)] ${
                 family === "normal" ? "cursor-crosshair" : ""
               }`}
             >
@@ -465,12 +466,12 @@ export function MaximumLikelihoodBiasVarianceLab() {
             </svg>
 
             {/* Log-Likelihood Mountain */}
-            <div className="flex items-center justify-between text-[11px] font-tabular-mono">
+            <div className="flex items-center justify-between text-[11px] font-tabular-mono tabular-nums">
               <span className="text-[var(--math-ink-y)] font-semibold">
-                2. Log-Likelihood Curve ℓ(θ) = Σ ln f(xᵢ | θ)
+                2. Log-Likelihood ℓ(θ) = Σ ln f(xᵢ | θ)
               </span>
               <span className="text-[var(--text-muted)]">
-                Green line = exact MLE peak ({family === "normal" ? fmt(mleNormalMu, 2) : fmt(mleCoinP, 2)})
+                Peak {maxLogLik.toFixed(2)} at {family === "normal" ? fmt(mleNormalMu, 2) : fmt(mleCoinP, 2)}
               </span>
             </div>
 
@@ -478,7 +479,7 @@ export function MaximumLikelihoodBiasVarianceLab() {
               viewBox={`0 0 ${w} ${hLik}`}
               role="img"
               aria-label={`Log-likelihood mountain peaking at MLE ${family === "normal" ? fmt(mleNormalMu, 2) : fmt(mleCoinP, 2)}.`}
-              className="w-full h-auto block border border-[var(--border-subtle)] bg-[var(--bg-panel)]"
+              className="w-full h-[135px] block border border-[var(--border-subtle)] bg-[var(--bg-panel)]"
             >
               <path d={likCurve.pathD} fill="none" stroke="#96B898" strokeWidth={2.2} />
               <line
@@ -512,22 +513,22 @@ export function MaximumLikelihoodBiasVarianceLab() {
         </div>
 
         {/* Right 5 Cols: Bias² + Variance = MSE Dartboard */}
-        <div className="xl:col-span-5 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-3.5 space-y-3 flex flex-col justify-between">
-          <div className="space-y-2">
+        <div className="xl:col-span-5 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-3 space-y-2 flex flex-col justify-between">
+          <div className="space-y-1.5">
             <div className="flex items-center justify-between gap-2">
               <span className="text-xs font-tabular-mono uppercase tracking-wider text-[var(--math-ink-sweep)] font-semibold">
-                Bias–Variance Dartboard (MSE = Bias² + Var)
+                Bias–Variance Dartboard
               </span>
               <button
                 type="button"
                 onClick={() => setDartSeed((s) => s + 1)}
-                className="px-2 py-0.5 border border-[var(--border-subtle)] bg-[var(--bg-panel)] text-[11px] font-tabular-mono cursor-pointer"
+                className="px-2 py-0.5 border border-[var(--border-subtle)] bg-[var(--bg-panel)] hover:border-[var(--math-ink-sweep)] text-[11px] font-tabular-mono cursor-pointer"
               >
                 Re-Throw
               </button>
             </div>
 
-            <div className="flex flex-wrap gap-1.5">
+            <div className="flex flex-wrap gap-1">
               {(Object.keys(DART_PRESETS) as DartRegime[]).map((id) => (
                 <button
                   key={id}
@@ -536,7 +537,7 @@ export function MaximumLikelihoodBiasVarianceLab() {
                     setDartBias(DART_PRESETS[id].bias);
                     setDartSpread(DART_PRESETS[id].spread);
                   }}
-                  className="px-2 py-1 border border-[var(--border-subtle)] bg-[var(--bg-panel)] hover:border-[var(--math-ink-sweep)] text-[11px] font-tabular-mono cursor-pointer"
+                  className="px-1.5 py-0.5 border border-[var(--border-subtle)] bg-[var(--bg-panel)] hover:border-[var(--math-ink-sweep)] text-[10px] font-tabular-mono cursor-pointer"
                 >
                   {DART_PRESETS[id].label}
                 </button>
@@ -544,10 +545,10 @@ export function MaximumLikelihoodBiasVarianceLab() {
             </div>
 
             <div className="grid grid-cols-2 gap-2">
-              <label className="p-2 border border-[var(--border-subtle)] bg-[var(--bg-panel)] block">
-                <div className="flex justify-between text-[11px] font-tabular-mono">
+              <label className="p-1.5 border border-[var(--border-subtle)] bg-[var(--bg-panel)] block">
+                <div className="flex justify-between text-[11px] font-tabular-mono tabular-nums">
                   <span className="text-[var(--math-ink-diff)]">Bias</span>
-                  <span className="tabular-nums">{fmt(dartBias, 2)}</span>
+                  <span>{fmt(dartBias, 2)}</span>
                 </div>
                 <input
                   type="range"
@@ -560,10 +561,10 @@ export function MaximumLikelihoodBiasVarianceLab() {
                   className="w-full accent-[#B95869] cursor-pointer"
                 />
               </label>
-              <label className="p-2 border border-[var(--border-subtle)] bg-[var(--bg-panel)] block">
-                <div className="flex justify-between text-[11px] font-tabular-mono">
+              <label className="p-1.5 border border-[var(--border-subtle)] bg-[var(--bg-panel)] block">
+                <div className="flex justify-between text-[11px] font-tabular-mono tabular-nums">
                   <span className="text-[var(--math-ink-x)]">SD (√Var)</span>
-                  <span className="tabular-nums">{fmt(dartSpread, 2)}</span>
+                  <span>{fmt(dartSpread, 2)}</span>
                 </div>
                 <input
                   type="range"
@@ -583,7 +584,7 @@ export function MaximumLikelihoodBiasVarianceLab() {
             viewBox="0 0 260 220"
             role="img"
             aria-label={`Estimator bullseye target showing bias ${fmt(dartBias, 2)} and variance ${fmt(variance, 2)}, total MSE ${fmt(mseTotal, 2)}.`}
-            className="w-full max-w-[270px] mx-auto h-auto block border border-[var(--border-subtle)] bg-[var(--bg-panel)]"
+            className="w-full max-w-[260px] mx-auto h-[205px] block border border-[var(--border-subtle)] bg-[var(--bg-panel)]"
           >
             {[84, 58, 32, 12].map((r, i) => (
               <circle
@@ -624,14 +625,14 @@ export function MaximumLikelihoodBiasVarianceLab() {
           </svg>
 
           {/* MSE Stacked Decomposition Bar */}
-          <div className="p-2.5 border border-[var(--border-subtle)] bg-[var(--bg-panel)] space-y-1.5">
+          <div className="p-2 border border-[var(--border-subtle)] bg-[var(--bg-panel)] space-y-1">
             <div className="flex justify-between text-xs font-tabular-mono tabular-nums">
               <span>MSE = Bias² + Var</span>
               <span className="font-semibold text-[var(--text-primary)]">
                 {fmt(biasSq, 2)} + {fmt(variance, 2)} = {fmt(mseTotal, 2)}
               </span>
             </div>
-            <div className="w-full h-3 flex border border-[var(--border-subtle)] overflow-hidden">
+            <div className="w-full h-2.5 flex border border-[var(--border-subtle)] overflow-hidden">
               <div
                 style={{
                   width: `${mseTotal > 0 ? (biasSq / mseTotal) * 100 : 0}%`,
@@ -647,7 +648,7 @@ export function MaximumLikelihoodBiasVarianceLab() {
             </div>
             <p className="text-[11px] font-math-serif text-[var(--text-secondary)]">
               Crimson = <KaTeXMath math="\text{Bias}^2" />; Periwinkle = <KaTeXMath math="\text{Var}" />. A tiny
-              bias can yield a smaller total MSE!
+              bias can yield smaller total MSE.
             </p>
           </div>
         </div>

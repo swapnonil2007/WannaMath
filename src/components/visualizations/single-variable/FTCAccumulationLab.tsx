@@ -22,7 +22,7 @@ interface FTCPreset {
 const FTC_PRESETS: FTCPreset[] = [
   {
     id: "cos-sin",
-    label: "Oscillatory: f(t) = cos(1.6t)",
+    label: "cos(1.6t) (Oscillatory)",
     anchorA: 0.0,
     xRange: [-0.5, 4.2],
     yRange: [-1.4, 1.4],
@@ -32,7 +32,7 @@ const FTC_PRESETS: FTCPreset[] = [
   },
   {
     id: "gaussian",
-    label: "Gaussian Bell: f(t) = e^(-t²) (Non-Elementary erf!)",
+    label: "e^(-t²) (Gaussian erf)",
     anchorA: -1.8,
     xRange: [-2.0, 2.0],
     yRange: [-0.3, 1.3],
@@ -42,7 +42,7 @@ const FTC_PRESETS: FTCPreset[] = [
   },
   {
     id: "step-jump",
-    label: "Jump Step: f(t) = 1.2 (t < 1.5), -0.8 (t ≥ 1.5)",
+    label: "Step Jump (t = 1.5)",
     anchorA: 0.0,
     xRange: [-0.4, 3.4],
     yRange: [-1.4, 1.6],
@@ -133,31 +133,77 @@ export function FTCAccumulationLab() {
       .join(" ");
 
   return (
-    <section className="border border-[var(--border-strong)] bg-[var(--bg-panel)] p-6 space-y-6">
-      <div className="flex flex-wrap items-start justify-between gap-4 border-b border-[var(--border-subtle)] pb-4">
-        <div className="space-y-1 max-w-3xl">
+    <section className="border border-[var(--border-strong)] bg-[var(--bg-panel)] p-4 space-y-3.5">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--border-subtle)] pb-2.5">
+        <div className="space-y-0.5 max-w-3xl">
           <div className="flex items-center gap-2 text-xs font-tabular-mono uppercase tracking-wider text-[var(--math-ink-z)]">
             <span>Lab 1.3.2A</span>
             <span>•</span>
             <span>Fundamental Theorem of Calculus</span>
           </div>
-          <h2 className="text-xl font-serif font-semibold text-[var(--text-primary)]">
+          <h2 className="text-lg font-serif font-semibold text-[var(--text-primary)]">
             Dual-Graph FTC Area Accumulation (<KaTeXMath math="A'(x) = f(x)" />)
           </h2>
-          <p className="text-sm text-[var(--text-secondary)] font-serif">
-            Sweep upper limit <KaTeXMath math="x" /> to watch the thin
-            boundary slice <KaTeXMath math="dA = f(x)\,dx" /> (Left) dictate the
-            instantaneous tangent slope of the antiderivative{" "}
+          <p className="text-xs text-[var(--text-secondary)] font-serif">
+            Sweep upper limit <KaTeXMath math="x" /> to watch boundary slice{" "}
+            <KaTeXMath math="dA = f(x)\,dx" /> (Left) set the tangent slope of{" "}
             <KaTeXMath math="A(x) = \int_a^x f(t)\,dt" /> (Right).
           </p>
         </div>
 
-        <div className="flex items-center gap-2">
+        {/* Presets right in compact header/bar */}
+        <div className="flex flex-wrap gap-1.5">
+          {FTC_PRESETS.map((p) => (
+            <button
+              key={p.id}
+              type="button"
+              aria-pressed={p.id === preset.id}
+              onClick={() => handleSelectPreset(p)}
+              className={`px-2.5 py-1 text-xs font-sans border transition-colors ${
+                p.id === preset.id
+                  ? "border-[var(--math-ink-z)] bg-[var(--bg-canvas)] text-[var(--math-ink-z)] font-medium"
+                  : "border-[var(--border-subtle)] bg-[var(--bg-canvas)] text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
+              }`}
+            >
+              {p.label}
+            </button>
+          ))}
+        </div>
+      </div>
+
+      {/* Sweep Slider + Transport Buttons */}
+      <div className="p-3 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] flex flex-wrap items-center gap-3">
+        <div className="flex-1 min-w-[240px] space-y-1">
+          <div className="flex flex-wrap items-center justify-between gap-2 text-xs font-sans">
+            <span className="text-[var(--text-secondary)]">
+              Upper Limit Cursor (<KaTeXMath math={`a = ${preset.anchorA.toFixed(1)}`} />)
+            </span>
+            <span className="font-tabular-mono text-[var(--math-ink-sweep)] font-semibold">
+              x = {upperX.toFixed(2)} • f(x) = {model.currentF.toFixed(3)} • A(x) ={" "}
+              {model.currentA.toFixed(4)}
+            </span>
+          </div>
+          <input
+            type="range"
+            min={preset.xRange[0] + 0.1}
+            max={preset.xRange[1] - 0.1}
+            step={0.02}
+            value={upperX}
+            onChange={(e) => {
+              setIsPlaying(false);
+              setUpperX(Number(e.target.value));
+            }}
+            aria-label="Upper limit cursor x"
+            className="w-full accent-[#D35323]"
+          />
+        </div>
+
+        <div className="flex items-center gap-2 shrink-0">
           <button
             type="button"
             aria-pressed={isPlaying}
             onClick={() => setIsPlaying((p) => !p)}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-sans border border-[var(--math-ink-z)] bg-[var(--bg-canvas)] text-[var(--math-ink-z)]"
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-sans border border-[var(--math-ink-z)] bg-[var(--bg-panel)] text-[var(--math-ink-z)] cursor-pointer"
           >
             {isPlaying ? (
               <>
@@ -172,62 +218,17 @@ export function FTCAccumulationLab() {
           <button
             type="button"
             onClick={() => handleSelectPreset(preset)}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-sans border border-[var(--border-subtle)] bg-[var(--bg-canvas)] text-[var(--text-secondary)]"
+            className="inline-flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-sans border border-[var(--border-subtle)] bg-[var(--bg-panel)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] cursor-pointer"
           >
             <RotateCcw className="w-3.5 h-3.5" aria-hidden="true" /> Reset
           </button>
         </div>
       </div>
 
-      {/* Presets */}
-      <div className="flex flex-wrap gap-2">
-        {FTC_PRESETS.map((p) => (
-          <button
-            key={p.id}
-            type="button"
-            aria-pressed={p.id === preset.id}
-            onClick={() => handleSelectPreset(p)}
-            className={`px-3 py-1.5 text-xs font-sans border transition-colors ${
-              p.id === preset.id
-                ? "border-[var(--math-ink-z)] bg-[var(--bg-canvas)] text-[var(--math-ink-z)] font-medium"
-                : "border-[var(--border-subtle)] bg-[var(--bg-canvas)] text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
-            }`}
-          >
-            {p.label}
-          </button>
-        ))}
-      </div>
-
-      {/* Sweep Slider */}
-      <div className="p-4 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] space-y-2">
-        <div className="flex flex-wrap items-center justify-between gap-2 text-xs font-sans">
-          <span className="text-[var(--text-secondary)]">
-            Upper Limit Sweep Cursor (<KaTeXMath math={`a = ${preset.anchorA.toFixed(1)}`} />)
-          </span>
-          <span className="font-tabular-mono text-[var(--math-ink-sweep)] font-semibold">
-            x = {upperX.toFixed(2)} • f(x) = {model.currentF.toFixed(3)} • A(x) ={" "}
-            {model.currentA.toFixed(4)}
-          </span>
-        </div>
-        <input
-          type="range"
-          min={preset.xRange[0] + 0.1}
-          max={preset.xRange[1] - 0.1}
-          step={0.02}
-          value={upperX}
-          onChange={(e) => {
-            setIsPlaying(false);
-            setUpperX(Number(e.target.value));
-          }}
-          aria-label="Upper limit cursor x"
-          className="w-full accent-[#D35323]"
-        />
-      </div>
-
       {/* Dual Graphs */}
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
         {/* Left: Rate f(t) & Shaded Area */}
-        <div className="space-y-2">
+        <div className="space-y-1">
           <span className="text-xs font-sans font-medium text-[var(--text-primary)] block">
             1. Rate Function <KaTeXMath math="f(t)" /> &amp; Boundary Slice{" "}
             <KaTeXMath math="dA = f(x)\,dx" />
@@ -236,7 +237,7 @@ export function FTCAccumulationLab() {
             xRange={preset.xRange}
             yRange={preset.yRange}
             width={460}
-            height={290}
+            height={300}
             xLabel="t"
             yLabel="f(t)"
             xColor="#8D9FCE"
@@ -246,7 +247,7 @@ export function FTCAccumulationLab() {
               setIsPlaying(false);
               setUpperX(Number(wx.toFixed(2)));
             }}
-            className="w-full h-64 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] select-none"
+            className="w-full h-[300px] border border-[var(--border-subtle)] bg-[var(--bg-canvas)] select-none"
           >
             {({ toSvgX, toSvgY }) => {
               const zeroY = toSvgY(0);
@@ -309,7 +310,7 @@ export function FTCAccumulationLab() {
         </div>
 
         {/* Right: Accumulation A(x) & Tangent Slope */}
-        <div className="space-y-2">
+        <div className="space-y-1">
           <span className="text-xs font-sans font-medium text-[var(--text-primary)] block">
             2. Accumulation <KaTeXMath math="A(x) = \int_a^x f(t)\,dt" /> (Slope{" "}
             <KaTeXMath math="= f(x)" />)
@@ -318,7 +319,7 @@ export function FTCAccumulationLab() {
             xRange={preset.xRange}
             yRange={preset.accRange}
             width={460}
-            height={290}
+            height={300}
             xLabel="x"
             yLabel="A(x)"
             xColor="#8D9FCE"
@@ -328,7 +329,7 @@ export function FTCAccumulationLab() {
               setIsPlaying(false);
               setUpperX(Number(wx.toFixed(2)));
             }}
-            className="w-full h-64 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] select-none"
+            className="w-full h-[300px] border border-[var(--border-subtle)] bg-[var(--bg-canvas)] select-none"
           >
             {({ toSvgX, toSvgY }) => {
               const span = 0.65;
@@ -368,7 +369,7 @@ export function FTCAccumulationLab() {
         </div>
       </div>
 
-      <div className="p-3.5 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] text-xs text-[var(--text-secondary)] font-serif">
+      <div className="px-3 py-2 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] text-xs text-[var(--text-secondary)] font-serif">
         <strong className="text-[var(--text-primary)] font-sans">
           FTC Intuition:
         </strong>{" "}

@@ -31,7 +31,7 @@ interface RollePreset {
 const ROLLE_PRESETS: RollePreset[] = [
   {
     id: "parabola",
-    label: "Parabolic Arch: −x² + 4x − 3 on [1, 3]",
+    label: "−x²+4x−3 [1,3]",
     expr: "-x^2 + 4*x - 3",
     defaultA: 1.0,
     defaultB: 3.0,
@@ -42,7 +42,7 @@ const ROLLE_PRESETS: RollePreset[] = [
   },
   {
     id: "multi-sine",
-    label: "Multiple Roots: sin(πx) on [0, 2]",
+    label: "sin(πx) [0,2]",
     expr: "sin(pi*x)",
     defaultA: 0.0,
     defaultB: 2.0,
@@ -53,7 +53,7 @@ const ROLLE_PRESETS: RollePreset[] = [
   },
   {
     id: "cubic-wave",
-    label: "Symmetric Cubic: x³ − 3x on [−1.73, 1.73]",
+    label: "x³−3x [±√3]",
     expr: "x^3 - 3*x",
     defaultA: -1.73,
     defaultB: 1.73,
@@ -64,7 +64,7 @@ const ROLLE_PRESETS: RollePreset[] = [
   },
   {
     id: "corner-fail",
-    label: "Failure (Corner): 1 − |x| on [−1, 1]",
+    label: "Corner: 1−|x|",
     expr: "1 - abs(x)",
     defaultA: -1.0,
     defaultB: 1.0,
@@ -75,7 +75,7 @@ const ROLLE_PRESETS: RollePreset[] = [
   },
   {
     id: "endpoint-jump-fail",
-    label: "Failure (Endpoint Jump): x (x < 1), 0 at x = 1",
+    label: "Endpoint Jump",
     expr: "x",
     defaultA: 0.0,
     defaultB: 1.0,
@@ -86,7 +86,7 @@ const ROLLE_PRESETS: RollePreset[] = [
   },
   {
     id: "unequal-endpoints",
-    label: "Failure (f(a) ≠ f(b)): 0.5x² on [0, 2]",
+    label: "Unequal: 0.5x²",
     expr: "0.5*x^2",
     defaultA: 0.0,
     defaultB: 2.0,
@@ -387,7 +387,7 @@ export function RollesTheoremLab() {
   }, [evalF, boundA, boundB, probeX0, plotBounds, isEndpointJumpPreset]);
 
   const width = 620;
-  const height = 340;
+  const height = 300;
 
   const handleSnapToC = () => {
     if (analysis.stationaryPoints.length === 0) return;
@@ -401,75 +401,29 @@ export function RollesTheoremLab() {
   return (
     <section
       id="rolles-horizontal-tangent"
-      className="scroll-mt-24 border border-[var(--border-strong)] bg-[var(--bg-panel)] p-6 space-y-6"
+      className="scroll-mt-24 border border-[var(--border-strong)] bg-[var(--bg-panel)] p-4 space-y-3.5"
     >
       {/* Header */}
-      <div className="flex flex-wrap items-start justify-between gap-4 border-b border-[var(--border-subtle)] pb-4">
-        <div className="space-y-1 max-w-3xl">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--border-subtle)] pb-2.5">
+        <div className="space-y-0.5 max-w-3xl">
           <div className="flex items-center gap-2 text-xs font-tabular-mono uppercase tracking-wider text-[var(--math-ink-sweep)]">
             <span>Lab 1.2.5a</span>
             <span>•</span>
             <span>Rolle&apos;s Theorem Explorer</span>
           </div>
-          <h2 className="text-xl font-math-serif font-semibold text-[var(--text-primary)]">
+          <h2 className="text-lg font-math-serif font-semibold text-[var(--text-primary)]">
             Rolle&apos;s Theorem Horizontal Tangent &amp; Hypothesis Verifier
           </h2>
-          <p className="text-sm text-[var(--text-secondary)] font-math-serif">
+          <p className="text-xs text-[var(--text-secondary)] font-math-serif">
             Verify all three hypotheses on <KaTeXMath math="[a, b]" /> and sweep{" "}
-            <KaTeXMath math="x_0 \in [a, b]" /> to locate points{" "}
-            <KaTeXMath math="c \in (a, b)" /> where the tangent line turns
-            perfectly horizontal (<KaTeXMath math="f'(c) = 0" />).
+            <KaTeXMath math="x_0 \in [a, b]" /> to locate{" "}
+            <KaTeXMath math="c \in (a, b)" /> where <KaTeXMath math="f'(c) = 0" />.
           </p>
-        </div>
-
-        <div className="flex flex-wrap items-center gap-2">
-          <button
-            type="button"
-            aria-pressed={isAnimating}
-            onClick={() => {
-              if (!isAnimating && probeX0 >= boundB - 0.02) {
-                setProbeX0(boundA);
-              }
-              setIsAnimating((prev) => !prev);
-            }}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-sans font-medium border border-[var(--math-ink-z)] bg-[var(--bg-canvas)] text-[var(--math-ink-z)] hover:bg-[var(--bg-panel-elevated)] cursor-pointer"
-          >
-            {isAnimating ? (
-              <>
-                <Pause className="w-3.5 h-3.5" aria-hidden="true" />
-                <span>Pause Sweep</span>
-              </>
-            ) : (
-              <>
-                <Play className="w-3.5 h-3.5" aria-hidden="true" />
-                <span>Sweep x₀</span>
-              </>
-            )}
-          </button>
-
-          <button
-            type="button"
-            onClick={handleSnapToC}
-            disabled={analysis.stationaryPoints.length === 0}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-sans font-medium border border-[var(--math-ink-diff)] bg-[var(--bg-canvas)] text-[var(--math-ink-diff)] disabled:opacity-40 cursor-pointer"
-          >
-            <Crosshair className="w-3.5 h-3.5" aria-hidden="true" />
-            <span>Snap to c</span>
-          </button>
-
-          <button
-            type="button"
-            onClick={() => handleSelectPreset(preset)}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-sans border border-[var(--border-subtle)] bg-[var(--bg-canvas)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] cursor-pointer"
-          >
-            <RotateCcw className="w-3.5 h-3.5" aria-hidden="true" />
-            <span>Reset</span>
-          </button>
         </div>
       </div>
 
       {/* Presets */}
-      <div className="flex flex-wrap gap-2">
+      <div className="flex flex-wrap gap-1.5">
         {ROLLE_PRESETS.map((p) => {
           const active = !isCustom && p.id === preset.id;
           return (
@@ -478,7 +432,7 @@ export function RollesTheoremLab() {
               type="button"
               aria-pressed={active}
               onClick={() => handleSelectPreset(p)}
-              className={`px-3 py-1.5 text-xs font-sans border transition-colors cursor-pointer ${
+              className={`px-2.5 py-1 text-xs font-sans border transition-colors cursor-pointer ${
                 active
                   ? "border-[var(--math-ink-sweep)] bg-[var(--bg-canvas)] text-[var(--math-ink-sweep)] font-medium"
                   : "border-[var(--border-subtle)] bg-[var(--bg-canvas)] text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
@@ -491,7 +445,7 @@ export function RollesTheoremLab() {
       </div>
 
       {/* Controls */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 p-4 border border-[var(--border-subtle)] bg-[var(--bg-canvas)]">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-3 p-3 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] items-center">
         <div className="lg:col-span-5">
           <MathExpressionInput
             label="Function f(x)"
@@ -507,7 +461,7 @@ export function RollesTheoremLab() {
           />
         </div>
 
-        <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-3 gap-4 items-center">
+        <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-3 gap-3 items-center">
           <div className="space-y-1">
             <div className="flex justify-between text-xs font-sans">
               <span className="text-[var(--text-secondary)]">Left Bound a</span>
@@ -559,7 +513,7 @@ export function RollesTheoremLab() {
           <div className="space-y-1">
             <div className="flex justify-between text-xs font-sans">
               <span className="text-[var(--text-secondary)]">
-                Tangent Probe <KaTeXMath math="x_0" />
+                Probe <KaTeXMath math="x_0" />
               </span>
               <span className="font-tabular-mono font-semibold text-[var(--math-ink-sweep)]">
                 x₀ = {probeX0.toFixed(2)}
@@ -582,113 +536,104 @@ export function RollesTheoremLab() {
         </div>
       </div>
 
-      {/* 3-Check Hypothesis Diagnostic Strip */}
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs font-sans">
-        <div
-          className={`p-3 border flex items-center gap-2.5 ${
-            analysis.isContinuous
-              ? "border-[var(--math-ink-z)] bg-[#029091]/10"
-              : "border-[var(--math-ink-sweep)] bg-[#D35323]/10"
-          }`}
-        >
-          {analysis.isContinuous ? (
-            <CheckCircle2
-              className="w-4 h-4 text-[var(--math-ink-z)] shrink-0"
-              aria-hidden="true"
-            />
-          ) : (
-            <XCircle
-              className="w-4 h-4 text-[var(--math-ink-sweep)] shrink-0"
-              aria-hidden="true"
-            />
-          )}
-          <div>
-            <span className="font-tabular-mono font-semibold text-[var(--text-primary)] block">
-              1. Continuous on [a, b]
+      {/* Slim Attached Transport & Hypothesis Bar + Main Plot + Telemetry */}
+      <div className="border border-[var(--border-subtle)] bg-[var(--bg-canvas)]">
+        <div className="px-3 py-2 border-b border-[var(--border-subtle)] bg-[var(--bg-panel)] flex flex-wrap items-center justify-between gap-2">
+          <div className="flex flex-wrap items-center gap-3 text-xs font-sans">
+            <span className="inline-flex items-center gap-1">
+              {analysis.isContinuous ? (
+                <CheckCircle2 className="w-3.5 h-3.5 text-[var(--math-ink-z)]" aria-hidden="true" />
+              ) : (
+                <XCircle className="w-3.5 h-3.5 text-[var(--math-ink-sweep)]" aria-hidden="true" />
+              )}
+              <span className="font-tabular-mono font-semibold text-[var(--text-primary)]">
+                1. Cont. [a,b]
+              </span>
             </span>
-            <span className="text-[var(--text-secondary)]">
-              {analysis.isContinuous
-                ? "Verified across closed interval"
-                : "Discontinuity / endpoint jump detected"}
+            <span className="inline-flex items-center gap-1">
+              {analysis.isDifferentiable ? (
+                <CheckCircle2 className="w-3.5 h-3.5 text-[var(--math-ink-z)]" aria-hidden="true" />
+              ) : (
+                <XCircle className="w-3.5 h-3.5 text-[var(--math-ink-sweep)]" aria-hidden="true" />
+              )}
+              <span className="font-tabular-mono font-semibold text-[var(--text-primary)]">
+                2. Diff. (a,b)
+              </span>
             </span>
+            <span className="inline-flex items-center gap-1">
+              {analysis.endpointsEqual ? (
+                <CheckCircle2 className="w-3.5 h-3.5 text-[var(--math-ink-z)]" aria-hidden="true" />
+              ) : (
+                <AlertTriangle className="w-3.5 h-3.5 text-[var(--math-ink-sweep)]" aria-hidden="true" />
+              )}
+              <span className="font-tabular-mono font-semibold text-[var(--text-primary)]">
+                3. f(a)={Number.isFinite(analysis.fa) ? analysis.fa.toFixed(2) : "NaN"} vs f(b)=
+                {Number.isFinite(analysis.fb) ? analysis.fb.toFixed(2) : "NaN"}
+              </span>
+            </span>
+          </div>
+
+          <div className="flex flex-wrap items-center gap-1.5">
+            <button
+              type="button"
+              aria-pressed={isAnimating}
+              onClick={() => {
+                if (!isAnimating && probeX0 >= boundB - 0.02) {
+                  setProbeX0(boundA);
+                }
+                setIsAnimating((prev) => !prev);
+              }}
+              className="inline-flex items-center gap-1.5 px-2.5 py-1 text-xs font-sans font-medium border border-[var(--math-ink-z)] bg-[var(--bg-canvas)] text-[var(--math-ink-z)] hover:bg-[var(--bg-panel-elevated)] cursor-pointer"
+            >
+              {isAnimating ? (
+                <>
+                  <Pause className="w-3.5 h-3.5" aria-hidden="true" />
+                  <span>Pause Sweep</span>
+                </>
+              ) : (
+                <>
+                  <Play className="w-3.5 h-3.5" aria-hidden="true" />
+                  <span>Sweep x₀</span>
+                </>
+              )}
+            </button>
+
+            <button
+              type="button"
+              onClick={handleSnapToC}
+              disabled={analysis.stationaryPoints.length === 0}
+              className="inline-flex items-center gap-1.5 px-2.5 py-1 text-xs font-sans font-medium border border-[var(--math-ink-diff)] bg-[var(--bg-canvas)] text-[var(--math-ink-diff)] disabled:opacity-40 cursor-pointer"
+            >
+              <Crosshair className="w-3.5 h-3.5" aria-hidden="true" />
+              <span>Snap to c</span>
+            </button>
+
+            <button
+              type="button"
+              onClick={() => handleSelectPreset(preset)}
+              className="inline-flex items-center gap-1.5 px-2.5 py-1 text-xs font-sans border border-[var(--border-subtle)] bg-[var(--bg-canvas)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] cursor-pointer"
+            >
+              <RotateCcw className="w-3.5 h-3.5" aria-hidden="true" />
+              <span>Reset</span>
+            </button>
           </div>
         </div>
 
-        <div
-          className={`p-3 border flex items-center gap-2.5 ${
-            analysis.isDifferentiable
-              ? "border-[var(--math-ink-z)] bg-[#029091]/10"
-              : "border-[var(--math-ink-sweep)] bg-[#D35323]/10"
-          }`}
-        >
-          {analysis.isDifferentiable ? (
-            <CheckCircle2
-              className="w-4 h-4 text-[var(--math-ink-z)] shrink-0"
-              aria-hidden="true"
-            />
-          ) : (
-            <XCircle
-              className="w-4 h-4 text-[var(--math-ink-sweep)] shrink-0"
-              aria-hidden="true"
-            />
-          )}
-          <div>
-            <span className="font-tabular-mono font-semibold text-[var(--text-primary)] block">
-              2. Differentiable on (a, b)
-            </span>
-            <span className="text-[var(--text-secondary)]">
-              {analysis.isDifferentiable
-                ? "Smooth tangent slopes throughout"
-                : "Corner, cusp, or break on (a, b)"}
-            </span>
-          </div>
-        </div>
-
-        <div
-          className={`p-3 border flex items-center gap-2.5 ${
-            analysis.endpointsEqual
-              ? "border-[var(--math-ink-z)] bg-[#029091]/10"
-              : "border-[var(--math-ink-sweep)] bg-[#D35323]/10"
-          }`}
-        >
-          {analysis.endpointsEqual ? (
-            <CheckCircle2
-              className="w-4 h-4 text-[var(--math-ink-z)] shrink-0"
-              aria-hidden="true"
-            />
-          ) : (
-            <AlertTriangle
-              className="w-4 h-4 text-[var(--math-ink-sweep)] shrink-0"
-              aria-hidden="true"
-            />
-          )}
-          <div>
-            <span className="font-tabular-mono font-semibold text-[var(--text-primary)] block">
-              3. Endpoint Height f(a) = f(b)
-            </span>
-            <span className="text-[var(--text-secondary)] font-tabular-mono">
-              f(a) = {Number.isFinite(analysis.fa) ? analysis.fa.toFixed(2) : "NaN"},{" "}
-              f(b) = {Number.isFinite(analysis.fb) ? analysis.fb.toFixed(2) : "NaN"}
-            </span>
-          </div>
-        </div>
-      </div>
-
-      {/* Main Plot + Telemetry */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-        <div className="lg:col-span-8 space-y-2">
-          <SvgCoordinatePlane2D
-            xRange={plotBounds.xRange}
-            yRange={plotBounds.yRange}
-            width={width}
-            height={height}
-            xLabel="x"
-            yLabel="f(x)"
-            xColor="var(--math-ink-x)"
-            yColor="var(--math-ink-y)"
-            ariaLabel="Rolle's Theorem coordinate plane showing interval [a, b], endpoint chord, movable tangent line, and horizontal stationary tangents"
-            className="w-full h-80 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] select-none"
-          >
+        {/* Main Plot + Telemetry */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 p-3 items-start">
+          <div className="lg:col-span-8">
+            <SvgCoordinatePlane2D
+              xRange={plotBounds.xRange}
+              yRange={plotBounds.yRange}
+              width={width}
+              height={height}
+              xLabel="x"
+              yLabel="f(x)"
+              xColor="var(--math-ink-x)"
+              yColor="var(--math-ink-y)"
+              ariaLabel="Rolle's Theorem coordinate plane showing interval [a, b], endpoint chord, movable tangent line, and horizontal stationary tangents"
+              className="w-full h-[300px] border border-[var(--border-subtle)] bg-[var(--bg-panel)] select-none"
+            >
             {({ toSvgX, toSvgY }) => {
               const [yMin, yMax] = plotBounds.yRange;
               const clampY = (y: number) =>
@@ -866,8 +811,8 @@ export function RollesTheoremLab() {
         </div>
 
         {/* Telemetry Readout */}
-        <div className="lg:col-span-4 space-y-3 font-tabular-mono text-xs">
-          <div className="p-4 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] space-y-2">
+        <div className="lg:col-span-4 space-y-2.5 font-tabular-mono text-xs">
+          <div className="p-3 border border-[var(--border-subtle)] bg-[var(--bg-panel)] space-y-1.5">
             <span className="text-[11px] uppercase tracking-wider text-[var(--math-ink-sweep)] block">
               Live Probe Readout
             </span>
@@ -903,7 +848,7 @@ export function RollesTheoremLab() {
             </div>
           </div>
 
-          <div className="p-4 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] space-y-2">
+          <div className="p-3 border border-[var(--border-subtle)] bg-[var(--bg-panel)] space-y-1.5">
             <span className="text-[11px] uppercase tracking-wider text-[var(--math-ink-diff)] block">
               Verified Stationary Points f&apos;(c) = 0
             </span>
@@ -917,7 +862,7 @@ export function RollesTheoremLab() {
                       setIsAnimating(false);
                       setProbeX0(Number(cVal.toFixed(3)));
                     }}
-                    className="px-2 py-1 border border-[var(--math-ink-diff)] bg-[var(--bg-panel)] text-[var(--math-ink-diff)] hover:bg-[var(--bg-panel-elevated)] cursor-pointer"
+                    className="px-2 py-1 border border-[var(--math-ink-diff)] bg-[var(--bg-canvas)] text-[var(--math-ink-diff)] hover:bg-[var(--bg-panel-elevated)] cursor-pointer"
                   >
                     c{analysis.stationaryPoints.length > 1 ? idx + 1 : ""} ≈{" "}
                     {cVal.toFixed(3)}
@@ -934,11 +879,12 @@ export function RollesTheoremLab() {
             )}
           </div>
         </div>
+        </div>
       </div>
 
       {/* Conceptual Note */}
       {!isCustom && (
-        <div className="p-3.5 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] text-xs sm:text-sm text-[var(--text-secondary)] font-math-serif leading-relaxed">
+        <div className="px-3 py-2 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] text-xs text-[var(--text-secondary)] font-math-serif leading-relaxed">
           <strong className="text-[var(--text-primary)] font-sans mr-1.5">
             Theorem Diagnostic:
           </strong>

@@ -265,8 +265,8 @@ export function WaveEquationModesLab() {
       className="border border-[var(--border-strong)] bg-[var(--bg-panel)]"
     >
       {/* Header */}
-      <div className="border-b border-[var(--border-subtle)] px-6 py-4 flex flex-wrap items-center justify-between gap-3 bg-[var(--bg-elevated)]">
-        <div className="space-y-1">
+      <div className="border-b border-[var(--border-subtle)] px-4 py-2.5 flex flex-wrap items-center justify-between gap-2 bg-[var(--bg-elevated)]">
+        <div className="space-y-0.5">
           <div className="flex flex-wrap items-center gap-2">
             <span className="px-2 py-0.5 text-[11px] font-tabular-mono uppercase tracking-wider border border-[var(--math-ink-z)] text-[var(--math-ink-z)] bg-[var(--bg-canvas)]">
               LAB 4.4.2 • WAVE EQUATION, D&apos;ALEMBERT &amp; CHLADNI MODES
@@ -279,7 +279,7 @@ export function WaveEquationModesLab() {
                 : activeMembranePreset.label}
             </span>
           </div>
-          <h2 className="font-math-serif text-xl sm:text-2xl font-semibold text-[var(--text-primary)]">
+          <h2 className="font-math-serif text-lg sm:text-xl font-semibold text-[var(--text-primary)]">
             Hyperbolic Propagation <KaTeXMath math="u_{tt} = c^2 \nabla^2 u" />, Standing Eigenmodes &amp; Nodal Curves
           </h2>
         </div>
@@ -290,7 +290,7 @@ export function WaveEquationModesLab() {
             type="button"
             aria-pressed={tab === "1d-string"}
             onClick={() => setTab("1d-string")}
-            className={`px-3 py-1.5 text-xs font-tabular-mono transition-colors ${
+            className={`px-3 py-1 text-xs font-tabular-mono transition-colors ${
               tab === "1d-string"
                 ? "bg-[#016869] text-[#FFFBE4] font-semibold"
                 : "text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
@@ -302,7 +302,7 @@ export function WaveEquationModesLab() {
             type="button"
             aria-pressed={tab === "2d-membrane"}
             onClick={() => setTab("2d-membrane")}
-            className={`px-3 py-1.5 text-xs font-tabular-mono border-l border-[var(--border-subtle)] transition-colors ${
+            className={`px-3 py-1 text-xs font-tabular-mono border-l border-[var(--border-subtle)] transition-colors ${
               tab === "2d-membrane"
                 ? "bg-[#9E360E] text-[#FFFBE4] font-semibold"
                 : "text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
@@ -313,8 +313,8 @@ export function WaveEquationModesLab() {
         </div>
       </div>
 
-      {/* Controls & Presets */}
-      <div className="border-b border-[var(--border-subtle)] px-6 py-4 bg-[var(--bg-canvas)] space-y-4">
+      {/* Presets & Canvas-Adjacent Transport + Sliders */}
+      <div className="border-b border-[var(--border-subtle)] px-4 py-2.5 bg-[var(--bg-canvas)] space-y-2">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div className="flex flex-wrap gap-1.5">
             {tab === "1d-string" ? (
@@ -380,45 +380,17 @@ export function WaveEquationModesLab() {
             )}
           </div>
 
-          <div className="flex items-center gap-2">
-            {tab === "1d-string" && (
-              <label className="flex items-center gap-1.5 text-xs font-tabular-mono text-[var(--text-secondary)] cursor-pointer px-2 py-1 border border-[var(--border-subtle)] bg-[var(--bg-panel)]">
-                <input
-                  type="checkbox"
-                  checked={showComponents}
-                  onChange={(e) => setShowComponents(e.target.checked)}
-                  className="accent-[#8D9FCE]"
-                />
-                <span>Show f(x∓ct)/2</span>
-              </label>
-            )}
-            <button
-              type="button"
-              aria-pressed={isPlaying}
-              onClick={() => setIsPlaying((p) => !p)}
-              className="px-3 py-1 text-xs font-tabular-mono border border-[var(--math-ink-z)] bg-[#029091]/15 text-[var(--math-ink-z)] font-semibold flex items-center gap-1.5"
-            >
-              {isPlaying ? (
-                <>
-                  <Pause className="w-3.5 h-3.5" aria-hidden="true" /> Pause
-                </>
-              ) : (
-                <>
-                  <Play className="w-3.5 h-3.5" aria-hidden="true" /> Animate Wave
-                </>
-              )}
-            </button>
-            <button
-              type="button"
-              onClick={() => {
-                setIsPlaying(false);
-                setTimeT(0);
-              }}
-              className="px-2.5 py-1 text-xs font-tabular-mono border border-[var(--border-subtle)] bg-[var(--bg-panel)] text-[var(--text-secondary)] flex items-center gap-1"
-            >
-              <RotateCcw className="w-3 h-3" aria-hidden="true" /> t = 0
-            </button>
-          </div>
+          {tab === "1d-string" && (
+            <label className="flex items-center gap-1.5 text-xs font-tabular-mono text-[var(--text-secondary)] cursor-pointer px-2 py-1 border border-[var(--border-subtle)] bg-[var(--bg-panel)]">
+              <input
+                type="checkbox"
+                checked={showComponents}
+                onChange={(e) => setShowComponents(e.target.checked)}
+                className="accent-[#8D9FCE]"
+              />
+              <span>Show f(x∓ct)/2</span>
+            </label>
+          )}
         </div>
 
         {tab === "1d-string" && isCustom && (
@@ -431,12 +403,41 @@ export function WaveEquationModesLab() {
           />
         )}
 
-        {/* Sliders Row */}
+        {/* Transport & Sliders Row (Directly Adjacent to Canvases) */}
         {tab === "1d-string" ? (
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-1">
-            <label className="block space-y-1.5">
+          <div className="grid grid-cols-1 sm:grid-cols-12 gap-3 pt-1 items-center border-t border-[var(--border-subtle)]">
+            <div className="sm:col-span-4 flex items-center gap-1.5 pt-1">
+              <button
+                type="button"
+                aria-pressed={isPlaying}
+                onClick={() => setIsPlaying((p) => !p)}
+                className="px-2.5 py-1 text-xs font-tabular-mono border border-[var(--math-ink-z)] bg-[#029091]/15 text-[var(--math-ink-z)] font-semibold flex items-center gap-1.5"
+              >
+                {isPlaying ? (
+                  <>
+                    <Pause className="w-3.5 h-3.5" aria-hidden="true" /> Pause
+                  </>
+                ) : (
+                  <>
+                    <Play className="w-3.5 h-3.5" aria-hidden="true" /> Animate Wave
+                  </>
+                )}
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  setIsPlaying(false);
+                  setTimeT(0);
+                }}
+                className="px-2 py-1 text-xs font-tabular-mono border border-[var(--border-subtle)] bg-[var(--bg-panel)] text-[var(--text-secondary)] flex items-center gap-1"
+              >
+                <RotateCcw className="w-3 h-3" aria-hidden="true" /> t = 0
+              </button>
+            </div>
+
+            <label className="sm:col-span-4 block space-y-1 pt-1">
               <div className="flex justify-between text-xs font-tabular-mono">
-                <span className="text-[var(--math-ink-sweep)]">Time t (Period = {(2 / waveSpeed).toFixed(2)}s)</span>
+                <span className="text-[var(--math-ink-sweep)]">Time t (T = {(2 / waveSpeed).toFixed(2)}s)</span>
                 <span className="text-[var(--text-primary)] font-semibold">
                   {timeT.toFixed(3)} s
                 </span>
@@ -455,9 +456,9 @@ export function WaveEquationModesLab() {
               />
             </label>
 
-            <label className="block space-y-1.5">
+            <label className="sm:col-span-4 block space-y-1 pt-1">
               <div className="flex justify-between text-xs font-tabular-mono">
-                <span className="text-[var(--math-ink-z)]">Wave Propagation Speed c</span>
+                <span className="text-[var(--math-ink-z)]">Wave Speed c</span>
                 <span className="text-[var(--text-primary)] font-semibold">
                   {waveSpeed.toFixed(2)} m/s
                 </span>
@@ -474,10 +475,39 @@ export function WaveEquationModesLab() {
             </label>
           </div>
         ) : (
-          <div className="grid grid-cols-2 sm:grid-cols-5 gap-3 pt-1">
-            <label className="block space-y-1">
+          <div className="grid grid-cols-2 sm:grid-cols-12 gap-2.5 pt-1 items-center border-t border-[var(--border-subtle)]">
+            <div className="col-span-2 sm:col-span-3 flex items-center gap-1.5 pt-1">
+              <button
+                type="button"
+                aria-pressed={isPlaying}
+                onClick={() => setIsPlaying((p) => !p)}
+                className="px-2.5 py-1 text-xs font-tabular-mono border border-[var(--math-ink-z)] bg-[#029091]/15 text-[var(--math-ink-z)] font-semibold flex items-center gap-1.5"
+              >
+                {isPlaying ? (
+                  <>
+                    <Pause className="w-3.5 h-3.5" aria-hidden="true" /> Pause
+                  </>
+                ) : (
+                  <>
+                    <Play className="w-3.5 h-3.5" aria-hidden="true" /> Animate Wave
+                  </>
+                )}
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  setIsPlaying(false);
+                  setTimeT(0);
+                }}
+                className="px-2 py-1 text-xs font-tabular-mono border border-[var(--border-subtle)] bg-[var(--bg-panel)] text-[var(--text-secondary)] flex items-center gap-1"
+              >
+                <RotateCcw className="w-3 h-3" aria-hidden="true" /> t = 0
+              </button>
+            </div>
+
+            <label className="col-span-1 sm:col-span-2 block space-y-1">
               <span className="text-[11px] font-tabular-mono text-[var(--math-ink-x)] block">
-                Mode (m₁, n₁): m₁ = {m1}
+                m₁ = {m1}
               </span>
               <input
                 type="range"
@@ -489,7 +519,7 @@ export function WaveEquationModesLab() {
                 className="w-full accent-[#8D9FCE]"
               />
             </label>
-            <label className="block space-y-1">
+            <label className="col-span-1 sm:col-span-1 block space-y-1">
               <span className="text-[11px] font-tabular-mono text-[var(--math-ink-y)] block">
                 n₁ = {n1}
               </span>
@@ -503,9 +533,9 @@ export function WaveEquationModesLab() {
                 className="w-full accent-[#96B898]"
               />
             </label>
-            <label className="block space-y-1">
+            <label className="col-span-1 sm:col-span-2 block space-y-1">
               <span className="text-[11px] font-tabular-mono text-[var(--math-ink-sweep)] block">
-                Mix Weight β = {beta.toFixed(2)}
+                Mix β = {beta.toFixed(2)}
               </span>
               <input
                 type="range"
@@ -517,9 +547,9 @@ export function WaveEquationModesLab() {
                 className="w-full accent-[#D35323]"
               />
             </label>
-            <label className="block space-y-1">
+            <label className="col-span-1 sm:col-span-2 block space-y-1">
               <span className="text-[11px] font-tabular-mono text-[var(--math-ink-diff)] block">
-                Mode 2 (m₂={m2}, n₂={n2})
+                Mode 2 ({m2},{n2})
               </span>
               <div className="flex gap-1">
                 <input
@@ -528,7 +558,7 @@ export function WaveEquationModesLab() {
                   max={5}
                   value={m2}
                   onChange={(e) => setM2(Math.max(1, Math.min(5, Number(e.target.value) || 1)))}
-                  className="w-1/2 px-1.5 py-1 text-xs font-tabular-mono bg-[var(--bg-panel)] border border-[var(--border-subtle)]"
+                  className="w-1/2 px-1.5 py-0.5 text-xs font-tabular-mono bg-[var(--bg-panel)] border border-[var(--border-subtle)]"
                 />
                 <input
                   type="number"
@@ -536,11 +566,11 @@ export function WaveEquationModesLab() {
                   max={5}
                   value={n2}
                   onChange={(e) => setN2(Math.max(1, Math.min(5, Number(e.target.value) || 1)))}
-                  className="w-1/2 px-1.5 py-1 text-xs font-tabular-mono bg-[var(--bg-panel)] border border-[var(--border-subtle)]"
+                  className="w-1/2 px-1.5 py-0.5 text-xs font-tabular-mono bg-[var(--bg-panel)] border border-[var(--border-subtle)]"
                 />
               </div>
             </label>
-            <label className="block space-y-1">
+            <label className="col-span-2 sm:col-span-2 block space-y-1">
               <span className="text-[11px] font-tabular-mono text-[var(--math-ink-z)] block">
                 Time t = {timeT.toFixed(2)} s
               </span>
@@ -565,7 +595,7 @@ export function WaveEquationModesLab() {
       {tab === "1d-string" ? (
         <div className="grid grid-cols-1 lg:grid-cols-12">
           {/* Left: 2D Instantaneous Wave & Traveling Components */}
-          <div className="lg:col-span-6 border-b lg:border-b-0 lg:border-r border-[var(--border-subtle)] p-5 space-y-4 bg-[var(--bg-canvas)]">
+          <div className="lg:col-span-6 border-b lg:border-b-0 lg:border-r border-[var(--border-subtle)] p-3.5 space-y-2.5 bg-[var(--bg-canvas)]">
             <div className="flex items-center justify-between">
               <span className="text-xs font-tabular-mono uppercase tracking-wider text-[var(--text-secondary)] flex items-center gap-1.5">
                 <Waves className="w-3.5 h-3.5 text-[var(--math-ink-z)]" aria-hidden="true" />
@@ -581,7 +611,8 @@ export function WaveEquationModesLab() {
               yRange={[-1.2, 1.2]}
               xLabel="x (string)"
               yLabel="u(x,t)"
-              height={290}
+              height={300}
+              className="w-full h-[300px] border border-[var(--border-subtle)] bg-[var(--bg-canvas)] select-none"
               ariaLabel="1D vibrating string displacement and D'Alembert traveling waves"
             >
               {({ toSvgX, toSvgY }) => {
@@ -628,21 +659,21 @@ export function WaveEquationModesLab() {
               }}
             </SvgCoordinatePlane2D>
 
-            <div className="p-3.5 border border-[var(--border-subtle)] bg-[var(--bg-panel)] space-y-2 overflow-x-auto text-xs">
+            <div className="p-2.5 border border-[var(--border-subtle)] bg-[var(--bg-panel)] space-y-1 overflow-x-auto text-xs">
               <KaTeXMath
                 math="u(x,t) = \frac{1}{2}\Big[\color{#8D9FCE}{\tilde{f}(x - ct)} + \color{#96B898}{\tilde{f}(x + ct)}\Big] \quad (\tilde{f} = \text{odd 2-periodic extension})"
                 block
               />
-              <p className="font-math-serif text-[var(--text-secondary)]">
+              <p className="font-math-serif text-[11px] text-[var(--text-secondary)] leading-snug">
                 {isCustom ? "Custom string initial shape." : activeStringPreset.note}
               </p>
             </div>
           </div>
 
           {/* Right: 3D Space-Time Wave Surface */}
-          <div className="lg:col-span-6 p-5 space-y-4 bg-[var(--bg-panel)]">
+          <div className="lg:col-span-6 p-3.5 space-y-2.5 bg-[var(--bg-panel)]">
             <ThreeOrbitViewport
-              heightClassName="h-[360px]"
+              heightClassName="h-[340px]"
               cameraPosition={[2.5, 1.9, 2.7]}
               cameraTarget={[0.5, 0.0, 0.55]}
               titleBadge="3D Space–Time Wave Sheet u(x, t) Showing Characteristic Diamonds"
@@ -702,9 +733,9 @@ export function WaveEquationModesLab() {
       ) : (
         <div className="grid grid-cols-1 lg:grid-cols-12">
           {/* Left: 3D Drumhead Oscillating Surface */}
-          <div className="lg:col-span-7 border-b lg:border-b-0 lg:border-r border-[var(--border-subtle)] p-5 space-y-4 bg-[var(--bg-canvas)]">
+          <div className="lg:col-span-7 border-b lg:border-b-0 lg:border-r border-[var(--border-subtle)] p-3.5 space-y-2.5 bg-[var(--bg-canvas)]">
             <ThreeOrbitViewport
-              heightClassName="h-[390px] sm:h-[420px]"
+              heightClassName="h-[340px]"
               cameraPosition={[2.3, 2.0, 2.3]}
               cameraTarget={[0.5, 0.0, 0.5]}
               titleBadge={`3D Rectangular Membrane u(x,y,t) • Modes (${m1},${n1}) + β(${m2},${n2})`}
@@ -778,7 +809,7 @@ export function WaveEquationModesLab() {
               }}
             />
 
-            <div className="p-4 border border-[var(--border-subtle)] bg-[var(--bg-panel)] overflow-x-auto text-xs space-y-1">
+            <div className="p-2.5 border border-[var(--border-subtle)] bg-[var(--bg-panel)] overflow-x-auto text-xs space-y-0.5">
               <KaTeXMath
                 math={`u(x,y,t) = \\sin(${m1}\\pi x)\\sin(${n1}\\pi y)\\cos(\\omega_{${m1}${n1}} t) + ${beta.toFixed(
                   2
@@ -789,8 +820,8 @@ export function WaveEquationModesLab() {
           </div>
 
           {/* Right: 2D Chladni Nodal Pattern Diagram */}
-          <div className="lg:col-span-5 p-5 space-y-4 bg-[var(--bg-panel)] flex flex-col justify-between">
-            <div className="space-y-3">
+          <div className="lg:col-span-5 p-3.5 space-y-2.5 bg-[var(--bg-panel)] flex flex-col justify-between">
+            <div className="space-y-2">
               <div className="flex items-center justify-between">
                 <span className="text-xs font-tabular-mono uppercase tracking-wider text-[var(--text-secondary)] flex items-center gap-1.5">
                   <Grid className="w-3.5 h-3.5 text-[var(--math-ink-diff)]" aria-hidden="true" />
@@ -806,7 +837,8 @@ export function WaveEquationModesLab() {
                 yRange={[0, 1]}
                 xLabel="x"
                 yLabel="y"
-                height={295}
+                height={300}
+                className="w-full h-[300px] border border-[var(--border-subtle)] bg-[var(--bg-canvas)] select-none"
                 ariaLabel="2D Chladni nodal lines and sign lobes on rectangular drumhead"
               >
                 {({ toSvgX, toSvgY }) => (
@@ -846,11 +878,11 @@ export function WaveEquationModesLab() {
               </SvgCoordinatePlane2D>
             </div>
 
-            <div className="p-4 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] space-y-1.5">
-              <span className="text-xs font-tabular-mono uppercase tracking-wider text-[var(--math-ink-diff)] block">
+            <div className="p-2.5 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] space-y-1">
+              <span className="text-[11px] font-tabular-mono uppercase tracking-wider text-[var(--math-ink-diff)] block">
                 Eigenfrequency Degeneracy &amp; Nodal Geometry
               </span>
-              <p className="font-math-serif text-xs text-[var(--text-secondary)] leading-relaxed">
+              <p className="font-math-serif text-[11px] text-[var(--text-secondary)] leading-snug">
                 {activeMembranePreset.note} Wherever <KaTeXMath math="u(x,y,t)=0" /> permanently,
                 sand vibrated on a physical plate comes to rest along those golden nodal curves.
               </p>

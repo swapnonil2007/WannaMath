@@ -227,9 +227,9 @@ export function BayesianUpdatingAndBootstrapLab() {
   }, [activeDataset.data.length, lastPickedIndices]);
 
   return (
-    <div className="border border-[var(--border-subtle)] bg-[var(--bg-panel)] p-4 sm:p-5 space-y-5">
+    <div className="border border-[var(--border-subtle)] bg-[var(--bg-panel)] p-4 space-y-3.5">
       {/* Mode Switcher */}
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--border-subtle)] pb-3">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--border-subtle)] pb-2.5">
         <div className="space-y-0.5">
           <span className="text-[11px] font-tabular-mono uppercase tracking-wider text-[var(--math-ink-y)] font-semibold block">
             Modern Inference Workbench: Bayesian Conjugate Updating &amp; Nonparametric Bootstrap
@@ -246,7 +246,7 @@ export function BayesianUpdatingAndBootstrapLab() {
             type="button"
             aria-pressed={mode === "bayesian"}
             onClick={() => setMode("bayesian")}
-            className={`px-3 py-1.5 text-xs font-tabular-mono ${
+            className={`px-2.5 py-1 text-xs font-tabular-mono cursor-pointer ${
               mode === "bayesian"
                 ? "bg-[var(--accent-primary)] text-[var(--bg-canvas)] font-semibold"
                 : "text-[var(--text-secondary)]"
@@ -258,7 +258,7 @@ export function BayesianUpdatingAndBootstrapLab() {
             type="button"
             aria-pressed={mode === "bootstrap"}
             onClick={() => setMode("bootstrap")}
-            className={`px-3 py-1.5 text-xs font-tabular-mono ${
+            className={`px-2.5 py-1 text-xs font-tabular-mono cursor-pointer ${
               mode === "bootstrap"
                 ? "bg-[var(--accent-primary)] text-[var(--bg-canvas)] font-semibold"
                 : "text-[var(--text-secondary)]"
@@ -272,8 +272,8 @@ export function BayesianUpdatingAndBootstrapLab() {
       {mode === "bayesian" ? (
         <>
           {/* Bayesian Controls */}
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
-            <label className="p-2.5 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] space-y-1 block">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-2.5">
+            <label className="p-2 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] space-y-1 block">
               <div className="flex justify-between text-xs font-tabular-mono tabular-nums">
                 <span className="text-[var(--math-ink-x)] font-semibold">
                   Prior Alpha α₀ (Pseudo-Hits)
@@ -292,7 +292,7 @@ export function BayesianUpdatingAndBootstrapLab() {
               />
             </label>
 
-            <label className="p-2.5 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] space-y-1 block">
+            <label className="p-2 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] space-y-1 block">
               <div className="flex justify-between text-xs font-tabular-mono tabular-nums">
                 <span className="text-[var(--math-ink-lower)] font-semibold">
                   Prior Beta β₀ (Pseudo-Misses)
@@ -311,7 +311,7 @@ export function BayesianUpdatingAndBootstrapLab() {
               />
             </label>
 
-            <label className="p-2.5 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] space-y-1 block">
+            <label className="p-2 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] space-y-1 block">
               <div className="flex justify-between text-xs font-tabular-mono tabular-nums">
                 <span className="text-[var(--math-ink-sweep)] font-semibold">
                   True Data Probability p
@@ -331,70 +331,71 @@ export function BayesianUpdatingAndBootstrapLab() {
             </label>
           </div>
 
-          <div className="flex flex-wrap items-center justify-between gap-2 text-xs font-tabular-mono">
-            <div className="flex flex-wrap gap-2">
-              <button
-                type="button"
-                onClick={() => observeTrials(1)}
-                className="px-3 py-1.5 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] hover:border-[#029091]"
-              >
-                +1 Trial
-              </button>
-              <button
-                type="button"
-                onClick={() => observeTrials(10)}
-                className="px-3 py-1.5 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] hover:border-[#029091]"
-              >
-                +10 Trials
-              </button>
-              <button
-                type="button"
-                onClick={() => observeTrials(50)}
-                className="px-3 py-1.5 border border-[#029091] bg-[#029091]/15 text-[var(--math-ink-z)] font-semibold"
-              >
-                +50 Trials
-              </button>
-              <button
-                type="button"
-                onClick={() => {
-                  setHeads(0);
-                  setTotalFlips(0);
-                }}
-                className="px-3 py-1.5 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] text-[var(--text-muted)]"
-              >
-                Reset Observations
-              </button>
-            </div>
+          <div className="grid grid-cols-1 xl:grid-cols-12 gap-3.5">
+            <div className="xl:col-span-8 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-3 space-y-2">
+              {/* Co-located Action Toolbar directly above Bayesian Density Plot */}
+              <div className="flex flex-wrap items-center justify-between gap-2 text-xs font-tabular-mono">
+                <div className="flex flex-wrap gap-1.5">
+                  <button
+                    type="button"
+                    onClick={() => observeTrials(1)}
+                    className="px-2 py-0.5 border border-[var(--border-subtle)] bg-[var(--bg-panel)] hover:border-[#029091] text-[11px] cursor-pointer"
+                  >
+                    +1 Trial
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => observeTrials(10)}
+                    className="px-2 py-0.5 border border-[var(--border-subtle)] bg-[var(--bg-panel)] hover:border-[#029091] text-[11px] cursor-pointer"
+                  >
+                    +10
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => observeTrials(50)}
+                    className="px-2 py-0.5 border border-[#029091] bg-[#029091]/15 text-[var(--math-ink-z)] text-[11px] font-semibold cursor-pointer"
+                  >
+                    +50 Trials
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setHeads(0);
+                      setTotalFlips(0);
+                    }}
+                    className="px-2 py-0.5 border border-[var(--border-subtle)] bg-[var(--bg-panel)] text-[11px] text-[var(--text-muted)] hover:text-[var(--text-primary)] cursor-pointer"
+                  >
+                    Reset
+                  </button>
+                </div>
 
-            <div className="flex flex-wrap gap-1.5">
-              <button
-                type="button"
-                onClick={() => {
-                  setAlpha0(1);
-                  setBeta0(1);
-                }}
-                className="px-2 py-1 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] text-[var(--text-muted)]"
-              >
-                Flat Prior Beta(1,1)
-              </button>
-              <button
-                type="button"
-                onClick={() => {
-                  setAlpha0(8);
-                  setBeta0(8);
-                }}
-                className="px-2 py-1 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] text-[var(--text-muted)]"
-              >
-                Skeptical 50% Beta(8,8)
-              </button>
-            </div>
-          </div>
+                <div className="flex flex-wrap gap-1">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setAlpha0(1);
+                      setBeta0(1);
+                    }}
+                    className="px-2 py-0.5 border border-[var(--border-subtle)] bg-[var(--bg-panel)] text-[11px] text-[var(--text-muted)] hover:text-[var(--text-primary)] cursor-pointer"
+                  >
+                    Flat Beta(1,1)
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setAlpha0(8);
+                      setBeta0(8);
+                    }}
+                    className="px-2 py-0.5 border border-[var(--border-subtle)] bg-[var(--bg-panel)] text-[11px] text-[var(--text-muted)] hover:text-[var(--text-primary)] cursor-pointer"
+                  >
+                    Beta(8,8)
+                  </button>
+                </div>
+              </div>
 
-          <div className="grid grid-cols-1 xl:grid-cols-12 gap-4">
-            <div className="xl:col-span-8 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-3.5">
               <svg
                 viewBox={`0 0 ${bW} ${bH}`}
-                className="w-full h-auto block"
+                className="w-full h-[270px] block border border-[var(--border-subtle)] bg-[var(--bg-panel)]"
                 role="img"
                 aria-label={`Beta-Binomial Bayesian plot showing Prior Beta(${alpha0},${beta0}) and Posterior Beta(${bayes.postAlpha},${bayes.postBeta})`}
               >
@@ -496,9 +497,9 @@ export function BayesianUpdatingAndBootstrapLab() {
               </svg>
             </div>
 
-            <div className="xl:col-span-4 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-3.5 space-y-3 flex flex-col justify-between text-xs font-tabular-mono tabular-nums">
+            <div className="xl:col-span-4 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-3 space-y-2 flex flex-col justify-between text-xs font-tabular-mono tabular-nums">
               <div className="space-y-2">
-                <div className="p-2.5 border border-[var(--border-subtle)] bg-[var(--bg-panel)] space-y-1">
+                <div className="p-2 border border-[var(--border-subtle)] bg-[var(--bg-panel)] space-y-0.5">
                   <span className="text-[10px] uppercase tracking-wider text-[var(--math-ink-x)] block">
                     Prior Belief (Dashed)
                   </span>
@@ -507,7 +508,7 @@ export function BayesianUpdatingAndBootstrapLab() {
                   </strong>
                 </div>
 
-                <div className="p-2.5 border border-[var(--math-ink-z)] bg-[#029091]/10 space-y-1">
+                <div className="p-2 border border-[var(--math-ink-z)] bg-[#029091]/10 space-y-0.5">
                   <span className="text-[10px] uppercase tracking-wider text-[var(--math-ink-z)] block">
                     Posterior After {heads} / {totalFlips} Trials (Solid)
                   </span>
@@ -516,15 +517,15 @@ export function BayesianUpdatingAndBootstrapLab() {
                     {fmt(bayes.postMean, 3)}
                   </strong>
                   <span>
-                    95% Credible Interval: [{bayes.credLow.toFixed(3)},{" "}
+                    95% Credible: [{bayes.credLow.toFixed(3)},{" "}
                     {bayes.credHigh.toFixed(3)}]
                   </span>
                 </div>
 
                 {bayes.freqCi && (
-                  <div className="p-2.5 border border-[var(--border-subtle)] bg-[var(--bg-panel)] space-y-1">
+                  <div className="p-2 border border-[var(--border-subtle)] bg-[var(--bg-panel)] space-y-0.5">
                     <span className="text-[10px] uppercase tracking-wider text-[var(--math-ink-grid)] block">
-                      Frequentist Wilson 95% CI (Ignores Prior)
+                      Frequentist Wilson 95% CI
                     </span>
                     <span>
                       p̂ = {bayes.freqCi.ph.toFixed(3)} → [{bayes.freqCi.low.toFixed(3)},{" "}
@@ -534,11 +535,10 @@ export function BayesianUpdatingAndBootstrapLab() {
                 )}
               </div>
 
-              <p className="text-xs font-math-serif text-[var(--text-secondary)] leading-relaxed">
-                Notice the magic conjugate rule: every success simply adds{" "}
-                <code className="font-tabular-mono">+1</code> to <KaTeXMath math="\alpha" /> and
-                every failure adds <code className="font-tabular-mono">+1</code> to{" "}
-                <KaTeXMath math="\beta" />! Today&apos;s Posterior is literally tomorrow&apos;s Prior.
+              <p className="text-xs font-math-serif text-[var(--text-secondary)] leading-snug">
+                Conjugate rule: every success adds <code className="font-tabular-mono">+1</code> to{" "}
+                <KaTeXMath math="\alpha" /> and every failure adds <code className="font-tabular-mono">+1</code> to{" "}
+                <KaTeXMath math="\beta" />.
               </p>
             </div>
           </div>
@@ -546,7 +546,7 @@ export function BayesianUpdatingAndBootstrapLab() {
       ) : (
         <>
           {/* Bootstrap Controls */}
-          <div className="flex flex-wrap items-center justify-between gap-3">
+          <div className="flex flex-wrap items-center justify-between gap-2.5">
             <div className="flex flex-wrap gap-1.5">
               {(Object.keys(BOOT_PRESETS) as Array<keyof typeof BOOT_PRESETS>).map(
                 (key) => (
@@ -559,7 +559,7 @@ export function BayesianUpdatingAndBootstrapLab() {
                       setReplicates([]);
                       setLastPickedIndices([]);
                     }}
-                    className={`px-2.5 py-1 text-xs font-tabular-mono border ${
+                    className={`px-2.5 py-1 text-xs font-tabular-mono border cursor-pointer ${
                       bootPreset === key
                         ? "border-[var(--accent-primary)] bg-[var(--accent-primary)] text-[var(--bg-canvas)] font-semibold"
                         : "border-[var(--border-subtle)] bg-[var(--bg-canvas)] text-[var(--text-secondary)]"
@@ -581,71 +581,36 @@ export function BayesianUpdatingAndBootstrapLab() {
                     setBootStat(s);
                     setReplicates([]);
                   }}
-                  className={`px-3 py-1 text-xs font-tabular-mono ${
+                  className={`px-2.5 py-1 text-xs font-tabular-mono cursor-pointer ${
                     bootStat === s
                       ? "bg-[var(--accent-primary)] text-[var(--bg-canvas)] font-semibold"
                       : "text-[var(--text-secondary)]"
                   }`}
                 >
-                  Target: Sample {s === "median" ? "Median" : "Mean"}
+                  Target: {s === "median" ? "Median" : "Mean"}
                 </button>
               ))}
             </div>
           </div>
 
-          <div className="flex flex-wrap items-center justify-between gap-2 text-xs font-tabular-mono">
-            <div className="flex flex-wrap gap-2">
-              <button
-                type="button"
-                onClick={() => runBootstrap(1)}
-                className="px-3 py-1.5 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] hover:border-[#029091]"
-              >
-                Draw 1 Bootstrap Resample
-              </button>
-              <button
-                type="button"
-                onClick={() => runBootstrap(250)}
-                className="px-3 py-1.5 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] hover:border-[#029091]"
-              >
-                +250 Replicates
-              </button>
-              <button
-                type="button"
-                onClick={() => runBootstrap(1000)}
-                className="px-3 py-1.5 border border-[#029091] bg-[#029091]/15 text-[var(--math-ink-z)] font-semibold"
-              >
-                Run 1,000 Replicates Instantly
-              </button>
-              <button
-                type="button"
-                onClick={() => {
-                  setReplicates([]);
-                  setLastPickedIndices([]);
-                }}
-                className="px-3 py-1.5 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] text-[var(--text-muted)]"
-              >
-                Clear
-              </button>
-            </div>
-            <span className="tabular-nums">
-              Observed {bootStat}: <strong>{fmt(observedStat, 1)} {activeDataset.unit}</strong> •
-              Total Replicates: <strong>{replicates.length}</strong>
-            </span>
-          </div>
-
-          <div className="grid grid-cols-1 xl:grid-cols-12 gap-4">
+          <div className="grid grid-cols-1 xl:grid-cols-12 gap-3.5">
             {/* Left: Original Sample Points + Replacement Multiplicity */}
-            <div className="xl:col-span-5 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-3.5 space-y-3">
-              <span className="text-[11px] font-tabular-mono uppercase tracking-wider text-[var(--math-ink-x)] font-semibold block">
-                Original Sample (n = {activeDataset.data.length}) — Latest Resample Picks
-              </span>
-              <div className="grid grid-cols-4 sm:grid-cols-5 xl:grid-cols-4 gap-2 text-xs font-tabular-mono tabular-nums">
+            <div className="xl:col-span-5 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-3 space-y-2.5">
+              <div className="flex items-center justify-between text-[11px] font-tabular-mono tabular-nums">
+                <span className="uppercase tracking-wider text-[var(--math-ink-x)] font-semibold">
+                  Original Sample (n = {activeDataset.data.length})
+                </span>
+                <span className="text-[var(--text-secondary)]">
+                  Obs {bootStat}: <strong>{fmt(observedStat, 1)} {activeDataset.unit}</strong>
+                </span>
+              </div>
+              <div className="grid grid-cols-4 sm:grid-cols-5 xl:grid-cols-4 gap-1.5 text-xs font-tabular-mono tabular-nums">
                 {activeDataset.data.map((val, idx) => {
                   const hits = pickCounts[idx];
                   return (
                     <div
                       key={idx}
-                      className={`p-2 border text-center transition-colors ${
+                      className={`p-1.5 border text-center transition-colors ${
                         hits > 1
                           ? "border-[#D35323] bg-[#D35323]/15 font-semibold"
                           : hits === 1
@@ -661,30 +626,64 @@ export function BayesianUpdatingAndBootstrapLab() {
                   );
                 })}
               </div>
-              <p className="text-xs font-math-serif text-[var(--text-secondary)] leading-relaxed">
-                Notice how sampling <em>with replacement</em> skips roughly 37% of original observations
-                while doubling/tripling others (highlighted in Persimmon)!
+              <p className="text-xs font-math-serif text-[var(--text-secondary)] leading-snug">
+                Sampling <em>with replacement</em> skips ~37% of observations while repeating others (Persimmon).
               </p>
             </div>
 
-            {/* Right: Empirical Bootstrap Histogram + 95% Percentile CI */}
-            <div className="xl:col-span-7 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-3.5 space-y-2.5">
-              <div className="flex flex-wrap justify-between gap-2 text-[11px] font-tabular-mono tabular-nums">
-                <span className="uppercase tracking-wider text-[var(--math-ink-y)] font-semibold">
-                  Bootstrap Sampling Distribution of {bootStat}
+            {/* Right: Empirical Bootstrap Histogram + Co-located Action Toolbar */}
+            <div className="xl:col-span-7 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-3 space-y-2">
+              <div className="flex flex-wrap items-center justify-between gap-2 text-xs font-tabular-mono tabular-nums">
+                <span className="text-[var(--math-ink-y)] font-semibold">
+                  Bootstrap Distribution ({replicates.length} reps)
                 </span>
-                {bootSummary && (
-                  <span className="text-[var(--math-ink-z)] font-semibold">
-                    95% Percentile CI: [{fmt(bootSummary.low, 1)}, {fmt(bootSummary.high, 1)}] | Boot SE ={" "}
-                    {fmt(bootSummary.se, 2)}
-                  </span>
-                )}
+                <div className="flex flex-wrap items-center gap-1">
+                  <button
+                    type="button"
+                    onClick={() => runBootstrap(1)}
+                    className="px-2 py-0.5 border border-[var(--border-subtle)] bg-[var(--bg-panel)] hover:border-[#029091] text-[11px] cursor-pointer"
+                  >
+                    Draw 1
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => runBootstrap(250)}
+                    className="px-2 py-0.5 border border-[var(--border-subtle)] bg-[var(--bg-panel)] hover:border-[#029091] text-[11px] cursor-pointer"
+                  >
+                    +250
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => runBootstrap(1000)}
+                    className="px-2 py-0.5 border border-[#029091] bg-[#029091]/15 text-[var(--math-ink-z)] text-[11px] font-semibold cursor-pointer"
+                  >
+                    Run 1,000
+                  </button>
+                  {replicates.length > 0 && (
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setReplicates([]);
+                        setLastPickedIndices([]);
+                      }}
+                      className="px-2 py-0.5 border border-[var(--border-subtle)] bg-[var(--bg-panel)] text-[11px] text-[var(--text-muted)] hover:text-[var(--text-primary)] cursor-pointer"
+                    >
+                      Reset
+                    </button>
+                  )}
+                </div>
               </div>
+
+              {bootSummary && (
+                <div className="text-[11px] font-tabular-mono tabular-nums text-[var(--math-ink-z)] font-semibold">
+                  95% Percentile CI: [{fmt(bootSummary.low, 1)}, {fmt(bootSummary.high, 1)}] | Boot SE = {fmt(bootSummary.se, 2)}
+                </div>
+              )}
 
               {bootSummary ? (
                 <svg
                   viewBox="0 0 500 230"
-                  className="w-full h-auto block"
+                  className="w-full h-[250px] block border border-[var(--border-subtle)] bg-[var(--bg-panel)]"
                   role="img"
                   aria-label={`Bootstrap histogram of ${replicates.length} replicates with 95 percent percentile interval ${fmt(
                     bootSummary.low,
@@ -781,8 +780,8 @@ export function BayesianUpdatingAndBootstrapLab() {
                   })()}
                 </svg>
               ) : (
-                <div className="h-[220px] flex items-center justify-center border border-dashed border-[var(--border-subtle)] text-xs font-tabular-mono text-[var(--text-muted)]">
-                  Click &ldquo;Draw 1 Bootstrap Resample&rdquo; or &ldquo;Run 1,000 Replicates Instantly&rdquo; to populate the histogram.
+                <div className="h-[250px] flex items-center justify-center border border-dashed border-[var(--border-subtle)] text-xs font-tabular-mono text-[var(--text-muted)]">
+                  Click &ldquo;Draw 1&rdquo; or &ldquo;Run 1,000&rdquo; above to populate the histogram.
                 </div>
               )}
             </div>

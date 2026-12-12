@@ -138,17 +138,17 @@ export function ConvolutionFlipSlideLab() {
   }, [preset, tVal]);
 
   return (
-    <div className="space-y-5">
-      {/* Control Header */}
-      <div className="rounded-xl border border-[#35383F] bg-[#26282C] p-4">
-        <div className="flex flex-wrap items-center justify-between gap-3">
+    <div className="space-y-3">
+      {/* Control Header (Presets) */}
+      <div className="rounded-xl border border-[#35383F] bg-[#26282C] p-3">
+        <div className="flex flex-wrap items-center justify-between gap-2">
           <div>
             <p className="font-sans text-xs font-semibold uppercase tracking-wider text-[#8D9FCE]">
               Flip-and-Slide Convolution Accumulator
             </p>
-            <p className="mt-1 font-serif text-sm text-[#D6DAE2]">{preset.description}</p>
+            <p className="mt-0.5 font-serif text-xs text-[#D6DAE2]">{preset.description}</p>
           </div>
-          <div className="flex flex-wrap gap-2">
+          <div className="flex flex-wrap gap-1.5">
             {PRESETS.map((p) => (
               <button
                 key={p.id}
@@ -159,7 +159,7 @@ export function ConvolutionFlipSlideLab() {
                   setPresetId(p.id);
                   setTVal(1.6);
                 }}
-                className={`rounded-lg border px-3 py-1.5 font-sans text-xs font-medium transition-colors ${
+                className={`rounded-lg border px-2.5 py-1 font-sans text-xs font-medium transition-colors ${
                   presetId === p.id
                     ? "border-[#8D9FCE] bg-[#8D9FCE]/15 text-[#F6F0D0]"
                     : "border-[#35383F] bg-[#1E1F22] text-[#A2AAB8] hover:border-[#8D9FCE]/60 hover:text-[#F6F0D0]"
@@ -170,59 +170,60 @@ export function ConvolutionFlipSlideLab() {
             ))}
           </div>
         </div>
+      </div>
 
-        <div className="mt-4 grid gap-3 md:grid-cols-3">
-          <div className="rounded-lg border border-[#35383F] bg-[#1E1F22] p-3 md:col-span-2">
-            <div className="flex flex-wrap items-center justify-between gap-2">
-              <span className="font-mono text-xs text-[#FBEAA4]">
-                Evaluation Time Shift t = {fmt(tVal, 2)} s
-              </span>
-              <button
-                type="button"
-                aria-pressed={isPlaying}
-                onClick={() => setIsPlaying((p) => !p)}
-                className="rounded border border-[#D35323] bg-[#D35323]/20 px-3 py-0.5 font-sans text-xs font-semibold text-[#FBEAA4]"
-              >
-                {isPlaying ? "Pause Slide" : "Animate Slide"}
-              </button>
-            </div>
-            <input
-              type="range"
-              min={0}
-              max={6.5}
-              step={0.05}
-              value={tVal}
-              onChange={(e) => {
-                setIsPlaying(false);
-                setTVal(parseFloat(e.target.value));
-              }}
-              className="mt-2.5 w-full accent-[#D35323]"
-              aria-label="Evaluation time shift t (seconds)"
-            />
-          </div>
-
-          <div className="rounded-lg border border-[#35383F] bg-[#1E1F22] p-3 font-mono text-xs tabular-nums">
-            <span className="font-sans font-semibold text-[#EF7547] block">Overlap Area = Output y(t)</span>
-            <span className="mt-1.5 block text-lg font-semibold text-[#FBEAA4]">
-              y({fmt(tVal, 2)}) = {fmt(sim.currentY, 4)}
+      {/* Canvas-Adjacent Transport & Time Shift Toolbar */}
+      <div className="grid gap-3 md:grid-cols-3 rounded-xl border border-[#35383F] bg-[#26282C] p-2.5">
+        <div className="rounded-lg border border-[#35383F] bg-[#1E1F22] px-3 py-2 md:col-span-2">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <span className="font-mono text-xs text-[#FBEAA4]">
+              Evaluation Time Shift t = {fmt(tVal, 2)} s
             </span>
+            <button
+              type="button"
+              aria-pressed={isPlaying}
+              onClick={() => setIsPlaying((p) => !p)}
+              className="rounded border border-[#D35323] bg-[#D35323]/20 px-3 py-0.5 font-sans text-xs font-semibold text-[#FBEAA4]"
+            >
+              {isPlaying ? "Pause Slide" : "Animate Slide"}
+            </button>
           </div>
+          <input
+            type="range"
+            min={0}
+            max={6.5}
+            step={0.05}
+            value={tVal}
+            onChange={(e) => {
+              setIsPlaying(false);
+              setTVal(parseFloat(e.target.value));
+            }}
+            className="mt-1.5 w-full accent-[#D35323]"
+            aria-label="Evaluation time shift t (seconds)"
+          />
+        </div>
+
+        <div className="rounded-lg border border-[#35383F] bg-[#1E1F22] px-3 py-2 font-mono text-xs tabular-nums flex flex-col justify-center">
+          <span className="font-sans text-[11px] font-semibold text-[#EF7547] block">Overlap Area = Output y(t)</span>
+          <span className="mt-0.5 block text-base font-semibold text-[#FBEAA4]">
+            y({fmt(tVal, 2)}) = {fmt(sim.currentY, 4)}
+          </span>
         </div>
       </div>
 
-      {/* Synchronized Top (τ sliding) + Bottom (Output y(t)) */}
-      <div className="grid gap-5 lg:grid-cols-2">
-        <div className="rounded-xl border border-[#35383F] bg-[#26282C] p-4">
-          <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
+      {/* Synchronized Left (τ sliding) + Right (Output y(t)) */}
+      <div className="grid gap-4 lg:grid-cols-2">
+        <div className="rounded-xl border border-[#35383F] bg-[#26282C] p-3">
+          <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
             <div>
               <h3 className="font-sans text-sm font-semibold text-[#F6F0D0]">
                 Moving Dummy Variable <KaTeXMath math="\tau" />: Flip & Slide
               </h3>
-              <p className="font-sans text-xs text-[#A2AAB8]">
+              <p className="font-sans text-[11px] text-[#A2AAB8]">
                 Shaded orange region equals <KaTeXMath math="x(\tau)\,h(t - \tau)" />.
               </p>
             </div>
-            <div className="flex gap-2 font-sans text-[11px]">
+            <div className="flex gap-1.5 font-sans text-[11px]">
               <span className="rounded border border-[#8D9FCE]/50 bg-[#1E1F22] px-2 py-0.5 text-[#8D9FCE]">x(τ)</span>
               <span className="rounded border border-[#96B898]/50 bg-[#1E1F22] px-2 py-0.5 text-[#96B898]">
                 h(t−τ)
@@ -237,10 +238,11 @@ export function ConvolutionFlipSlideLab() {
             xRange={[-1.5, 7.0]}
             yRange={[-1.1, 1.5]}
             width={480}
-            height={330}
+            height={300}
             xLabel="τ"
             yLabel="Amp"
             ariaLabel="Convolution Flip and Slide Dummy Axis"
+            className="w-full h-[300px] border border-[#35383F] bg-[#1E1F22] select-none"
           >
             {({ toSvgX, toSvgY }) => {
               const pathFrom = (pts: Array<[number, number]>) =>
@@ -274,13 +276,13 @@ export function ConvolutionFlipSlideLab() {
           </SvgCoordinatePlane2D>
         </div>
 
-        <div className="rounded-xl border border-[#35383F] bg-[#26282C] p-4">
-          <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
+        <div className="rounded-xl border border-[#35383F] bg-[#26282C] p-3">
+          <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
             <div>
               <h3 className="font-sans text-sm font-semibold text-[#F6F0D0]">
                 Accumulated Convolution Output <KaTeXMath math="y(t) = (x * h)(t)" />
               </h3>
-              <p className="font-sans text-xs text-[#A2AAB8]">
+              <p className="font-sans text-[11px] text-[#A2AAB8]">
                 Height at <KaTeXMath math="t" /> equals the total signed orange area on the left.
               </p>
             </div>
@@ -290,10 +292,11 @@ export function ConvolutionFlipSlideLab() {
             xRange={[-0.5, 6.8]}
             yRange={[-0.6, 2.3]}
             width={480}
-            height={330}
+            height={300}
             xLabel="t"
             yLabel="y(t)"
             ariaLabel="Convolution Accumulated Output"
+            className="w-full h-[300px] border border-[#35383F] bg-[#1E1F22] cursor-crosshair select-none"
             onSelectPoint={(t) => {
               setIsPlaying(false);
               setTVal(Math.max(0, Math.min(6.5, Math.round(t * 20) / 20)));
@@ -336,28 +339,28 @@ export function ConvolutionFlipSlideLab() {
       </div>
 
       {/* Time-Frequency Duality Formula Strip */}
-      <div className="grid gap-4 md:grid-cols-3">
-        <div className="rounded-xl border border-[#35383F] bg-[#26282C] p-4">
-          <span className="font-sans text-xs font-semibold uppercase tracking-wider text-[#8D9FCE] block">
+      <div className="grid gap-3 md:grid-cols-3">
+        <div className="rounded-xl border border-[#35383F] bg-[#26282C] p-2.5">
+          <span className="font-sans text-[11px] font-semibold uppercase tracking-wider text-[#8D9FCE] block">
             Input Signal x(τ)
           </span>
-          <div className="mt-2 text-xs text-[#F6F0D0]">
+          <div className="mt-1 text-xs text-[#F6F0D0]">
             <KaTeXMath block math={preset.xLabelLatex} />
           </div>
         </div>
-        <div className="rounded-xl border border-[#35383F] bg-[#26282C] p-4">
-          <span className="font-sans text-xs font-semibold uppercase tracking-wider text-[#96B898] block">
+        <div className="rounded-xl border border-[#35383F] bg-[#26282C] p-2.5">
+          <span className="font-sans text-[11px] font-semibold uppercase tracking-wider text-[#96B898] block">
             Impulse Kernel h(τ)
           </span>
-          <div className="mt-2 text-xs text-[#F6F0D0]">
+          <div className="mt-1 text-xs text-[#F6F0D0]">
             <KaTeXMath block math={preset.hLabelLatex} />
           </div>
         </div>
-        <div className="rounded-xl border border-[#35383F] bg-[#26282C] p-4">
-          <span className="font-sans text-xs font-semibold uppercase tracking-wider text-[#28B7B8] block">
+        <div className="rounded-xl border border-[#35383F] bg-[#26282C] p-2.5">
+          <span className="font-sans text-[11px] font-semibold uppercase tracking-wider text-[#28B7B8] block">
             Laplace Convolution Theorem
           </span>
-          <div className="mt-2 overflow-x-auto text-xs text-[#F6F0D0]">
+          <div className="mt-1 overflow-x-auto text-xs text-[#F6F0D0]">
             <KaTeXMath block math={preset.sDomainLatex} />
           </div>
         </div>

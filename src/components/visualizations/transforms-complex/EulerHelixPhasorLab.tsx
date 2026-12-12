@@ -111,28 +111,28 @@ export function EulerHelixPhasorLab() {
   };
 
   return (
-    <div className="space-y-5">
+    <div className="space-y-3">
       {/* Control Ribbon */}
-      <div className="rounded-xl border border-[#35383F] bg-[#26282C] p-4">
-        <div className="flex flex-wrap items-center justify-between gap-3">
+      <div className="rounded-xl border border-[#35383F] bg-[#26282C] p-3">
+        <div className="flex flex-wrap items-center justify-between gap-2">
           <div>
             <p className="font-sans text-xs font-semibold uppercase tracking-wider text-[#E37CA0]">
               Complex Exponential Helix & Argand Phasor Engine
             </p>
-            <p className="mt-1 font-serif text-sm text-[#D6DAE2]">
+            <p className="mt-0.5 font-serif text-xs text-[#D6DAE2]">
               Watch <KaTeXMath math="z(t) = A e^{(\sigma + i\omega)t}" /> spiral through{" "}
               <KaTeXMath math="(t, \operatorname{Re} z, \operatorname{Im} z)" /> space while casting{" "}
               <KaTeXMath math="\cos(\omega t)" /> and <KaTeXMath math="\sin(\omega t)" /> shadows.
             </p>
           </div>
-          <div className="flex flex-wrap gap-2">
+          <div className="flex flex-wrap gap-1.5">
             {PRESETS.map((p) => (
               <button
                 key={p.id}
                 type="button"
                 aria-pressed={activePresetId === p.id}
                 onClick={() => applyPreset(p)}
-                className={`rounded-lg border px-3 py-1.5 font-sans text-xs font-medium transition-colors ${
+                className={`rounded-lg border px-2.5 py-1 font-sans text-xs font-medium transition-colors ${
                   activePresetId === p.id
                     ? "border-[#D5658B] bg-[#D5658B]/15 text-[#F6F0D0]"
                     : "border-[#35383F] bg-[#1E1F22] text-[#A2AAB8] hover:border-[#D5658B]/60 hover:text-[#F6F0D0]"
@@ -144,37 +144,8 @@ export function EulerHelixPhasorLab() {
           </div>
         </div>
 
-        <div className="mt-4 grid gap-3 md:grid-cols-4">
-          <label className="rounded-lg border border-[#35383F] bg-[#1E1F22] p-3">
-            <div className="flex justify-between font-mono text-xs text-[#FBEAA4]">
-              <span>Time t₀</span>
-              <span>{fmt(t0, 2)} s</span>
-            </div>
-            <div className="mt-2 flex items-center gap-2">
-              <button
-                type="button"
-                aria-pressed={isPlaying}
-                onClick={() => setIsPlaying((p) => !p)}
-                className="rounded border border-[#D35323] bg-[#D35323]/20 px-2 py-0.5 font-sans text-[11px] font-semibold text-[#FBEAA4]"
-              >
-                {isPlaying ? "Pause" : "Play"}
-              </button>
-              <input
-                type="range"
-                min={0}
-                max={6.5}
-                step={0.05}
-                value={t0}
-                onChange={(e) => {
-                  setIsPlaying(false);
-                  setT0(parseFloat(e.target.value));
-                }}
-                className="w-full accent-[#FBEAA4]"
-              />
-            </div>
-          </label>
-
-          <label className="rounded-lg border border-[#35383F] bg-[#1E1F22] p-3">
+        <div className="mt-2.5 grid gap-2.5 md:grid-cols-3">
+          <label className="rounded-lg border border-[#35383F] bg-[#1E1F22] p-2">
             <div className="flex justify-between font-mono text-xs text-[#8D9FCE]">
               <span>Damping σ</span>
               <span>{fmt(sigma, 2)}</span>
@@ -189,11 +160,11 @@ export function EulerHelixPhasorLab() {
                 setActivePresetId("custom");
                 setSigma(parseFloat(e.target.value));
               }}
-              className="mt-2 w-full accent-[#8D9FCE]"
+              className="mt-1.5 w-full accent-[#8D9FCE]"
             />
           </label>
 
-          <label className="rounded-lg border border-[#35383F] bg-[#1E1F22] p-3">
+          <label className="rounded-lg border border-[#35383F] bg-[#1E1F22] p-2">
             <div className="flex justify-between font-mono text-xs text-[#96B898]">
               <span>Frequency ω</span>
               <span>{fmt(omega, 2)} rad/s</span>
@@ -208,11 +179,11 @@ export function EulerHelixPhasorLab() {
                 setActivePresetId("custom");
                 setOmega(parseFloat(e.target.value));
               }}
-              className="mt-2 w-full accent-[#96B898]"
+              className="mt-1.5 w-full accent-[#96B898]"
             />
           </label>
 
-          <label className="rounded-lg border border-[#35383F] bg-[#1E1F22] p-3">
+          <label className="rounded-lg border border-[#35383F] bg-[#1E1F22] p-2">
             <div className="flex justify-between font-mono text-xs text-[#E37CA0]">
               <span>Amplitude A</span>
               <span>{fmt(amp, 2)}</span>
@@ -227,35 +198,63 @@ export function EulerHelixPhasorLab() {
                 setActivePresetId("custom");
                 setAmp(parseFloat(e.target.value));
               }}
-              className="mt-2 w-full accent-[#D5658B]"
+              className="mt-1.5 w-full accent-[#D5658B]"
             />
           </label>
         </div>
       </div>
 
       {/* Synchronized Dual Stage */}
-      <div className="grid gap-5 lg:grid-cols-2">
+      <div className="grid gap-4 lg:grid-cols-2">
         {/* Left: 3D Complex Helix + Re/Im Projections */}
-        <div className="rounded-xl border border-[#35383F] bg-[#26282C] p-4">
-          <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
+        <div className="rounded-xl border border-[#35383F] bg-[#26282C] p-3 space-y-2">
+          <div className="flex flex-wrap items-center justify-between gap-2">
             <div>
               <h3 className="font-sans text-sm font-semibold text-[#F6F0D0]">
                 3D Helix Trajectory <KaTeXMath math="(t, \operatorname{Re} z, \operatorname{Im} z)" />
               </h3>
-              <p className="font-sans text-xs text-[#A2AAB8]">
-                Bottom floor shadow shows <KaTeXMath math="\cos(\omega t)" />; back wall shows{" "}
+              <p className="font-sans text-[11px] text-[#A2AAB8]">
+                Floor shadow: <KaTeXMath math="\cos(\omega t)" />; back wall:{" "}
                 <KaTeXMath math="\sin(\omega t)" />.
               </p>
             </div>
-            <div className="flex gap-2 font-sans text-[11px]">
+            <div className="flex gap-1.5 font-sans text-[11px]">
               <span className="rounded border border-[#FBEAA4]/50 bg-[#1E1F22] px-2 py-0.5 text-[#FBEAA4]">Helix</span>
               <span className="rounded border border-[#8D9FCE]/50 bg-[#1E1F22] px-2 py-0.5 text-[#8D9FCE]">Re</span>
               <span className="rounded border border-[#96B898]/50 bg-[#1E1F22] px-2 py-0.5 text-[#96B898]">Im</span>
             </div>
           </div>
 
+          {/* Canvas-Adjacent Play/Pause & Time Scrubber */}
+          <div className="flex items-center gap-2.5 rounded-lg border border-[#35383F] bg-[#1E1F22] px-2.5 py-1.5">
+            <button
+              type="button"
+              aria-pressed={isPlaying}
+              onClick={() => setIsPlaying((p) => !p)}
+              className="rounded border border-[#D35323] bg-[#D35323]/20 px-2.5 py-0.5 font-sans text-xs font-semibold text-[#FBEAA4] shrink-0"
+            >
+              {isPlaying ? "Pause" : "Play"}
+            </button>
+            <input
+              type="range"
+              min={0}
+              max={6.5}
+              step={0.05}
+              value={t0}
+              onChange={(e) => {
+                setIsPlaying(false);
+                setT0(parseFloat(e.target.value));
+              }}
+              aria-label="Time t₀"
+              className="w-full accent-[#FBEAA4]"
+            />
+            <span className="font-mono text-xs text-[#FBEAA4] shrink-0 tabular-nums">
+              t₀ = {fmt(t0, 2)} s
+            </span>
+          </div>
+
           <ThreeOrbitViewport
-            heightClassName="h-[380px]"
+            heightClassName="h-[330px]"
             cameraPosition={[5.2, 3.6, 5.2]}
             cameraTarget={[0.2, 0, 0]}
             titleBadge="Euler 3D Helix"
@@ -348,13 +347,13 @@ export function EulerHelixPhasorLab() {
         </div>
 
         {/* Right: 2D Argand Cross-Section or Polar Multiplier */}
-        <div className="rounded-xl border border-[#35383F] bg-[#26282C] p-4">
-          <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
+        <div className="rounded-xl border border-[#35383F] bg-[#26282C] p-3 space-y-2">
+          <div className="flex flex-wrap items-center justify-between gap-2">
             <div>
               <h3 className="font-sans text-sm font-semibold text-[#F6F0D0]">
                 {planeMode === "phasor" ? "Argand Slice z(t₀)" : "Polar Multiplication z₁ · z₂"}
               </h3>
-              <p className="font-sans text-xs text-[#A2AAB8]">
+              <p className="font-sans text-[11px] text-[#A2AAB8]">
                 {planeMode === "phasor"
                   ? "Rotating phasor tip at time slice t₀ with real & imaginary components."
                   : "Magnitudes multiply (r₁r₂) while phase angles add (θ₁ + θ₂)."}
@@ -388,10 +387,11 @@ export function EulerHelixPhasorLab() {
             xRange={[-3.0, 3.0]}
             yRange={[-3.0, 3.0]}
             width={480}
-            height={360}
+            height={320}
             xLabel="Re"
             yLabel="Im"
             ariaLabel="2D Complex Argand Plane"
+            className="w-full h-[320px] border border-[#35383F] bg-[#1E1F22] select-none"
             onSelectPoint={(x, y) => {
               if (planeMode === "multiply") {
                 const rad = Math.min(2.2, Math.max(0.2, Math.hypot(x, y)));
@@ -547,7 +547,7 @@ export function EulerHelixPhasorLab() {
       </div>
 
       {/* Live Formula Readout */}
-      <div className="rounded-xl border border-[#35383F] bg-[#26282C] p-4">
+      <div className="rounded-xl border border-[#35383F] bg-[#26282C] p-2.5 text-xs">
         <KaTeXMath
           block
           math={`z(${fmt(t0, 2)}) = ${fmt(amp, 2)}\\,e^{(${fmt(sigma, 2)} + i\\,${fmt(omega, 2)})\\cdot ${fmt(t0, 2)}} = ${fmt(helixData.env0, 2)}\\big(\\cos(${fmt(helixData.phaseRad, 2)}) + i\\sin(${fmt(helixData.phaseRad, 2)})\\big) = \\color{#8D9FCE}{${fmt(helixData.re0, 3)}} ${helixData.im0 >= 0 ? "+" : "-"} \\color{#96B898}{${fmt(Math.abs(helixData.im0), 3)}i}`}

@@ -184,19 +184,19 @@ export function EulersTheoremSecondOrderLab() {
       className="border border-[var(--border-strong)] bg-[var(--bg-panel)]"
     >
       {/* Header */}
-      <div className="border-b border-[var(--border-subtle)] px-6 py-4 flex flex-wrap items-center justify-between gap-3 bg-[var(--bg-elevated)]">
-        <div className="space-y-1">
+      <div className="border-b border-[var(--border-subtle)] px-4 py-2.5 flex flex-wrap items-center justify-between gap-2 bg-[var(--bg-elevated)]">
+        <div className="space-y-0.5">
           <div className="flex items-center gap-2">
             <span className="px-2 py-0.5 text-[11px] font-tabular-mono uppercase tracking-wider border border-[var(--math-ink-diff)] text-[var(--math-ink-diff)] bg-[var(--bg-canvas)]">
               LAB 3.1.7B • 2ND-ORDER EULER IDENTITY &amp; DISGUISED HOMOGENEITY
             </span>
           </div>
-          <h3 className="text-lg font-serif font-semibold text-[var(--text-primary)]">
+          <h3 className="text-base sm:text-lg font-serif font-semibold text-[var(--text-primary)]">
             x²f_xx + 2xy f_xy + y²f_yy = n(n − 1)f &amp; Composite φ(u)[φ'(u) − 1] Deductions
           </h3>
         </div>
 
-        <div className="flex gap-2">
+        <div className="flex gap-1.5">
           <button
             type="button"
             aria-pressed={mode === "direct-second-order"}
@@ -205,9 +205,9 @@ export function EulersTheoremSecondOrderLab() {
               setPx(0.8);
               setPy(0.5);
             }}
-            className={`px-3 py-1.5 text-xs font-sans border ${
+            className={`px-2.5 py-1 text-xs font-sans border cursor-pointer ${
               mode === "direct-second-order"
-                ? "border-[var(--math-ink-diff)] bg-[#FBEAA4]/15 text-[var(--text-primary)]"
+                ? "border-[var(--math-ink-diff)] bg-[#FBEAA4]/15 text-[var(--text-primary)] font-medium"
                 : "border-[var(--border-subtle)] bg-[var(--bg-canvas)] text-[var(--text-secondary)]"
             }`}
           >
@@ -221,9 +221,9 @@ export function EulersTheoremSecondOrderLab() {
               setPx(compCase.defaultPt[0]);
               setPy(compCase.defaultPt[1]);
             }}
-            className={`px-3 py-1.5 text-xs font-sans border ${
+            className={`px-2.5 py-1 text-xs font-sans border cursor-pointer ${
               mode === "composite-deduction"
-                ? "border-[var(--math-ink-diff)] bg-[#FBEAA4]/15 text-[var(--text-primary)]"
+                ? "border-[var(--math-ink-diff)] bg-[#FBEAA4]/15 text-[var(--text-primary)] font-medium"
                 : "border-[var(--border-subtle)] bg-[var(--bg-canvas)] text-[var(--text-secondary)]"
             }`}
           >
@@ -234,9 +234,9 @@ export function EulersTheoremSecondOrderLab() {
 
       {/* Mode A: Direct Homogeneous 2nd-Order Verifier */}
       {mode === "direct-second-order" && (
-        <div className="p-6 space-y-5">
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-            <div className="p-3 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] space-y-1.5">
+        <div className="p-4 space-y-3.5">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
+            <div className="px-3 py-2 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] space-y-1">
               <div className="flex justify-between text-xs font-sans">
                 <span className="text-[var(--text-secondary)]">
                   Homogeneity Degree n
@@ -257,7 +257,7 @@ export function EulersTheoremSecondOrderLab() {
               />
             </div>
 
-            <div className="p-3 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] space-y-1.5">
+            <div className="px-3 py-2 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] space-y-1">
               <div className="flex justify-between text-xs font-sans">
                 <span className="text-[var(--text-secondary)]">Point x₀</span>
                 <span className="font-tabular-mono text-[var(--math-ink-x)]">
@@ -276,7 +276,7 @@ export function EulersTheoremSecondOrderLab() {
               />
             </div>
 
-            <div className="p-3 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] space-y-1.5">
+            <div className="px-3 py-2 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] space-y-1">
               <div className="flex justify-between text-xs font-sans">
                 <span className="text-[var(--text-secondary)]">Point y₀</span>
                 <span className="font-tabular-mono text-[var(--math-ink-y)]">
@@ -296,35 +296,35 @@ export function EulersTheoremSecondOrderLab() {
             </div>
           </div>
 
-          <div className="p-4 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] space-y-3">
+          <div className="p-3 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] space-y-2.5">
             <div className="text-xs font-sans text-[var(--text-secondary)]">
               Evaluating{" "}
               <KaTeXMath math={`f(x,y) = x^{${degN}} + 0.5 x^{${degN - 1}} y + y^{${degN}}`} />{" "}
               at ({px.toFixed(2)}, {py.toFixed(2)}):
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-4 gap-3 text-xs font-tabular-mono">
-              <div className="p-3 border border-[var(--border-subtle)] bg-[var(--bg-panel)]">
+            <div className="grid grid-cols-1 sm:grid-cols-4 gap-2.5 text-xs font-tabular-mono">
+              <div className="p-2.5 border border-[var(--border-subtle)] bg-[var(--bg-panel)]">
                 <div className="text-[var(--text-muted)]">x² f_xx</div>
-                <div className="mt-1 text-[var(--math-ink-x)] text-sm">
+                <div className="mt-0.5 text-[var(--math-ink-x)] text-sm">
                   {directStats.termXX.toFixed(4)}
                 </div>
               </div>
-              <div className="p-3 border border-[var(--border-subtle)] bg-[var(--bg-panel)]">
+              <div className="p-2.5 border border-[var(--border-subtle)] bg-[var(--bg-panel)]">
                 <div className="text-[var(--text-muted)]">2xy f_xy</div>
-                <div className="mt-1 text-[var(--math-ink-y)] text-sm">
+                <div className="mt-0.5 text-[var(--math-ink-y)] text-sm">
                   {directStats.termXY.toFixed(4)}
                 </div>
               </div>
-              <div className="p-3 border border-[var(--border-subtle)] bg-[var(--bg-panel)]">
+              <div className="p-2.5 border border-[var(--border-subtle)] bg-[var(--bg-panel)]">
                 <div className="text-[var(--text-muted)]">y² f_yy</div>
-                <div className="mt-1 text-[var(--math-ink-sweep)] text-sm">
+                <div className="mt-0.5 text-[var(--math-ink-sweep)] text-sm">
                   {directStats.termYY.toFixed(4)}
                 </div>
               </div>
-              <div className="p-3 border border-[var(--math-ink-diff)]/50 bg-[var(--bg-panel)]">
+              <div className="p-2.5 border border-[var(--math-ink-diff)]/50 bg-[var(--bg-panel)]">
                 <div className="text-[var(--text-muted)]">Sum = n(n − 1)f</div>
-                <div className="mt-1 text-[var(--math-ink-diff)] text-sm font-semibold">
+                <div className="mt-0.5 text-[var(--math-ink-diff)] text-sm font-semibold">
                   {directStats.lhs2.toFixed(4)} = {directStats.rhs2.toFixed(4)}
                 </div>
               </div>
@@ -335,8 +335,8 @@ export function EulersTheoremSecondOrderLab() {
 
       {/* Mode B: Composite Disguised Homogeneous Functions */}
       {mode === "composite-deduction" && (
-        <div className="p-6 space-y-5">
-          <div className="flex flex-wrap gap-2">
+        <div className="p-4 space-y-3.5">
+          <div className="flex flex-wrap gap-1.5">
             {COMPOSITE_CASES.map((c) => (
               <button
                 key={c.id}
@@ -347,9 +347,9 @@ export function EulersTheoremSecondOrderLab() {
                   setPx(c.defaultPt[0]);
                   setPy(c.defaultPt[1]);
                 }}
-                className={`px-3 py-1.5 text-xs font-sans border ${
+                className={`px-2.5 py-1 text-xs font-sans border cursor-pointer ${
                   compId === c.id
-                    ? "border-[var(--math-ink-z)] bg-[#029091]/15 text-[var(--text-primary)]"
+                    ? "border-[var(--math-ink-z)] bg-[#029091]/15 text-[var(--text-primary)] font-medium"
                     : "border-[var(--border-subtle)] bg-[var(--bg-canvas)] text-[var(--text-secondary)]"
                 }`}
               >
@@ -358,8 +358,8 @@ export function EulersTheoremSecondOrderLab() {
             ))}
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            <div className="p-3 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] space-y-1.5">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+            <div className="px-3 py-2 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] space-y-1">
               <div className="flex justify-between text-xs font-sans">
                 <span className="text-[var(--text-secondary)]">Probe x₀</span>
                 <span className="font-tabular-mono text-[var(--math-ink-x)]">
@@ -378,7 +378,7 @@ export function EulersTheoremSecondOrderLab() {
               />
             </div>
 
-            <div className="p-3 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] space-y-1.5">
+            <div className="px-3 py-2 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] space-y-1">
               <div className="flex justify-between text-xs font-sans">
                 <span className="text-[var(--text-secondary)]">Probe y₀</span>
                 <span className="font-tabular-mono text-[var(--math-ink-y)]">
@@ -398,15 +398,15 @@ export function EulersTheoremSecondOrderLab() {
             </div>
           </div>
 
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
-            <div className="lg:col-span-6 p-4 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] space-y-3">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-3.5">
+            <div className="lg:col-span-6 p-3 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] space-y-2">
               <div className="text-xs font-tabular-mono uppercase tracking-wider text-[var(--math-ink-z)]">
                 Step-by-Step Symbolic Deduction
               </div>
-              <div className="p-2.5 border border-[var(--border-subtle)] bg-[var(--bg-panel)] overflow-x-auto text-xs">
+              <div className="p-2 border border-[var(--border-subtle)] bg-[var(--bg-panel)] overflow-x-auto text-xs">
                 <KaTeXMath math={compCase.uLatex} block />
               </div>
-              <ul className="space-y-1.5 text-xs font-serif text-[var(--text-secondary)]">
+              <ul className="space-y-1 text-xs font-serif text-[var(--text-secondary)]">
                 {compCase.derivationSteps.map((st, idx) => (
                   <li key={idx} className="leading-relaxed">
                     {st}
@@ -415,14 +415,14 @@ export function EulersTheoremSecondOrderLab() {
               </ul>
             </div>
 
-            <div className="lg:col-span-6 space-y-3">
-              <div className="p-4 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] space-y-2">
+            <div className="lg:col-span-6 space-y-2.5">
+              <div className="p-3 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] space-y-1.5">
                 <div className="text-xs font-sans font-semibold text-[var(--math-ink-y)] flex items-center gap-1.5">
                   <ShieldCheck className="w-3.5 h-3.5" aria-hidden="true" />
                   Live 1st-Order Verification
                 </div>
                 <KaTeXMath math={compCase.firstOrderLatex} block />
-                <div className="pt-2 border-t border-[var(--border-subtle)] flex justify-between text-xs font-tabular-mono">
+                <div className="pt-1.5 border-t border-[var(--border-subtle)] flex justify-between text-xs font-tabular-mono">
                   <span className="text-[var(--text-muted)]">
                     Numeric x uₓ + y u_y:
                   </span>
@@ -432,13 +432,13 @@ export function EulersTheoremSecondOrderLab() {
                 </div>
               </div>
 
-              <div className="p-4 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] space-y-2">
+              <div className="p-3 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] space-y-1.5">
                 <div className="text-xs font-sans font-semibold text-[var(--math-ink-sweep)] flex items-center gap-1.5">
                   <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
                   Live 2nd-Order Verification
                 </div>
                 <KaTeXMath math={compCase.secondOrderLatex} block />
-                <div className="pt-2 border-t border-[var(--border-subtle)] flex justify-between text-xs font-tabular-mono">
+                <div className="pt-1.5 border-t border-[var(--border-subtle)] flex justify-between text-xs font-tabular-mono">
                   <span className="text-[var(--text-muted)]">
                     x²u_xx + 2xy u_xy + y²u_yy:
                   </span>

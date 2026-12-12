@@ -66,6 +66,7 @@ const ROOT_PRESETS: RootPreset[] = [
 type RootRegime = "distinct" | "repeated" | "complex";
 
 export function CharacteristicRootsSolutionLab() {
+  const [presetId, setPresetId] = useState<string>(ROOT_PRESETS[2].id);
   const [a, setA] = useState<number>(1);
   const [b, setB] = useState<number>(0.8);
   const [c, setC] = useState<number>(4.16);
@@ -82,6 +83,7 @@ export function CharacteristicRootsSolutionLab() {
   const [forceFreq, setForceFreq] = useState<number>(1.4);
 
   const applyPreset = (p: RootPreset) => {
+    setPresetId(p.id);
     setA(p.a);
     setB(p.b);
     setC(p.c);
@@ -308,53 +310,54 @@ export function CharacteristicRootsSolutionLab() {
         : { text: "Δ < 0 • Complex Conjugate Roots", color: "#029091" };
 
   return (
-    <section className="border border-[var(--border-strong)] bg-[var(--bg-panel)] p-6 space-y-6">
-      <div className="flex flex-wrap items-start justify-between gap-4 border-b border-[var(--border-subtle)] pb-4">
-        <div className="space-y-1 max-w-3xl">
-          <div className="flex items-center gap-2 text-xs font-tabular-mono uppercase tracking-wider text-[var(--math-ink-x)]">
+    <section className="border border-[var(--border-strong)] bg-[var(--bg-panel)] p-4 space-y-3.5">
+      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border-subtle)] pb-2.5">
+        <div className="space-y-0.5 max-w-3xl">
+          <div className="flex items-center gap-2 text-[11px] font-tabular-mono uppercase tracking-wider text-[var(--math-ink-x)]">
             <span>Lab 3.1.10B</span>
             <span>•</span>
             <span>Characteristic Equation Explorer</span>
           </div>
-          <h2 className="text-xl font-serif font-semibold text-[var(--text-primary)]">
+          <h2 className="text-base sm:text-lg font-serif font-semibold text-[var(--text-primary)]">
             Characteristic Roots (<KaTeXMath math="ar^2 + br + c = 0" />): Distinct,
             Repeated &amp; Complex Regimes
           </h2>
-          <p className="text-sm text-[var(--text-secondary)] font-serif">
-            Scrub the coefficients of{" "}
-            <KaTeXMath math="a y'' + b y' + c y = 0" /> and initial conditions{" "}
-            <KaTeXMath math="(y(0), y'(0))" /> to link complex{" "}
-            <KaTeXMath math="s" />-plane pole positions directly to time waveforms
-            and phase-plane spirals.
-          </p>
         </div>
 
         <button
           type="button"
           onClick={() => applyPreset(ROOT_PRESETS[2])}
-          className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-sans border border-[var(--border-subtle)] bg-[var(--bg-canvas)] text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
+          className="inline-flex items-center gap-1.5 px-2.5 py-1 text-xs font-sans border border-[var(--border-subtle)] bg-[var(--bg-canvas)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] cursor-pointer"
         >
           <RotateCcw className="w-3.5 h-3.5" aria-hidden="true" /> Reset Underdamped
         </button>
       </div>
 
       {/* Presets */}
-      <div className="flex flex-wrap gap-2">
-        {ROOT_PRESETS.map((p) => (
-          <button
-            key={p.id}
-            type="button"
-            onClick={() => applyPreset(p)}
-            className="px-3 py-1.5 text-xs font-sans border border-[var(--border-subtle)] bg-[var(--bg-canvas)] text-[var(--text-secondary)] hover:border-[var(--math-ink-x)] hover:text-[var(--text-primary)] transition-colors"
-          >
-            {p.label}
-          </button>
-        ))}
+      <div className="flex flex-wrap gap-1.5">
+        {ROOT_PRESETS.map((p) => {
+          const active = presetId === p.id;
+          return (
+            <button
+              key={p.id}
+              type="button"
+              aria-pressed={active}
+              onClick={() => applyPreset(p)}
+              className={`px-2.5 py-1 text-xs font-sans border transition-colors cursor-pointer ${
+                active
+                  ? "border-[var(--math-ink-x)] bg-[var(--bg-canvas)] text-[var(--math-ink-x)] font-medium"
+                  : "border-[var(--border-subtle)] bg-[var(--bg-canvas)] text-[var(--text-secondary)] hover:border-[var(--math-ink-x)] hover:text-[var(--text-primary)]"
+              }`}
+            >
+              {p.label}
+            </button>
+          );
+        })}
       </div>
 
       {/* Coefficient & IVP Sliders */}
-      <div className="grid grid-cols-1 md:grid-cols-5 gap-4 p-4 border border-[var(--border-subtle)] bg-[var(--bg-canvas)]">
-        <div className="space-y-1">
+      <div className="grid grid-cols-1 md:grid-cols-5 gap-3 px-3 py-2 border border-[var(--border-subtle)] bg-[var(--bg-canvas)]">
+        <div className="space-y-0.5">
           <div className="flex justify-between text-xs font-sans">
             <span className="text-[var(--text-secondary)]">Inertia a</span>
             <span className="font-tabular-mono text-[var(--math-ink-x)]">
@@ -367,13 +370,16 @@ export function CharacteristicRootsSolutionLab() {
             max={2.5}
             step={0.1}
             value={a}
-            onChange={(e) => setA(Number(e.target.value))}
+            onChange={(e) => {
+              setPresetId("custom");
+              setA(Number(e.target.value));
+            }}
             aria-label="Coefficient a"
             className="w-full accent-[#8D9FCE]"
           />
         </div>
 
-        <div className="space-y-1">
+        <div className="space-y-0.5">
           <div className="flex justify-between text-xs font-sans">
             <span className="text-[var(--text-secondary)]">Damping b</span>
             <span className="font-tabular-mono text-[var(--math-ink-y)]">
@@ -386,13 +392,16 @@ export function CharacteristicRootsSolutionLab() {
             max={5.0}
             step={0.1}
             value={b}
-            onChange={(e) => setB(Number(e.target.value))}
+            onChange={(e) => {
+              setPresetId("custom");
+              setB(Number(e.target.value));
+            }}
             aria-label="Coefficient b"
             className="w-full accent-[#96B898]"
           />
         </div>
 
-        <div className="space-y-1">
+        <div className="space-y-0.5">
           <div className="flex justify-between text-xs font-sans">
             <span className="text-[var(--text-secondary)]">Stiffness c</span>
             <span className="font-tabular-mono text-[var(--math-ink-z)]">
@@ -405,13 +414,16 @@ export function CharacteristicRootsSolutionLab() {
             max={6.0}
             step={0.1}
             value={c}
-            onChange={(e) => setC(Number(e.target.value))}
+            onChange={(e) => {
+              setPresetId("custom");
+              setC(Number(e.target.value));
+            }}
             aria-label="Coefficient c"
             className="w-full accent-[#029091]"
           />
         </div>
 
-        <div className="space-y-1">
+        <div className="space-y-0.5">
           <div className="flex justify-between text-xs font-sans">
             <span className="text-[var(--text-secondary)]">Initial y(0)</span>
             <span className="font-tabular-mono text-[var(--math-ink-sweep)]">
@@ -430,7 +442,7 @@ export function CharacteristicRootsSolutionLab() {
           />
         </div>
 
-        <div className="space-y-1">
+        <div className="space-y-0.5">
           <div className="flex justify-between text-xs font-sans">
             <span className="text-[var(--text-secondary)]">Initial y&apos;(0)</span>
             <span className="font-tabular-mono text-[var(--math-ink-diff)]">
@@ -451,7 +463,7 @@ export function CharacteristicRootsSolutionLab() {
       </div>
 
       {/* Mode Toggles */}
-      <div className="flex flex-wrap items-center justify-between gap-4 p-3 border border-[var(--border-subtle)] bg-[var(--bg-canvas)]">
+      <div className="flex flex-wrap items-center justify-between gap-3 px-3 py-2 border border-[var(--border-subtle)] bg-[var(--bg-canvas)]">
         <div className="flex flex-wrap items-center gap-4">
           <label className="inline-flex items-center gap-2 text-xs font-sans text-[var(--text-primary)] cursor-pointer">
             <input
@@ -526,9 +538,9 @@ export function CharacteristicRootsSolutionLab() {
       </div>
 
       {/* 3-Panel Visual Studio */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-3.5">
         {/* Complex s-plane (3 cols) */}
-        <div className="lg:col-span-3 space-y-2">
+        <div className="lg:col-span-3 space-y-1.5">
           <div className="flex items-center justify-between text-xs font-sans">
             <span className="font-medium text-[var(--text-primary)]">
               1. Complex <KaTeXMath math="s" />-Plane Roots
@@ -537,14 +549,14 @@ export function CharacteristicRootsSolutionLab() {
           <SvgCoordinatePlane2D
             xRange={sRange}
             yRange={sRange}
-            width={280}
-            height={280}
+            width={285}
+            height={285}
             xLabel="Re(r)"
             yLabel="Im(r)"
             xColor="#8D9FCE"
             yColor="#96B898"
             ariaLabel="Complex characteristic root s-plane"
-            className="w-full h-64 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] select-none"
+            className="w-full h-[285px] border border-[var(--border-subtle)] bg-[var(--bg-canvas)] select-none"
           >
             {({ toSvgX, toSvgY }) => {
               const zeroX = toSvgX(0);
@@ -607,7 +619,7 @@ export function CharacteristicRootsSolutionLab() {
         </div>
 
         {/* Time-Domain Waveform (5 cols) */}
-        <div className="lg:col-span-5 space-y-2">
+        <div className="lg:col-span-5 space-y-1.5">
           <div className="flex items-center justify-between text-xs font-sans">
             <span className="font-medium text-[var(--text-primary)]">
               2. Solution Waveform <KaTeXMath math="y(x)" />
@@ -624,13 +636,13 @@ export function CharacteristicRootsSolutionLab() {
             xRange={xRange}
             yRange={yRange}
             width={460}
-            height={280}
+            height={285}
             xLabel="x"
             yLabel="y(x)"
             xColor="#8D9FCE"
             yColor="#D35323"
             ariaLabel="Second-order ODE solution waveform y(x)"
-            className="w-full h-64 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] select-none"
+            className="w-full h-[285px] border border-[var(--border-subtle)] bg-[var(--bg-canvas)] select-none"
           >
             {({ toSvgX, toSvgY }) => (
               <>
@@ -740,7 +752,7 @@ export function CharacteristicRootsSolutionLab() {
         </div>
 
         {/* Phase-Plane Portrait (4 cols) */}
-        <div className="lg:col-span-4 space-y-2">
+        <div className="lg:col-span-4 space-y-1.5">
           <div className="flex items-center justify-between text-xs font-sans">
             <span className="font-medium text-[var(--text-primary)]">
               3. Phase Trajectory <KaTeXMath math="(y, y')" />
@@ -751,13 +763,13 @@ export function CharacteristicRootsSolutionLab() {
             xRange={[-4.5, 4.5]}
             yRange={[-5.5, 5.5]}
             width={340}
-            height={280}
+            height={285}
             xLabel="y"
             yLabel="y'"
             xColor="#D35323"
             yColor="#96B898"
             ariaLabel="Phase trajectory (y, y') of the second-order ODE"
-            className="w-full h-64 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] select-none"
+            className="w-full h-[285px] border border-[var(--border-subtle)] bg-[var(--bg-canvas)] select-none"
           >
             {({ toSvgX, toSvgY }) => (
               <>
@@ -784,17 +796,17 @@ export function CharacteristicRootsSolutionLab() {
       </div>
 
       {/* Closed-Form Solution & Root Readout */}
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-        <div className="p-4 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] space-y-2">
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+        <div className="p-3 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] space-y-1.5">
           <div className="flex items-center gap-1.5 text-xs font-tabular-mono uppercase text-[var(--math-ink-x)]">
             <Sliders className="w-3.5 h-3.5" aria-hidden="true" /> Active Complementary Solution
           </div>
-          <div className="p-2.5 border border-[var(--border-subtle)] bg-[var(--bg-panel)] text-xs overflow-x-auto">
+          <div className="p-2 border border-[var(--border-subtle)] bg-[var(--bg-panel)] text-xs overflow-x-auto">
             <KaTeXMath math={formulaLatex} block />
           </div>
         </div>
 
-        <div className="p-4 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] space-y-2">
+        <div className="p-3 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] space-y-1.5">
           <span className="text-xs font-tabular-mono uppercase text-[var(--math-ink-sweep)] block">
             Discriminant &amp; Characteristic Roots Readout
           </span>

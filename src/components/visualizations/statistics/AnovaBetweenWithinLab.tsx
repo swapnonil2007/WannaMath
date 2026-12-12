@@ -189,9 +189,9 @@ export function AnovaBetweenWithinLab() {
   const isSignificant = anova.pValue < 0.05;
 
   return (
-    <div className="border border-[var(--border-subtle)] bg-[var(--bg-panel)] p-4 sm:p-5 space-y-5">
-      {/* Header + Group Count + Resample Controls */}
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--border-subtle)] pb-3">
+    <div className="border border-[var(--border-subtle)] bg-[var(--bg-panel)] p-4 space-y-3.5">
+      {/* Header + Group Count */}
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--border-subtle)] pb-2.5">
         <div className="space-y-0.5">
           <span className="text-[11px] font-tabular-mono uppercase tracking-wider text-[var(--math-ink-y)] font-semibold block">
             Interactive Variance Decomposition Workbench
@@ -202,57 +202,33 @@ export function AnovaBetweenWithinLab() {
           </p>
         </div>
 
-        <div className="flex flex-wrap items-center gap-2">
-          <div className="inline-flex border border-[var(--border-subtle)] bg-[var(--bg-canvas)]">
-            {([3, 4] as const).map((k) => (
-              <button
-                key={k}
-                type="button"
-                aria-pressed={numGroups === k}
-                onClick={() => setNumGroups(k)}
-                className={`px-3 py-1.5 text-xs font-tabular-mono transition-colors ${
-                  numGroups === k
-                    ? "bg-[var(--accent-primary)] text-[var(--bg-canvas)] font-semibold"
-                    : "text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
-                }`}
-              >
-                {k} Groups
-              </button>
-            ))}
-          </div>
-
-          <button
-            type="button"
-            onClick={() => setSeed((s) => s + 1)}
-            className="px-3 py-1.5 text-xs font-tabular-mono border border-[var(--border-subtle)] bg-[var(--bg-canvas)] text-[var(--text-primary)] hover:border-[var(--accent-primary)] transition-colors"
-          >
-            New Sample
-          </button>
-          <button
-            type="button"
-            onClick={() => {
-              setNumGroups(3);
-              setBetweenSignal(4.2);
-              setWithinNoise(3.6);
-              setSeed(1);
-              setCompareGroups(5);
-              setAlphaLevel(0.05);
-            }}
-            className="px-3 py-1.5 text-xs font-tabular-mono border border-[var(--border-subtle)] bg-[var(--bg-canvas)] text-[var(--text-muted)] hover:text-[var(--text-primary)] transition-colors"
-          >
-            Reset
-          </button>
+        <div className="inline-flex border border-[var(--border-subtle)] bg-[var(--bg-canvas)]">
+          {([3, 4] as const).map((k) => (
+            <button
+              key={k}
+              type="button"
+              aria-pressed={numGroups === k}
+              onClick={() => setNumGroups(k)}
+              className={`px-2.5 py-1 text-xs font-tabular-mono transition-colors cursor-pointer ${
+                numGroups === k
+                  ? "bg-[var(--accent-primary)] text-[var(--bg-canvas)] font-semibold"
+                  : "text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
+              }`}
+            >
+              {k} Groups
+            </button>
+          ))}
         </div>
       </div>
 
       {/* Signal & Noise Sliders */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-        <label className="p-3 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] space-y-1.5 block">
-          <div className="flex justify-between text-xs font-tabular-mono">
+        <label className="p-2.5 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] space-y-1 block">
+          <div className="flex justify-between text-xs font-tabular-mono tabular-nums">
             <span className="text-[var(--math-ink-sweep)] font-semibold">
               Between-Group Signal (Mean Separation)
             </span>
-            <span className="tabular-nums font-semibold">
+            <span className="font-semibold">
               {betweenSignal.toFixed(1)}
             </span>
           </div>
@@ -267,18 +243,17 @@ export function AnovaBetweenWithinLab() {
             className="w-full accent-[#D35323] cursor-pointer"
           />
           <p className="text-[11px] font-math-serif text-[var(--text-muted)]">
-            Pushes group centers apart (grows <KaTeXMath math="\text{SSB}" /> and{" "}
-            <KaTeXMath math="\text{MSB}" />). Set to <code className="font-tabular-mono">0.0</code>{" "}
-            to simulate a true null hypothesis <KaTeXMath math="H_0" />.
+            Grows <KaTeXMath math="\text{SSB}" />/<KaTeXMath math="\text{MSB}" />. Set to{" "}
+            <code className="font-tabular-mono">0.0</code> for true null <KaTeXMath math="H_0" />.
           </p>
         </label>
 
-        <label className="p-3 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] space-y-1.5 block">
-          <div className="flex justify-between text-xs font-tabular-mono">
+        <label className="p-2.5 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] space-y-1 block">
+          <div className="flex justify-between text-xs font-tabular-mono tabular-nums">
             <span className="text-[var(--math-ink-x)] font-semibold">
               Within-Group Noise (Random Scatter σ)
             </span>
-            <span className="tabular-nums font-semibold">
+            <span className="font-semibold">
               {withinNoise.toFixed(1)}
             </span>
           </div>
@@ -293,28 +268,47 @@ export function AnovaBetweenWithinLab() {
             className="w-full accent-[#8D9FCE] cursor-pointer"
           />
           <p className="text-[11px] font-math-serif text-[var(--text-muted)]">
-            Spreads dots vertically inside each group (grows <KaTeXMath math="\text{SSW}" /> and{" "}
-            <KaTeXMath math="\text{MSW}" />, masking group differences).
+            Spreads dots inside each group (grows <KaTeXMath math="\text{SSW}" />/<KaTeXMath math="\text{MSW}" />).
           </p>
         </label>
       </div>
 
       {/* Main Split Stage: Group Dot Plot + F-Distribution */}
-      <div className="grid grid-cols-1 xl:grid-cols-12 gap-4">
+      <div className="grid grid-cols-1 xl:grid-cols-12 gap-3.5">
         {/* Left: Group Dot Plot + Variance Decomposition Bar */}
-        <div className="xl:col-span-7 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-3.5 space-y-3">
-          <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] font-tabular-mono">
+        <div className="xl:col-span-7 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-3 space-y-2">
+          <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] font-tabular-mono tabular-nums">
             <span className="uppercase tracking-wider text-[var(--text-muted)]">
-              Observations, Group Means &amp; Grand Mean (n = {nPerGroup}/group, N = {anova.totalN})
+              Observations (n={nPerGroup}/grp, N={anova.totalN}) • ȳ=<strong className="text-[var(--math-ink-grid)]">{fmt(anova.grandMean, 2)}</strong>
             </span>
-            <span className="text-[var(--math-ink-grid)]">
-              Grand Mean ȳ = <strong className="tabular-nums">{fmt(anova.grandMean, 2)}</strong>
-            </span>
+            <div className="flex items-center gap-1.5">
+              <button
+                type="button"
+                onClick={() => setSeed((s) => s + 1)}
+                className="px-2 py-0.5 text-[11px] font-tabular-mono border border-[var(--border-subtle)] bg-[var(--bg-panel)] text-[var(--text-primary)] hover:border-[var(--accent-primary)] transition-colors cursor-pointer"
+              >
+                New Sample
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  setNumGroups(3);
+                  setBetweenSignal(4.2);
+                  setWithinNoise(3.6);
+                  setSeed(1);
+                  setCompareGroups(5);
+                  setAlphaLevel(0.05);
+                }}
+                className="px-2 py-0.5 text-[11px] font-tabular-mono border border-[var(--border-subtle)] bg-[var(--bg-panel)] text-[var(--text-muted)] hover:text-[var(--text-primary)] transition-colors cursor-pointer"
+              >
+                Reset
+              </button>
+            </div>
           </div>
 
           <svg
             viewBox={`0 0 ${plotW} ${plotH}`}
-            className="w-full h-auto block"
+            className="w-full h-[250px] block"
             role="img"
             aria-label={`One-way ANOVA dot plot across ${numGroups} groups showing grand mean ${fmt(
               anova.grandMean
@@ -441,17 +435,17 @@ export function AnovaBetweenWithinLab() {
           </svg>
 
           {/* Stacked Variance Decomposition Bar: SST = SSB + SSW */}
-          <div className="space-y-2 pt-1 border-t border-[var(--border-subtle)]">
-            <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] font-tabular-mono">
+          <div className="space-y-1.5 pt-1 border-t border-[var(--border-subtle)]">
+            <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] font-tabular-mono tabular-nums">
               <span className="font-semibold text-[var(--text-primary)]">
-                Variance Split: SST = SSB + SSW = {fmt(anova.sst, 1)}
+                SST = SSB + SSW = {fmt(anova.sst, 1)}
               </span>
-              <span className="text-[var(--math-ink-z)] font-semibold tabular-nums">
-                η² (Effect Explained) = {(anova.etaSq * 100).toFixed(1)}%
+              <span className="text-[var(--math-ink-z)] font-semibold">
+                η² = {(anova.etaSq * 100).toFixed(1)}%
               </span>
             </div>
 
-            <div className="w-full h-6 border border-[var(--border-subtle)] flex overflow-hidden font-tabular-mono text-[11px]">
+            <div className="w-full h-5 border border-[var(--border-subtle)] flex overflow-hidden font-tabular-mono text-[11px]">
               <div
                 style={{
                   width: `${Math.max(4, ssbPct)}%`,
@@ -475,32 +469,32 @@ export function AnovaBetweenWithinLab() {
             </div>
 
             <div className="grid grid-cols-3 gap-2 text-[11px] font-tabular-mono tabular-nums">
-              <div className="p-2 border border-[var(--border-subtle)] bg-[var(--bg-panel)]">
+              <div className="p-1.5 border border-[var(--border-subtle)] bg-[var(--bg-panel)]">
                 <span className="block text-[var(--math-ink-sweep)]">
-                  Signal: MSB = SSB / {anova.dfBetween}
+                  MSB (df={anova.dfBetween})
                 </span>
-                <strong className="text-sm">{fmt(anova.msb, 1)}</strong>{" "}
+                <strong className="text-xs">{fmt(anova.msb, 1)}</strong>{" "}
                 <span className="text-[var(--text-muted)]">({fmt(anova.ssb, 1)})</span>
               </div>
-              <div className="p-2 border border-[var(--border-subtle)] bg-[var(--bg-panel)]">
+              <div className="p-1.5 border border-[var(--border-subtle)] bg-[var(--bg-panel)]">
                 <span className="block text-[var(--math-ink-x)]">
-                  Noise: MSW = SSW / {anova.dfWithin}
+                  MSW (df={anova.dfWithin})
                 </span>
-                <strong className="text-sm">{fmt(anova.msw, 1)}</strong>{" "}
+                <strong className="text-xs">{fmt(anova.msw, 1)}</strong>{" "}
                 <span className="text-[var(--text-muted)]">({fmt(anova.ssw, 1)})</span>
               </div>
-              <div className="p-2 border border-[var(--border-subtle)] bg-[var(--bg-panel)]">
+              <div className="p-1.5 border border-[var(--border-subtle)] bg-[var(--bg-panel)]">
                 <span className="block text-[var(--math-ink-z)]">
                   F = MSB / MSW
                 </span>
-                <strong className="text-sm">{fmt(anova.fStat, 2)}</strong>
+                <strong className="text-xs">{fmt(anova.fStat, 2)}</strong>
               </div>
             </div>
           </div>
         </div>
 
         {/* Right: Skewed F-Distribution Curve + ANOVA Verdict */}
-        <div className="xl:col-span-5 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-3.5 flex flex-col justify-between space-y-3">
+        <div className="xl:col-span-5 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-3 flex flex-col justify-between space-y-2.5">
           <div className="space-y-2">
             <div className="flex items-center justify-between text-[11px] font-tabular-mono">
               <span className="uppercase tracking-wider text-[var(--text-muted)]">
@@ -519,7 +513,7 @@ export function AnovaBetweenWithinLab() {
 
             <svg
               viewBox={`0 0 ${fW} ${fH}`}
-              className="w-full h-auto block"
+              className="w-full h-[250px] block"
               role="img"
               aria-label={`F distribution curve with ${anova.dfBetween} and ${anova.dfWithin} degrees of freedom showing F statistic ${fmt(
                 anova.fStat,
@@ -602,7 +596,7 @@ export function AnovaBetweenWithinLab() {
           </div>
 
           <div
-            className={`p-3 border space-y-1.5 ${
+            className={`p-2.5 border space-y-1 ${
               isSignificant
                 ? "border-[#B95869] bg-[#B95869]/10"
                 : "border-[#029091] bg-[#029091]/10"
@@ -613,27 +607,20 @@ export function AnovaBetweenWithinLab() {
                 ? "Reject H₀: At least one group mean differs!"
                 : "Fail to reject H₀: Group differences could be chance scatter"}
             </div>
-            <p className="text-xs font-math-serif text-[var(--text-secondary)] leading-relaxed">
-              Notice that <KaTeXMath math="F" /> is strictly right-skewed and always ≥ 0 because
-              it is a ratio of two squared variances. Under a true null hypothesis (try Signal =
-              0.0), <KaTeXMath math="\text{MSB} \approx \text{MSW}" />, so{" "}
-              <KaTeXMath math="F" /> hovers near <code className="font-tabular-mono">1.0</code>.
+            <p className="text-xs font-math-serif text-[var(--text-secondary)] leading-snug">
+              <KaTeXMath math="F \ge 0" /> because it is a ratio of squared variances. Under{" "}
+              <KaTeXMath math="H_0" /> (Signal = 0), <KaTeXMath math="F \approx 1.0" />.
             </p>
           </div>
         </div>
       </div>
 
       {/* Bottom Interactive Section: Multiple Comparisons & Family-Wise Error Rate Meter */}
-      <div className="border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-4 space-y-3">
-        <div className="flex flex-wrap items-center justify-between gap-3">
-          <div>
-            <span className="text-[11px] font-tabular-mono uppercase tracking-wider text-[var(--math-ink-sweep)] font-semibold block">
-              Why Not Just Run Many Separate t-Tests? — Family-Wise Error Rate Meter
-            </span>
-            <p className="text-xs font-math-serif text-[var(--text-secondary)]">
-              Even when ALL groups are truly identical, testing every pair inflates your chance of at least one false alarm.
-            </p>
-          </div>
+      <div className="border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-3 space-y-2">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <span className="text-[11px] font-tabular-mono uppercase tracking-wider text-[var(--math-ink-sweep)] font-semibold">
+            Family-Wise Error Rate Meter (Why Not Run Many Separate t-Tests?)
+          </span>
 
           <div className="inline-flex border border-[var(--border-subtle)] bg-[var(--bg-panel)]">
             {([0.05, 0.01] as const).map((a) => (
@@ -642,7 +629,7 @@ export function AnovaBetweenWithinLab() {
                 type="button"
                 aria-pressed={alphaLevel === a}
                 onClick={() => setAlphaLevel(a)}
-                className={`px-2.5 py-1 text-xs font-tabular-mono ${
+                className={`px-2 py-0.5 text-xs font-tabular-mono cursor-pointer ${
                   alphaLevel === a
                     ? "bg-[var(--accent-primary)] text-[var(--bg-canvas)] font-semibold"
                     : "text-[var(--text-secondary)]"
@@ -654,11 +641,11 @@ export function AnovaBetweenWithinLab() {
           </div>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-4 items-center">
-          <label className="md:col-span-5 space-y-1.5 block">
-            <div className="flex justify-between text-xs font-tabular-mono">
-              <span>Number of Groups to Compare (k)</span>
-              <span className="font-semibold tabular-nums">
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-3 items-center">
+          <label className="md:col-span-5 space-y-1 block">
+            <div className="flex justify-between text-xs font-tabular-mono tabular-nums">
+              <span>Groups to Compare (k)</span>
+              <span className="font-semibold">
                 k = {compareGroups} → m = {numPairs} pairs
               </span>
             </div>
@@ -674,10 +661,10 @@ export function AnovaBetweenWithinLab() {
             />
           </label>
 
-          <div className="md:col-span-7 space-y-2">
+          <div className="md:col-span-7 space-y-1">
             <div className="flex justify-between text-xs font-tabular-mono tabular-nums">
               <span>
-                Uncorrected False Alarm Risk: <KaTeXMath math="1 - (1 - \alpha)^m" />
+                Uncorrected False Alarm Risk <KaTeXMath math="1 - (1 - \alpha)^m" />
               </span>
               <strong
                 className={
@@ -689,7 +676,7 @@ export function AnovaBetweenWithinLab() {
                 {(fwer * 100).toFixed(1)}%
               </strong>
             </div>
-            <div className="w-full h-4 border border-[var(--border-subtle)] bg-[var(--bg-panel)] overflow-hidden">
+            <div className="w-full h-3 border border-[var(--border-subtle)] bg-[var(--bg-panel)] overflow-hidden">
               <div
                 style={{
                   width: `${Math.min(100, fwer * 100)}%`,
@@ -700,10 +687,10 @@ export function AnovaBetweenWithinLab() {
             </div>
             <div className="flex flex-wrap justify-between gap-2 text-[11px] font-tabular-mono tabular-nums text-[var(--text-muted)]">
               <span>
-                Pairwise tests: {compareGroups}×{compareGroups - 1}/2 = {numPairs}
+                Pairwise: {compareGroups}×{compareGroups - 1}/2 = {numPairs}
               </span>
               <span className="text-[var(--math-ink-z)] font-semibold">
-                Bonferroni fix: test each pair at α/m = {bonfAlpha.toFixed(4)} (or Tukey HSD after ANOVA!)
+                Bonferroni fix: α/m = {bonfAlpha.toFixed(4)}
               </span>
             </div>
           </div>

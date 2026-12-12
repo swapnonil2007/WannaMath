@@ -224,9 +224,9 @@ export function HomogeneousScalingRayLab() {
       className="border border-[var(--border-strong)] bg-[var(--bg-panel)]"
     >
       {/* Header */}
-      <div className="border-b border-[var(--border-subtle)] px-6 py-4 flex flex-wrap items-center justify-between gap-3 bg-[var(--bg-elevated)]">
-        <div className="space-y-1">
-          <div className="flex items-center gap-2">
+      <div className="border-b border-[var(--border-subtle)] px-4 py-2.5 flex flex-wrap items-center justify-between gap-2 bg-[var(--bg-elevated)]">
+        <div className="space-y-0.5">
+          <div className="flex flex-wrap items-center gap-2">
             <span className="px-2 py-0.5 text-[11px] font-tabular-mono uppercase tracking-wider border border-[var(--math-ink-z)] text-[var(--math-ink-z)] bg-[var(--bg-canvas)]">
               LAB 3.1.7A • HOMOGENEOUS SCALING &amp; 1ST-ORDER EULER THEOREM
             </span>
@@ -234,7 +234,7 @@ export function HomogeneousScalingRayLab() {
               Degree {preset.degreeLabel}
             </span>
           </div>
-          <h3 className="text-lg font-serif font-semibold text-[var(--text-primary)]">
+          <h3 className="text-base sm:text-lg font-serif font-semibold text-[var(--text-primary)]">
             Radial Ray Invariance f(tx, ty) = tⁿf(x, y) &amp; xfₓ + yf_y = nf
           </h3>
         </div>
@@ -242,7 +242,7 @@ export function HomogeneousScalingRayLab() {
         <button
           type="button"
           onClick={resetDefaults}
-          className="px-3 py-1.5 text-xs font-sans border border-[var(--border-subtle)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] bg-[var(--bg-canvas)] inline-flex items-center gap-1.5"
+          className="px-2.5 py-1 text-xs font-sans border border-[var(--border-subtle)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] bg-[var(--bg-canvas)] inline-flex items-center gap-1.5 cursor-pointer"
         >
           <RotateCcw className="w-3.5 h-3.5" aria-hidden="true" />
           Reset
@@ -250,17 +250,17 @@ export function HomogeneousScalingRayLab() {
       </div>
 
       {/* Presets & Sliders */}
-      <div className="border-b border-[var(--border-subtle)] px-6 py-4 space-y-4 bg-[var(--bg-canvas)]">
-        <div className="flex flex-wrap gap-2">
+      <div className="border-b border-[var(--border-subtle)] px-4 py-2.5 space-y-2.5 bg-[var(--bg-canvas)]">
+        <div className="flex flex-wrap gap-1.5">
           {HOMOGENEOUS_PRESETS.map((p) => (
             <button
               key={p.id}
               type="button"
               aria-pressed={p.id === presetId}
               onClick={() => selectPreset(p)}
-              className={`px-3 py-1.5 text-xs font-sans border transition-colors ${
+              className={`px-2.5 py-1 text-xs font-sans border transition-colors cursor-pointer ${
                 p.id === presetId
-                  ? "border-[var(--math-ink-z)] bg-[#029091]/15 text-[var(--text-primary)]"
+                  ? "border-[var(--math-ink-z)] bg-[#029091]/15 text-[var(--text-primary)] font-medium"
                   : "border-[var(--border-subtle)] bg-[var(--bg-panel)] text-[var(--text-secondary)] hover:border-[var(--border-strong)]"
               }`}
             >
@@ -269,8 +269,8 @@ export function HomogeneousScalingRayLab() {
           ))}
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-          <div className="p-3 border border-[var(--border-subtle)] bg-[var(--bg-panel)] space-y-1.5">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
+          <div className="px-3 py-2 border border-[var(--border-subtle)] bg-[var(--bg-panel)] space-y-1">
             <div className="flex justify-between text-xs font-sans">
               <span className="text-[var(--text-secondary)]">
                 Ray Scale Factor <strong className="text-[var(--math-ink-sweep)] font-mono">t</strong>
@@ -291,7 +291,7 @@ export function HomogeneousScalingRayLab() {
             />
           </div>
 
-          <div className="p-3 border border-[var(--border-subtle)] bg-[var(--bg-panel)] space-y-1.5">
+          <div className="px-3 py-2 border border-[var(--border-subtle)] bg-[var(--bg-panel)] space-y-1">
             <div className="flex justify-between text-xs font-sans">
               <span className="text-[var(--text-secondary)]">Base x₀</span>
               <span className="font-tabular-mono text-[var(--math-ink-x)]">
@@ -310,7 +310,7 @@ export function HomogeneousScalingRayLab() {
             />
           </div>
 
-          <div className="p-3 border border-[var(--border-subtle)] bg-[var(--bg-panel)] space-y-1.5">
+          <div className="px-3 py-2 border border-[var(--border-subtle)] bg-[var(--bg-panel)] space-y-1">
             <div className="flex justify-between text-xs font-sans">
               <span className="text-[var(--text-secondary)]">Base y₀</span>
               <span className="font-tabular-mono text-[var(--math-ink-y)]">
@@ -333,9 +333,9 @@ export function HomogeneousScalingRayLab() {
 
       {/* Viewports: 3D Ray Surface + 2D Ray Power Curve */}
       <div className="grid grid-cols-1 lg:grid-cols-12 divide-y lg:divide-y-0 lg:divide-x divide-[var(--border-subtle)]">
-        <div className="lg:col-span-7 p-5">
+        <div className="lg:col-span-7 p-3.5">
           <ThreeOrbitViewport
-            heightClassName="h-[310px]"
+            heightClassName="h-[330px]"
             cameraPosition={[2.9, 2.5, 2.9]}
             cameraTarget={[0.4, 0.3, -0.4]}
             titleBadge="Base Point P₀ (Sage) → Scaled t·P₀ (Persimmon) along Ray"
@@ -349,7 +349,7 @@ export function HomogeneousScalingRayLab() {
           />
         </div>
 
-        <div className="lg:col-span-5 p-5 space-y-3">
+        <div className="lg:col-span-5 p-3.5 space-y-2">
           <div className="flex items-center justify-between">
             <span className="text-xs font-sans font-semibold text-[var(--text-primary)]">
               Ray Height Profile <KaTeXMath math="h(t) = f(t x_0, t y_0) = t^n f(x_0, y_0)" />
@@ -360,12 +360,13 @@ export function HomogeneousScalingRayLab() {
             xRange={[0, 2.1]}
             yRange={[-1.8, 4.2]}
             width={400}
-            height={275}
+            height={290}
             xLabel="scale t"
             yLabel="f(tx₀, ty₀)"
             xColor="#FBEAA4"
             yColor="#D35323"
             ariaLabel="Homogeneous ray scaling profile"
+            className="w-full h-[290px] border border-[var(--border-subtle)] bg-[var(--bg-canvas)] select-none"
           >
             {({ toSvgX, toSvgY }) => {
               const pts = metrics.rayProfile
@@ -404,38 +405,38 @@ export function HomogeneousScalingRayLab() {
       </div>
 
       {/* Readouts */}
-      <div className="border-t border-[var(--border-subtle)] px-6 py-4 bg-[var(--bg-elevated)] space-y-3">
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
-          <div className="p-3 border border-[var(--border-subtle)] bg-[var(--bg-canvas)]">
+      <div className="border-t border-[var(--border-subtle)] px-4 py-2.5 bg-[var(--bg-elevated)] space-y-2.5">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-2.5">
+          <div className="p-2.5 border border-[var(--border-subtle)] bg-[var(--bg-canvas)]">
             <div className="text-[11px] font-sans text-[var(--text-muted)]">
               Direct Evaluation f(t x₀, t y₀)
             </div>
-            <div className="mt-1 text-base font-tabular-mono text-[var(--math-ink-sweep)]">
+            <div className="mt-0.5 text-sm font-tabular-mono text-[var(--math-ink-sweep)]">
               {metrics.fScaled.toFixed(5)}
             </div>
           </div>
 
-          <div className="p-3 border border-[var(--border-subtle)] bg-[var(--bg-canvas)]">
+          <div className="p-2.5 border border-[var(--border-subtle)] bg-[var(--bg-canvas)]">
             <div className="text-[11px] font-sans text-[var(--text-muted)]">
               Power Scaling Prediction tⁿ · f(x₀, y₀)
             </div>
-            <div className="mt-1 text-base font-tabular-mono text-[var(--math-ink-y)]">
+            <div className="mt-0.5 text-sm font-tabular-mono text-[var(--math-ink-y)]">
               {metrics.fPredicted.toFixed(5)}
             </div>
           </div>
 
-          <div className="p-3 border border-[var(--border-subtle)] bg-[var(--bg-canvas)]">
+          <div className="p-2.5 border border-[var(--border-subtle)] bg-[var(--bg-canvas)]">
             <div className="text-[11px] font-sans text-[var(--text-muted)]">
               Euler 1st Order: x₀fₓ + y₀f_y vs n·f
             </div>
-            <div className="mt-1 text-sm font-tabular-mono text-[var(--math-ink-diff)]">
+            <div className="mt-0.5 text-sm font-tabular-mono text-[var(--math-ink-diff)]">
               {metrics.eulerLhs.toFixed(4)} = {metrics.eulerRhs.toFixed(4)}
             </div>
           </div>
         </div>
 
-        <div className="p-3 border border-[var(--math-ink-z)]/40 bg-[var(--bg-canvas)] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-          <div className="space-y-1">
+        <div className="p-2.5 border border-[var(--math-ink-z)]/40 bg-[var(--bg-canvas)] flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+          <div className="space-y-0.5">
             <div className="text-xs font-sans font-semibold text-[var(--math-ink-z)] inline-flex items-center gap-1.5">
               <Sparkles className="w-3.5 h-3.5" aria-hidden="true" />
               {preset.label}
@@ -444,7 +445,7 @@ export function HomogeneousScalingRayLab() {
               {preset.note}
             </p>
           </div>
-          <div className="shrink-0 px-3 py-1.5 border border-[var(--border-subtle)] bg-[var(--bg-panel)] overflow-x-auto">
+          <div className="shrink-0 px-2.5 py-1 border border-[var(--border-subtle)] bg-[var(--bg-panel)] overflow-x-auto">
             <KaTeXMath math={preset.formulaLatex} />
           </div>
         </div>

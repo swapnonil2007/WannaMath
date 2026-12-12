@@ -312,9 +312,9 @@ export function MultivariableLimitsPathsLab() {
       className="border border-[var(--border-strong)] bg-[var(--bg-panel)]"
     >
       {/* Header */}
-      <div className="border-b border-[var(--border-subtle)] px-6 py-4 flex flex-wrap items-center justify-between gap-3 bg-[var(--bg-elevated)]">
-        <div className="space-y-1">
-          <div className="flex items-center gap-2">
+      <div className="border-b border-[var(--border-subtle)] px-4 py-2.5 flex flex-wrap items-center justify-between gap-2 bg-[var(--bg-elevated)]">
+        <div className="space-y-0.5">
+          <div className="flex flex-wrap items-center gap-2">
             <span className="px-2 py-0.5 text-[11px] font-tabular-mono uppercase tracking-wider border border-[var(--math-ink-x)] text-[var(--math-ink-x)] bg-[var(--bg-canvas)]">
               LAB 3.1.5A • MULTIVARIABLE PATHS &amp; POLAR LIMITS
             </span>
@@ -342,7 +342,7 @@ export function MultivariableLimitsPathsLab() {
               )}
             </span>
           </div>
-          <h3 className="text-lg font-serif font-semibold text-[var(--text-primary)]">
+          <h3 className="text-base sm:text-lg font-serif font-semibold text-[var(--text-primary)]">
             Approaching (0, 0) Along Lines, Parabolas &amp; Polar Neighborhoods
           </h3>
         </div>
@@ -350,7 +350,7 @@ export function MultivariableLimitsPathsLab() {
         <button
           type="button"
           onClick={resetDefaults}
-          className="px-3 py-1.5 text-xs font-sans border border-[var(--border-subtle)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] bg-[var(--bg-canvas)] inline-flex items-center gap-1.5"
+          className="px-2.5 py-1 text-xs font-sans border border-[var(--border-subtle)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] bg-[var(--bg-canvas)] inline-flex items-center gap-1.5 cursor-pointer"
         >
           <RotateCcw className="w-3.5 h-3.5" aria-hidden="true" />
           Reset
@@ -358,8 +358,8 @@ export function MultivariableLimitsPathsLab() {
       </div>
 
       {/* Presets & Custom Expression */}
-      <div className="border-b border-[var(--border-subtle)] px-6 py-4 space-y-4 bg-[var(--bg-canvas)]">
-        <div className="flex flex-wrap gap-2">
+      <div className="border-b border-[var(--border-subtle)] px-4 py-2.5 space-y-2.5 bg-[var(--bg-canvas)]">
+        <div className="flex flex-wrap gap-1.5">
           {LIMIT_PRESETS.map((preset) => {
             const selected = activePresetId === preset.id;
             return (
@@ -368,9 +368,9 @@ export function MultivariableLimitsPathsLab() {
                 type="button"
                 aria-pressed={selected}
                 onClick={() => applyPreset(preset)}
-                className={`px-3 py-1.5 text-xs font-sans border transition-colors ${
+                className={`px-2.5 py-1 text-xs font-sans border transition-colors cursor-pointer ${
                   selected
-                    ? "border-[var(--math-ink-x)] bg-[#8D9FCE]/15 text-[var(--text-primary)]"
+                    ? "border-[var(--math-ink-x)] bg-[#8D9FCE]/15 text-[var(--text-primary)] font-medium"
                     : "border-[var(--border-subtle)] bg-[var(--bg-panel)] text-[var(--text-secondary)] hover:border-[var(--border-strong)]"
                 }`}
               >
@@ -393,8 +393,8 @@ export function MultivariableLimitsPathsLab() {
         />
 
         {/* Path Family + Controls */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-          <div className="p-3 border border-[var(--border-subtle)] bg-[var(--bg-panel)] space-y-2">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
+          <div className="px-3 py-2 border border-[var(--border-subtle)] bg-[var(--bg-panel)] space-y-1.5">
             <span className="text-xs font-sans text-[var(--text-secondary)] flex items-center gap-1.5">
               <Compass className="w-3.5 h-3.5 text-[var(--math-ink-sweep)]" aria-hidden="true" />
               Approach Curve Family
@@ -412,7 +412,7 @@ export function MultivariableLimitsPathsLab() {
                   type="button"
                   aria-pressed={pathFamily === fam.id}
                   onClick={() => setPathFamily(fam.id)}
-                  className={`py-1.5 px-2 text-xs font-tabular-mono border ${
+                  className={`py-1 px-2 text-xs font-tabular-mono border cursor-pointer ${
                     pathFamily === fam.id
                       ? "border-[var(--math-ink-sweep)] bg-[#D35323]/15 text-[var(--text-primary)]"
                       : "border-[var(--border-subtle)] bg-[var(--bg-canvas)] text-[var(--text-secondary)]"
@@ -424,7 +424,7 @@ export function MultivariableLimitsPathsLab() {
             </div>
           </div>
 
-          <div className="p-3 border border-[var(--border-subtle)] bg-[var(--bg-panel)] space-y-1.5">
+          <div className="px-3 py-2 border border-[var(--border-subtle)] bg-[var(--bg-panel)] space-y-1">
             <div className="flex items-center justify-between text-xs font-sans">
               <span className="text-[var(--text-secondary)]">
                 {pathFamily === "linear"
@@ -451,7 +451,7 @@ export function MultivariableLimitsPathsLab() {
             />
           </div>
 
-          <div className="p-3 border border-[var(--border-subtle)] bg-[var(--bg-panel)] space-y-1.5">
+          <div className="px-3 py-2 border border-[var(--border-subtle)] bg-[var(--bg-panel)] space-y-1">
             <div className="flex items-center justify-between text-xs font-sans">
               <span className="text-[var(--text-secondary)]">
                 Approach Coordinate t → 0
@@ -477,7 +477,7 @@ export function MultivariableLimitsPathsLab() {
       {/* Synchronized Viewports */}
       <div className="grid grid-cols-1 lg:grid-cols-12 divide-y lg:divide-y-0 lg:divide-x divide-[var(--border-subtle)]">
         {/* Left: 2D Domain Plane + delta Disk */}
-        <div className="lg:col-span-5 p-5 space-y-3">
+        <div className="lg:col-span-5 p-3.5 space-y-2">
           <div className="flex items-center justify-between">
             <span className="text-xs font-sans font-semibold text-[var(--text-primary)]">
               1. 2D Domain Plane &amp; δ-Disk Radius{" "}
@@ -492,12 +492,13 @@ export function MultivariableLimitsPathsLab() {
             xRange={[-1.35, 1.35]}
             yRange={[-1.35, 1.35]}
             width={400}
-            height={320}
+            height={305}
             xLabel="x"
             yLabel="y"
             xColor="#8D9FCE"
             yColor="#96B898"
             ariaLabel="2D approach path in xy-plane"
+            className="w-full h-[305px] border border-[var(--border-subtle)] bg-[var(--bg-canvas)] select-none"
           >
             {({ toSvgX, toSvgY }) => {
               const cx0 = toSvgX(0);
@@ -554,7 +555,7 @@ export function MultivariableLimitsPathsLab() {
         </div>
 
         {/* Right: 3D WebGL Viewport */}
-        <div className="lg:col-span-7 p-5 space-y-3">
+        <div className="lg:col-span-7 p-3.5 space-y-2">
           <div className="flex items-center justify-between">
             <span className="text-xs font-sans font-semibold text-[var(--text-primary)]">
               2. 3D Surface &amp; Lifted Approach Trajectory z = f(x(t), y(t))
@@ -568,7 +569,7 @@ export function MultivariableLimitsPathsLab() {
           </div>
 
           <ThreeOrbitViewport
-            heightClassName="h-[320px]"
+            heightClassName="h-[335px]"
             cameraPosition={[2.5, 2.2, 2.5]}
             cameraTarget={[0, 0.1, 0]}
             titleBadge="f(x, y) near (0, 0)"
@@ -597,8 +598,8 @@ export function MultivariableLimitsPathsLab() {
       </div>
 
       {/* Multi-Path Numerical Comparison Strip */}
-      <div className="border-t border-[var(--border-subtle)] px-6 py-4 bg-[var(--bg-elevated)] space-y-3">
-        <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+      <div className="border-t border-[var(--border-subtle)] px-4 py-2.5 bg-[var(--bg-elevated)] space-y-2.5">
+        <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
           {[
             { label: "Along x-axis (y = 0)", val: telemetry.limAxisX, hex: "#8D9FCE" },
             { label: "Along line y = x", val: telemetry.limDiag, hex: "#96B898" },
@@ -607,13 +608,13 @@ export function MultivariableLimitsPathsLab() {
           ].map((probe) => (
             <div
               key={probe.label}
-              className="p-3 border border-[var(--border-subtle)] bg-[var(--bg-canvas)]"
+              className="p-2.5 border border-[var(--border-subtle)] bg-[var(--bg-canvas)]"
             >
               <div className="text-[11px] font-sans text-[var(--text-muted)]">
                 {probe.label}
               </div>
               <div
-                className="mt-1 text-base font-tabular-mono"
+                className="mt-0.5 text-sm font-tabular-mono"
                 style={{ color: getAdaptiveAccentInk(probe.hex) }}
               >
                 {Number.isFinite(probe.val) ? probe.val.toFixed(4) : "NaN"}
@@ -623,8 +624,8 @@ export function MultivariableLimitsPathsLab() {
         </div>
 
         {activePreset && (
-          <div className="p-3 border border-[var(--math-ink-x)]/40 bg-[var(--bg-canvas)] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-            <div className="space-y-1">
+          <div className="p-2.5 border border-[var(--math-ink-x)]/40 bg-[var(--bg-canvas)] flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+            <div className="space-y-0.5">
               <div className="text-xs font-sans font-semibold text-[var(--math-ink-x)]">
                 {activePreset.badge}
               </div>
@@ -632,7 +633,7 @@ export function MultivariableLimitsPathsLab() {
                 {activePreset.note}
               </p>
             </div>
-            <div className="shrink-0 px-3 py-1.5 border border-[var(--border-subtle)] bg-[var(--bg-panel)] overflow-x-auto">
+            <div className="shrink-0 px-2.5 py-1 border border-[var(--border-subtle)] bg-[var(--bg-panel)] overflow-x-auto">
               <KaTeXMath math={activePreset.exactLatex} />
             </div>
           </div>

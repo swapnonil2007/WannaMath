@@ -240,9 +240,9 @@ export function DifferentiabilityErrorConeLab() {
       className="border border-[var(--border-strong)] bg-[var(--bg-panel)]"
     >
       {/* Header */}
-      <div className="border-b border-[var(--border-subtle)] px-6 py-4 flex flex-wrap items-center justify-between gap-3 bg-[var(--bg-elevated)]">
-        <div className="space-y-1">
-          <div className="flex items-center gap-2">
+      <div className="border-b border-[var(--border-subtle)] px-4 py-2.5 flex flex-wrap items-center justify-between gap-2 bg-[var(--bg-elevated)]">
+        <div className="space-y-0.5">
+          <div className="flex flex-wrap items-center gap-2">
             <span className="px-2 py-0.5 text-[11px] font-tabular-mono uppercase tracking-wider border border-[var(--math-ink-sweep)] text-[var(--math-ink-sweep)] bg-[var(--bg-canvas)]">
               LAB 3.1.5B • TOTAL DIFFERENTIABILITY &amp; TANGENT GAP
             </span>
@@ -261,7 +261,7 @@ export function DifferentiabilityErrorConeLab() {
               {preset.verdictBadge}
             </span>
           </div>
-          <h3 className="text-lg font-serif font-semibold text-[var(--text-primary)]">
+          <h3 className="text-base sm:text-lg font-serif font-semibold text-[var(--text-primary)]">
             Why Partial Derivatives Alone Do Not Guarantee a True Tangent Plane
           </h3>
         </div>
@@ -273,7 +273,7 @@ export function DifferentiabilityErrorConeLab() {
             setRadiusR(0.55);
             setAngleDeg(45);
           }}
-          className="px-3 py-1.5 text-xs font-sans border border-[var(--border-subtle)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] bg-[var(--bg-canvas)] inline-flex items-center gap-1.5"
+          className="px-2.5 py-1 text-xs font-sans border border-[var(--border-subtle)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] bg-[var(--bg-canvas)] inline-flex items-center gap-1.5 cursor-pointer"
         >
           <RotateCcw className="w-3.5 h-3.5" aria-hidden="true" />
           Reset
@@ -281,17 +281,17 @@ export function DifferentiabilityErrorConeLab() {
       </div>
 
       {/* Presets & Sliders */}
-      <div className="border-b border-[var(--border-subtle)] px-6 py-4 space-y-4 bg-[var(--bg-canvas)]">
-        <div className="flex flex-wrap gap-2">
+      <div className="border-b border-[var(--border-subtle)] px-4 py-2.5 space-y-2.5 bg-[var(--bg-canvas)]">
+        <div className="flex flex-wrap gap-1.5">
           {DIFF_PRESETS.map((p) => (
             <button
               key={p.id}
               type="button"
               aria-pressed={p.id === presetId}
               onClick={() => setPresetId(p.id)}
-              className={`px-3 py-1.5 text-xs font-sans border transition-colors ${
+              className={`px-2.5 py-1 text-xs font-sans border transition-colors cursor-pointer ${
                 p.id === presetId
-                  ? "border-[var(--math-ink-sweep)] bg-[#D35323]/15 text-[var(--text-primary)]"
+                  ? "border-[var(--math-ink-sweep)] bg-[#D35323]/15 text-[var(--text-primary)] font-medium"
                   : "border-[var(--border-subtle)] bg-[var(--bg-panel)] text-[var(--text-secondary)] hover:border-[var(--border-strong)]"
               }`}
             >
@@ -300,8 +300,8 @@ export function DifferentiabilityErrorConeLab() {
           ))}
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-          <div className="p-3 border border-[var(--border-subtle)] bg-[var(--bg-panel)] space-y-1.5">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+          <div className="px-3 py-2 border border-[var(--border-subtle)] bg-[var(--bg-panel)] space-y-1">
             <div className="flex items-center justify-between text-xs font-sans">
               <span className="text-[var(--text-secondary)]">
                 Step Radius <strong className="text-[var(--math-ink-diff)] font-mono">r = √(h² + k²)</strong>
@@ -322,7 +322,7 @@ export function DifferentiabilityErrorConeLab() {
             />
           </div>
 
-          <div className="p-3 border border-[var(--border-subtle)] bg-[var(--bg-panel)] space-y-1.5">
+          <div className="px-3 py-2 border border-[var(--border-subtle)] bg-[var(--bg-panel)] space-y-1">
             <div className="flex items-center justify-between text-xs font-sans">
               <span className="text-[var(--text-secondary)]">
                 Approach Heading <strong className="text-[var(--math-ink-sweep)] font-mono">θ</strong> (try 0° vs 45°)
@@ -347,7 +347,7 @@ export function DifferentiabilityErrorConeLab() {
 
       {/* Viewports: 3D Surface vs Plane | 2D Normalized Error Curve Q(r) */}
       <div className="grid grid-cols-1 lg:grid-cols-12 divide-y lg:divide-y-0 lg:divide-x divide-[var(--border-subtle)]">
-        <div className="lg:col-span-7 p-5 space-y-3">
+        <div className="lg:col-span-7 p-3.5 space-y-2">
           <div className="flex items-center justify-between">
             <span className="text-xs font-sans font-semibold text-[var(--text-primary)]">
               1. 3D Surface <KaTeXMath math="f(h,k)" /> vs. Candidate Tangent Plane{" "}
@@ -359,7 +359,7 @@ export function DifferentiabilityErrorConeLab() {
           </div>
 
           <ThreeOrbitViewport
-            heightClassName="h-[310px]"
+            heightClassName="h-[330px]"
             cameraPosition={[2.2, 1.9, 2.2]}
             cameraTarget={[0, 0.15, 0]}
             titleBadge="Surface (Teal) vs Plane (Periwinkle)"
@@ -383,7 +383,7 @@ export function DifferentiabilityErrorConeLab() {
           />
         </div>
 
-        <div className="lg:col-span-5 p-5 space-y-3">
+        <div className="lg:col-span-5 p-3.5 space-y-2">
           <div className="flex items-center justify-between">
             <span className="text-xs font-sans font-semibold text-[var(--text-primary)]">
               2. Normalized Error Ratio{" "}
@@ -398,12 +398,13 @@ export function DifferentiabilityErrorConeLab() {
             xRange={[-0.05, 1.05]}
             yRange={[-0.08, 1.15]}
             width={400}
-            height={310}
+            height={300}
             xLabel="r"
             yLabel="|f-L|/r"
             xColor="#FBEAA4"
             yColor="#D35323"
             ariaLabel="Normalized differentiability error ratio versus radius r"
+            className="w-full h-[300px] border border-[var(--border-subtle)] bg-[var(--bg-canvas)] select-none"
           >
             {({ toSvgX, toSvgY }) => {
               const pts = stats.radialCurve
@@ -446,31 +447,31 @@ export function DifferentiabilityErrorConeLab() {
       </div>
 
       {/* Diagnostic Telemetry Footer */}
-      <div className="border-t border-[var(--border-subtle)] px-6 py-4 bg-[var(--bg-elevated)] space-y-3">
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-          <div className="p-3 border border-[var(--border-subtle)] bg-[var(--bg-canvas)]">
+      <div className="border-t border-[var(--border-subtle)] px-4 py-2.5 bg-[var(--bg-elevated)] space-y-2.5">
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+          <div className="p-2.5 border border-[var(--border-subtle)] bg-[var(--bg-canvas)]">
             <div className="text-[11px] font-sans text-[var(--text-muted)]">
               Continuity &amp; Partial Existence
             </div>
-            <div className="mt-1 text-xs font-tabular-mono text-[var(--text-primary)]">
+            <div className="mt-0.5 text-xs font-tabular-mono text-[var(--text-primary)]">
               Continuous: {preset.continuous ? "Yes" : "No"} • Partials Exist:{" "}
               {preset.partialsExist ? "Yes" : "No"}
             </div>
           </div>
-          <div className="p-3 border border-[var(--border-subtle)] bg-[var(--bg-canvas)]">
+          <div className="p-2.5 border border-[var(--border-subtle)] bg-[var(--bg-canvas)]">
             <div className="text-[11px] font-sans text-[var(--text-muted)]">
               Normalized Error at θ = {angleDeg}°
             </div>
-            <div className="mt-1 text-base font-tabular-mono text-[var(--math-ink-sweep)]">
+            <div className="mt-0.5 text-sm font-tabular-mono text-[var(--math-ink-sweep)]">
               |E| / r = {stats.normErr.toFixed(4)}
             </div>
           </div>
-          <div className="p-3 border border-[var(--border-subtle)] bg-[var(--bg-canvas)]">
+          <div className="p-2.5 border border-[var(--border-subtle)] bg-[var(--bg-canvas)]">
             <div className="text-[11px] font-sans text-[var(--text-muted)]">
               Worst-Case All Directions max_θ Q(r, θ)
             </div>
             <div
-              className={`mt-1 text-base font-tabular-mono ${
+              className={`mt-0.5 text-sm font-tabular-mono ${
                 preset.differentiable ? "text-[var(--math-ink-y)]" : "text-[var(--math-ink-upper)]"
               }`}
             >
@@ -480,11 +481,11 @@ export function DifferentiabilityErrorConeLab() {
           </div>
         </div>
 
-        <div className="p-3 border border-[var(--math-ink-sweep)]/40 bg-[var(--bg-canvas)] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div className="p-2.5 border border-[var(--math-ink-sweep)]/40 bg-[var(--bg-canvas)] flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
           <p className="text-xs font-serif text-[var(--text-secondary)]">
             {preset.explanation}
           </p>
-          <div className="shrink-0 px-3 py-1.5 border border-[var(--border-subtle)] bg-[var(--bg-panel)] overflow-x-auto">
+          <div className="shrink-0 px-2.5 py-1 border border-[var(--border-subtle)] bg-[var(--bg-panel)] overflow-x-auto">
             <KaTeXMath math={preset.formulaLatex} />
           </div>
         </div>

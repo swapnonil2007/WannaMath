@@ -171,26 +171,20 @@ export function ForcedResonanceLab() {
   return (
     <section
       id="resonance-bode-amplitude"
-      className="border border-[var(--border-strong)] bg-[var(--bg-panel)] p-6 space-y-6"
+      className="border border-[var(--border-strong)] bg-[var(--bg-panel)] p-4 space-y-3.5"
     >
       {/* Header */}
-      <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b border-[var(--border-subtle)] pb-4">
-        <div className="space-y-1">
-          <span className="text-xs font-tabular-mono uppercase tracking-wider text-[var(--math-ink-upper)] block">
+      <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-2 border-b border-[var(--border-subtle)] pb-2.5">
+        <div className="space-y-0.5">
+          <span className="text-[11px] font-tabular-mono uppercase tracking-wider text-[var(--math-ink-upper)] block">
             Laboratory 4.2.2.1 • Sinusoidal Forcing, Beats &amp; Bode Amplitude-Phase Response
           </span>
-          <h2 className="font-math-serif text-2xl font-semibold text-[var(--text-primary)]">
+          <h2 className="font-math-serif text-lg sm:text-xl font-semibold text-[var(--text-primary)]">
             Forced Resonance Gain, Phase Lag &amp; Transient-to-Steady-State Lab
           </h2>
-          <p className="text-sm font-math-serif text-[var(--text-secondary)]">
-            Sweep driving frequency <KaTeXMath math="\omega" /> and damping{" "}
-            <KaTeXMath math="\zeta" /> across <KaTeXMath math="\ddot{x}+2\zeta\omega_n\dot{x}+\omega_n^2 x = f_0\cos(\omega t)" />{" "}
-            to observe beats, secular blowup, and peak shift{" "}
-            <KaTeXMath math="\omega_{\text{res}} = \omega_n\sqrt{1 - 2\zeta^2}" />.
-          </p>
         </div>
 
-        <span className="px-3 py-1.5 border border-[var(--border-strong)] bg-[var(--bg-canvas)] text-xs font-tabular-mono text-[var(--math-ink-diff)] shrink-0">
+        <span className="px-3 py-1 border border-[var(--border-strong)] bg-[var(--bg-canvas)] text-xs font-tabular-mono text-[var(--math-ink-diff)] shrink-0">
           {sim.isPureResonance
             ? "PURE RESONANCE (t·sin Growth)"
             : sim.isNearBeats
@@ -200,7 +194,7 @@ export function ForcedResonanceLab() {
       </div>
 
       {/* Presets */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2">
         {FORCED_PRESETS.map((p) => {
           const selected = presetId === p.id;
           return (
@@ -209,16 +203,16 @@ export function ForcedResonanceLab() {
               type="button"
               aria-pressed={selected}
               onClick={() => handleSelectPreset(p)}
-              className={`p-3 border text-left transition-colors ${
+              className={`px-2.5 py-1.5 border text-left transition-colors ${
                 selected
                   ? "border-[var(--math-ink-upper)] bg-[var(--bg-canvas)]"
                   : "border-[var(--border-subtle)] bg-[var(--bg-canvas)]/60 hover:border-[var(--border-strong)]"
               }`}
             >
-              <span className="text-[11px] font-tabular-mono text-[var(--math-ink-upper)] font-semibold block mb-1">
+              <span className="text-[10px] font-tabular-mono text-[var(--math-ink-upper)] font-semibold block">
                 {p.badge}
               </span>
-              <div className="text-xs font-math-serif text-[var(--text-primary)] leading-snug">
+              <div className="text-xs font-math-serif text-[var(--text-primary)] leading-snug truncate">
                 {p.name}
               </div>
             </button>
@@ -227,8 +221,8 @@ export function ForcedResonanceLab() {
       </div>
 
       {/* Controls */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
-        <div className="lg:col-span-7 p-4 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] grid grid-cols-1 sm:grid-cols-2 gap-4">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-3 items-start">
+        <div className="lg:col-span-7 p-2.5 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] grid grid-cols-1 sm:grid-cols-2 gap-2.5">
           <div className="space-y-1">
             <div className="flex justify-between text-xs font-tabular-mono text-[var(--math-ink-sweep)]">
               <span>Driving Frequency ω (rad/s)</span>
@@ -312,7 +306,7 @@ export function ForcedResonanceLab() {
           </div>
         </div>
 
-        <div className="lg:col-span-5 p-4 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] space-y-2">
+        <div className="lg:col-span-5 p-2.5 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] space-y-1.5">
           <div className="text-xs overflow-x-auto">
             <KaTeXMath
               math={`\\omega_{\\text{res}} = ${
@@ -323,7 +317,7 @@ export function ForcedResonanceLab() {
               block
             />
           </div>
-          <p className="text-xs font-math-serif text-[var(--text-secondary)]">
+          <p className="text-[11px] font-math-serif text-[var(--text-secondary)] leading-snug">
             {presetId === "custom"
               ? "Click anywhere on the Amplitude Gain graph below to jump ω/ω_n directly to sub-resonant, peak, or high-frequency roll-off zones."
               : activePreset.note}
@@ -332,9 +326,9 @@ export function ForcedResonanceLab() {
       </div>
 
       {/* Main 3-Panel Response */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
         {/* Time-Domain Response */}
-        <div className="lg:col-span-6 space-y-2.5">
+        <div className="lg:col-span-6 space-y-1.5">
           <div className="flex items-center justify-between text-xs font-tabular-mono text-[var(--text-muted)]">
             <span className="flex items-center gap-1.5 text-[var(--math-ink-x)]">
               <Waves className="w-3.5 h-3.5" aria-hidden="true" />
@@ -398,9 +392,9 @@ export function ForcedResonanceLab() {
         </div>
 
         {/* Gain & Phase Frequency Curves */}
-        <div className="lg:col-span-6 grid grid-cols-1 gap-4">
+        <div className="lg:col-span-6 grid grid-cols-1 gap-2.5">
           {/* Gain Magnitude Curve */}
-          <div className="space-y-1.5">
+          <div className="space-y-1">
             <div className="flex items-center justify-between text-xs font-tabular-mono text-[var(--text-muted)]">
               <span className="flex items-center gap-1.5 text-[var(--math-ink-sweep)]">
                 <Gauge className="w-3.5 h-3.5" aria-hidden="true" />
@@ -415,13 +409,13 @@ export function ForcedResonanceLab() {
               xLabel="ω/ω_n"
               yLabel="|H|"
               width={440}
-              height={160}
+              height={145}
               ariaLabel="Amplitude frequency response magnification factor curve"
               onSelectPoint={(r) => {
                 setOmega(Number(Math.max(0.3, Math.min(6.5, r * wn)).toFixed(2)));
                 setPresetId("custom");
               }}
-              className="w-full h-[160px] border border-[var(--border-subtle)] bg-[var(--bg-canvas)] cursor-crosshair select-none"
+              className="w-full h-[145px] border border-[var(--border-subtle)] bg-[var(--bg-canvas)] cursor-crosshair select-none"
             >
               {({ toSvgX, toSvgY }) => {
                 const path = sim.magCurve

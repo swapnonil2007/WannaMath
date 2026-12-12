@@ -315,9 +315,9 @@ export function MultipleRegression3DRegularizationLab() {
   const isSparseZero = Math.abs(model.b1) < 1e-3 || Math.abs(model.b2) < 1e-3;
 
   return (
-    <div className="border border-[var(--border-subtle)] bg-[var(--bg-panel)] p-4 sm:p-5 space-y-5">
+    <div className="border border-[var(--border-subtle)] bg-[var(--bg-panel)] p-4 space-y-3.5">
       {/* Header & Controls */}
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--border-subtle)] pb-3">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--border-subtle)] pb-2.5">
         <div className="space-y-0.5">
           <span className="text-[11px] font-tabular-mono uppercase tracking-wider text-[var(--math-ink-sweep)] font-semibold block">
             3D Multiple Regression Plane &amp; Ridge vs. Lasso Constraint Geometry
@@ -334,7 +334,7 @@ export function MultipleRegression3DRegularizationLab() {
               type="button"
               aria-pressed={penalty === m}
               onClick={() => setPenalty(m)}
-              className={`px-3 py-1.5 text-xs font-tabular-mono transition-colors ${
+              className={`px-2.5 py-1 text-xs font-tabular-mono transition-colors cursor-pointer ${
                 penalty === m
                   ? "bg-[var(--accent-primary)] text-[var(--bg-canvas)] font-semibold"
                   : "text-[var(--text-secondary)]"
@@ -348,7 +348,7 @@ export function MultipleRegression3DRegularizationLab() {
 
       {/* Sliders */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-        <label className="p-3 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] space-y-1.5 block">
+        <label className="p-2.5 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] space-y-1 block">
           <div className="flex justify-between text-xs font-tabular-mono tabular-nums">
             <span className="text-[var(--math-ink-sweep)] font-semibold">
               Regularization Strength λ (0 = Pure OLS)
@@ -367,7 +367,7 @@ export function MultipleRegression3DRegularizationLab() {
           />
         </label>
 
-        <label className="p-3 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] space-y-1.5 block">
+        <label className="p-2.5 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] space-y-1 block">
           <div className="flex justify-between text-xs font-tabular-mono tabular-nums">
             <span className="text-[var(--math-ink-x)] font-semibold">
               Predictor Collinearity r(x₁, x₂)
@@ -388,10 +388,10 @@ export function MultipleRegression3DRegularizationLab() {
       </div>
 
       {/* Dual Stage: 3D Plane + 2D Regularization Contours */}
-      <div className="grid grid-cols-1 xl:grid-cols-12 gap-4">
+      <div className="grid grid-cols-1 xl:grid-cols-12 gap-3.5">
         <div className="xl:col-span-7">
           <ThreeOrbitViewport
-            heightClassName="h-[340px] sm:h-[380px]"
+            heightClassName="h-[330px] sm:h-[345px]"
             cameraPosition={[3.2, 2.5, 3.3]}
             cameraTarget={[0, 0.2, 0]}
             axesOptions={{
@@ -416,8 +416,8 @@ export function MultipleRegression3DRegularizationLab() {
           />
         </div>
 
-        <div className="xl:col-span-5 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-3.5 flex flex-col justify-between space-y-3">
-          <div className="flex items-center justify-between text-[11px] font-tabular-mono">
+        <div className="xl:col-span-5 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-3 flex flex-col justify-between space-y-2">
+          <div className="flex items-center justify-between text-[11px] font-tabular-mono tabular-nums">
             <span className="uppercase tracking-wider text-[var(--text-muted)]">
               Parameter Space (β₁, β₂) Contours
             </span>
@@ -426,7 +426,7 @@ export function MultipleRegression3DRegularizationLab() {
                 Corner Hit! Exact Zero Weight
               </span>
             ) : (
-              <span className="text-[var(--math-ink-y)] tabular-nums">
+              <span className="text-[var(--math-ink-y)]">
                 {penalty === "lasso" ? `L₁=${fmt(l1Radius)}` : `L₂=${fmt(l2Radius)}`}
               </span>
             )}
@@ -434,7 +434,7 @@ export function MultipleRegression3DRegularizationLab() {
 
           <svg
             viewBox={`0 0 ${cW} ${cH}`}
-            className="w-full h-auto block"
+            className="w-full h-[250px] block border border-[var(--border-subtle)] bg-[var(--bg-panel)]"
             role="img"
             aria-label={`Parameter space plot showing RSS contour ellipses meeting ${penalty} constraint region`}
           >
@@ -541,7 +541,7 @@ export function MultipleRegression3DRegularizationLab() {
           </svg>
 
           <div className="grid grid-cols-2 gap-2 text-xs font-tabular-mono tabular-nums">
-            <div className="p-2 border border-[var(--border-subtle)] bg-[var(--bg-panel)]">
+            <div className="p-1.5 border border-[var(--border-subtle)] bg-[var(--bg-panel)]">
               <span className="block text-[10px] text-[var(--text-muted)]">
                 Active Slope β₁
               </span>
@@ -550,7 +550,7 @@ export function MultipleRegression3DRegularizationLab() {
                 (OLS {fmt(model.b1Ols, 2)})
               </span>
             </div>
-            <div className="p-2 border border-[var(--border-subtle)] bg-[var(--bg-panel)]">
+            <div className="p-1.5 border border-[var(--border-subtle)] bg-[var(--bg-panel)]">
               <span className="block text-[10px] text-[var(--text-muted)]">
                 Active Slope β₂
               </span>
@@ -569,9 +569,8 @@ export function MultipleRegression3DRegularizationLab() {
             </div>
           </div>
 
-          <p className="text-xs font-math-serif text-[var(--text-secondary)] leading-relaxed">
-            Crank <strong>Collinearity</strong> to <code className="font-tabular-mono">0.90</code>: the
-            OLS ellipse stretches diagonally! <KaTeXMath math="\text{Lasso } L_1" /> snaps <KaTeXMath math="\beta_2 \to 0" /> cleanly at its diamond corner, while <KaTeXMath math="\text{Ridge } L_2" /> splits weight smoothly across both features.
+          <p className="text-[11px] font-math-serif text-[var(--text-secondary)] leading-snug">
+            Crank <strong>Collinearity</strong> to <code className="font-tabular-mono">0.90</code>: <KaTeXMath math="\text{Lasso } L_1" /> snaps <KaTeXMath math="\beta_2 \to 0" /> at its corner, while <KaTeXMath math="\text{Ridge } L_2" /> splits weights smoothly.
           </p>
         </div>
       </div>

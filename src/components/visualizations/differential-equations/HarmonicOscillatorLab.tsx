@@ -178,27 +178,21 @@ export function HarmonicOscillatorLab() {
   return (
     <section
       id="damping-ratio-root-locus"
-      className="border border-[var(--border-strong)] bg-[var(--bg-panel)] p-6 space-y-6"
+      className="border border-[var(--border-strong)] bg-[var(--bg-panel)] p-4 space-y-3.5"
     >
       {/* Header */}
-      <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b border-[var(--border-subtle)] pb-4">
-        <div className="space-y-1">
-          <span className="text-xs font-tabular-mono uppercase tracking-wider text-[var(--math-ink-x)] block">
+      <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-2 border-b border-[var(--border-subtle)] pb-2.5">
+        <div className="space-y-0.5">
+          <span className="text-[11px] font-tabular-mono uppercase tracking-wider text-[var(--math-ink-x)] block">
             Laboratory 4.2.1.1 • Mass-Spring-Damper Physics &amp; Complex s-Plane Root Locus
           </span>
-          <h2 className="font-math-serif text-2xl font-semibold text-[var(--text-primary)]">
+          <h2 className="font-math-serif text-lg sm:text-xl font-semibold text-[var(--text-primary)]">
             Harmonic Oscillator Regimes, Exponential Envelopes &amp; Phase Portraits
           </h2>
-          <p className="text-sm font-math-serif text-[var(--text-secondary)]">
-            Tune physical parameters <KaTeXMath math="(m, c, k)" /> to sweep damping ratio{" "}
-            <KaTeXMath math="\zeta = c / (2\sqrt{mk})" /> across underdamped, critically damped, and
-            overdamped regimes while watching characteristic roots migrate in the{" "}
-            <KaTeXMath math="s" />-plane.
-          </p>
         </div>
 
         <span
-          className="px-3 py-1.5 border border-[var(--border-strong)] bg-[var(--bg-canvas)] text-xs font-tabular-mono font-semibold shrink-0"
+          className="px-3 py-1 border border-[var(--border-strong)] bg-[var(--bg-canvas)] text-xs font-tabular-mono font-semibold shrink-0"
           style={{
             color:
               sim.regime === "Undamped"
@@ -215,7 +209,7 @@ export function HarmonicOscillatorLab() {
       </div>
 
       {/* Presets */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2">
         {OSC_PRESETS.map((p) => {
           const selected = presetId === p.id;
           return (
@@ -224,16 +218,16 @@ export function HarmonicOscillatorLab() {
               type="button"
               aria-pressed={selected}
               onClick={() => handleSelectPreset(p)}
-              className={`p-3 border text-left transition-colors ${
+              className={`px-2.5 py-1.5 border text-left transition-colors ${
                 selected
                   ? "border-[var(--math-ink-x)] bg-[var(--bg-canvas)]"
                   : "border-[var(--border-subtle)] bg-[var(--bg-canvas)]/60 hover:border-[var(--border-strong)]"
               }`}
             >
-              <span className="text-[11px] font-tabular-mono text-[var(--math-ink-x)] font-semibold block mb-1">
+              <span className="text-[10px] font-tabular-mono text-[var(--math-ink-x)] font-semibold block">
                 {p.badge}
               </span>
-              <div className="text-xs font-math-serif text-[var(--text-primary)] leading-snug">
+              <div className="text-xs font-math-serif text-[var(--text-primary)] leading-snug truncate">
                 {p.name}
               </div>
             </button>
@@ -242,8 +236,8 @@ export function HarmonicOscillatorLab() {
       </div>
 
       {/* Physical Controls + Live Formula */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
-        <div className="lg:col-span-7 p-4 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] grid grid-cols-1 sm:grid-cols-3 gap-4">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-3 items-start">
+        <div className="lg:col-span-7 p-2.5 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] grid grid-cols-1 sm:grid-cols-3 gap-2.5">
           <div className="space-y-1">
             <div className="flex justify-between text-xs font-tabular-mono text-[var(--math-ink-x)]">
               <span>Mass m (kg)</span>
@@ -356,14 +350,14 @@ export function HarmonicOscillatorLab() {
           </div>
         </div>
 
-        <div className="lg:col-span-5 p-4 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] space-y-2.5">
+        <div className="lg:col-span-5 p-2.5 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] space-y-1.5">
           <div className="text-xs overflow-x-auto">
             <KaTeXMath
               math={`${mass.toFixed(1)}\\ddot{x} + ${dampingC.toFixed(1)}\\dot{x} + ${stiffnessK.toFixed(1)}x = 0 \\quad (\\omega_n = ${sim.wn.toFixed(2)},\\; \\zeta = ${sim.zeta.toFixed(2)})`}
               block
             />
           </div>
-          <p className="text-xs font-math-serif text-[var(--text-secondary)]">
+          <p className="text-[11px] font-math-serif text-[var(--text-secondary)] leading-snug">
             {presetId === "custom"
               ? "Notice how √(k/m) fixes the natural circle radius ω_n in the s-plane while damping c bends the roots inward toward the negative real axis."
               : activePreset.note}
@@ -372,9 +366,9 @@ export function HarmonicOscillatorLab() {
       </div>
 
       {/* Synchronized 3-Panel Visuals */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
         {/* Panel 1: Complex s-Plane Root Locus */}
-        <div className="lg:col-span-4 space-y-2">
+        <div className="lg:col-span-4 space-y-1.5">
           <div className="flex items-center justify-between text-xs font-tabular-mono text-[var(--text-muted)]">
             <span className="flex items-center gap-1.5 text-[var(--math-ink-sweep)]">
               <Compass className="w-3.5 h-3.5" aria-hidden="true" />
@@ -389,9 +383,9 @@ export function HarmonicOscillatorLab() {
             xLabel="Re(s)"
             yLabel="Im(s)"
             width={340}
-            height={270}
+            height={290}
             ariaLabel="Complex s-plane characteristic root locus showing underdamped circle and real-axis splitting"
-            className="w-full h-[270px] border border-[var(--border-subtle)] bg-[var(--bg-canvas)] select-none"
+            className="w-full h-[290px] border border-[var(--border-subtle)] bg-[var(--bg-canvas)] select-none"
           >
             {({ toSvgX, toSvgY }) => {
               const zeroX = toSvgX(0);
@@ -453,18 +447,18 @@ export function HarmonicOscillatorLab() {
             }}
           </SvgCoordinatePlane2D>
 
-          <div className="text-[11px] font-tabular-mono text-[var(--text-secondary)] p-2.5 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] space-y-1">
-            <div>
+          <div className="text-[11px] font-tabular-mono text-[var(--text-secondary)] p-2 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] flex flex-wrap justify-between gap-2">
+            <span>
               s₁ = {sim.s1[0].toFixed(2)} {sim.s1[1] >= 0 ? "+" : "-"} {Math.abs(sim.s1[1]).toFixed(2)}i
-            </div>
-            <div>
+            </span>
+            <span>
               s₂ = {sim.s2[0].toFixed(2)} {sim.s2[1] >= 0 ? "+" : "-"} {Math.abs(sim.s2[1]).toFixed(2)}i
-            </div>
+            </span>
           </div>
         </div>
 
         {/* Panel 2: Time Response x(t) & Envelope */}
-        <div className="lg:col-span-5 space-y-2">
+        <div className="lg:col-span-5 space-y-1.5">
           <div className="flex items-center justify-between text-xs font-tabular-mono text-[var(--text-muted)]">
             <span className="flex items-center gap-1.5 text-[var(--math-ink-y)]">
               <Waves className="w-3.5 h-3.5" aria-hidden="true" />
@@ -479,10 +473,10 @@ export function HarmonicOscillatorLab() {
             xLabel="t (s)"
             yLabel="x(t)"
             width={420}
-            height={270}
+            height={290}
             ariaLabel="Time domain displacement response x(t) with decay envelope"
             onSelectPoint={(t) => setProbeT(Number(Math.max(0, Math.min(10, t)).toFixed(2)))}
-            className="w-full h-[270px] border border-[var(--border-subtle)] bg-[var(--bg-canvas)] cursor-crosshair select-none"
+            className="w-full h-[290px] border border-[var(--border-subtle)] bg-[var(--bg-canvas)] cursor-crosshair select-none"
           >
             {({ toSvgX, toSvgY }) => {
               const clampY = (y: number) => Math.max(-2.5, Math.min(2.5, y));
@@ -551,16 +545,16 @@ export function HarmonicOscillatorLab() {
           </SvgCoordinatePlane2D>
 
           {/* Compact Mass-Spring Schematic Bar */}
-          <div className="p-2.5 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] space-y-1.5">
+          <div className="p-2 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] space-y-1">
             <div className="flex justify-between text-[11px] font-tabular-mono text-[var(--text-muted)]">
-              <span>Live Mass-Spring Cart Position (t* = {probeT.toFixed(1)} s)</span>
+              <span>Live Cart (t* = {probeT.toFixed(1)} s)</span>
               <span className="text-[var(--math-ink-z)]">
                 v(t*) = {sim.probeState.v.toFixed(2)} m/s
               </span>
             </div>
-            <div className="relative h-6 bg-[var(--bg-panel)] border border-[var(--border-subtle)] flex items-center px-3">
+            <div className="relative h-5 bg-[var(--bg-panel)] border border-[var(--border-subtle)] flex items-center px-3">
               <div
-                className="absolute top-1/2 -translate-y-1/2 w-5 h-4 bg-[#8D9FCE] border border-[var(--math-ink-diff)]"
+                className="absolute top-1/2 -translate-y-1/2 w-5 h-3.5 bg-[#8D9FCE] border border-[var(--math-ink-diff)]"
                 style={{
                   left: `calc(${Math.max(8, Math.min(92, 50 + sim.probeState.x * 16))}% - 10px)`,
                 }}
@@ -571,7 +565,7 @@ export function HarmonicOscillatorLab() {
         </div>
 
         {/* Panel 3: Phase Portrait (x, v) */}
-        <div className="lg:col-span-3 space-y-2">
+        <div className="lg:col-span-3 space-y-1.5">
           <div className="flex items-center justify-between text-xs font-tabular-mono text-[var(--text-muted)]">
             <span className="flex items-center gap-1.5 text-[var(--math-ink-diff)]">
               <Activity className="w-3.5 h-3.5" aria-hidden="true" />
@@ -585,9 +579,9 @@ export function HarmonicOscillatorLab() {
             xLabel="x"
             yLabel="dx/dt"
             width={280}
-            height={270}
+            height={290}
             ariaLabel="Position-velocity phase space trajectory"
-            className="w-full h-[270px] border border-[var(--border-subtle)] bg-[var(--bg-canvas)] select-none"
+            className="w-full h-[290px] border border-[var(--border-subtle)] bg-[var(--bg-canvas)] select-none"
           >
             {({ toSvgX, toSvgY }) => {
               const phasePath = sim.wavePts
@@ -618,7 +612,7 @@ export function HarmonicOscillatorLab() {
             }}
           </SvgCoordinatePlane2D>
 
-          <div className="text-[11px] font-tabular-mono text-[var(--text-secondary)] p-2.5 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] space-y-1">
+          <div className="text-[11px] font-tabular-mono text-[var(--text-secondary)] p-2 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] space-y-0.5">
             <div className="flex justify-between">
               <span className="text-[var(--text-muted)]">Quality Q = 1/(2ζ):</span>
               <span>{Number.isFinite(sim.qFactor) ? sim.qFactor.toFixed(2) : "∞"}</span>

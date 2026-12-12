@@ -220,8 +220,8 @@ export function PartialDerivativeTangentPlaneLab() {
       className="border border-[var(--border-strong)] bg-[var(--bg-panel)]"
     >
       {/* Header */}
-      <div className="border-b border-[var(--border-subtle)] px-6 py-4 flex flex-wrap items-center justify-between gap-3 bg-[var(--bg-elevated)]">
-        <div className="space-y-1">
+      <div className="border-b border-[var(--border-subtle)] px-4 py-2.5 flex flex-wrap items-center justify-between gap-2 bg-[var(--bg-elevated)]">
+        <div className="space-y-0.5">
           <div className="flex items-center gap-2">
             <span className="px-2 py-0.5 text-[11px] font-tabular-mono uppercase tracking-wider border border-[var(--math-ink-y)] text-[var(--math-ink-y)] bg-[var(--bg-canvas)]">
               LAB 3.1.2 • PARTIAL DERIVATIVES &amp; 3D TANGENT PLANE
@@ -230,7 +230,7 @@ export function PartialDerivativeTangentPlaneLab() {
               {isCustom ? "Custom Equation" : activePreset.badge}
             </span>
           </div>
-          <h2 className="font-math-serif text-xl sm:text-2xl font-semibold text-[var(--text-primary)]">
+          <h2 className="font-math-serif text-lg sm:text-xl font-semibold text-[var(--text-primary)]">
             Coordinate Slice Tangents <KaTeXMath math="\mathbf{T}_x, \mathbf{T}_y" /> &amp; Local Linearization <KaTeXMath math="L(x,y)" />
           </h2>
         </div>
@@ -244,7 +244,7 @@ export function PartialDerivativeTangentPlaneLab() {
                 type="button"
                 aria-pressed={active}
                 onClick={() => handleSelectPreset(p)}
-                className={`px-2.5 py-1 text-xs font-tabular-mono border transition-colors ${
+                className={`px-2.5 py-1 text-xs font-tabular-mono border transition-colors cursor-pointer ${
                   active
                     ? "border-[var(--math-ink-y)] bg-[#96B898]/15 text-[var(--text-primary)] font-semibold"
                     : "border-[var(--border-subtle)] bg-[var(--bg-canvas)] text-[var(--text-secondary)] hover:border-[var(--border-strong)]"
@@ -258,11 +258,12 @@ export function PartialDerivativeTangentPlaneLab() {
       </div>
 
       {/* Custom Math Expression & Bounds */}
-      <div className="border-b border-[var(--border-subtle)] px-6 py-4 bg-[var(--bg-canvas)] space-y-4">
+      <div className="border-b border-[var(--border-subtle)] px-4 py-2.5 bg-[var(--bg-canvas)] space-y-2.5">
         <MathExpressionInput
           label="Type Any Custom Differentiable Surface z = f(x, y):"
           prefixLatex="f(x,y) ="
           value={expr}
+          compact
           onChange={(val) => {
             setExpr(val);
             setIsCustom(true);
@@ -270,14 +271,14 @@ export function PartialDerivativeTangentPlaneLab() {
           allowedVars={["x", "y"]}
         />
 
-        <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-1">
+        <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
           {[
             { label: "x_min", val: xMinExpr, set: setXMinExpr, color: "#8D9FCE" },
             { label: "x_max", val: xMaxExpr, set: setXMaxExpr, color: "#8D9FCE" },
             { label: "y_min", val: yMinExpr, set: setYMinExpr, color: "#96B898" },
             { label: "y_max", val: yMaxExpr, set: setYMaxExpr, color: "#96B898" },
           ].map((item) => (
-            <label key={item.label} className="block space-y-1">
+            <label key={item.label} className="block space-y-0.5">
               <span
                 className="text-[11px] font-tabular-mono uppercase tracking-wider block"
                 style={{ color: getAdaptiveAccentInk(item.color) }}
@@ -291,7 +292,7 @@ export function PartialDerivativeTangentPlaneLab() {
                   item.set(e.target.value);
                   setIsCustom(true);
                 }}
-                className="w-full px-2.5 py-1.5 text-xs font-tabular-mono bg-[var(--bg-panel)] border border-[var(--border-subtle)] text-[var(--text-primary)] focus:outline-none focus:border-[var(--math-ink-y)]"
+                className="w-full px-2 py-1 text-xs font-tabular-mono bg-[var(--bg-panel)] border border-[var(--border-subtle)] text-[var(--text-primary)] focus:outline-none focus:border-[var(--math-ink-y)]"
               />
             </label>
           ))}
@@ -301,9 +302,9 @@ export function PartialDerivativeTangentPlaneLab() {
       {/* Main Split Grid */}
       <div className="grid grid-cols-1 lg:grid-cols-12">
         {/* Left: 3D Viewport */}
-        <div className="lg:col-span-7 border-b lg:border-b-0 lg:border-r border-[var(--border-subtle)] p-5 space-y-4 bg-[var(--bg-canvas)]">
+        <div className="lg:col-span-7 border-b lg:border-b-0 lg:border-r border-[var(--border-subtle)] p-3.5 space-y-3 bg-[var(--bg-canvas)]">
           <ThreeOrbitViewport
-            heightClassName="h-[390px] sm:h-[430px]"
+            heightClassName="h-[335px] sm:h-[350px]"
             cameraPosition={[3.3, 2.5, 3.2]}
             cameraTarget={[0, 0.3, 0]}
             titleBadge="3D Surface, Coordinate Slice Curves & Spanned Tangent Plane"
@@ -501,7 +502,7 @@ export function PartialDerivativeTangentPlaneLab() {
           />
 
           {/* Tangent Plane Equation Card */}
-          <div className="p-4 border border-[var(--border-subtle)] bg-[var(--bg-panel)] space-y-2">
+          <div className="p-3 border border-[var(--border-subtle)] bg-[var(--bg-panel)] space-y-1.5">
             <div className="flex items-center justify-between">
               <span className="text-[11px] font-tabular-mono uppercase tracking-wider text-[var(--text-muted)]">
                 FIRST-ORDER TAYLOR TANGENT PLANE AT (x₀, y₀) = ({safeX0.toFixed(2)}, {safeY0.toFixed(2)})
@@ -510,13 +511,13 @@ export function PartialDerivativeTangentPlaneLab() {
                 n = ⟨{(-partials.fx).toFixed(2)}, {(-partials.fy).toFixed(2)}, 1⟩
               </span>
             </div>
-            <div className="overflow-x-auto py-1">
+            <div className="overflow-x-auto py-0.5">
               <KaTeXMath
                 math={`L(x,y) = \\underbrace{${partials.f0.toFixed(3)}}_{f(x_0,y_0)} + \\underbrace{(${partials.fx.toFixed(3)})}_{\\color{#8D9FCE}{f_x(x_0,y_0)}}(x - ${safeX0.toFixed(2)}) + \\underbrace{(${partials.fy.toFixed(3)})}_{\\color{#96B898}{f_y(x_0,y_0)}}(y - ${safeY0.toFixed(2)})`}
                 block
               />
             </div>
-            <p className="font-math-serif text-sm text-[var(--text-secondary)]">
+            <p className="font-math-serif text-xs text-[var(--text-secondary)]">
               {isCustom
                 ? "The tangent plane is spanned by the two slice tangent vectors T_x = ⟨1, 0, f_x⟩ and T_y = ⟨0, 1, f_y⟩, with normal vector n = T_x × T_y = ⟨-f_x, -f_y, 1⟩."
                 : activePreset.note}
@@ -525,7 +526,7 @@ export function PartialDerivativeTangentPlaneLab() {
         </div>
 
         {/* Right: 1D Coordinate Slice Plots & Controls */}
-        <div className="lg:col-span-5 p-5 space-y-4 bg-[var(--bg-panel)]">
+        <div className="lg:col-span-5 p-3.5 space-y-3 bg-[var(--bg-panel)]">
           {/* 1D Slice Plot 1: z = f(x, y0) */}
           <div className="space-y-1.5">
             <div className="flex items-center justify-between text-xs font-tabular-mono">
@@ -657,7 +658,7 @@ export function PartialDerivativeTangentPlaneLab() {
           </div>
 
           {/* Sliders for (x0, y0) and Tangent Plane Size */}
-          <div className="p-4 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] space-y-3">
+          <div className="p-3 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] space-y-2.5">
             <div className="grid grid-cols-2 gap-3">
               <div className="space-y-1">
                 <div className="flex justify-between text-xs font-tabular-mono text-[var(--math-ink-x)]">
@@ -723,7 +724,7 @@ export function PartialDerivativeTangentPlaneLab() {
           </div>
 
           {/* Total Differential vs Exact Increment Comparison */}
-          <div className="p-3.5 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] space-y-2">
+          <div className="p-3 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] space-y-1.5">
             <span className="text-[11px] font-tabular-mono uppercase tracking-wider text-[var(--text-muted)] block">
               TOTAL DIFFERENTIAL LINEARIZATION TEST (Δx = 0.20, Δy = 0.20)
             </span>

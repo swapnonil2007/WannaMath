@@ -242,23 +242,17 @@ export function VariationOfParametersLab() {
   return (
     <section
       id="variation-of-parameters-lab"
-      className="border border-[var(--border-strong)] bg-[var(--bg-panel)] p-6 space-y-6"
+      className="border border-[var(--border-strong)] bg-[var(--bg-panel)] p-4 space-y-3.5"
     >
       {/* Header */}
-      <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b border-[var(--border-subtle)] pb-4">
-        <div className="space-y-1">
-          <span className="text-xs font-tabular-mono uppercase tracking-wider text-[var(--math-ink-lower)] block">
+      <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-2 border-b border-[var(--border-subtle)] pb-2.5">
+        <div className="space-y-0.5">
+          <span className="text-[11px] font-tabular-mono uppercase tracking-wider text-[var(--math-ink-lower)] block">
             Laboratory 4.2.4.1 • Varying Constants, Wronskians &amp; Lagrange Constraints
           </span>
-          <h2 className="font-math-serif text-2xl font-semibold text-[var(--text-primary)]">
+          <h2 className="font-math-serif text-lg sm:text-xl font-semibold text-[var(--text-primary)]">
             Method of Variation of Parameters Explorer
           </h2>
-          <p className="text-sm font-math-serif text-[var(--text-secondary)]">
-            Promote constant weights <KaTeXMath math="C_1, C_2" /> into varying envelopes{" "}
-            <KaTeXMath math="u_1(x), u_2(x)" />, impose Lagrange&apos;s auxiliary zero condition{" "}
-            <KaTeXMath math="u_1'y_1 + u_2'y_2 = 0" />, and verify exact forcing recovery{" "}
-            <KaTeXMath math="u_1'y_1' + u_2'y_2' = g(x)" /> across non-elementary inputs.
-          </p>
         </div>
 
         <button
@@ -276,7 +270,7 @@ export function VariationOfParametersLab() {
       </div>
 
       {/* Presets */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2">
         {VOP_PRESETS.map((p) => {
           const selected = presetId === p.id;
           return (
@@ -285,16 +279,16 @@ export function VariationOfParametersLab() {
               type="button"
               aria-pressed={selected}
               onClick={() => handleSelectPreset(p)}
-              className={`p-3 border text-left transition-colors ${
+              className={`px-2.5 py-1.5 border text-left transition-colors ${
                 selected
                   ? "border-[var(--math-ink-lower)] bg-[var(--bg-canvas)]"
                   : "border-[var(--border-subtle)] bg-[var(--bg-canvas)]/60 hover:border-[var(--border-strong)]"
               }`}
             >
-              <span className="text-[11px] font-tabular-mono text-[var(--math-ink-lower)] font-semibold block mb-1">
+              <span className="text-[10px] font-tabular-mono text-[var(--math-ink-lower)] font-semibold block">
                 {p.badge}
               </span>
-              <div className="text-xs font-math-serif text-[var(--text-primary)] leading-snug">
+              <div className="text-xs font-math-serif text-[var(--text-primary)] leading-snug truncate">
                 {p.name}
               </div>
             </button>
@@ -303,21 +297,21 @@ export function VariationOfParametersLab() {
       </div>
 
       {/* Symbolic Pipeline Strip */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-4">
-        <div className="lg:col-span-4 p-3.5 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] overflow-x-auto space-y-1">
-          <span className="text-[11px] font-tabular-mono uppercase tracking-wider text-[var(--text-muted)] block">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-3">
+        <div className="lg:col-span-4 p-2.5 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] overflow-x-auto space-y-0.5 text-xs">
+          <span className="text-[10px] font-tabular-mono uppercase tracking-wider text-[var(--text-muted)] block">
             ODE &amp; Monic Normalization
           </span>
           <KaTeXMath math={`${preset.odeLatex} \\implies ${preset.standardFormLatex}`} block />
         </div>
-        <div className="lg:col-span-4 p-3.5 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] overflow-x-auto space-y-1">
-          <span className="text-[11px] font-tabular-mono uppercase tracking-wider text-[var(--text-muted)] block">
+        <div className="lg:col-span-4 p-2.5 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] overflow-x-auto space-y-0.5 text-xs">
+          <span className="text-[10px] font-tabular-mono uppercase tracking-wider text-[var(--text-muted)] block">
             Homogeneous Basis &amp; Wronskian
           </span>
           <KaTeXMath math={`${preset.basisLatex}, \\quad ${preset.wronskianLatex}`} block />
         </div>
-        <div className="lg:col-span-4 p-3.5 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] overflow-x-auto space-y-1">
-          <span className="text-[11px] font-tabular-mono uppercase tracking-wider text-[var(--text-muted)] block">
+        <div className="lg:col-span-4 p-2.5 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] overflow-x-auto space-y-0.5 text-xs">
+          <span className="text-[10px] font-tabular-mono uppercase tracking-wider text-[var(--text-muted)] block">
             Closed-Form Particular Solution
           </span>
           <KaTeXMath math={preset.particularLatex} block />
@@ -325,8 +319,8 @@ export function VariationOfParametersLab() {
       </div>
 
       {/* Dual Plots */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-        <div className="lg:col-span-6 space-y-2.5">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
+        <div className="lg:col-span-6 space-y-1.5">
           <div className="flex items-center justify-between text-xs font-tabular-mono text-[var(--text-muted)]">
             <span className="flex items-center gap-1.5">
               <Sliders className="w-3.5 h-3.5 text-[var(--math-ink-x)]" aria-hidden="true" />
@@ -339,13 +333,13 @@ export function VariationOfParametersLab() {
             xRange={preset.xRange}
             yRange={preset.uRange}
             width={440}
-            height={300}
-            padding={36}
+            height={290}
+            padding={34}
             xLabel="x"
             yLabel="u(x)"
             ariaLabel={`Varying parameter functions u1 and u2 for ${preset.name}`}
             onSelectPoint={(x) => setX0(x)}
-            className="w-full h-[280px] border border-[var(--border-subtle)] bg-[var(--bg-canvas)] cursor-crosshair select-none"
+            className="w-full h-[290px] border border-[var(--border-subtle)] bg-[var(--bg-canvas)] cursor-crosshair select-none"
           >
             {({ toSvgX, toSvgY }) => (
               <g>
@@ -402,7 +396,7 @@ export function VariationOfParametersLab() {
           </div>
         </div>
 
-        <div className="lg:col-span-6 space-y-2.5">
+        <div className="lg:col-span-6 space-y-1.5">
           <div className="flex items-center justify-between text-xs font-tabular-mono text-[var(--text-muted)]">
             <span className="flex items-center gap-1.5">
               <FunctionSquare className="w-3.5 h-3.5 text-[var(--math-ink-sweep)]" aria-hidden="true" />
@@ -415,13 +409,13 @@ export function VariationOfParametersLab() {
             xRange={preset.xRange}
             yRange={preset.yRange}
             width={440}
-            height={300}
-            padding={36}
+            height={290}
+            padding={34}
             xLabel="x"
             yLabel="y(x)"
             ariaLabel={`Particular and general solution curves for ${preset.name}`}
             onSelectPoint={(x) => setX0(x)}
-            className="w-full h-[280px] border border-[var(--border-subtle)] bg-[var(--bg-canvas)] cursor-crosshair select-none"
+            className="w-full h-[290px] border border-[var(--border-subtle)] bg-[var(--bg-canvas)] cursor-crosshair select-none"
           >
             {({ toSvgX, toSvgY }) => (
               <g>
@@ -477,8 +471,8 @@ export function VariationOfParametersLab() {
       </div>
 
       {/* Lagrange Verification + Sliders */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
-        <div className="lg:col-span-6 p-4 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] space-y-3">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-3 items-start">
+        <div className="lg:col-span-6 p-2.5 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] space-y-2">
           <div className="flex items-center justify-between">
             <span className="text-xs font-tabular-mono font-semibold text-[var(--math-ink-y)] flex items-center gap-1.5">
               <CheckCircle2 className="w-3.5 h-3.5" aria-hidden="true" />
@@ -486,27 +480,27 @@ export function VariationOfParametersLab() {
             </span>
           </div>
 
-          <div className="grid grid-cols-2 gap-2.5 text-xs font-tabular-mono">
-            <div className="p-2.5 border border-[var(--border-subtle)] bg-[var(--bg-panel)]">
-              <span className="text-[var(--text-muted)] block">u₁&apos;y₁ + u₂&apos;y₂ (Zero Constraint)</span>
+          <div className="grid grid-cols-2 gap-2 text-xs font-tabular-mono">
+            <div className="p-2 border border-[var(--border-subtle)] bg-[var(--bg-panel)]">
+              <span className="text-[var(--text-muted)] text-[10px] block">u₁&apos;y₁ + u₂&apos;y₂ (Zero Constraint)</span>
               <span className="text-[var(--math-ink-y)] font-semibold">
                 {labData.lagrangeConstraint.toFixed(6)}
               </span>
             </div>
-            <div className="p-2.5 border border-[var(--border-subtle)] bg-[var(--bg-panel)]">
-              <span className="text-[var(--text-muted)] block">u₁&apos;y₁&apos; + u₂&apos;y₂&apos; vs g(x₀)</span>
+            <div className="p-2 border border-[var(--border-subtle)] bg-[var(--bg-panel)]">
+              <span className="text-[var(--text-muted)] text-[10px] block">u₁&apos;y₁&apos; + u₂&apos;y₂&apos; vs g(x₀)</span>
               <span className="text-[var(--math-ink-sweep)] font-semibold">
                 {labData.forcingRecovery.toFixed(4)} = {labData.gVal.toFixed(4)}
               </span>
             </div>
           </div>
 
-          <div className="p-2.5 border border-[var(--border-subtle)] bg-[var(--bg-panel)] overflow-x-auto text-xs">
+          <div className="p-2 border border-[var(--border-subtle)] bg-[var(--bg-panel)] overflow-x-auto text-xs">
             <KaTeXMath math={preset.parametersLatex} block />
           </div>
         </div>
 
-        <div className="lg:col-span-6 p-4 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] space-y-3">
+        <div className="lg:col-span-6 p-2.5 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] space-y-2">
           <span className="text-xs font-tabular-mono font-semibold text-[var(--text-primary)] flex items-center gap-1.5">
             <Sigma className="w-3.5 h-3.5 text-[var(--math-ink-sweep)]" aria-hidden="true" />
             Probe &amp; Homogeneous Weight Sliders

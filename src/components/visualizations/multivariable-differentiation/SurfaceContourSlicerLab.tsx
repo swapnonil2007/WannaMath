@@ -228,8 +228,8 @@ export function SurfaceContourSlicerLab() {
       className="border border-[var(--border-strong)] bg-[var(--bg-panel)]"
     >
       {/* Header */}
-      <div className="border-b border-[var(--border-subtle)] px-6 py-4 flex flex-wrap items-center justify-between gap-3 bg-[var(--bg-elevated)]">
-        <div className="space-y-1">
+      <div className="border-b border-[var(--border-subtle)] px-4 py-2.5 flex flex-wrap items-center justify-between gap-2 bg-[var(--bg-elevated)]">
+        <div className="space-y-0.5">
           <div className="flex items-center gap-2">
             <span className="px-2 py-0.5 text-[11px] font-tabular-mono uppercase tracking-wider border border-[var(--math-ink-x)] text-[var(--math-ink-x)] bg-[var(--bg-canvas)]">
               LAB 3.1.1 • 3D SURFACE &amp; 2D CONTOUR SYNCHRONIZER
@@ -238,7 +238,7 @@ export function SurfaceContourSlicerLab() {
               {isCustom ? "Custom Equation" : activePreset.badge}
             </span>
           </div>
-          <h2 className="font-math-serif text-xl sm:text-2xl font-semibold text-[var(--text-primary)]">
+          <h2 className="font-math-serif text-lg sm:text-xl font-semibold text-[var(--text-primary)]">
             Horizontal Level Curves <KaTeXMath math="f(x,y) = k" /> &amp; Vertical Coordinate Traces
           </h2>
         </div>
@@ -253,7 +253,7 @@ export function SurfaceContourSlicerLab() {
                 type="button"
                 aria-pressed={active}
                 onClick={() => handleSelectPreset(p)}
-                className={`px-2.5 py-1 text-xs font-tabular-mono border transition-colors ${
+                className={`px-2.5 py-1 text-xs font-tabular-mono border transition-colors cursor-pointer ${
                   active
                     ? "border-[var(--math-ink-x)] bg-[#8D9FCE]/15 text-[var(--text-primary)] font-semibold"
                     : "border-[var(--border-subtle)] bg-[var(--bg-canvas)] text-[var(--text-secondary)] hover:border-[var(--border-strong)]"
@@ -267,11 +267,12 @@ export function SurfaceContourSlicerLab() {
       </div>
 
       {/* Custom Equation & Domain Bound Controls */}
-      <div className="border-b border-[var(--border-subtle)] px-6 py-4 bg-[var(--bg-canvas)] space-y-4">
+      <div className="border-b border-[var(--border-subtle)] px-4 py-2.5 bg-[var(--bg-canvas)] space-y-2.5">
         <MathExpressionInput
           label="Type Any Custom Scalar Surface z = f(x, y):"
           prefixLatex="f(x,y) ="
           value={expr}
+          compact
           onChange={(val) => {
             setExpr(val);
             setIsCustom(true);
@@ -279,14 +280,14 @@ export function SurfaceContourSlicerLab() {
           allowedVars={["x", "y"]}
         />
 
-        <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-1">
+        <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
           {[
             { label: "x_min", val: xMinExpr, set: setXMinExpr, color: "#8D9FCE" },
             { label: "x_max", val: xMaxExpr, set: setXMaxExpr, color: "#8D9FCE" },
             { label: "y_min", val: yMinExpr, set: setYMinExpr, color: "#96B898" },
             { label: "y_max", val: yMaxExpr, set: setYMaxExpr, color: "#96B898" },
           ].map((item) => (
-            <label key={item.label} className="block space-y-1">
+            <label key={item.label} className="block space-y-0.5">
               <span
                 className="text-[11px] font-tabular-mono uppercase tracking-wider block"
                 style={{ color: getAdaptiveAccentInk(item.color) }}
@@ -300,7 +301,7 @@ export function SurfaceContourSlicerLab() {
                   item.set(e.target.value);
                   setIsCustom(true);
                 }}
-                className="w-full px-2.5 py-1.5 text-xs font-tabular-mono bg-[var(--bg-panel)] border border-[var(--border-subtle)] text-[var(--text-primary)] focus:outline-none focus:border-[var(--math-ink-x)]"
+                className="w-full px-2 py-1 text-xs font-tabular-mono bg-[var(--bg-panel)] border border-[var(--border-subtle)] text-[var(--text-primary)] focus:outline-none focus:border-[var(--math-ink-x)]"
               />
             </label>
           ))}
@@ -310,9 +311,9 @@ export function SurfaceContourSlicerLab() {
       {/* Main Split View: 3D Surface Slicer + 2D Contour Map */}
       <div className="grid grid-cols-1 lg:grid-cols-12">
         {/* Left: 3D Interactive WebGL Stage */}
-        <div className="lg:col-span-7 border-b lg:border-b-0 lg:border-r border-[var(--border-subtle)] p-5 space-y-4 bg-[var(--bg-canvas)]">
+        <div className="lg:col-span-7 border-b lg:border-b-0 lg:border-r border-[var(--border-subtle)] p-3.5 space-y-3 bg-[var(--bg-canvas)]">
           <ThreeOrbitViewport
-            heightClassName="h-[390px] sm:h-[430px]"
+            heightClassName="h-[335px] sm:h-[350px]"
             cameraPosition={[3.3, 2.5, 3.3]}
             cameraTarget={[0, 0.25, 0]}
             titleBadge="3D Surface z = f(x,y) & Slicing Plane z = k"
@@ -520,7 +521,7 @@ export function SurfaceContourSlicerLab() {
           />
 
           {/* Symbolic Formulation Card */}
-          <div className="p-4 border border-[var(--border-subtle)] bg-[var(--bg-panel)] space-y-2">
+          <div className="p-3 border border-[var(--border-subtle)] bg-[var(--bg-panel)] space-y-1.5">
             <div className="flex items-center justify-between">
               <span className="text-[11px] font-tabular-mono uppercase tracking-wider text-[var(--text-muted)]">
                 ACTIVE LEVEL SET FORMULATION
@@ -529,13 +530,13 @@ export function SurfaceContourSlicerLab() {
                 Altitude k = {safeK.toFixed(3)}
               </span>
             </div>
-            <div className="overflow-x-auto py-1">
+            <div className="overflow-x-auto py-0.5">
               <KaTeXMath
                 math={`C_{${safeK.toFixed(2)}} = \\left\\{(x,y) \\in [${bounds.xMin.toFixed(1)}, ${bounds.xMax.toFixed(1)}] \\times [${bounds.yMin.toFixed(1)}, ${bounds.yMax.toFixed(1)}] : ${compiledFn.tex} = ${safeK.toFixed(2)}\\right\\}`}
                 block
               />
             </div>
-            <p className="font-math-serif text-sm text-[var(--text-secondary)]">
+            <p className="font-math-serif text-xs text-[var(--text-secondary)]">
               {isCustom
                 ? "Scrub the horizontal plane z = k or click anywhere on the 2D contour map to snap the plane to that point's elevation k = f(x₀, y₀)."
                 : activePreset.note}
@@ -544,8 +545,8 @@ export function SurfaceContourSlicerLab() {
         </div>
 
         {/* Right: 2D Topographic Contour Map + Interactive Slicer Controls */}
-        <div className="lg:col-span-5 p-5 space-y-4 bg-[var(--bg-panel)]">
-          <div className="space-y-2">
+        <div className="lg:col-span-5 p-3.5 space-y-3 bg-[var(--bg-panel)]">
+          <div className="space-y-1.5">
             <div className="flex items-center justify-between">
               <span className="text-xs font-tabular-mono uppercase tracking-wider text-[var(--text-secondary)] flex items-center gap-1.5">
                 <Layers className="w-3.5 h-3.5 text-[var(--math-ink-sweep)]" aria-hidden="true" />
@@ -559,8 +560,9 @@ export function SurfaceContourSlicerLab() {
             <SvgCoordinatePlane2D
               xRange={[bounds.xMin, bounds.xMax]}
               yRange={[bounds.yMin, bounds.yMax]}
-              height={280}
+              height={285}
               ariaLabel="2D Topographic Contour Map of f(x,y) = k"
+              className="w-full h-[285px] border border-[var(--border-subtle)] bg-[var(--bg-canvas)] select-none"
               onSelectPoint={(wx, wy) => {
                 setProbeX(wx);
                 setProbeY(wy);
@@ -641,7 +643,7 @@ export function SurfaceContourSlicerLab() {
           </div>
 
           {/* Altitude Slicer Slider z = k */}
-          <div className="p-4 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] space-y-3">
+          <div className="p-3 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] space-y-2.5">
             <div className="flex items-center justify-between text-xs font-tabular-mono">
               <span className="text-[var(--math-ink-sweep)] font-semibold">
                 Horizontal Slicing Altitude z = k
@@ -742,7 +744,7 @@ export function SurfaceContourSlicerLab() {
           </div>
 
           {/* 1D Vertical Trace Cross-Section Preview */}
-          <div className="p-3.5 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] space-y-2">
+          <div className="p-3 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] space-y-1.5">
             <div className="flex items-center justify-between text-xs font-tabular-mono">
               <span
                 style={{

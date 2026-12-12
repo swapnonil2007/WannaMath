@@ -25,7 +25,7 @@ interface RiemannPreset {
 const RIEMANN_PRESETS: RiemannPreset[] = [
   {
     id: "parabola",
-    label: "Monotone Smooth: 0.25x² + 0.6",
+    label: "0.25x² + 0.6 (Monotone)",
     expr: "0.25*x^2 + 0.6",
     a: 0.0,
     b: 3.0,
@@ -34,7 +34,7 @@ const RIEMANN_PRESETS: RiemannPreset[] = [
   },
   {
     id: "signed-wave",
-    label: "Signed Cancellation: sin(2x) + 0.2x",
+    label: "sin(2x) + 0.2x (Signed)",
     expr: "sin(2*x) + 0.2*x",
     a: 0.0,
     b: 3.6,
@@ -43,7 +43,7 @@ const RIEMANN_PRESETS: RiemannPreset[] = [
   },
   {
     id: "exponential",
-    label: "Steep Growth: exp(0.45*x) - 0.5",
+    label: "exp(0.45x) − 0.5 (Steep)",
     expr: "exp(0.45*x) - 0.5",
     a: 0.0,
     b: 3.2,
@@ -181,85 +181,49 @@ export function Riemann1DLab() {
       .join(" ");
 
   return (
-    <section className="border border-[var(--border-strong)] bg-[var(--bg-panel)] p-6 space-y-6">
-      <div className="flex flex-wrap items-start justify-between gap-4 border-b border-[var(--border-subtle)] pb-4">
-        <div className="space-y-1 max-w-3xl">
+    <section className="border border-[var(--border-strong)] bg-[var(--bg-panel)] p-4 space-y-3.5">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--border-subtle)] pb-2.5">
+        <div className="space-y-0.5 max-w-2xl">
           <div className="flex items-center gap-2 text-xs font-tabular-mono uppercase tracking-wider text-[var(--math-ink-z)]">
             <span>Lab 1.3.1A</span>
             <span>•</span>
             <span>Riemann &amp; Darboux Integration</span>
           </div>
-          <h2 className="text-xl font-serif font-semibold text-[var(--text-primary)]">
+          <h2 className="text-lg font-serif font-semibold text-[var(--text-primary)]">
             1D Riemann Sums &amp; Darboux Partition Explorer
           </h2>
-          <p className="text-sm text-[var(--text-secondary)] font-serif">
+          <p className="text-xs text-[var(--text-secondary)] font-serif">
             Refine partition count <KaTeXMath math="N" /> and switch quadrature
-            rules to observe Left, Right, Midpoint, Trapezoidal, and Darboux
-            inscribed/circumscribed bounds squeeze toward{" "}
-            <KaTeXMath math="\int_a^b f(x)\,dx" />.
+            rules to observe Left, Right, Midpoint, Trapezoidal, and Darboux bounds
+            squeeze toward <KaTeXMath math="\int_a^b f(x)\,dx" />.
           </p>
         </div>
 
-        <button
-          type="button"
-          onClick={() => handleSelectPreset(preset)}
-          className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-sans border border-[var(--border-subtle)] bg-[var(--bg-canvas)] text-[var(--text-secondary)]"
-        >
-          <RotateCcw className="w-3.5 h-3.5" aria-hidden="true" /> Reset
-        </button>
-      </div>
-
-      {/* Presets */}
-      <div className="flex flex-wrap gap-2">
-        {RIEMANN_PRESETS.map((p) => {
-          const active = !isCustom && p.id === preset.id;
-          return (
-            <button
-              key={p.id}
-              type="button"
-              aria-pressed={active}
-              onClick={() => handleSelectPreset(p)}
-              className={`px-3 py-1.5 text-xs font-sans border transition-colors ${
-                active
-                  ? "border-[var(--math-ink-z)] bg-[var(--bg-canvas)] text-[var(--math-ink-z)] font-medium"
-                  : "border-[var(--border-subtle)] bg-[var(--bg-canvas)] text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
-              }`}
-            >
-              {p.label}
-            </button>
-          );
-        })}
-      </div>
-
-      {/* Method Tabs */}
-      <div className="flex flex-wrap gap-2">
-        {(
-          [
-            ["left", "Left Endpoint"],
-            ["right", "Right Endpoint"],
-            ["midpoint", "Midpoint"],
-            ["trapezoid", "Trapezoidal"],
-            ["darboux", "Darboux Upper/Lower"],
-          ] as [RiemannMethod, string][]
-        ).map(([mKey, mLabel]) => (
-          <button
-            key={mKey}
-            type="button"
-            aria-pressed={method === mKey}
-            onClick={() => setMethod(mKey)}
-            className={`px-3 py-1.5 text-xs font-sans border transition-colors ${
-              method === mKey
-                ? "border-[#9E360E] bg-[#9E360E] text-[#FFFBE4] font-medium"
-                : "border-[var(--border-subtle)] bg-[var(--bg-canvas)] text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
-            }`}
-          >
-            {mLabel}
-          </button>
-        ))}
+        {/* Presets */}
+        <div className="flex flex-wrap gap-1.5">
+          {RIEMANN_PRESETS.map((p) => {
+            const active = !isCustom && p.id === preset.id;
+            return (
+              <button
+                key={p.id}
+                type="button"
+                aria-pressed={active}
+                onClick={() => handleSelectPreset(p)}
+                className={`px-2.5 py-1 text-xs font-sans border transition-colors ${
+                  active
+                    ? "border-[var(--math-ink-z)] bg-[var(--bg-canvas)] text-[var(--math-ink-z)] font-medium"
+                    : "border-[var(--border-subtle)] bg-[var(--bg-canvas)] text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
+                }`}
+              >
+                {p.label}
+              </button>
+            );
+          })}
+        </div>
       </div>
 
       {/* Controls */}
-      <div className="grid grid-cols-1 lg:grid-cols-4 gap-4 p-4 border border-[var(--border-subtle)] bg-[var(--bg-canvas)]">
+      <div className="grid grid-cols-1 lg:grid-cols-4 gap-3 p-3 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] items-center">
         <MathExpressionInput
           label="Integrand f(x)"
           prefixLatex="f(x) ="
@@ -329,21 +293,58 @@ export function Riemann1DLab() {
         </div>
       </div>
 
-      {/* Plot + Readouts */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-        <div className="lg:col-span-8">
-          <SvgCoordinatePlane2D
-            xRange={xRange}
-            yRange={preset.yRange}
-            width={560}
-            height={320}
-            xLabel="x"
-            yLabel="f(x)"
-            xColor="#8D9FCE"
-            yColor="#029091"
-            ariaLabel="1D Riemann and Darboux partition plot"
-            className="w-full h-72 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] select-none"
+      {/* Slim Attached Method Toolbar + Plot + Readouts */}
+      <div className="border border-[var(--border-subtle)] bg-[var(--bg-canvas)]">
+        <div className="px-3 py-2 border-b border-[var(--border-subtle)] bg-[var(--bg-panel)] flex flex-wrap items-center justify-between gap-2">
+          <div className="flex flex-wrap gap-1.5">
+            {(
+              [
+                ["left", "Left Endpoint"],
+                ["right", "Right Endpoint"],
+                ["midpoint", "Midpoint"],
+                ["trapezoid", "Trapezoidal"],
+                ["darboux", "Darboux Upper/Lower"],
+              ] as [RiemannMethod, string][]
+            ).map(([mKey, mLabel]) => (
+              <button
+                key={mKey}
+                type="button"
+                aria-pressed={method === mKey}
+                onClick={() => setMethod(mKey)}
+                className={`px-2.5 py-1 text-xs font-sans border transition-colors cursor-pointer ${
+                  method === mKey
+                    ? "border-[#9E360E] bg-[#9E360E] text-[#FFFBE4] font-medium"
+                    : "border-[var(--border-subtle)] bg-[var(--bg-canvas)] text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
+                }`}
+              >
+                {mLabel}
+              </button>
+            ))}
+          </div>
+
+          <button
+            type="button"
+            onClick={() => handleSelectPreset(preset)}
+            className="inline-flex items-center gap-1.5 px-2.5 py-1 text-xs font-sans border border-[var(--border-subtle)] bg-[var(--bg-canvas)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] cursor-pointer"
           >
+            <RotateCcw className="w-3.5 h-3.5" aria-hidden="true" /> Reset
+          </button>
+        </div>
+
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 p-3">
+          <div className="lg:col-span-8">
+            <SvgCoordinatePlane2D
+              xRange={xRange}
+              yRange={preset.yRange}
+              width={560}
+              height={300}
+              xLabel="x"
+              yLabel="f(x)"
+              xColor="#8D9FCE"
+              yColor="#029091"
+              ariaLabel="1D Riemann and Darboux partition plot"
+              className="w-full h-[300px] border border-[var(--border-subtle)] bg-[var(--bg-panel)] select-none"
+            >
             {({ toSvgX, toSvgY }) => {
               const zeroY = toSvgY(0);
               return (
@@ -437,62 +438,63 @@ export function Riemann1DLab() {
           </SvgCoordinatePlane2D>
         </div>
 
-        {/* Live Telemetry Cards */}
-        <div className="lg:col-span-4 space-y-3">
-          <div className="p-4 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] space-y-1.5">
-            <span className="text-xs font-sans text-[var(--text-secondary)] block">
-              Exact Signed Integral <KaTeXMath math="\int_a^b f(x)\,dx" />
-            </span>
-            <span className="text-lg font-tabular-mono font-semibold text-[var(--math-ink-diff)] block">
-              {analysis.exactSigned.toFixed(5)}
-            </span>
-            <span className="text-[11px] font-tabular-mono text-[var(--text-secondary)] block">
-              Total Unsigned Area ∫|f|dx = {analysis.exactUnsigned.toFixed(5)}
-            </span>
-          </div>
+          {/* Live Telemetry Cards */}
+          <div className="lg:col-span-4 space-y-2.5">
+            <div className="p-3 border border-[var(--border-subtle)] bg-[var(--bg-panel)] space-y-1">
+              <span className="text-xs font-sans text-[var(--text-secondary)] block">
+                Exact Signed Integral <KaTeXMath math="\int_a^b f(x)\,dx" />
+              </span>
+              <span className="text-base font-tabular-mono font-semibold text-[var(--math-ink-diff)] block">
+                {analysis.exactSigned.toFixed(5)}
+              </span>
+              <span className="text-[11px] font-tabular-mono text-[var(--text-secondary)] block">
+                Unsigned Area ∫|f|dx = {analysis.exactUnsigned.toFixed(5)}
+              </span>
+            </div>
 
-          <div className="p-4 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] space-y-1.5">
-            <span className="text-xs font-sans text-[var(--text-secondary)] block">
-              {method === "darboux"
-                ? "Darboux Bounds [L(f,P), U(f,P)]"
-                : `Partition Estimate (${method})`}
-            </span>
-            {method === "darboux" ? (
-              <>
-                <div className="text-xs font-tabular-mono text-[var(--math-ink-z)]">
-                  L(f, P) = {analysis.darbouxLower.toFixed(5)}
-                </div>
-                <div className="text-xs font-tabular-mono text-[var(--math-ink-sweep)]">
-                  U(f, P) = {analysis.darbouxUpper.toFixed(5)}
-                </div>
-                <div className="text-xs font-tabular-mono text-[var(--text-primary)] pt-1">
-                  Discrepancy U - L ={" "}
-                  {(analysis.darbouxUpper - analysis.darbouxLower).toFixed(5)}
-                </div>
-              </>
-            ) : (
-              <>
-                <span className="text-lg font-tabular-mono font-semibold text-[var(--math-ink-z)] block">
-                  {analysis.approxSum.toFixed(5)}
-                </span>
-                <span className="text-[11px] font-tabular-mono text-[var(--math-ink-sweep)] block">
-                  |Error| ={" "}
-                  {Math.abs(analysis.approxSum - analysis.exactSigned).toExponential(2)}
-                </span>
-              </>
+            <div className="p-3 border border-[var(--border-subtle)] bg-[var(--bg-panel)] space-y-1">
+              <span className="text-xs font-sans text-[var(--text-secondary)] block">
+                {method === "darboux"
+                  ? "Darboux Bounds [L(f,P), U(f,P)]"
+                  : `Partition Estimate (${method})`}
+              </span>
+              {method === "darboux" ? (
+                <>
+                  <div className="text-xs font-tabular-mono text-[var(--math-ink-z)]">
+                    L(f, P) = {analysis.darbouxLower.toFixed(5)}
+                  </div>
+                  <div className="text-xs font-tabular-mono text-[var(--math-ink-sweep)]">
+                    U(f, P) = {analysis.darbouxUpper.toFixed(5)}
+                  </div>
+                  <div className="text-xs font-tabular-mono text-[var(--text-primary)] pt-0.5">
+                    U − L ={" "}
+                    {(analysis.darbouxUpper - analysis.darbouxLower).toFixed(5)}
+                  </div>
+                </>
+              ) : (
+                <>
+                  <span className="text-base font-tabular-mono font-semibold text-[var(--math-ink-z)] block">
+                    {analysis.approxSum.toFixed(5)}
+                  </span>
+                  <span className="text-[11px] font-tabular-mono text-[var(--math-ink-sweep)] block">
+                    |Error| ={" "}
+                    {Math.abs(analysis.approxSum - analysis.exactSigned).toExponential(2)}
+                  </span>
+                </>
+              )}
+            </div>
+
+            {!isCustom && (
+              <div className="p-3 border border-[var(--border-subtle)] bg-[var(--bg-panel)] text-xs text-[var(--text-secondary)] font-serif leading-relaxed">
+                <strong className="text-[var(--text-primary)] font-sans block mb-0.5">
+                  Partition Note:
+                </strong>
+                {preset.note}
+              </div>
             )}
           </div>
         </div>
       </div>
-
-      {!isCustom && (
-        <div className="p-3.5 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] text-xs text-[var(--text-secondary)] font-serif">
-          <strong className="text-[var(--text-primary)] font-sans">
-            Partition Note:
-          </strong>{" "}
-          {preset.note}
-        </div>
-      )}
     </section>
   );
 }
