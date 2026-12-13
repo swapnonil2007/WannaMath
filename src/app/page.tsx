@@ -458,7 +458,7 @@ export default function HomePage() {
               href="/how-to-use"
               className="text-xs font-sans font-semibold text-[var(--math-ink-x)] hover:underline underline-offset-4 inline-flex items-center gap-1"
             >
-              <span>See Interactive Controls &amp; Color Key</span>
+              <span>See Interactive Controls &amp; Syntax Guide</span>
               <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
             </Link>
           </div>
@@ -757,7 +757,7 @@ export default function HomePage() {
                 How to Use Wanna Math
               </span>
               <span className="text-[11px] font-math-serif text-[var(--text-secondary)]">
-                Syntax &amp; color guide
+                Controls &amp; syntax guide
               </span>
             </div>
             <BookOpen className="w-4 h-4 text-[var(--math-ink-y)] shrink-0" aria-hidden="true" />

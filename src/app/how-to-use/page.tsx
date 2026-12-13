@@ -9,10 +9,8 @@ import {
   Compass,
   Layers,
   MousePointerClick,
-  Palette,
   SlidersHorizontal,
   Sparkles,
-  SunMoon,
 } from "lucide-react";
 import { KaTeXMath } from "@/components/math/KaTeXMath";
 import { JsonLd } from "@/components/seo/JsonLd";
@@ -20,13 +18,12 @@ import { DynamicLabRenderer } from "@/components/visualizations/DynamicLabRender
 import { getAdaptiveAccentInk } from "@/lib/accentInk";
 import { buildPageMetadata } from "@/lib/seo/siteConfig";
 import { buildHowToUseJsonLd } from "@/lib/seo/structuredData";
-import { SEMANTIC_MATH_PALETTE } from "@/registry/curriculum";
 import { getChapterById } from "@/registry/index";
 
 export const metadata: Metadata = buildPageMetadata({
   title: "How to Use Wanna Math",
   description:
-    "Quick-start orientation for wanna math: browse Engineering Math, Statistics, and Formula Sheets, type live math expressions, orbit 3D surfaces, read the semantic Butterfly color palette, and pick your starting track.",
+    "Quick-start orientation for wanna math: browse Engineering Math, Statistics, and Formula Sheets, type live math expressions, orbit 3D surfaces, and pick your starting track.",
   path: "/how-to-use",
 });
 
@@ -62,25 +59,6 @@ const FORMULA_SYNTAX_ROWS = [
     meaning: "Allowed coordinate variables depend on each lab's dimension tag.",
   },
 ] as const;
-
-const STATISTICS_COLOR_MEANINGS: Record<string, string> = {
-  "--math-var-x":
-    "Observed raw data dots, histograms, null hypothesis H₀ curve, and Group 1 samples.",
-  "--math-var-y":
-    "Theoretical PDF overlays, alternative H₁ curve, Group 2 samples, and 95% CI coverage hits.",
-  "--math-var-z":
-    "Sample mean x̄, test statistic readout, OLS fitted line/plane, and Bayesian Posterior curve.",
-  "--math-bound-upper":
-    "Rejection tail p-values, Type I (α) & Type II (β) error regions, and missed CIs.",
-  "--math-bound-lower":
-    "Categorical contingency comparisons, subgroup splits, and Statistics navigation accents.",
-  "--math-active-sweep":
-    "Active dragged outlier/leverage point, critical cutoff handle, and residual spikes.",
-  "--math-diff-element":
-    "Highlighted confidence intervals, IQR boxes, squared residuals eᵢ², and shaded regions.",
-  "--math-grid-accent":
-    "Population ground truth (μ, θ), sample median markers, prior curves, and reference baselines.",
-};
 
 function resolveTrackLinks(
   items: Array<{ id: string; label: string }>
@@ -345,70 +323,7 @@ export default function HowToUsePage() {
         </div>
       </section>
 
-      {/* Section 4: Semantic Butterfly Color Palette & Theme Toggle */}
-      <section className="space-y-5">
-        <div className="border-b border-[var(--border-subtle)] pb-3 flex flex-wrap items-end justify-between gap-4">
-          <div className="space-y-1">
-            <span className="text-xs font-tabular-mono uppercase tracking-wider text-[var(--math-ink-lower)] flex items-center gap-1.5">
-              <Palette className="w-3.5 h-3.5" aria-hidden="true" />
-              <span>Step 4 • Consistent Mathematical Color Language</span>
-            </span>
-            <h2 className="font-math-serif text-2xl sm:text-3xl font-semibold text-[var(--text-primary)]">
-              Visual Dictionary: The Semantic Butterfly Palette
-            </h2>
-          </div>
-
-          <div className="px-3 py-2 border border-[var(--border-subtle)] bg-[var(--bg-panel)] flex items-center gap-2 text-xs font-tabular-mono text-[var(--text-secondary)]">
-            <SunMoon className="w-4 h-4 text-[var(--math-ink-y)] shrink-0" aria-hidden="true" />
-            <span>
-              Tip: Toggle <strong>Drafting Dark (#1E1F22)</strong> ↔{" "}
-              <strong>Paper Light (#FFFBE4)</strong> anytime in the top-right navbar.
-            </span>
-          </div>
-        </div>
-
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-          {SEMANTIC_MATH_PALETTE.map((swatch) => (
-            <article
-              key={swatch.token}
-              className="border border-[var(--border-subtle)] bg-[var(--bg-panel)] p-4 space-y-2.5 flex flex-col justify-between"
-            >
-              <div className="space-y-2">
-                <div className="flex items-center justify-between gap-2">
-                  <div className="flex items-center gap-2">
-                    <span
-                      className="w-4 h-4 border border-[var(--border-strong)] inline-block shrink-0"
-                      style={{ backgroundColor: swatch.hex }}
-                      aria-hidden="true"
-                    />
-                    <span className="text-xs font-tabular-mono font-semibold text-[var(--text-primary)]">
-                      {swatch.hex}
-                    </span>
-                  </div>
-                  <div className="text-xs">
-                    <KaTeXMath math={swatch.symbol} />
-                  </div>
-                </div>
-
-                <h3 className="font-math-serif text-base font-semibold text-[var(--text-primary)]">
-                  {swatch.name}
-                </h3>
-
-                <p className="text-xs font-math-serif text-[var(--text-secondary)] leading-relaxed">
-                  <strong>Calculus &amp; Systems:</strong> {swatch.meaning}
-                </p>
-              </div>
-
-              <p className="text-xs font-math-serif text-[var(--text-muted)] pt-2 border-t border-[var(--border-subtle)] leading-relaxed">
-                <strong>Statistics (Vol. S):</strong>{" "}
-                {STATISTICS_COLOR_MEANINGS[swatch.token] ?? swatch.meaning}
-              </p>
-            </article>
-          ))}
-        </div>
-      </section>
-
-      {/* Section 5: Curated Starter Paths */}
+      {/* Section 4: Curated Starter Paths */}
       <section className="space-y-5">
         <div className="border-b border-[var(--border-subtle)] pb-3 space-y-1">
           <span className="text-xs font-tabular-mono uppercase tracking-wider text-[var(--math-ink-y)] block">
