@@ -237,7 +237,7 @@ export function buildHowToUseJsonLd() {
         url: pageUrl,
         name: "How to Use Wanna Math",
         description:
-          "Interactive orientation guide explaining how to browse Engineering Math, Statistics, and Formula Sheets, type live equations, orbit 3D WebGL viewports, read the Butterfly color palette, and pick starting tracks.",
+          "Interactive orientation guide explaining how to browse Engineering Math, Statistics, and Formula Sheets, type live equations, orbit 3D WebGL viewports, and pick starting tracks.",
         isPartOf: { "@id": WEBSITE_ID },
         inLanguage: "en-US",
         isAccessibleForFree: true,
@@ -259,7 +259,7 @@ export function buildHowToUseJsonLd() {
             "@type": "HowToStep",
             position: 3,
             name: "Orbit 3D Surfaces & Run Simulations",
-            text: "Drag 3D WebGL viewports to orbit, click 2D canvases directly, and inspect the Butterfly color dictionary.",
+            text: "Drag 3D WebGL viewports to orbit, click 2D canvases directly, and run live statistical simulations.",
           },
         ],
       },
