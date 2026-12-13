@@ -228,7 +228,7 @@ export function HomogeneousScalingRayLab() {
         <div className="space-y-0.5">
           <div className="flex flex-wrap items-center gap-2">
             <span className="px-2 py-0.5 text-[11px] font-tabular-mono uppercase tracking-wider border border-[var(--math-ink-z)] text-[var(--math-ink-z)] bg-[var(--bg-canvas)]">
-              LAB 3.1.7A • HOMOGENEOUS SCALING &amp; 1ST-ORDER EULER THEOREM
+              LAB 3.1.6A • HOMOGENEOUS SCALING &amp; 1ST-ORDER EULER THEOREM
             </span>
             <span className="px-2 py-0.5 text-[11px] font-tabular-mono border border-[var(--math-ink-y)] text-[var(--math-ink-y)] bg-[#96B898]/10">
               Degree {preset.degreeLabel}

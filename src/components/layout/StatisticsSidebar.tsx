@@ -5,10 +5,8 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {
   BarChart3,
-  CheckCircle2,
   ChevronDown,
   ChevronRight,
-  Clock,
   X,
 } from "lucide-react";
 import { getAdaptiveAccentInk } from "@/lib/accentInk";
@@ -70,11 +68,6 @@ export function StatisticsSidebar({ volume }: { volume: TocVolumeItem }) {
 
   const totalChapters = volume.modules.reduce(
     (sum, mod) => sum + mod.chapters.length,
-    0
-  );
-  const publishedChapters = volume.modules.reduce(
-    (sum, mod) =>
-      sum + mod.chapters.filter((ch) => ch.status === "published").length,
     0
   );
 
@@ -146,11 +139,8 @@ export function StatisticsSidebar({ volume }: { volume: TocVolumeItem }) {
                 >
                   VOL. {volume.volumeNumber}
                 </span>
-                <span className="text-[10px] font-tabular-mono text-[var(--math-ink-y)] flex items-center gap-1">
-                  <CheckCircle2 className="w-3 h-3" aria-hidden="true" />
-                  <span>
-                    {publishedChapters}/{totalChapters} Live
-                  </span>
+                <span className="text-[10px] font-tabular-mono text-[var(--text-muted)]">
+                  {volume.modules.length} Modules
                 </span>
               </div>
               <span className="font-math-serif text-sm font-semibold text-[var(--text-primary)] block mt-1.5">
@@ -161,9 +151,6 @@ export function StatisticsSidebar({ volume }: { volume: TocVolumeItem }) {
             {volume.modules.map((mod) => {
               const isExpanded = Boolean(expandedModules[mod.slug]);
               const panelId = `toc-stat-mod-${mod.slug}`;
-              const modLiveCount = mod.chapters.filter(
-                (ch) => ch.status === "published"
-              ).length;
 
               return (
                 <div
@@ -188,16 +175,9 @@ export function StatisticsSidebar({ volume }: { volume: TocVolumeItem }) {
                         >
                           MOD. {mod.numberLabel}
                         </span>
-                        {modLiveCount > 0 ? (
-                          <span className="text-[10px] font-tabular-mono text-[var(--math-ink-y)] flex items-center gap-1">
-                            <CheckCircle2 className="w-3 h-3" aria-hidden="true" />
-                            <span>{modLiveCount} Live</span>
-                          </span>
-                        ) : (
-                          <span className="text-[10px] font-tabular-mono text-[var(--text-muted)]">
-                            {mod.chapters.length} Chapters
-                          </span>
-                        )}
+                        <span className="text-[10px] font-tabular-mono text-[var(--text-muted)]">
+                          {mod.chapters.length} Chapters
+                        </span>
                       </div>
                       <span className="font-math-serif text-sm font-semibold text-[var(--text-primary)] group-hover:underline block mt-1 truncate">
                         {mod.title}
@@ -230,7 +210,6 @@ export function StatisticsSidebar({ volume }: { volume: TocVolumeItem }) {
                       {mod.chapters.map((ch) => {
                         const chRoute = `/${volume.slug}/${mod.slug}/${ch.slug}`;
                         const active = pathname === chRoute;
-                        const isPub = ch.status === "published";
 
                         return (
                           <li key={ch.id}>
@@ -256,17 +235,6 @@ export function StatisticsSidebar({ volume }: { volume: TocVolumeItem }) {
                                 </span>
                                 {stripMathDelimiters(ch.title)}
                               </span>
-
-                              {isPub ? (
-                                <span className="text-[10px] font-tabular-mono px-1.5 py-0.5 border border-[var(--math-ink-y)] text-[var(--math-ink-y)] shrink-0">
-                                  LIVE
-                                </span>
-                              ) : (
-                                <Clock
-                                  className="w-3 h-3 text-[var(--text-muted)] shrink-0"
-                                  aria-hidden="true"
-                                />
-                              )}
                             </Link>
                           </li>
                         );

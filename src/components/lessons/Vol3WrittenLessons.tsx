@@ -18,7 +18,7 @@ export function SurfacesLevelCurvesLesson() {
           href="/multivariable-calculus/differential-calculus/partial-derivatives-tangent-planes"
           className="px-3 py-1.5 border border-[var(--border-subtle)] hover:border-[var(--math-ink-y)] bg-[var(--bg-canvas)] text-xs font-tabular-mono text-[var(--math-ink-y)] transition-colors shrink-0"
         >
-          Continue to Ch. 3.1.2 (Partials &amp; Planes) →
+          Continue to Ch. 3.1.3 (Partials &amp; Planes) →
         </Link>
       </div>
 
@@ -576,7 +576,7 @@ export function GradientDirectionalDerivativesLesson() {
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-[var(--border-subtle)] pb-3">
         <div>
           <span className="text-xs font-tabular-mono uppercase tracking-wider text-[var(--math-ink-lower)] block">
-            Directional Geometry &amp; Steepest Ascent • Ch. 3.1.3
+            Directional Geometry &amp; Steepest Ascent • Ch. 3.1.4
           </span>
           <h2 className="text-xl font-math-serif font-semibold text-[var(--text-primary)]">
             Cauchy–Schwarz Steepest Ascent, Level-Set Orthogonality &amp; Tangent Normals
@@ -644,7 +644,7 @@ export function LimitsDifferentiabilityLesson() {
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-[var(--border-subtle)] pb-3">
         <div>
           <span className="text-xs font-tabular-mono uppercase tracking-wider text-[var(--math-ink-x)] block">
-            Continuity &amp; Total Differentiability • Ch. 3.1.5
+            Continuity &amp; Total Differentiability • Ch. 3.1.2
           </span>
           <h2 className="text-xl font-math-serif font-semibold text-[var(--text-primary)]">
             Path-Test Disproofs, Polar Squeeze Bounds &amp; Fréchet Differentiability
@@ -711,7 +711,7 @@ export function MultivariableTaylorLesson() {
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-[var(--border-subtle)] pb-3">
         <div>
           <span className="text-xs font-tabular-mono uppercase tracking-wider text-[var(--math-ink-upper)] block">
-            Quadratic Approximation &amp; Remainder • Ch. 3.1.6
+            Quadratic Approximation &amp; Remainder • Ch. 3.1.5
           </span>
           <h2 className="text-xl font-math-serif font-semibold text-[var(--text-primary)]">
             Quadratic Hessian Forms, Lagrange Remainder &amp; Local Error Decay
@@ -762,7 +762,7 @@ export function MultivariableTaylorLesson() {
           </div>
           <p>
             At stationary points where linear slope vanishes, local sign behavior reduces directly to the definiteness
-            of <KaTeXMath math="H_f(\mathbf{a})" />—which drives Chapter 3.1.8&apos;s Second Derivative Test unless{" "}
+            of <KaTeXMath math="H_f(\mathbf{a})" />—which drives Chapter 3.1.7&apos;s Second Derivative Test unless{" "}
             <KaTeXMath math="\det H_f = 0" />.
           </p>
         </div>

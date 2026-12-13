@@ -244,7 +244,7 @@ export function DifferentiabilityErrorConeLab() {
         <div className="space-y-0.5">
           <div className="flex flex-wrap items-center gap-2">
             <span className="px-2 py-0.5 text-[11px] font-tabular-mono uppercase tracking-wider border border-[var(--math-ink-sweep)] text-[var(--math-ink-sweep)] bg-[var(--bg-canvas)]">
-              LAB 3.1.5B • TOTAL DIFFERENTIABILITY &amp; TANGENT GAP
+              LAB 3.1.2B • TOTAL DIFFERENTIABILITY &amp; TANGENT GAP
             </span>
             <span
               className={`px-2 py-0.5 text-[11px] font-tabular-mono border inline-flex items-center gap-1 ${

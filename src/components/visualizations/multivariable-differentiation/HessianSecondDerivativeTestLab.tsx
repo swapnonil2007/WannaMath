@@ -181,7 +181,7 @@ export function HessianSecondDerivativeTestLab() {
         <div className="space-y-0.5">
           <div className="flex flex-wrap items-center gap-2">
             <span className="px-2 py-0.5 text-[11px] font-tabular-mono uppercase tracking-wider border border-[var(--math-ink-upper)] text-[var(--math-ink-upper)] bg-[var(--bg-canvas)]">
-              LAB 3.1.8A • SECOND DERIVATIVE TEST (r, s, t &amp; D = rt − s²)
+              LAB 3.1.7A • SECOND DERIVATIVE TEST (r, s, t &amp; D = rt − s²)
             </span>
             <span
               className="px-2 py-0.5 text-[11px] font-tabular-mono border"

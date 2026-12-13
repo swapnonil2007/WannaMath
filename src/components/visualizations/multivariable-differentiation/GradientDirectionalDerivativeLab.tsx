@@ -244,7 +244,7 @@ export function GradientDirectionalDerivativeLab() {
         <div className="space-y-0.5">
           <div className="flex items-center gap-2">
             <span className="px-2 py-0.5 text-[11px] font-tabular-mono uppercase tracking-wider border border-[var(--math-ink-sweep)] text-[var(--math-ink-sweep)] bg-[var(--bg-canvas)]">
-              LAB 3.1.3 • DIRECTIONAL DERIVATIVE &amp; GRADIENT COMPASS
+              LAB 3.1.4A • DIRECTIONAL DERIVATIVE &amp; GRADIENT COMPASS
             </span>
             <span className="text-xs font-tabular-mono text-[var(--text-muted)]">
               {isCustom ? "Custom Equation" : activePreset.badge}

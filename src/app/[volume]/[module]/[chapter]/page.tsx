@@ -745,7 +745,7 @@ export default async function ChapterPage({
               >
                 <div className="space-y-2">
                   <span className="text-xs font-tabular-mono font-semibold text-[var(--math-ink-sweep)]">
-                    CHAPTER 1.2.5a • LIVE LAB
+                    CHAPTER 1.2.5a • INTERACTIVE LAB
                   </span>
                   <h3 className="font-math-serif text-xl font-semibold text-[var(--text-primary)]">
                     Rolle&apos;s Theorem
@@ -766,7 +766,7 @@ export default async function ChapterPage({
               >
                 <div className="space-y-2">
                   <span className="text-xs font-tabular-mono font-semibold text-[var(--math-ink-z)]">
-                    CHAPTER 1.2.5b • LIVE LAB
+                    CHAPTER 1.2.5b • INTERACTIVE LAB
                   </span>
                   <h3 className="font-math-serif text-xl font-semibold text-[var(--text-primary)]">
                     Lagrange&apos;s Mean Value Theorem
@@ -787,7 +787,7 @@ export default async function ChapterPage({
               >
                 <div className="space-y-2">
                   <span className="text-xs font-tabular-mono font-semibold text-[var(--math-ink-x)]">
-                    CHAPTER 1.2.5c • LIVE LAB
+                    CHAPTER 1.2.5c • INTERACTIVE LAB
                   </span>
                   <h3 className="font-math-serif text-xl font-semibold text-[var(--text-primary)]">
                     Cauchy&apos;s Mean Value Theorem

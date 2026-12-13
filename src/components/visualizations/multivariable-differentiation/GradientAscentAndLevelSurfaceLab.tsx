@@ -544,7 +544,7 @@ export function GradientAscentAndLevelSurfaceLab() {
       <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-2.5 border-b border-[var(--border-subtle)] pb-2.5">
         <div className="space-y-0.5">
           <span className="text-[11px] font-tabular-mono uppercase tracking-wider text-[var(--math-ink-sweep)] block">
-            Laboratory 3.1.3.2 • Gradient Flow, Contour Orthogonality &amp; 3D Surface Normals
+            Lab 3.1.4B • Gradient Flow, Contour Orthogonality &amp; 3D Surface Normals
           </span>
           <h2 className="font-math-serif text-lg sm:text-xl font-semibold text-[var(--text-primary)]">
             Gradient Ascent Trajectories, Polar Slope Rose &amp; 3D Level Surfaces

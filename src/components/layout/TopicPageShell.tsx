@@ -7,8 +7,6 @@ import {
   Cpu,
   FileText,
   Layers,
-  Clock,
-  CheckCircle2,
   GitBranch,
   HelpCircle,
 } from "lucide-react";
@@ -155,24 +153,10 @@ export function TopicPageShell({
             >
               CHAPTER {chapter.id} • {chapter.dimensionBadge ?? "2D + 3D"}
             </span>
-            <span className="px-2.5 py-0.5 text-xs font-tabular-mono border border-[var(--border-subtle)] bg-[var(--bg-panel)] text-[var(--text-secondary)] flex items-center gap-1">
-              {chapter.status === "published" ? (
-                <>
-                  <CheckCircle2
-                    className="w-3.5 h-3.5 text-[var(--math-ink-y)]"
-                    aria-hidden="true"
-                  />
-                  <span>Interactive Labs</span>
-                </>
-              ) : (
-                <>
-                  <Clock
-                    className="w-3.5 h-3.5 text-[var(--math-ink-diff)]"
-                    aria-hidden="true"
-                  />
-                  <span>In Progress</span>
-                </>
-              )}
+            <span className="px-2.5 py-0.5 text-xs font-tabular-mono border border-[var(--border-subtle)] bg-[var(--bg-panel)] text-[var(--text-secondary)]">
+              {chapter.labs.length > 0
+                ? `${chapter.labs.length} ${chapter.labs.length === 1 ? "Lab" : "Labs"}`
+                : "Overview"}
             </span>
             <span className="px-2.5 py-0.5 text-xs font-tabular-mono border border-[var(--border-subtle)] bg-[var(--bg-panel)] text-[var(--text-muted)]">
               ~{chapter.estimatedMinutes} min study

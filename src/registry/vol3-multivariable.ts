@@ -66,7 +66,7 @@ export const VOL3_MULTIVARIABLE: VolumeMetadata = {
             symbolicFormalizationLatex:
               "f(x,y) = k \\implies \\nabla f \\cdot d\\mathbf{r} = 0 \\text{ along level curve } C_k",
             edgeCasesAndBridge:
-              "Closely packed level curves indicate steep terrain—leading directly to directional rates of change via partial derivatives in Chapter 3.1.2.",
+              "Closely packed level curves indicate steep terrain—leading directly to multivariable limits and continuity in Chapter 3.1.2 and partial derivatives in Chapter 3.1.3.",
           },
           labs: [
             {
@@ -83,13 +83,83 @@ export const VOL3_MULTIVARIABLE: VolumeMetadata = {
         },
         {
           id: "3.1.2",
+          slug: "limits-and-differentiability",
+          title: "Multivariable Limits, Continuity & Differentiability",
+          subtitle:
+            "Test limits across lines y = mx, parabolas y = kx², and polar coordinates, and distinguish partial derivative existence from true total differentiability.",
+          status: "published",
+          estimatedMinutes: 35,
+          prerequisites: ["1.1.1", "1.1.2", "3.1.1"],
+          dimensionBadge: "2D + 3D",
+          accentHex: "#8D9FCE",
+          keyEquationsLatex: [
+            "\\lim_{(x,y)\\to(a,b)} f(x,y) = L \\iff \\forall \\varepsilon>0,\\,\\exists\\delta>0 : 0<\\|(x,y)-(a,b)\\|<\\delta \\implies |f-L|<\\varepsilon",
+            "\\lim_{(h,k)\\to(0,0)} \\frac{\\bigl|f(x_0+h,y_0+k) - \\bigl(f(x_0,y_0)+f_x h + f_y k\\bigr)\\bigr|}{\\sqrt{h^2+k^2}} = 0",
+          ],
+          engineeringContext:
+            "Shock fronts, stress concentration corners, and justifying smooth linearization models in control and continuum mechanics.",
+          heroActionLinks: [
+            {
+              label: "See Limit Formulas",
+              href: "/formulas/limits",
+              description: "Limit laws, trig/exponential limits & indeterminate forms",
+            },
+            {
+              label: "Multivariable Derivative Formulas",
+              href: "/formulas/multivariable-derivatives",
+              description: "Total differentiability criterion, partials & Clairaut theorem",
+            },
+          ],
+          heroIntro: {
+            questionToAsk:
+              "Why can a function approach $0$ along every straight line through $(a, b)$—or even have both partial derivatives $f_x$ and $f_y$—yet fail to have a 2D limit or tangent plane?",
+            briefExplanation: [
+              "Unlike 1D (where only left and right sides exist), approaching $(a, b)$ in $\\mathbb{R}^2$ allows infinitely many curved paths such as $y = mx$, $y = kx^2$, or spirals. Two paths yielding different values prove the limit does not exist, whereas proving $\\lim_{(x,y)\\to(a,b)} f(x, y) = L$ requires bounding $|f(x, y) - L| \\to 0$ uniformly across every direction (often using polar radius $r \\to 0$).",
+              "Even when $f_x$ and $f_y$ both exist at a point, total differentiability requires the linearization error ratio $\\frac{|f(x_0+h,y_0+k) - L(x_0+h,y_0+k)|}{\\sqrt{h^2+k^2}} \\to 0$. Continuous partials ($C^1$) guarantee differentiability, which guarantees continuity, whereas sharp creases like $\\sqrt{|xy|}$ break both.",
+            ],
+          },
+          pedagogicalRhythm: {
+            question:
+              "Why can a function approach zero along every straight line through the origin—or even possess both partial derivatives—yet fail to have a genuine limit or tangent plane?",
+            labInteraction:
+              "Test linear rays y = m x, parabolic paths y = k x², and polar squeezes r → 0 in Lab 3.1.2A, then measure the normalized linearization error ratio |f - L|/r across every angle θ in Lab 3.1.2B.",
+            symbolicFormalizationLatex:
+              "C^1 \\implies \\text{Totally Differentiable} \\implies \\text{Continuous} \\;\\text{AND}\\; \\exists f_x, f_y \\;(\\text{Converse fails!})",
+            edgeCasesAndBridge:
+              "Continuous first partial derivatives guarantee differentiability and continuity—leading directly into partial derivatives, chain rules, and tangent planes in Chapter 3.1.3.",
+          },
+          labs: [
+            {
+              id: "lab-3-1-2a",
+              slug: "multivariable-limits-paths",
+              title: "Path-Dependent Limits & Polar Squeeze Laboratory",
+              componentKey: "MultivariableLimitsPathsLab",
+              summary:
+                "Sweep rays y = mx, parabolas y = kx², and polar δ-disks approaching (0, 0).",
+              formulaLatex: "y = kx^2 \\;\\text{vs.}\\; r \\to 0",
+              dimensionBadge: "2D + 3D",
+            },
+            {
+              id: "lab-3-1-2b",
+              slug: "differentiability-error-cone",
+              title: "Total Differentiability & Normalized Error Cone Inspector",
+              componentKey: "DifferentiabilityErrorConeLab",
+              summary:
+                "Compare smooth surfaces against sharp cones and √|xy| creases where partials exist yet differentiability fails.",
+              formulaLatex: "\\frac{|E(h,k)|}{\\sqrt{h^2+k^2}} \\to 0",
+              dimensionBadge: "2D + 3D",
+            },
+          ],
+        },
+        {
+          id: "3.1.3",
           slug: "partial-derivatives-tangent-planes",
           title: "Partial Derivatives, Mixed Partials, Chain Rule & Tangent Planes",
           subtitle:
             "Slice surfaces into 1D partial curves, verify Clairaut's Theorem $f_{xy} = f_{yx}$, trace multivariable chain rule trees, and solve implicit surface tangents.",
           status: "published",
           estimatedMinutes: 40,
-          prerequisites: ["1.2.1", "1.2.2", "3.1.1"],
+          prerequisites: ["1.2.1", "1.2.2", "3.1.1", "3.1.2"],
           dimensionBadge: "2D + 3D",
           accentHex: "#96B898",
           keyEquationsLatex: [
@@ -117,15 +187,15 @@ export const VOL3_MULTIVARIABLE: VolumeMetadata = {
             question:
               "When a surface z = f(x,y) depends on two independent variables, how do first-order partials build a tangent plane—and how do second-order partials, chain rule pathways, and implicit equations generalize differentiation?",
             labInteraction:
-              "Inspect the x-slice, y-slice, and spanned tangent plane in Lab 3.1.2A, then explore mixed-partial Clairaut symmetry (plus Peano's counterexample), chain rule dependency trees, and implicit ellipsoid slopes in Lab 3.1.2B.",
+              "Inspect the x-slice, y-slice, and spanned tangent plane in Lab 3.1.3A, then explore mixed-partial Clairaut symmetry (plus Peano's counterexample), chain rule dependency trees, and implicit ellipsoid slopes in Lab 3.1.3B.",
             symbolicFormalizationLatex:
               "L(x,y) = f(x_0,y_0) + \\color{#8D9FCE}{f_x}(x-x_0) + \\color{#96B898}{f_y}(y-y_0), \\quad \\frac{dz}{dt} = \\nabla f \\cdot \\mathbf{r}'(t)",
             edgeCasesAndBridge:
-              "Coordinate partials only measure slope along the $x$ and $y$ axes—to find the slope in any arbitrary compass direction $\\hat{\\mathbf{u}}$, we package $\\langle f_x, f_y \\rangle$ into the gradient vector $\\nabla f$ in Chapter 3.1.3.",
+              "Coordinate partials only measure slope along the $x$ and $y$ axes—to find the slope in any arbitrary compass direction $\\hat{\\mathbf{u}}$, we package $\\langle f_x, f_y \\rangle$ into the gradient vector $\\nabla f$ in Chapter 3.1.4.",
           },
           labs: [
             {
-              id: "lab-3-1-2a",
+              id: "lab-3-1-3a",
               slug: "partial-tangent-plane-lab",
               title: "Partial Slice Curves & 3D Tangent Plane Linearization Lab",
               componentKey: "PartialDerivativeTangentPlaneLab",
@@ -135,7 +205,7 @@ export const VOL3_MULTIVARIABLE: VolumeMetadata = {
               dimensionBadge: "2D + 3D",
             },
             {
-              id: "lab-3-1-2b",
+              id: "lab-3-1-3b",
               slug: "higher-order-chain-implicit-lab",
               title: "Higher-Order Mixed Partials, Chain Rule & Implicit Differentiation Lab",
               componentKey: "HigherOrderChainImplicitLab",
@@ -147,14 +217,14 @@ export const VOL3_MULTIVARIABLE: VolumeMetadata = {
           ],
         },
         {
-          id: "3.1.3",
+          id: "3.1.4",
           slug: "gradient-directional-derivatives",
           title: "The Gradient Vector & Directional Derivatives",
           subtitle:
             "Rotate a vertical slicing plane in any unit direction u, trace gradient ascent/descent curves orthogonal to contours, and inspect 3D level-surface normals ∇F.",
           status: "published",
           estimatedMinutes: 40,
-          prerequisites: ["2.1.1", "3.1.2"],
+          prerequisites: ["2.1.1", "3.1.3"],
           dimensionBadge: "2D + 3D",
           accentHex: "#D35323",
           keyEquationsLatex: [
@@ -191,11 +261,11 @@ export const VOL3_MULTIVARIABLE: VolumeMetadata = {
             symbolicFormalizationLatex:
               "df = \\nabla f \\cdot d\\mathbf{r} \\implies D_{\\mathbf{u}}f = \\color{#D35323}{\\nabla f} \\cdot \\color{#8D9FCE}{\\mathbf{u}} = \\|\\nabla f\\|\\cos\\theta \\in [-\\|\\nabla f\\|,\\; +\\|\\nabla f\\|]",
             edgeCasesAndBridge:
-              "Because $D_{\\hat{\\mathbf{u}}} f = 0$ along a level curve or surface, $\\nabla f$ is strictly perpendicular to contours—powering Lagrange Multipliers (Ch. 3.1.4) and Vector Calculus Gradient & Conservative Fields (Ch. 3.3.1–3.3.3).",
+              "Because $D_{\\hat{\\mathbf{u}}} f = 0$ along a level curve or surface, $\\nabla f$ is strictly perpendicular to contours—leading into Taylor curvature (Ch. 3.1.5), extrema & Lagrange Multipliers (Ch. 3.1.7–3.1.8), and Vector Calculus (Ch. 3.3.1–3.3.3).",
           },
           labs: [
             {
-              id: "lab-3-1-3a",
+              id: "lab-3-1-4a",
               slug: "directional-derivative-compass",
               title: "Directional Derivative Slicing Plane & Gradient Compass Lab",
               componentKey: "GradientDirectionalDerivativeLab",
@@ -205,7 +275,7 @@ export const VOL3_MULTIVARIABLE: VolumeMetadata = {
               dimensionBadge: "2D + 3D",
             },
             {
-              id: "lab-3-1-3b",
+              id: "lab-3-1-4b",
               slug: "gradient-flow-level-surface-normal",
               title: "Gradient Flow, Polar Slope Rose & 3D Level Surface Normal Lab",
               componentKey: "GradientAscentAndLevelSurfaceLab",
@@ -217,138 +287,14 @@ export const VOL3_MULTIVARIABLE: VolumeMetadata = {
           ],
         },
         {
-          id: "3.1.4",
-          slug: "lagrange-multipliers",
-          title: "Lagrange Multipliers & Constrained Optimization",
-          subtitle:
-            "Walk along a constraint curve g(x,y) = c until its normal ∇g aligns parallel with the objective gradient ∇f = λ∇g.",
-          status: "published",
-          estimatedMinutes: 30,
-          prerequisites: ["3.1.3"],
-          dimensionBadge: "2D + 3D",
-          accentHex: "#B95869",
-          keyEquationsLatex: [
-            "\\nabla f(x,y) = \\lambda\\,\\nabla g(x,y), \\qquad g(x,y) = c",
-          ],
-          engineeringContext:
-            "Minimum-weight structural design under stress constraints, portfolio optimization, and maximum entropy.",
-          heroActionLinks: [
-            {
-              label: "See Multivariable Derivative Formulas",
-              href: "/formulas/multivariable-derivatives",
-              description: "Lagrange multipliers, Hessian extrema & implicit derivatives",
-            },
-          ],
-          heroIntro: {
-            questionToAsk:
-              "When motion is restricted to a constraint curve $g(x, y) = c$, why must the objective gradient $\\nabla f$ and constraint gradient $\\nabla g$ line up parallel at an extremum?",
-            briefExplanation: [
-              "Picture walking along the constraint curve $g(x, y) = c$. If $\\nabla f$ still has any nonzero push tangent to the curve, stepping slightly forward or backward changes $f$; therefore, at a constrained extremum, $\\nabla f$ must be perpendicular to the constraint, aligning collinearly with the constraint normal: $\\nabla f(x^*, y^*) = \\lambda\\,\\nabla g(x^*, y^*)$.",
-              "Always check the regularity hypothesis $\\nabla g \\neq \\mathbf{0}$ (any constraint cusp or boundary endpoint where $\\nabla g = \\mathbf{0}$ must be tested separately). In practice, $\\lambda = \\frac{df^*}{dc}$ equals the sensitivity rate showing how fast the optimal value shifts when constraint budget $c$ relaxes.",
-            ],
-          },
-          pedagogicalRhythm: {
-            question:
-              "When our movement is restricted to a constraint path g(x,y) = c, why must the objective contour f(x,y) = k be tangent to the constraint curve at an extremum?",
-            labInteraction:
-              "Scrub parameter t along the constraint curve or click Snap to Max / Snap to Min to observe ∇f aligning collinearly with the constraint normal ∇g while df/ds = ∇f · T vanishes.",
-            symbolicFormalizationLatex:
-              "\\frac{df}{ds} = \\nabla f \\cdot \\hat{\\mathbf{T}} = 0 \\iff \\color{#D35323}{\\nabla f(x^*,y^*)} = \\lambda\\,\\color{#8D9FCE}{\\nabla g(x^*,y^*)}",
-            edgeCasesAndBridge:
-              "Watch for constraint cusps where ∇g = 0 (regularity fails and must be checked separately alongside endpoints). Next, Chapter 3.1.5 examines multivariable limits and exact differentiability criteria before we classify unconstrained extrema in Chapter 3.1.8.",
-          },
-          labs: [
-            {
-              id: "lab-3-1-4a",
-              slug: "lagrange-contour-tangency",
-              title: "Constrained Contour Tangency & Gradient Alignment Inspector",
-              componentKey: "LagrangeMultipliersLab",
-              summary:
-                "Scrub along constraint path g(x,y) = c and observe where ∇f × ∇g = 0.",
-              formulaLatex: "\\nabla f = \\lambda \\nabla g",
-              dimensionBadge: "2D + 3D",
-            },
-          ],
-        },
-        {
           id: "3.1.5",
-          slug: "limits-and-differentiability",
-          title: "Multivariable Limits, Continuity & Differentiability",
-          subtitle:
-            "Test limits across lines y = mx, parabolas y = kx², and polar coordinates, and distinguish partial derivative existence from true total differentiability.",
-          status: "published",
-          estimatedMinutes: 35,
-          prerequisites: ["1.1.1", "1.1.2", "3.1.1", "3.1.2"],
-          dimensionBadge: "2D + 3D",
-          accentHex: "#8D9FCE",
-          keyEquationsLatex: [
-            "\\lim_{(x,y)\\to(a,b)} f(x,y) = L \\iff \\forall \\varepsilon>0,\\,\\exists\\delta>0 : 0<\\|(x,y)-(a,b)\\|<\\delta \\implies |f-L|<\\varepsilon",
-            "\\lim_{(h,k)\\to(0,0)} \\frac{\\bigl|f(x_0+h,y_0+k) - \\bigl(f(x_0,y_0)+f_x h + f_y k\\bigr)\\bigr|}{\\sqrt{h^2+k^2}} = 0",
-          ],
-          engineeringContext:
-            "Shock fronts, stress concentration corners, and justifying smooth linearization models in control and continuum mechanics.",
-          heroActionLinks: [
-            {
-              label: "See Limit Formulas",
-              href: "/formulas/limits",
-              description: "Limit laws, trig/exponential limits & indeterminate forms",
-            },
-            {
-              label: "Multivariable Derivative Formulas",
-              href: "/formulas/multivariable-derivatives",
-              description: "Total differentiability criterion, partials & Clairaut theorem",
-            },
-          ],
-          heroIntro: {
-            questionToAsk:
-              "Why can a function approach $0$ along every straight line through $(a, b)$—or even have both partial derivatives $f_x$ and $f_y$—yet fail to have a 2D limit or tangent plane?",
-            briefExplanation: [
-              "Unlike 1D (where only left and right sides exist), approaching $(a, b)$ in $\\mathbb{R}^2$ allows infinitely many curved paths such as $y = mx$, $y = kx^2$, or spirals. Two paths yielding different values prove the limit does not exist, whereas proving $\\lim_{(x,y)\\to(a,b)} f(x, y) = L$ requires bounding $|f(x, y) - L| \\to 0$ uniformly across every direction (often using polar radius $r \\to 0$).",
-              "Even when $f_x$ and $f_y$ both exist at a point, total differentiability requires the linearization error ratio $\\frac{|f(x_0+h,y_0+k) - L(x_0+h,y_0+k)|}{\\sqrt{h^2+k^2}} \\to 0$. Continuous partials ($C^1$) guarantee differentiability, which guarantees continuity, whereas sharp creases like $\\sqrt{|xy|}$ break both.",
-            ],
-          },
-          pedagogicalRhythm: {
-            question:
-              "Why can a function approach zero along every straight line through the origin—or even possess both partial derivatives—yet fail to have a genuine limit or tangent plane?",
-            labInteraction:
-              "Test linear rays y = m x, parabolic paths y = k x², and polar squeezes r → 0 in Lab 3.1.5A, then measure the normalized linearization error ratio |f - L|/r across every angle θ in Lab 3.1.5B.",
-            symbolicFormalizationLatex:
-              "C^1 \\implies \\text{Totally Differentiable} \\implies \\text{Continuous} \\;\\text{AND}\\; \\exists f_x, f_y \\;(\\text{Converse fails!})",
-            edgeCasesAndBridge:
-              "Once a function is smooth (Cᵏ), we can go beyond the first-order tangent plane by building higher-degree Taylor polynomial approximations in Chapter 3.1.6.",
-          },
-          labs: [
-            {
-              id: "lab-3-1-5a",
-              slug: "multivariable-limits-paths",
-              title: "Path-Dependent Limits & Polar Squeeze Laboratory",
-              componentKey: "MultivariableLimitsPathsLab",
-              summary:
-                "Sweep rays y = mx, parabolas y = kx², and polar δ-disks approaching (0, 0).",
-              formulaLatex: "y = kx^2 \\;\\text{vs.}\\; r \\to 0",
-              dimensionBadge: "2D + 3D",
-            },
-            {
-              id: "lab-3-1-5b",
-              slug: "differentiability-error-cone",
-              title: "Total Differentiability & Normalized Error Cone Inspector",
-              componentKey: "DifferentiabilityErrorConeLab",
-              summary:
-                "Compare smooth surfaces against sharp cones and √|xy| creases where partials exist yet differentiability fails.",
-              formulaLatex: "\\frac{|E(h,k)|}{\\sqrt{h^2+k^2}} \\to 0",
-              dimensionBadge: "2D + 3D",
-            },
-          ],
-        },
-        {
-          id: "3.1.6",
           slug: "taylor-expansions",
           title: "Taylor Expansions: Single-Variable & Multivariable",
           subtitle:
             "Osculating 1D Taylor polynomials $T_n(x)$, Lagrange remainder bounds, and 2D quadratic Hessian expansions $T_2(x,y)$ around $(x_0, y_0)$.",
           status: "published",
           estimatedMinutes: 35,
-          prerequisites: ["3.1.2", "3.1.5"],
+          prerequisites: ["3.1.2", "3.1.3"],
           dimensionBadge: "2D + 3D",
           accentHex: "#FBEAA4",
           keyEquationsLatex: [
@@ -381,15 +327,15 @@ export const VOL3_MULTIVARIABLE: VolumeMetadata = {
             question:
               "How do higher-order derivatives let a simple polynomial match not just a function's height and slope, but also its 1D and 2D curvature around an operating point?",
             labInteraction:
-              "Vary degree $n$ and center $x_0$ in Lab 3.1.6A to see the Lagrange remainder $|R_n(x)|$ shrink inside the convergence disk, then compare $T_1$ tangent planes against quadratic Hessian bowls $T_2(x,y)$ in Lab 3.1.6B.",
+              "Vary degree $n$ and center $x_0$ in Lab 3.1.5A to see the Lagrange remainder $|R_n(x)|$ shrink inside the convergence disk, then compare $T_1$ tangent planes against quadratic Hessian bowls $T_2(x,y)$ in Lab 3.1.5B.",
             symbolicFormalizationLatex:
               "T_2(\\mathbf{p}_0 + \\mathbf{h}) = f(\\mathbf{p}_0) + \\color{#8D9FCE}{\\nabla f \\cdot \\mathbf{h}} + \\frac{1}{2}\\color{#D35323}{\\mathbf{h}^T \\mathbf{H}_f \\mathbf{h}}",
             edgeCasesAndBridge:
-              "Near singularities or poles (such as $1/(1-x)$ at $x = 1$), Taylor series diverge outside the distance to the nearest singularity; meanwhile the quadratic Hessian form $\\frac{1}{2}\\mathbf{h}^T H \\mathbf{h}$ directly powers the Second Derivative Test in Chapter 3.1.8.",
+              "Near singularities or poles (such as $1/(1-x)$ at $x = 1$), Taylor series diverge outside the distance to the nearest singularity; meanwhile the quadratic Hessian form $\\frac{1}{2}\\mathbf{h}^T H \\mathbf{h}$ directly powers the Second Derivative Test in Chapter 3.1.7.",
           },
           labs: [
             {
-              id: "lab-3-1-6a",
+              id: "lab-3-1-5a",
               slug: "single-variable-taylor-lab",
               title: "Single-Variable Taylor Polynomial & Remainder Band Lab",
               componentKey: "SingleVariableTaylorLab",
@@ -398,7 +344,7 @@ export const VOL3_MULTIVARIABLE: VolumeMetadata = {
               dimensionBadge: "2D",
             },
             {
-              id: "lab-3-1-6b",
+              id: "lab-3-1-5b",
               slug: "multivariable-taylor-hessian-lab",
               title: "Multivariable 2D Taylor & Quadratic Hessian Surface Lab",
               componentKey: "MultivariableTaylorHessianLab",
@@ -409,14 +355,14 @@ export const VOL3_MULTIVARIABLE: VolumeMetadata = {
           ],
         },
         {
-          id: "3.1.7",
+          id: "3.1.6",
           slug: "homogeneous-functions-eulers-theorem",
           title: "Homogeneous Functions & Euler's Theorems",
           subtitle:
             "Radial scaling invariance $f(tx, ty) = t^n f(x, y)$, 1st-order Euler theorem $x f_x + y f_y = n f$, and 2nd-order identity $x^2 f_{xx} + 2xy f_{xy} + y^2 f_{yy} = n(n-1)f$.",
           status: "published",
           estimatedMinutes: 35,
-          prerequisites: ["3.1.2"],
+          prerequisites: ["3.1.3"],
           dimensionBadge: "2D + 3D",
           accentHex: "#029091",
           keyEquationsLatex: [
@@ -444,7 +390,7 @@ export const VOL3_MULTIVARIABLE: VolumeMetadata = {
             question:
               "If scaling every coordinate radially by a factor $t$ scales output by $t^n$, what universal partial differential equation must all such surfaces satisfy—both at 1st and 2nd order?",
             labInteraction:
-              "Slide scale factor $t$ along rays in Lab 3.1.7A to verify $f(tx, ty) = t^n f(x,y)$ and $x f_x + y f_y = n f$, then test 2nd-order Euler identities and disguised inverse-trig homogeneous forms in Lab 3.1.7B.",
+              "Slide scale factor $t$ along rays in Lab 3.1.6A to verify $f(tx, ty) = t^n f(x,y)$ and $x f_x + y f_y = n f$, then test 2nd-order Euler identities and disguised inverse-trig homogeneous forms in Lab 3.1.6B.",
             symbolicFormalizationLatex:
               "\\color{#8D9FCE}{x}\\frac{\\partial f}{\\partial x} + \\color{#96B898}{y}\\frac{\\partial f}{\\partial y} = nf \\implies \\color{#D35323}{x^2 f_{xx} + 2xy f_{xy} + y^2 f_{yy}} = n(n-1)f",
             edgeCasesAndBridge:
@@ -452,7 +398,7 @@ export const VOL3_MULTIVARIABLE: VolumeMetadata = {
           },
           labs: [
             {
-              id: "lab-3-1-7a",
+              id: "lab-3-1-6a",
               slug: "homogeneous-scaling-ray-lab",
               title: "Radial Scaling $f(tx, ty) = t^n f(x,y)$ & 1st-Order Euler Lab",
               componentKey: "HomogeneousScalingRayLab",
@@ -461,7 +407,7 @@ export const VOL3_MULTIVARIABLE: VolumeMetadata = {
               dimensionBadge: "2D + 3D",
             },
             {
-              id: "lab-3-1-7b",
+              id: "lab-3-1-6b",
               slug: "eulers-theorem-second-order-lab",
               title: "2nd-Order Euler Identity & Composite Homogeneous Deductions",
               componentKey: "EulersTheoremSecondOrderLab",
@@ -472,14 +418,14 @@ export const VOL3_MULTIVARIABLE: VolumeMetadata = {
           ],
         },
         {
-          id: "3.1.8",
+          id: "3.1.7",
           slug: "maxima-minima-extrema",
           title: "Maxima & Minima: General Method & Second Derivative Test",
           subtitle:
             "Classify critical points via the Hessian discriminant $D = rt - s^2 = f_{xx} f_{yy} - f_{xy}^2$ and resolve $D = 0$ degeneracies using $\\Delta f$ sign-change analysis.",
           status: "published",
           estimatedMinutes: 35,
-          prerequisites: ["3.1.4", "3.1.6"],
+          prerequisites: ["3.1.3", "3.1.5"],
           dimensionBadge: "2D + 3D",
           accentHex: "#B95869",
           keyEquationsLatex: [
@@ -507,15 +453,15 @@ export const VOL3_MULTIVARIABLE: VolumeMetadata = {
             question:
               "Once ∇f = 0 locates a stationary plateau, how does second-order curvature D = rt - s² classify bowls vs. saddles—and what happens when D = 0 renders the Hessian test inconclusive?",
             labInteraction:
-              "Inspect Hessian eigenvalues and discriminant D = rt - s² on multi-critical surfaces in Lab 3.1.8A, then probe rays and parabolic curves y = kx² when D = 0 (including Peano's counterexample) in Lab 3.1.8B.",
+              "Inspect Hessian eigenvalues and discriminant D = rt - s² on multi-critical surfaces in Lab 3.1.7A, then probe rays and parabolic curves y = kx² when D = 0 (including Peano's counterexample) in Lab 3.1.7B.",
             symbolicFormalizationLatex:
               "D = \\det(\\mathbf{H}_f) = rt - s^2 > 0 \\;\\text{with}\\; r>0 \\implies \\text{Local Min}; \\quad D=0 \\implies \\text{Inspect } \\Delta f(h,k)",
             edgeCasesAndBridge:
-              "While Module 3.1 Chapters 3.1.1–3.1.8 explore scalar landscapes in Rⁿ, real engineering states evolve dynamically in time—leading directly into the nested Differential Equations parent starting in Chapter 3.1.9.",
+              "Once unconstrained critical points are classified, restricting motion to a boundary or constraint equation $g(x, y) = c$ leads directly to Lagrange Multipliers in Chapter 3.1.8.",
           },
           labs: [
             {
-              id: "lab-3-1-8a",
+              id: "lab-3-1-7a",
               slug: "hessian-second-derivative-test",
               title: "3D Critical Point Classifier & Hessian Eigen-Curvature Lab",
               componentKey: "HessianSecondDerivativeTestLab",
@@ -524,12 +470,66 @@ export const VOL3_MULTIVARIABLE: VolumeMetadata = {
               dimensionBadge: "2D + 3D",
             },
             {
-              id: "lab-3-1-8b",
+              id: "lab-3-1-7b",
               slug: "general-method-degenerate-extrema",
               title: "General Sign-Change Method for D = 0 & Peano's Saddle",
               componentKey: "GeneralMethodDegenerateExtremaLab",
               summary: "Probe rays & parabolas when D = 0 leaves the second derivative test inconclusive.",
               formulaLatex: "(y-x^2)(y-2x^2)",
+              dimensionBadge: "2D + 3D",
+            },
+          ],
+        },
+        {
+          id: "3.1.8",
+          slug: "lagrange-multipliers",
+          title: "Lagrange Multipliers & Constrained Optimization",
+          subtitle:
+            "Walk along a constraint curve g(x,y) = c until its normal ∇g aligns parallel with the objective gradient ∇f = λ∇g.",
+          status: "published",
+          estimatedMinutes: 30,
+          prerequisites: ["3.1.4", "3.1.7"],
+          dimensionBadge: "2D + 3D",
+          accentHex: "#B95869",
+          keyEquationsLatex: [
+            "\\nabla f(x,y) = \\lambda\\,\\nabla g(x,y), \\qquad g(x,y) = c",
+          ],
+          engineeringContext:
+            "Minimum-weight structural design under stress constraints, portfolio optimization, and maximum entropy.",
+          heroActionLinks: [
+            {
+              label: "See Multivariable Derivative Formulas",
+              href: "/formulas/multivariable-derivatives",
+              description: "Lagrange multipliers, Hessian extrema & implicit derivatives",
+            },
+          ],
+          heroIntro: {
+            questionToAsk:
+              "When motion is restricted to a constraint curve $g(x, y) = c$, why must the objective gradient $\\nabla f$ and constraint gradient $\\nabla g$ line up parallel at an extremum?",
+            briefExplanation: [
+              "Picture walking along the constraint curve $g(x, y) = c$. If $\\nabla f$ still has any nonzero push tangent to the curve, stepping slightly forward or backward changes $f$; therefore, at a constrained extremum, $\\nabla f$ must be perpendicular to the constraint, aligning collinearly with the constraint normal: $\\nabla f(x^*, y^*) = \\lambda\\,\\nabla g(x^*, y^*)$.",
+              "Always check the regularity hypothesis $\\nabla g \\neq \\mathbf{0}$ (any constraint cusp or boundary endpoint where $\\nabla g = \\mathbf{0}$ must be tested separately). In practice, $\\lambda = \\frac{df^*}{dc}$ equals the sensitivity rate showing how fast the optimal value shifts when constraint budget $c$ relaxes.",
+            ],
+          },
+          pedagogicalRhythm: {
+            question:
+              "When our movement is restricted to a constraint path g(x,y) = c, why must the objective contour f(x,y) = k be tangent to the constraint curve at an extremum?",
+            labInteraction:
+              "Scrub parameter t along the constraint curve or click Snap to Max / Snap to Min to observe ∇f aligning collinearly with the constraint normal ∇g while df/ds = ∇f · T vanishes.",
+            symbolicFormalizationLatex:
+              "\\frac{df}{ds} = \\nabla f \\cdot \\hat{\\mathbf{T}} = 0 \\iff \\color{#D35323}{\\nabla f(x^*,y^*)} = \\lambda\\,\\color{#8D9FCE}{\\nabla g(x^*,y^*)}",
+            edgeCasesAndBridge:
+              "Watch for constraint cusps where ∇g = 0 (regularity fails and must be checked separately alongside endpoints). Next, Module 3.1 transitions from scalar extrema in Rⁿ to dynamic Differential Equations starting in Chapter 3.1.9.",
+          },
+          labs: [
+            {
+              id: "lab-3-1-8a",
+              slug: "lagrange-contour-tangency",
+              title: "Constrained Contour Tangency & Gradient Alignment Inspector",
+              componentKey: "LagrangeMultipliersLab",
+              summary:
+                "Scrub along constraint path g(x,y) = c and observe where ∇f × ∇g = 0.",
+              formulaLatex: "\\nabla f = \\lambda \\nabla g",
               dimensionBadge: "2D + 3D",
             },
           ],
@@ -542,7 +542,7 @@ export const VOL3_MULTIVARIABLE: VolumeMetadata = {
             "Solve linear first-order differential equations $y' + P(x)y = Q(x)$ via $\\mu(x) = e^{\\int P\\,dx}$ and linearize Bernoulli equations via $v = y^{1-n}$.",
           status: "published",
           estimatedMinutes: 35,
-          prerequisites: ["3.1.2", "3.2.1"],
+          prerequisites: ["3.1.3", "3.2.1"],
           dimensionBadge: "Dual 2D",
           accentHex: "#D35323",
           subParent: {
@@ -960,7 +960,7 @@ export const VOL3_MULTIVARIABLE: VolumeMetadata = {
             "Understand the Jacobian matrix and determinant |det J| as the local area/volume distortion factor via continuous (u,v) → (x,y) grid morphing and tangent parallelograms.",
           status: "published",
           estimatedMinutes: 40,
-          prerequisites: ["2.2.2", "3.1.2", "3.2.1", "3.2.3"],
+          prerequisites: ["2.2.2", "3.1.3", "3.2.1", "3.2.3"],
           dimensionBadge: "Dual 2D & 3D",
           accentHex: "#D35323",
           engineeringContext:
@@ -1168,7 +1168,7 @@ export const VOL3_MULTIVARIABLE: VolumeMetadata = {
             "Input any 2D scalar field f(x,y) or 3D scalar point function φ(x,y,z), evaluate ∇φ at a chosen point P, inspect tangent planes, and visualize contour & level-surface orthogonality.",
           status: "published",
           estimatedMinutes: 35,
-          prerequisites: ["3.1.2", "3.1.3"],
+          prerequisites: ["3.1.3", "3.1.4"],
           dimensionBadge: "2D + 3D",
           accentHex: "#D35323",
           keyEquationsLatex: [

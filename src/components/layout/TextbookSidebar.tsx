@@ -4,11 +4,9 @@ import React, { useEffect, useId, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {
-  BookOpen,
-  CheckCircle2,
   ChevronDown,
   ChevronRight,
-  Clock,
+  Sigma,
   X,
 } from "lucide-react";
 import { getAdaptiveAccentInk } from "@/lib/accentInk";
@@ -72,7 +70,7 @@ export function TextbookSidebar({ volumes }: { volumes: TocVolumeItem[] }) {
         aria-controls={dialogId}
         className="min-h-[36px] px-2.5 sm:px-3 py-1.5 border border-[var(--border-strong)] bg-[var(--bg-canvas)] hover:bg-[var(--bg-panel-elevated)] text-xs font-tabular-mono font-medium text-[var(--text-primary)] flex items-center gap-1.5 sm:gap-2 cursor-pointer transition-colors whitespace-nowrap"
       >
-        <BookOpen className="w-3.5 h-3.5 text-[var(--math-ink-z)]" aria-hidden="true" />
+        <Sigma className="w-3.5 h-3.5 text-[var(--math-ink-z)]" aria-hidden="true" />
         <span>Engineering Math</span>
       </button>
 
@@ -118,12 +116,6 @@ export function TextbookSidebar({ volumes }: { volumes: TocVolumeItem[] }) {
             {volumes.map((vol) => {
               const isExpanded = Boolean(expandedVolumes[vol.slug]);
               const panelId = `toc-vol-${vol.slug}`;
-              const publishedCount = vol.modules.reduce(
-                (acc, m) =>
-                  acc +
-                  m.chapters.filter((c) => c.status === "published").length,
-                0
-              );
 
               return (
                 <div
@@ -146,19 +138,9 @@ export function TextbookSidebar({ volumes }: { volumes: TocVolumeItem[] }) {
                         >
                           VOL. {vol.volumeNumber}
                         </span>
-                        {publishedCount > 0 ? (
-                          <span className="text-[10px] font-tabular-mono text-[var(--math-ink-y)] flex items-center gap-1">
-                            <CheckCircle2
-                              className="w-3 h-3"
-                              aria-hidden="true"
-                            />
-                            <span>{publishedCount} Live</span>
-                          </span>
-                        ) : (
-                          <span className="text-[10px] font-tabular-mono text-[var(--text-muted)]">
-                            {vol.modules.length} Modules
-                          </span>
-                        )}
+                        <span className="text-[10px] font-tabular-mono text-[var(--text-muted)]">
+                          {vol.modules.length} Modules
+                        </span>
                       </div>
                       <span className="font-math-serif text-sm font-semibold text-[var(--text-primary)] group-hover:underline block mt-1 truncate">
                         {vol.title}
@@ -208,7 +190,6 @@ export function TextbookSidebar({ volumes }: { volumes: TocVolumeItem[] }) {
                             const renderChapterLink = (ch: (typeof mod.chapters)[number]) => {
                               const chRoute = `/${vol.slug}/${mod.slug}/${ch.slug}`;
                               const active = pathname === chRoute;
-                              const isPub = ch.status === "published";
                               return (
                                 <li key={ch.id}>
                                   <Link
@@ -233,17 +214,6 @@ export function TextbookSidebar({ volumes }: { volumes: TocVolumeItem[] }) {
                                       </span>
                                       {stripMathDelimiters(ch.title)}
                                     </span>
-
-                                    {isPub ? (
-                                      <span className="text-[10px] font-tabular-mono px-1.5 py-0.5 border border-[var(--math-ink-y)] text-[var(--math-ink-y)] shrink-0">
-                                        LIVE
-                                      </span>
-                                    ) : (
-                                      <Clock
-                                        className="w-3 h-3 text-[var(--text-muted)] shrink-0"
-                                        aria-hidden="true"
-                                      />
-                                    )}
                                   </Link>
                                 </li>
                               );
