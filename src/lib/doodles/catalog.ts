@@ -97,7 +97,7 @@ export const DOODLE_CATALOG = {
     height: 374,
     facing: "center",
     tone: "color",
-    defaultWhisper: "Our butterfly palette",
+    defaultWhisper: "Our Engineer Butterfly yoo hooooo!!!",
   },
   "cat-confused": {
     file: "cat-confused.png",
