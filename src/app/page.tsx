@@ -31,6 +31,7 @@ import {
   buildPageMetadata,
 } from "@/lib/seo/siteConfig";
 import { getAdaptiveAccentInk } from "@/lib/accentInk";
+import { Doodle } from "@/components/doodles/Doodle";
 
 export const metadata: Metadata = buildPageMetadata({
   title: "Home",
@@ -144,19 +145,19 @@ const STARTER_TRAILS = [
     links: [
       {
         label: "S.1.1 Histograms & Density",
-        href: "/statistics/descriptive-statistics/data-types-histograms-eda",
+        href: "/statistics/exploratory-data-analysis/data-types-histograms-eda",
       },
       {
         label: "S.2.2 Bayes' Theorem",
-        href: "/statistics/probability-foundations-discrete/conditional-probability-bayes-theorem",
+        href: "/statistics/probability-axioms-bayes/conditional-multiplication-total-probability-bayes",
       },
       {
-        label: "S.3.2 Central Limit Theorem",
-        href: "/statistics/sampling-central-limit-theorem/law-of-large-numbers-central-limit-theorem",
+        label: "S.8.1 Central Limit Theorem",
+        href: "/statistics/sampling-distributions-clt/law-of-large-numbers-central-limit-theorem",
       },
       {
-        label: "S.6.1 OLS & Anscombe Quartet",
-        href: "/statistics/regression-bayesian-advanced/correlation-ols-linear-regression",
+        label: "S.11.1 OLS & Anscombe Quartet",
+        href: "/statistics/regression-bayesian-modeling/correlation-ols-linear-regression",
       },
     ],
   },
@@ -198,7 +199,7 @@ const STARTER_TRAILS = [
     accentHex: "#AAA36D",
     icon: <FileText className="w-5 h-5" aria-hidden="true" />,
     primaryHref: "/formulas",
-    primaryLabel: "Open All 20 Formula Sheets",
+    primaryLabel: "Open All 22 Formula Sheets",
     links: [
       {
         label: "Limits Formula Sheet",
@@ -213,7 +214,7 @@ const STARTER_TRAILS = [
         href: "/formulas/integrals",
       },
       {
-        label: "All 103 Topics Directory",
+        label: "All 116 Topics Directory",
         href: "/roadmap",
       },
     ],
@@ -241,6 +242,10 @@ export default function HomePage() {
       ),
     0
   );
+  const statsLabs = statsVolume.modules.reduce(
+    (acc, m) => acc + m.chapters.reduce((cAcc, c) => cAcc + c.labs.length, 0),
+    0
+  );
 
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10 space-y-14">
@@ -253,14 +258,25 @@ export default function HomePage() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
           {/* Left Hero Story */}
           <div className="lg:col-span-7 space-y-5">
-            <div className="inline-flex items-center gap-2 px-3 py-1 border border-[var(--border-strong)] bg-[var(--bg-panel)] text-xs font-tabular-mono text-[var(--text-secondary)]">
-              <Sparkles
-                className="w-3.5 h-3.5 text-[var(--math-ink-diff)]"
-                aria-hidden="true"
+            <div className="flex items-center justify-between gap-3">
+              <div className="inline-flex items-center gap-2 px-3 py-1 border border-[var(--border-strong)] bg-[var(--bg-panel)] text-xs font-tabular-mono text-[var(--text-secondary)]">
+                <Sparkles
+                  className="w-3.5 h-3.5 text-[var(--math-ink-diff)]"
+                  aria-hidden="true"
+                />
+                <span>
+                  100% Free Interactive Mathematics &amp; Statistics Textbook
+                </span>
+              </div>
+              <Doodle
+                id="butterfly"
+                maxWidth={64}
+                maxHeight={58}
+                eager
+                whisperPlacement="bottom"
+                whisperAlign="right"
+                className="hidden sm:inline-flex"
               />
-              <span>
-                100% Free Interactive Mathematics &amp; Statistics Textbook
-              </span>
             </div>
 
             <h1 className="font-math-serif text-4xl sm:text-5xl font-semibold text-[var(--text-primary)] tracking-tight leading-[1.08]">
@@ -346,7 +362,7 @@ export default function HomePage() {
             aria-label="4-Stop Math Adventure Itinerary"
             className="lg:col-span-5 border border-[var(--border-strong)] bg-[var(--bg-panel)] p-5 space-y-4"
           >
-            <div className="flex items-center justify-between border-b border-[var(--border-subtle)] pb-3">
+            <div className="flex items-center justify-between border-b border-[var(--border-subtle)] pb-3 gap-3">
               <div>
                 <span className="text-[11px] font-tabular-mono uppercase tracking-wider text-[var(--math-ink-z)] block">
                   FIRST-TIME VISITOR TOUR
@@ -355,9 +371,13 @@ export default function HomePage() {
                   Your 60-Second Adventure Map
                 </h2>
               </div>
-              <Compass
-                className="w-5 h-5 text-[var(--math-ink-x)]"
-                aria-hidden="true"
+              <Doodle
+                id="compass"
+                maxWidth={54}
+                maxHeight={54}
+                eager
+                whisperPlacement="bottom"
+                whisperAlign="right"
               />
             </div>
 
@@ -425,10 +445,19 @@ export default function HomePage() {
               Take a 4-Stop Walk Through Wanna Math
             </h2>
           </div>
-          <p className="font-math-serif text-sm text-[var(--text-secondary)] max-w-md">
-            Try four essential ideas right here—then open any matching full chapter
-            laboratory with one click.
-          </p>
+          <div className="flex items-center gap-4">
+            <p className="font-math-serif text-sm text-[var(--text-secondary)] max-w-md">
+              Try four essential ideas right here—then open any matching full chapter
+              laboratory with one click.
+            </p>
+            <Doodle
+              id="click"
+              maxWidth={52}
+              maxHeight={54}
+              whisperAlign="right"
+              className="hidden sm:inline-flex"
+            />
+          </div>
         </div>
 
         <span id="adventure-limits" className="sr-only" aria-hidden="true" />
@@ -446,21 +475,39 @@ export default function HomePage() {
         {/* 4-Step Chapter Method */}
         <div className="border border-[var(--border-strong)] bg-[var(--bg-panel)] p-5 sm:p-6 space-y-5">
           <div className="flex flex-wrap items-end justify-between gap-3 border-b border-[var(--border-subtle)] pb-3">
-            <div>
-              <span className="text-xs font-tabular-mono uppercase tracking-wider text-[var(--math-ink-y)] block">
-                OUR TEACHING LOOP
-              </span>
-              <h2 className="font-math-serif text-2xl sm:text-3xl font-semibold text-[var(--text-primary)] mt-0.5">
-                How Every Chapter Turns Symbols Into Intuition
-              </h2>
+            <div className="flex items-center gap-4">
+              <Doodle
+                id="man-demonstrating-facing-right"
+                maxWidth={84}
+                maxHeight={74}
+                whisperAlign="left"
+                className="hidden sm:inline-flex"
+              />
+              <div>
+                <span className="text-xs font-tabular-mono uppercase tracking-wider text-[var(--math-ink-y)] block">
+                  OUR TEACHING LOOP
+                </span>
+                <h2 className="font-math-serif text-2xl sm:text-3xl font-semibold text-[var(--text-primary)] mt-0.5">
+                  How Every Chapter Turns Symbols Into Intuition
+                </h2>
+              </div>
             </div>
-            <Link
-              href="/how-to-use"
-              className="text-xs font-sans font-semibold text-[var(--math-ink-x)] hover:underline underline-offset-4 inline-flex items-center gap-1"
-            >
-              <span>See Interactive Controls &amp; Syntax Guide</span>
-              <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
-            </Link>
+            <div className="flex items-center gap-3">
+              <Link
+                href="/how-to-use"
+                className="text-xs font-sans font-semibold text-[var(--math-ink-x)] hover:underline underline-offset-4 inline-flex items-center gap-1"
+              >
+                <span>See Interactive Controls &amp; Syntax Guide</span>
+                <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+              </Link>
+              <Doodle
+                id="ideaaaa"
+                maxWidth={52}
+                maxHeight={52}
+                whisperAlign="right"
+                className="hidden md:inline-flex"
+              />
+            </div>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
@@ -489,13 +536,22 @@ export default function HomePage() {
         {/* Curated Starter Trails */}
         <div className="space-y-5">
           <div className="flex flex-wrap items-end justify-between gap-4 border-b border-[var(--border-subtle)] pb-3">
-            <div>
-              <span className="text-xs font-tabular-mono uppercase tracking-wider text-[var(--math-ink-x)] block">
-                RECOMMENDED ROUTES
-              </span>
-              <h2 className="font-math-serif text-2xl sm:text-3xl font-semibold text-[var(--text-primary)] mt-0.5">
-                Where Would You Like to Go Next?
-              </h2>
+            <div className="flex items-center gap-4">
+              <Doodle
+                id="chick-on-a-giraffe"
+                maxWidth={54}
+                maxHeight={76}
+                whisperAlign="left"
+                className="hidden sm:inline-flex"
+              />
+              <div>
+                <span className="text-xs font-tabular-mono uppercase tracking-wider text-[var(--math-ink-x)] block">
+                  RECOMMENDED ROUTES
+                </span>
+                <h2 className="font-math-serif text-2xl sm:text-3xl font-semibold text-[var(--text-primary)] mt-0.5">
+                  Where Would You Like to Go Next?
+                </h2>
+              </div>
             </div>
             <p className="font-math-serif text-sm text-[var(--text-secondary)]">
               Jump straight into the trail that matches your goal today.
@@ -577,13 +633,22 @@ export default function HomePage() {
       {/* ================================================================== */}
       <section className="space-y-6 below-fold-section">
         <div className="flex flex-wrap items-end justify-between gap-4 border-b border-[var(--border-subtle)] pb-3">
-          <div>
-            <span className="text-xs font-tabular-mono uppercase tracking-wider text-[var(--math-ink-grid)] block">
-              COMPLETE LIBRARY · {totalChapters} CHAPTERS · {totalLabs} INTERACTIVE LABS
-            </span>
-            <h2 className="font-math-serif text-2xl sm:text-3xl font-semibold text-[var(--text-primary)] mt-1">
-              Explore Every Volume in Wanna Math
-            </h2>
+          <div className="flex items-center gap-4">
+            <Doodle
+              id="books"
+              maxWidth={76}
+              maxHeight={52}
+              whisperAlign="left"
+              className="hidden sm:inline-flex"
+            />
+            <div>
+              <span className="text-xs font-tabular-mono uppercase tracking-wider text-[var(--math-ink-grid)] block">
+                COMPLETE LIBRARY · {totalChapters} CHAPTERS · {totalLabs} INTERACTIVE LABS
+              </span>
+              <h2 className="font-math-serif text-2xl sm:text-3xl font-semibold text-[var(--text-primary)] mt-1">
+                Explore Every Volume in Wanna Math
+              </h2>
+            </div>
           </div>
           <Link
             href="/roadmap"
@@ -686,7 +751,7 @@ export default function HomePage() {
           <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--border-subtle)] pb-3">
             <div className="space-y-1">
               <span className="text-xs font-tabular-mono uppercase tracking-wider font-semibold text-[var(--math-ink-lower)] block">
-                COMPANION STATISTICS VOLUME · {statsVolume.modules.length} MODULES · 18 INTERACTIVE LABS
+                COMPANION STATISTICS VOLUME · {statsVolume.modules.length} MODULES · {statsLabs} INTERACTIVE LABS
               </span>
               <h3 className="font-math-serif text-2xl font-semibold text-[var(--text-primary)]">
                 <Link
@@ -701,13 +766,22 @@ export default function HomePage() {
               </p>
             </div>
 
-            <Link
-              href={`/${statsVolume.slug}`}
-              className="px-4 py-2.5 border border-[var(--border-strong)] bg-[#D5658B] text-[#1E1F22] font-sans font-semibold text-xs inline-flex items-center gap-1.5 hover:opacity-95 shrink-0"
-            >
-              <span>Explore Statistics Volume</span>
-              <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
-            </Link>
+            <div className="flex items-center gap-4 shrink-0">
+              <Doodle
+                id="stat"
+                maxWidth={72}
+                maxHeight={76}
+                whisper="31 interactive stats labs"
+                className="hidden md:inline-flex"
+              />
+              <Link
+                href={`/${statsVolume.slug}`}
+                className="px-4 py-2.5 border border-[var(--border-strong)] bg-[#D5658B] text-[#1E1F22] font-sans font-semibold text-xs inline-flex items-center gap-1.5 hover:opacity-95 shrink-0"
+              >
+                <span>Explore Statistics Volume</span>
+                <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+              </Link>
+            </div>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5">

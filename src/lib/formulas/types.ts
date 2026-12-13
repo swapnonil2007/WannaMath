@@ -26,6 +26,8 @@ export type FormulaSheetSlug =
   | "probability-distributions"
   | "numerical-analysis"
   | "statistics-descriptive-probability"
+  | "statistics-distributions-transforms"
+  | "statistics-sampling-estimation"
   | "statistics-inference-anova"
   | "statistics-regression-bayesian";
 

@@ -453,7 +453,7 @@ const LAB_COMPONENTS = {
         "@/components/visualizations/probability-numerical/RungeKuttaSlopeLab"
       ).then((m) => m.RungeKuttaSlopeLab)),
 
-  // Statistics Volume — Module S.1
+  // Statistics Volume — Module S.1 (Exploratory Data Analysis)
   HistogramBinningShapeLab: lazyLab(() =>
       import(
         "@/components/visualizations/statistics/HistogramBinningShapeLab"
@@ -467,7 +467,7 @@ const LAB_COMPONENTS = {
         "@/components/visualizations/statistics/SpreadBoxplotBesselLab"
       ).then((m) => m.SpreadBoxplotBesselLab)),
 
-  // Statistics Volume — Module S.2
+  // Statistics Volume — Module S.2 (Probability Foundations & Bayes)
   VennProbabilityAreaLab: lazyLab(() =>
       import(
         "@/components/visualizations/statistics/VennProbabilityAreaLab"
@@ -476,16 +476,70 @@ const LAB_COMPONENTS = {
       import(
         "@/components/visualizations/statistics/BayesMosaicTreeLab"
       ).then((m) => m.BayesMosaicTreeLab)),
+
+  // Statistics Volume — Module S.3 (Random Variables, Moments & MGFs)
+  RandomVariablesCdfLab: lazyLab(() =>
+      import(
+        "@/components/visualizations/statistics/RandomVariablesCdfLab"
+      ).then((m) => m.RandomVariablesCdfLab)),
+  MomentsMgfChebyshevLab: lazyLab(() =>
+      import(
+        "@/components/visualizations/statistics/MomentsMgfChebyshevLab"
+      ).then((m) => m.MomentsMgfChebyshevLab)),
+
+  // Statistics Volume — Module S.4 (Special Distributions & System Reliability)
   GaltonBoardDiscreteLab: lazyLab(() =>
       import(
         "@/components/visualizations/statistics/GaltonBoardDiscreteLab"
       ).then((m) => m.GaltonBoardDiscreteLab)),
-
-  // Statistics Volume — Module S.3
+  SpecialContinuousDistributionsLab: lazyLab(() =>
+      import(
+        "@/components/visualizations/statistics/SpecialContinuousDistributionsLab"
+      ).then((m) => m.SpecialContinuousDistributionsLab)),
   NormalZScoreQQPlotLab: lazyLab(() =>
       import(
         "@/components/visualizations/statistics/NormalZScoreQQPlotLab"
       ).then((m) => m.NormalZScoreQQPlotLab)),
+  SystemReliabilityLab: lazyLab(() =>
+      import(
+        "@/components/visualizations/statistics/SystemReliabilityLab"
+      ).then((m) => m.SystemReliabilityLab)),
+
+  // Statistics Volume — Module S.5 (Functions of a Random Variable)
+  FunctionOfRandomVariableLab: lazyLab(() =>
+      import(
+        "@/components/visualizations/statistics/FunctionOfRandomVariableLab"
+      ).then((m) => m.FunctionOfRandomVariableLab)),
+  ProbabilityIntegralTransformLab: lazyLab(() =>
+      import(
+        "@/components/visualizations/statistics/ProbabilityIntegralTransformLab"
+      ).then((m) => m.ProbabilityIntegralTransformLab)),
+
+  // Statistics Volume — Module S.6 (Joint Distributions & Bivariate Normal)
+  JointPMFPDFSupportLab: lazyLab(() =>
+      import(
+        "@/components/visualizations/statistics/JointPMFPDFSupportLab"
+      ).then((m) => m.JointPMFPDFSupportLab)),
+  JointMomentsCovarianceLab: lazyLab(() =>
+      import(
+        "@/components/visualizations/statistics/JointMomentsCovarianceLab"
+      ).then((m) => m.JointMomentsCovarianceLab)),
+  BivariateNormalExplorerLab: lazyLab(() =>
+      import(
+        "@/components/visualizations/statistics/BivariateNormalExplorerLab"
+      ).then((m) => m.BivariateNormalExplorerLab)),
+
+  // Statistics Volume — Module S.7 (Transformations & Sums of Random Variables)
+  BivariateJacobianTransformLab: lazyLab(() =>
+      import(
+        "@/components/visualizations/statistics/BivariateJacobianTransformLab"
+      ).then((m) => m.BivariateJacobianTransformLab)),
+  SumConvolutionMGFLab: lazyLab(() =>
+      import(
+        "@/components/visualizations/statistics/SumConvolutionMGFLab"
+      ).then((m) => m.SumConvolutionMGFLab)),
+
+  // Statistics Volume — Module S.8 (Sampling Distributions & CLT)
   CentralLimitTheoremAnimatorLab: lazyLab(() =>
       import(
         "@/components/visualizations/statistics/CentralLimitTheoremAnimatorLab"
@@ -495,7 +549,7 @@ const LAB_COMPONENTS = {
         "@/components/visualizations/statistics/SamplingDistributionsTChi2FLab"
       ).then((m) => m.SamplingDistributionsTChi2FLab)),
 
-  // Statistics Volume — Module S.4
+  // Statistics Volume — Module S.9 (Estimation & Confidence Intervals)
   MaximumLikelihoodBiasVarianceLab: lazyLab(() =>
       import(
         "@/components/visualizations/statistics/MaximumLikelihoodBiasVarianceLab"
@@ -504,6 +558,12 @@ const LAB_COMPONENTS = {
       import(
         "@/components/visualizations/statistics/ConfidenceIntervalCoverageLab"
       ).then((m) => m.ConfidenceIntervalCoverageLab)),
+  ProportionConfidenceIntervalLab: lazyLab(() =>
+      import(
+        "@/components/visualizations/statistics/ProportionConfidenceIntervalLab"
+      ).then((m) => m.ProportionConfidenceIntervalLab)),
+
+  // Statistics Volume — Module S.10 (Hypothesis Testing & ANOVA)
   HypothesisPowerOverlapLab: lazyLab(() =>
       import(
         "@/components/visualizations/statistics/HypothesisPowerOverlapLab"
@@ -512,6 +572,10 @@ const LAB_COMPONENTS = {
       import(
         "@/components/visualizations/statistics/TwoSamplePairedWelchLab"
       ).then((m) => m.TwoSamplePairedWelchLab)),
+  VarianceAndProportionTestsLab: lazyLab(() =>
+      import(
+        "@/components/visualizations/statistics/VarianceAndProportionTestsLab"
+      ).then((m) => m.VarianceAndProportionTestsLab)),
   ChiSquareContingencySimpsonLab: lazyLab(() =>
       import(
         "@/components/visualizations/statistics/ChiSquareContingencySimpsonLab"
@@ -520,6 +584,8 @@ const LAB_COMPONENTS = {
       import(
         "@/components/visualizations/statistics/AnovaBetweenWithinLab"
       ).then((m) => m.AnovaBetweenWithinLab)),
+
+  // Statistics Volume — Module S.11 (Regression, Regularization & Bayesian Modeling)
   OLSRegressionAnscombeLab: lazyLab(() =>
       import(
         "@/components/visualizations/statistics/OLSRegressionAnscombeLab"

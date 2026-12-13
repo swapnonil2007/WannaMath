@@ -340,6 +340,7 @@ export function binomialPmf(k: number, n: number, p: number): number {
 
 /**
  * Geometric distribution: number of trials k >= 1 until the first success.
+ * (Contrast with negativeBinomialPmf(k, r, p) which counts failures k >= 0 before the r-th success.)
  */
 export function geometricPmf(k: number, p: number): number {
   const kk = Math.floor(k);
@@ -356,6 +357,86 @@ export function poissonPmf(k: number, lambda: number): number {
   if (lam === 0) return kk === 0 ? 1 : 0;
   const logP = kk * Math.log(lam) - lam - logFactorial(kk);
   return Math.exp(logP);
+}
+
+/**
+ * Discrete Uniform distribution on integers {a, a+1, ..., b}.
+ */
+export function discreteUniformPmf(k: number, a: number, b: number): number {
+  const lo = Math.floor(Math.min(a, b));
+  const hi = Math.floor(Math.max(a, b));
+  const kk = Math.floor(k);
+  if (kk < lo || kk > hi) return 0;
+  return 1 / (hi - lo + 1);
+}
+
+/**
+ * Negative Binomial distribution: number of failures k >= 0 before the r-th success.
+ * Uses logGamma so both integer and positive non-integer r work without factorial overflow.
+ * (Contrast with geometricPmf(k, p), which uses trials k >= 1 until the 1st success.)
+ */
+export function negativeBinomialPmf(
+  k: number,
+  r: number,
+  p: number
+): number {
+  const kk = Math.floor(k);
+  if (kk < 0 || !Number.isFinite(kk)) return 0;
+  const rr = Math.max(1e-6, r);
+  const prob = Math.max(0, Math.min(1, p));
+  if (prob === 0) return 0;
+  if (prob === 1) return kk === 0 ? 1 : 0;
+  const logP =
+    logGamma(kk + rr) -
+    logGamma(kk + 1) -
+    logGamma(rr) +
+    rr * Math.log(prob) +
+    kk * Math.log(1 - prob);
+  return Math.exp(logP);
+}
+
+/**
+ * Hypergeometric distribution: k successes in n draws without replacement
+ * from population size N containing K successes.
+ * Support: max(0, n + K - N) <= k <= min(n, K).
+ */
+export function hypergeometricPmf(
+  k: number,
+  N: number,
+  K: number,
+  n: number
+): number {
+  const popN = Math.max(1, Math.floor(N));
+  const succK = Math.max(0, Math.min(popN, Math.floor(K)));
+  const drawN = Math.max(0, Math.min(popN, Math.floor(n)));
+  const kk = Math.floor(k);
+  const kMin = Math.max(0, drawN + succK - popN);
+  const kMax = Math.min(drawN, succK);
+  if (kk < kMin || kk > kMax) return 0;
+  const logChoose = (total: number, choose: number) =>
+    logFactorial(total) - logFactorial(choose) - logFactorial(total - choose);
+  const logP =
+    logChoose(succK, kk) +
+    logChoose(popN - succK, drawN - kk) -
+    logChoose(popN, drawN);
+  return Math.exp(logP);
+}
+
+/**
+ * Exact Hypergeometric variance with N <= 1 guard (returns 0 when N <= 1).
+ */
+export function hypergeometricVariance(
+  N: number,
+  K: number,
+  n: number
+): number {
+  const popN = Math.max(1, Math.floor(N));
+  if (popN <= 1) return 0;
+  const succK = Math.max(0, Math.min(popN, Math.floor(K)));
+  const drawN = Math.max(0, Math.min(popN, Math.floor(n)));
+  const p = succK / popN;
+  const fpc = (popN - drawN) / (popN - 1);
+  return drawN * p * (1 - p) * fpc;
 }
 
 /**
@@ -742,4 +823,198 @@ export function betaInvCdf(p: number, alpha: number, beta: number): number {
     }
   }
   return 0.5 * (lo + hi);
+}
+
+// ============================================================================
+// Additional Continuous Laws, Reliability & Exact Quantile Inversions
+// ============================================================================
+
+/**
+ * Gamma(alpha, beta) PDF in shape-rate parameterization (alpha > 0, rate beta > 0).
+ */
+export function gammaPdf(x: number, alpha: number, beta: number): number {
+  const a = Math.max(1e-6, alpha);
+  const b = Math.max(1e-6, beta);
+  if (x < 0) return 0;
+  if (x === 0) return a === 1 ? b : 0;
+  const logP =
+    a * Math.log(b) - logGamma(a) + (a - 1) * Math.log(x) - b * x;
+  return Math.exp(logP);
+}
+
+/**
+ * Gamma(alpha, beta) CDF in shape-rate parameterization (alpha > 0, rate beta > 0).
+ */
+export function gammaCdf(x: number, alpha: number, beta: number): number {
+  if (x <= 0) return 0;
+  const a = Math.max(1e-6, alpha);
+  const b = Math.max(1e-6, beta);
+  return Math.max(0, Math.min(1, 1 - regularizedGammaQ(a, b * x)));
+}
+
+/**
+ * Weibull(k, lambda) PDF with shape k > 0 and scale lambda > 0.
+ * Handles x <= 0 safely when k < 1.
+ */
+export function weibullPdf(x: number, k: number, lambda: number): number {
+  const shape = Math.max(1e-6, k);
+  const scale = Math.max(1e-6, lambda);
+  if (x < 0) return 0;
+  if (x === 0) return shape === 1 ? 1 / scale : 0;
+  const u = x / scale;
+  return (shape / scale) * Math.pow(u, shape - 1) * Math.exp(-Math.pow(u, shape));
+}
+
+/**
+ * Weibull(k, lambda) CDF with shape k > 0 and scale lambda > 0.
+ */
+export function weibullCdf(x: number, k: number, lambda: number): number {
+  const shape = Math.max(1e-6, k);
+  const scale = Math.max(1e-6, lambda);
+  if (x <= 0) return 0;
+  return 1 - Math.exp(-Math.pow(x / scale, shape));
+}
+
+/**
+ * Pareto(alpha, xm) PDF on [xm, infinity) with tail index alpha > 0 and scale xm > 0.
+ */
+export function paretoPdf(x: number, alpha: number, xm: number): number {
+  const a = Math.max(1e-6, alpha);
+  const scale = Math.max(1e-6, xm);
+  if (x < scale) return 0;
+  return Math.exp(Math.log(a) + a * Math.log(scale) - (a + 1) * Math.log(x));
+}
+
+/**
+ * Pareto(alpha, xm) CDF on [xm, infinity).
+ */
+export function paretoCdf(x: number, alpha: number, xm: number): number {
+  const a = Math.max(1e-6, alpha);
+  const scale = Math.max(1e-6, xm);
+  if (x < scale) return 0;
+  return 1 - Math.pow(scale / x, a);
+}
+
+/**
+ * Cauchy(x0, gamma) PDF with location x0 and scale gamma > 0.
+ */
+export function cauchyPdf(x: number, x0 = 0, gamma = 1): number {
+  const g = Math.max(1e-6, gamma);
+  const z = (x - x0) / g;
+  return 1 / (Math.PI * g * (1 + z * z));
+}
+
+/**
+ * Cauchy(x0, gamma) CDF.
+ */
+export function cauchyCdf(x: number, x0 = 0, gamma = 1): number {
+  const g = Math.max(1e-6, gamma);
+  return 0.5 + Math.atan((x - x0) / g) / Math.PI;
+}
+
+/**
+ * Cauchy(x0, gamma) inverse CDF (quantile function).
+ */
+export function cauchyInvCdf(p: number, x0 = 0, gamma = 1): number {
+  const prob = Math.max(1e-7, Math.min(1 - 1e-7, p));
+  const g = Math.max(1e-6, gamma);
+  return x0 + g * Math.tan(Math.PI * (prob - 0.5));
+}
+
+/**
+ * Chi-Square(df) CDF = P(Chi2_df <= x).
+ */
+export function chiSquareCdf(x: number, df: number): number {
+  if (x <= 0) return 0;
+  return 1 - chiSquarePValue(x, df);
+}
+
+/**
+ * Chi-Square(df) inverse CDF via dynamic upper-bound expansion and 48-step bisection.
+ */
+export function chiSquareInvCdf(p: number, df: number): number {
+  const prob = Math.max(1e-7, Math.min(1 - 1e-7, p));
+  const k = Math.max(1, df);
+  let lo = 0;
+  let hi = Math.max(20, k + 10 * Math.sqrt(2 * k));
+  while (chiSquareCdf(hi, k) < prob && hi < 1e6) {
+    hi *= 2;
+  }
+  for (let i = 0; i < 48; i++) {
+    const mid = 0.5 * (lo + hi);
+    if (chiSquareCdf(mid, k) < prob) {
+      lo = mid;
+    } else {
+      hi = mid;
+    }
+  }
+  return 0.5 * (lo + hi);
+}
+
+/**
+ * Fisher's F(d1, d2) CDF = P(F_{d1, d2} <= x).
+ */
+export function fisherFCdf(x: number, d1: number, d2: number): number {
+  if (x <= 0) return 0;
+  return 1 - fisherFPValue(x, d1, d2);
+}
+
+/**
+ * Fisher's F(d1, d2) inverse CDF via dynamic upper-bound expansion and 54-step bisection.
+ */
+export function fisherFInvCdf(p: number, d1: number, d2: number): number {
+  const prob = Math.max(1e-7, Math.min(1 - 1e-7, p));
+  const n1 = Math.max(1, d1);
+  const n2 = Math.max(1, d2);
+  let lo = 0;
+  let hi = 40;
+  while (fisherFCdf(hi, n1, n2) < prob && hi < 1e8) {
+    hi *= 2;
+  }
+  for (let i = 0; i < 54; i++) {
+    const mid = 0.5 * (lo + hi);
+    if (fisherFCdf(mid, n1, n2) < prob) {
+      lo = mid;
+    } else {
+      hi = mid;
+    }
+  }
+  return 0.5 * (lo + hi);
+}
+
+/**
+ * Sample Gamma(alpha, beta) (shape alpha > 0, rate beta > 0) using
+ * Marsaglia-Tsang (2000) for alpha >= 1 and Ahrens-Dieter U^(1/alpha) scaling for alpha < 1.
+ */
+export function sampleGammaMarsaglia(
+  rng: () => number,
+  alpha: number,
+  beta = 1
+): number {
+  const a = Math.max(1e-6, alpha);
+  const b = Math.max(1e-6, beta);
+  if (a < 1) {
+    const u = Math.max(1e-12, rng());
+    return (sampleGammaMarsaglia(rng, a + 1, 1) * Math.pow(u, 1 / a)) / b;
+  }
+  const d = a - 1 / 3;
+  const c = 1 / Math.sqrt(9 * d);
+  for (let iter = 0; iter < 1000; iter++) {
+    let x = 0;
+    let v = 0;
+    do {
+      x = sampleNormal(rng, 0, 1);
+      v = 1 + c * x;
+    } while (v <= 0);
+    v = v * v * v;
+    const u = Math.max(1e-12, rng());
+    const x2 = x * x;
+    if (u < 1 - 0.0331 * x2 * x2) {
+      return (d * v) / b;
+    }
+    if (Math.log(u) < 0.5 * x2 + d * (1 - v + Math.log(v))) {
+      return (d * v) / b;
+    }
+  }
+  return a / b;
 }

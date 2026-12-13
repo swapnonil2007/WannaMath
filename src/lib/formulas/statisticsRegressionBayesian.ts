@@ -10,15 +10,15 @@ export const STATISTICS_REGRESSION_BAYESIAN_SHEET: FormulaSheetDefinition = {
   shortTitle: "Regression, Regularization & Bayes",
   subtitle:
     "Pearson correlation, Simple OLS normal equations and R², Confidence vs. Prediction bands, Multiple Linear Regression (XᵀX)⁻¹Xᵀy, Ridge (L₂) vs. Lasso (L₁) shrinkage geometry, Beta–Binomial conjugate updating, and Nonparametric Bootstrap.",
-  badge: "FORMULA SHEET • MODULE S.6",
+  badge: "FORMULA SHEET • MODULE S.11",
   accentHex: "#029091",
   backChapterRoute:
-    "/statistics/regression-bayesian-advanced/correlation-ols-linear-regression",
+    "/statistics/regression-bayesian-modeling/correlation-ols-linear-regression",
   backChapterLabel:
-    "Back to Ch. S.6.1: Correlation (r), OLS Linear Regression & Anscombe's Quartet",
+    "Back to Ch. S.11.1: Correlation (r), OLS Linear Regression & Anscombe's Quartet",
   relatedSlugs: [
     "statistics-inference-anova",
-    "statistics-descriptive-probability",
+    "statistics-sampling-estimation",
     "linear-algebra-spaces-systems",
   ],
   accuracyNotes: [

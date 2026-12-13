@@ -17,6 +17,8 @@ import { buildVolumeJsonLd } from "@/lib/seo/structuredData";
 import { buildPageMetadata } from "@/lib/seo/siteConfig";
 import { getAdaptiveAccentInk } from "@/lib/accentInk";
 import { stripMathDelimiters } from "@/lib/mathText";
+import { Doodle } from "@/components/doodles/Doodle";
+import { getVolumeBotanical, getVolumeMascot } from "@/lib/doodles/placements";
 
 export function generateStaticParams() {
   return getAllVolumes().map((vol) => ({
@@ -66,6 +68,8 @@ export default async function VolumePage({
     (acc, m) => acc + m.chapters.length,
     0
   );
+  const volumeMascot = getVolumeMascot(volume.slug);
+  const volumeBotanical = getVolumeBotanical(volume.slug);
 
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-12">
@@ -86,24 +90,36 @@ export default async function VolumePage({
 
       {/* Volume Header */}
       <section className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-        <div className="lg:col-span-8 space-y-4">
-          <div className="flex flex-wrap items-center gap-2.5">
-            <span
-              className="px-2.5 py-1 border border-[var(--border-strong)] bg-[var(--bg-panel)] text-xs font-tabular-mono font-semibold"
-              style={{ color: getAdaptiveAccentInk(volume.accentHex) }}
-            >
-              TEXTBOOK VOLUME {volume.volumeNumber} • {volume.modules.length}{" "}
-              MODULES • {totalChapters} CHAPTERS
-            </span>
+        <div className="lg:col-span-8 flex flex-col sm:flex-row sm:items-center justify-between gap-6">
+          <div className="space-y-4 min-w-0 flex-1">
+            <div className="flex flex-wrap items-center gap-2.5">
+              <span
+                className="px-2.5 py-1 border border-[var(--border-strong)] bg-[var(--bg-panel)] text-xs font-tabular-mono font-semibold"
+                style={{ color: getAdaptiveAccentInk(volume.accentHex) }}
+              >
+                TEXTBOOK VOLUME {volume.volumeNumber} • {volume.modules.length}{" "}
+                MODULES • {totalChapters} CHAPTERS
+              </span>
+            </div>
+
+            <h1 className="font-math-serif text-4xl sm:text-5xl font-semibold text-[var(--text-primary)] tracking-tight leading-tight">
+              Volume {volume.volumeNumber}: {volume.title}
+            </h1>
+
+            <p className="font-math-serif text-lg text-[var(--text-secondary)] leading-relaxed">
+              {volume.description}
+            </p>
           </div>
 
-          <h1 className="font-math-serif text-4xl sm:text-5xl font-semibold text-[var(--text-primary)] tracking-tight leading-tight">
-            Volume {volume.volumeNumber}: {volume.title}
-          </h1>
-
-          <p className="font-math-serif text-lg text-[var(--text-secondary)] leading-relaxed">
-            {volume.description}
-          </p>
+          <Doodle
+            id={volumeMascot.id}
+            maxWidth={176}
+            maxHeight={168}
+            eager
+            whisper={volumeMascot.whisper}
+            whisperAlign="right"
+            className="hidden sm:inline-flex sm:max-w-[125px] md:max-w-[155px] lg:max-w-none"
+          />
         </div>
 
         {/* Engineering Applications Card */}
@@ -282,6 +298,27 @@ export default async function VolumePage({
           })}
         </div>
       </section>
+
+      {/* Quiet Botanical Colophon Strip */}
+      <div className="pt-4 border-t border-[var(--border-subtle)] flex items-center justify-between gap-4 text-xs font-math-serif text-[var(--text-muted)]">
+        <div className="flex items-center gap-3">
+          <Doodle
+            id={volumeBotanical}
+            maxWidth={82}
+            maxHeight={74}
+            whisperAlign="left"
+          />
+          <span className="italic">
+            Volume {volume.volumeNumber} • Every module opens directly into synchronized 2D/3D labs.
+          </span>
+        </div>
+        <Link
+          href="/formulas"
+          className="font-tabular-mono text-[var(--text-secondary)] hover:text-[var(--text-primary)] underline underline-offset-4 shrink-0"
+        >
+          Formula Sheets →
+        </Link>
+      </div>
     </div>
   );
 }

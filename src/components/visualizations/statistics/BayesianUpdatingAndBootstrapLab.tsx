@@ -42,7 +42,7 @@ function fmt(n: number, digits = 2): string {
 }
 
 /**
- * S.6.3 — Beta–Binomial Bayesian Sequential Updater &
+ * S.11.3 — Beta–Binomial Bayesian Sequential Updater &
  * Efron's 1,000-Replicate Nonparametric Bootstrap Lab.
  */
 export function BayesianUpdatingAndBootstrapLab() {

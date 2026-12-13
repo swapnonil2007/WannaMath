@@ -13,11 +13,13 @@ import { JsonLd } from "@/components/seo/JsonLd";
 import { buildRoadmapJsonLd } from "@/lib/seo/structuredData";
 import { buildPageMetadata } from "@/lib/seo/siteConfig";
 import { getAdaptiveAccentInk } from "@/lib/accentInk";
+import { Doodle } from "@/components/doodles/Doodle";
+import { getVolumeMascot } from "@/lib/doodles/placements";
 
 export const metadata: Metadata = buildPageMetadata({
   title: "All Topics — Full Curriculum Guide",
   description:
-    "Browse all 6 Engineering Mathematics volumes (85 chapters) plus the dedicated Statistics volume and 20 Formula Sheets across Wanna Math.",
+    "Browse all 6 Engineering Mathematics volumes (85 chapters) plus the dedicated Statistics volume (31 chapters) and 22 Formula Sheets across Wanna Math.",
   path: "/roadmap",
 });
 
@@ -42,25 +44,36 @@ export default function RoadmapPage() {
       </nav>
 
       {/* Header */}
-      <section className="max-w-3xl space-y-3">
-        <span className="px-2.5 py-1 border border-[var(--border-strong)] bg-[var(--bg-panel)] text-xs font-tabular-mono text-[var(--math-ink-grid)] inline-block">
-          6 ENGINEERING MATH VOLUMES • 85 CHAPTERS
-        </span>
-        <h1 className="font-math-serif text-4xl sm:text-5xl font-semibold text-[var(--text-primary)]">
-          All Engineering Mathematics Topics
-        </h1>
-        <p className="font-math-serif text-lg text-[var(--text-secondary)] leading-relaxed">
-          Browse every volume, module, and interactive chapter across{" "}
-          <strong>wanna math</strong>. Looking for data analysis, probability, and inference? Open the{" "}
-          <Link href="/statistics" className="underline underline-offset-4 text-[var(--math-ink-lower)]">
-            Statistics Volume
-          </Link>{" "}
-          or jump straight to the{" "}
-          <Link href="/formulas" className="underline underline-offset-4 text-[var(--math-ink-z)]">
-            20 Formula Sheets
-          </Link>
-          .
-        </p>
+      <section className="flex flex-col sm:flex-row sm:items-center justify-between gap-6">
+        <div className="max-w-3xl space-y-3">
+          <span className="px-2.5 py-1 border border-[var(--border-strong)] bg-[var(--bg-panel)] text-xs font-tabular-mono text-[var(--math-ink-grid)] inline-block">
+            6 ENGINEERING MATH VOLUMES • 85 CHAPTERS
+          </span>
+          <h1 className="font-math-serif text-4xl sm:text-5xl font-semibold text-[var(--text-primary)]">
+            All Engineering Mathematics Topics
+          </h1>
+          <p className="font-math-serif text-lg text-[var(--text-secondary)] leading-relaxed">
+            Browse every volume, module, and interactive chapter across{" "}
+            <strong>wanna math</strong>. Looking for data analysis, probability, and inference? Open the{" "}
+            <Link href="/statistics" className="underline underline-offset-4 text-[var(--math-ink-lower)]">
+              Statistics Volume
+            </Link>{" "}
+            or jump straight to the{" "}
+            <Link href="/formulas" className="underline underline-offset-4 text-[var(--math-ink-z)]">
+              22 Formula Sheets
+            </Link>
+            .
+          </p>
+        </div>
+        <Doodle
+          id="man-on-a-cycle"
+          maxWidth={205}
+          maxHeight={215}
+          eager
+          whisper="116 chapters across 7 volumes"
+          whisperAlign="right"
+          className="hidden sm:inline-flex sm:max-w-[130px] md:max-w-[170px] lg:max-w-none"
+        />
       </section>
 
       {/* Complete 6-Volume Matrix */}
@@ -103,13 +116,22 @@ export default function RoadmapPage() {
                   </p>
                 </div>
 
-                <Link
-                  href={`/${vol.slug}`}
-                  className="px-3.5 py-2 border border-[var(--border-strong)] bg-[var(--bg-canvas)] hover:bg-[var(--bg-panel-elevated)] text-xs font-tabular-mono text-[var(--text-primary)] flex items-center gap-1.5 shrink-0"
-                >
-                  <span>Open Volume {vol.volumeNumber}</span>
-                  <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
-                </Link>
+                <div className="flex items-center gap-3 shrink-0">
+                  <Doodle
+                    id={getVolumeMascot(vol.slug).id}
+                    maxWidth={78}
+                    maxHeight={70}
+                    whisper={getVolumeMascot(vol.slug).whisper}
+                    className="hidden sm:inline-flex"
+                  />
+                  <Link
+                    href={`/${vol.slug}`}
+                    className="px-3.5 py-2 border border-[var(--border-strong)] bg-[var(--bg-canvas)] hover:bg-[var(--bg-panel-elevated)] text-xs font-tabular-mono text-[var(--text-primary)] flex items-center gap-1.5 shrink-0"
+                  >
+                    <span>Open Volume {vol.volumeNumber}</span>
+                    <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+                  </Link>
+                </div>
               </div>
 
               {/* Modules inside Volume */}
@@ -203,7 +225,7 @@ export default function RoadmapPage() {
               Dedicated Companion Volume
             </span>
             <h2 className="font-math-serif text-xl font-semibold text-[var(--text-primary)]">
-              Statistics Volume (18 Chapters &amp; Interactive Labs)
+              Statistics Volume (31 Chapters &amp; Interactive Labs)
             </h2>
             <p className="text-sm font-math-serif text-[var(--text-secondary)]">
               Descriptive statistics, probability, CLT, inference, ANOVA, regression, and Bayes.
@@ -221,7 +243,7 @@ export default function RoadmapPage() {
               Quick Study Reference
             </span>
             <h2 className="font-math-serif text-xl font-semibold text-[var(--text-primary)]">
-              All 20 Verified Formula Reference Sheets
+              All 22 Verified Formula Reference Sheets
             </h2>
             <p className="text-sm font-math-serif text-[var(--text-secondary)]">
               Standard derivatives, integrals, series tests, vector theorems, ODEs, and statistics tables.

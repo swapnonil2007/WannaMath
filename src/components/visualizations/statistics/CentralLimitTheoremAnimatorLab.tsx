@@ -78,7 +78,7 @@ function fmt(n: number, digits = 3): string {
 }
 
 /**
- * S.3.2 — Law of Large Numbers (LLN) & Central Limit Theorem (CLT) Animator.
+ * S.8.1 — Law of Large Numbers (LLN) & Central Limit Theorem (CLT) Animator.
  */
 export function CentralLimitTheoremAnimatorLab() {
   const [popId, setPopId] = useState<ParentId>("right_skew");
@@ -237,7 +237,7 @@ export function CentralLimitTheoremAnimatorLab() {
       <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3 border-b border-[var(--border-subtle)] pb-2.5">
         <div>
           <span className="text-[11px] font-tabular-mono uppercase tracking-wider text-[var(--math-ink-z)] block">
-            Interactive Laboratory S.3.2 • Any Shape → Gaussian Bell at Rate 1/√n
+            Interactive Laboratory S.8.1 • Any Shape → Gaussian Bell at Rate 1/√n
           </span>
           <h2 className="font-math-serif text-lg sm:text-xl font-semibold text-[var(--text-primary)]">
             Law of Large Numbers (LLN) &amp; Central Limit Theorem (CLT) Animator

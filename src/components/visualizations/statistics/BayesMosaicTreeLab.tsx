@@ -5,6 +5,43 @@ import { KaTeXMath } from "@/components/math/KaTeXMath";
 
 type ScenarioId = "medical" | "spam" | "sensor" | "prosecutor";
 type ViewMode = "grid1000" | "mosaic";
+type PartitionMode = "two_event" | "three_partition";
+
+interface ThreePartPreset {
+  id: "suppliers" | "servers" | "risk_tiers";
+  label: string;
+  names: [string, string, string];
+  eventLabel: string;
+  weights: [number, number, number];
+  ratesPct: [number, number, number];
+}
+
+const THREE_PRESETS: ThreePartPreset[] = [
+  {
+    id: "suppliers",
+    label: "3 Chip Suppliers",
+    names: ["Supplier H₁", "Supplier H₂", "Supplier H₃"],
+    eventLabel: "Defective Chip (E)",
+    weights: [50, 30, 20],
+    ratesPct: [2.0, 4.0, 9.0],
+  },
+  {
+    id: "servers",
+    label: "3 Server Clusters",
+    names: ["US-East (H₁)", "EU-West (H₂)", "AP-South (H₃)"],
+    eventLabel: "Timeout Alert (E)",
+    weights: [45, 35, 20],
+    ratesPct: [1.5, 3.0, 8.0],
+  },
+  {
+    id: "risk_tiers",
+    label: "3 Insurance Tiers",
+    names: ["Low Risk (H₁)", "Med Risk (H₂)", "High Risk (H₃)"],
+    eventLabel: "Claim Filed (E)",
+    weights: [60, 28, 12],
+    ratesPct: [3.0, 10.0, 28.0],
+  },
+];
 
 interface BayesPreset {
   id: ScenarioId;
@@ -88,6 +125,11 @@ function fmtCount(n: number): string {
  * and forward probability tree to cure base-rate neglect visually.
  */
 export function BayesMosaicTreeLab() {
+  const [partitionMode, setPartitionMode] = useState<PartitionMode>("two_event");
+  const [threePresetId, setThreePresetId] = useState<ThreePartPreset["id"]>("suppliers");
+  const [weights3, setWeights3] = useState<[number, number, number]>([50, 30, 20]);
+  const [ratesPct3, setRatesPct3] = useState<[number, number, number]>([2, 4, 9]);
+
   const [presetId, setPresetId] = useState<ScenarioId>("medical");
   const [priorPct, setPriorPct] = useState<number>(1);
   const [sensitivityPct, setSensitivityPct] = useState<number>(95);
@@ -95,6 +137,25 @@ export function BayesMosaicTreeLab() {
   const [zoomConditioned, setZoomConditioned] = useState<boolean>(false);
   const [viewMode, setViewMode] = useState<ViewMode>("grid1000");
   const [applySecondTest, setApplySecondTest] = useState<boolean>(false);
+
+  const threePreset = useMemo(
+    () => THREE_PRESETS.find((p) => p.id === threePresetId) ?? THREE_PRESETS[0],
+    [threePresetId]
+  );
+
+  const threeStats = useMemo(() => {
+    const sumW = Math.max(1e-6, weights3[0] + weights3[1] + weights3[2]);
+    const priors = weights3.map((w) => w / sumW) as [number, number, number];
+    const conds = ratesPct3.map((r) => r / 100) as [number, number, number];
+    const joints = priors.map((p, i) => p * conds[i]) as [number, number, number];
+    const pTotalE = joints[0] + joints[1] + joints[2];
+    const posteriors = joints.map((j) => (pTotalE > 1e-12 ? j / pTotalE : 0)) as [
+      number,
+      number,
+      number,
+    ];
+    return { priors, conds, joints, pTotalE, posteriors };
+  }, [weights3, ratesPct3]);
 
   const preset = useMemo(
     () => PRESETS.find((p) => p.id === presetId) ?? PRESETS[0],
@@ -194,23 +255,407 @@ export function BayesMosaicTreeLab() {
         </div>
 
         <div className="flex flex-wrap gap-1.5">
-          {PRESETS.map((p) => (
-            <button
-              key={p.id}
-              type="button"
-              aria-pressed={presetId === p.id}
-              onClick={() => selectPreset(p.id)}
-              className={`px-2.5 py-1 border text-xs font-tabular-mono cursor-pointer transition-colors ${
-                presetId === p.id
-                  ? "border-[var(--math-ink-lower)] bg-[#D5658B]/15 text-[var(--text-primary)] font-semibold"
-                  : "border-[var(--border-subtle)] bg-[var(--bg-canvas)] text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
-              }`}
-            >
-              {p.label}
-            </button>
-          ))}
+          {partitionMode === "two_event"
+            ? PRESETS.map((p) => (
+                <button
+                  key={p.id}
+                  type="button"
+                  aria-pressed={presetId === p.id}
+                  onClick={() => selectPreset(p.id)}
+                  className={`px-2.5 py-1 border text-xs font-tabular-mono cursor-pointer transition-colors ${
+                    presetId === p.id
+                      ? "border-[var(--math-ink-lower)] bg-[#D5658B]/15 text-[var(--text-primary)] font-semibold"
+                      : "border-[var(--border-subtle)] bg-[var(--bg-canvas)] text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
+                  }`}
+                >
+                  {p.label}
+                </button>
+              ))
+            : THREE_PRESETS.map((p) => (
+                <button
+                  key={p.id}
+                  type="button"
+                  aria-pressed={threePresetId === p.id}
+                  onClick={() => {
+                    setThreePresetId(p.id);
+                    setWeights3(p.weights);
+                    setRatesPct3(p.ratesPct);
+                  }}
+                  className={`px-2.5 py-1 border text-xs font-tabular-mono cursor-pointer transition-colors ${
+                    threePresetId === p.id
+                      ? "border-[var(--math-ink-z)] bg-[#029091]/20 text-[var(--text-primary)] font-semibold"
+                      : "border-[var(--border-subtle)] bg-[var(--bg-canvas)] text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
+                  }`}
+                >
+                  {p.label}
+                </button>
+              ))}
         </div>
       </div>
+
+      {/* Partition Mode Toggle: 2-Event vs 3-Partition Law of Total Probability */}
+      <div className="flex flex-wrap items-center justify-between gap-2 p-2.5 border border-[var(--border-subtle)] bg-[var(--bg-canvas)]">
+        <span className="text-[11px] font-tabular-mono uppercase tracking-wider text-[var(--text-muted)]">
+          Partition &amp; Law of Total Probability Mode
+        </span>
+        <div className="flex flex-wrap gap-1.5">
+          <button
+            type="button"
+            aria-pressed={partitionMode === "two_event"}
+            onClick={() => setPartitionMode("two_event")}
+            className={`px-2.5 py-1 border text-xs font-tabular-mono cursor-pointer transition-colors ${
+              partitionMode === "two_event"
+                ? "border-[var(--math-ink-lower)] bg-[#D5658B]/15 text-[var(--text-primary)] font-semibold"
+                : "border-[var(--border-subtle)] bg-[var(--bg-panel)] text-[var(--text-secondary)]"
+            }`}
+          >
+            2-Event (H, Hᶜ)
+          </button>
+          <button
+            type="button"
+            aria-pressed={partitionMode === "three_partition"}
+            onClick={() => setPartitionMode("three_partition")}
+            className={`px-2.5 py-1 border text-xs font-tabular-mono cursor-pointer transition-colors ${
+              partitionMode === "three_partition"
+                ? "border-[var(--math-ink-z)] bg-[#029091]/20 text-[var(--text-primary)] font-semibold"
+                : "border-[var(--border-subtle)] bg-[var(--bg-panel)] text-[var(--text-secondary)]"
+            }`}
+          >
+            3-Partition Total Probability (H₁, H₂, H₃)
+          </button>
+        </div>
+      </div>
+
+      {partitionMode === "three_partition" ? (
+        <div className="space-y-3.5">
+          {/* 3-Partition Sliders */}
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
+            {[0, 1, 2].map((idx) => {
+              const colors = ["#8D9FCE", "#96B898", "#D35323"] as const;
+              const inkVars = [
+                "var(--math-ink-x)",
+                "var(--math-ink-y)",
+                "var(--math-ink-sweep)",
+              ] as const;
+              return (
+                <div
+                  key={idx}
+                  className="p-2.5 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] space-y-2"
+                >
+                  <div className="flex items-center justify-between text-xs font-tabular-mono tabular-nums">
+                    <span className="font-semibold" style={{ color: inkVars[idx] }}>
+                      {threePreset.names[idx]}
+                    </span>
+                    <span className="text-[var(--text-primary)] font-semibold">
+                      P(H{idx + 1}) = {fmtPct(threeStats.priors[idx], 1)}
+                    </span>
+                  </div>
+                  <label className="block space-y-0.5">
+                    <span className="text-[10px] font-tabular-mono text-[var(--text-muted)] block">
+                      Prior Share Weight ({weights3[idx]})
+                    </span>
+                    <input
+                      type="range"
+                      min={5}
+                      max={80}
+                      step={1}
+                      value={weights3[idx]}
+                      onChange={(e) => {
+                        const next = [...weights3] as [number, number, number];
+                        next[idx] = Number(e.target.value);
+                        setWeights3(next);
+                      }}
+                      aria-label={`Prior share weight for ${threePreset.names[idx]}`}
+                      className="w-full cursor-pointer"
+                      style={{ accentColor: colors[idx] }}
+                    />
+                  </label>
+                  <label className="block space-y-0.5">
+                    <div className="flex justify-between text-[10px] font-tabular-mono tabular-nums text-[var(--text-muted)]">
+                      <span>P(E | H{idx + 1})</span>
+                      <span className="text-[var(--text-primary)]">
+                        {ratesPct3[idx].toFixed(1)}%
+                      </span>
+                    </div>
+                    <input
+                      type="range"
+                      min={0.5}
+                      max={40}
+                      step={0.5}
+                      value={ratesPct3[idx]}
+                      onChange={(e) => {
+                        const next = [...ratesPct3] as [number, number, number];
+                        next[idx] = Number(e.target.value);
+                        setRatesPct3(next);
+                      }}
+                      aria-label={`Conditional probability P of E given H${idx + 1} in percent`}
+                      className="w-full cursor-pointer"
+                      style={{ accentColor: colors[idx] }}
+                    />
+                  </label>
+                </div>
+              );
+            })}
+          </div>
+
+          {/* 3-Partition Mosaic + 3-Branch Multiplication Rule Tree */}
+          <div className="grid grid-cols-1 xl:grid-cols-2 gap-3.5">
+            <div className="border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-3 space-y-2">
+              <div className="flex items-center justify-between gap-2 text-xs font-tabular-mono">
+                <span className="text-[var(--text-secondary)]">
+                  3-Column Partition Mosaic ({threePreset.eventLabel})
+                </span>
+                <button
+                  type="button"
+                  aria-pressed={zoomConditioned}
+                  onClick={() => setZoomConditioned((v) => !v)}
+                  className={`px-2 py-0.5 border text-[11px] font-tabular-mono cursor-pointer ${
+                    zoomConditioned
+                      ? "border-[var(--math-ink-sweep)] bg-[#D35323]/20 text-[var(--text-primary)] font-semibold"
+                      : "border-[var(--border-subtle)] bg-[var(--bg-panel)] text-[var(--text-secondary)]"
+                  }`}
+                >
+                  {zoomConditioned ? "E Zoom ON" : "Zoom E"}
+                </button>
+              </div>
+              <svg
+                viewBox="0 0 380 245"
+                role="img"
+                aria-label={`Three-partition mosaic showing P(H1)=${fmtPct(threeStats.priors[0])}, P(H2)=${fmtPct(threeStats.priors[1])}, P(H3)=${fmtPct(threeStats.priors[2])} and joint event probabilities summing to P(E)=${fmtPct(threeStats.pTotalE, 2)}.`}
+                className="w-full h-[260px] block border border-[var(--border-subtle)] bg-[var(--bg-panel)]"
+              >
+                {(() => {
+                  const mx = 36;
+                  const my = 24;
+                  const mw = 308;
+                  const mh = 186;
+                  const colColors = ["#8D9FCE", "#96B898", "#D35323"] as const;
+                  let cursorX = mx;
+                  return threeStats.priors.map((pH, idx) => {
+                    const colW = pH * mw;
+                    const eH = threeStats.conds[idx] * mh;
+                    const x0 = cursorX;
+                    cursorX += colW;
+                    return (
+                      <g key={idx}>
+                        {/* H_i intersect E */}
+                        <rect
+                          x={x0}
+                          y={my}
+                          width={Math.max(1, colW)}
+                          height={Math.max(1, eH)}
+                          fill={colColors[idx]}
+                          fillOpacity={0.92}
+                          stroke="var(--bg-panel)"
+                          strokeWidth={1}
+                        />
+                        {/* H_i intersect E^c */}
+                        <rect
+                          x={x0}
+                          y={my + eH}
+                          width={Math.max(1, colW)}
+                          height={Math.max(0, mh - eH)}
+                          fill={colColors[idx]}
+                          fillOpacity={zoomConditioned ? 0.08 : 0.22}
+                          stroke="var(--bg-panel)"
+                          strokeWidth={1}
+                        />
+                        <text
+                          x={x0 + colW / 2}
+                          y={15}
+                          textAnchor="middle"
+                          fontSize={10}
+                          fontFamily="JetBrains Mono, monospace"
+                          fill="var(--text-secondary)"
+                        >
+                          H{idx + 1} ({fmtPct(pH, 0)})
+                        </text>
+                      </g>
+                    );
+                  });
+                })()}
+                <rect
+                  x={36}
+                  y={24}
+                  width={308}
+                  height={186}
+                  fill="none"
+                  stroke="var(--border-strong)"
+                  strokeWidth={1.4}
+                />
+                <text
+                  x={190}
+                  y={230}
+                  textAnchor="middle"
+                  fontSize={10}
+                  fontFamily="JetBrains Mono, monospace"
+                  fill="var(--text-secondary)"
+                >
+                  Total E Area = Σ P(Hᵢ ∩ E) = {fmtPct(threeStats.pTotalE, 2)}
+                </text>
+              </svg>
+            </div>
+
+            <div className="border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-3 space-y-2">
+              <div className="flex items-center justify-between text-xs font-tabular-mono tabular-nums">
+                <span className="text-[var(--text-secondary)]">
+                  Multiplication Rule &amp; Total Probability Tree
+                </span>
+                <span className="font-semibold text-[var(--math-ink-z)]">
+                  P(E) = {threeStats.pTotalE.toFixed(4)}
+                </span>
+              </div>
+              <svg
+                viewBox="0 0 430 262"
+                role="img"
+                aria-label={`Three-branch probability tree showing Multiplication Rule P(H_i intersect E) = P(H_i)P(E|H_i) summing to P(E)=${threeStats.pTotalE.toFixed(4)}.`}
+                className="w-full h-[260px] block border border-[var(--border-subtle)] bg-[var(--bg-panel)]"
+              >
+                {[0, 1, 2].map((idx) => {
+                  const yMid = 46 + idx * 85;
+                  const colors = ["#8D9FCE", "#96B898", "#D35323"] as const;
+                  const pH = threeStats.priors[idx];
+                  const pEgivenH = threeStats.conds[idx];
+                  const pJoint = threeStats.joints[idx];
+                  const post = threeStats.posteriors[idx];
+                  return (
+                    <g key={idx}>
+                      <line
+                        x1={38}
+                        y1={131}
+                        x2={148}
+                        y2={yMid}
+                        stroke={colors[idx]}
+                        strokeWidth={2.2}
+                      />
+                      <line
+                        x1={162}
+                        y1={yMid}
+                        x2={272}
+                        y2={yMid}
+                        stroke={colors[idx]}
+                        strokeWidth={2.4}
+                      />
+                      <text
+                        x={90}
+                        y={yMid < 131 ? yMid + 18 : yMid > 131 ? yMid - 10 : 123}
+                        textAnchor="middle"
+                        fontSize={9.5}
+                        fontFamily="JetBrains Mono, monospace"
+                        fill="var(--text-secondary)"
+                      >
+                        P(H{idx + 1})={pH.toFixed(2)}
+                      </text>
+                      <text
+                        x={216}
+                        y={yMid - 6}
+                        textAnchor="middle"
+                        fontSize={9.5}
+                        fontFamily="JetBrains Mono, monospace"
+                        fill="var(--text-primary)"
+                      >
+                        P(E|H{idx + 1})={fmtPct(pEgivenH, 1)}
+                      </text>
+                      <circle cx={155} cy={yMid} r={8} fill={colors[idx]} />
+                      <text
+                        x={155}
+                        y={yMid + 3}
+                        textAnchor="middle"
+                        fontSize={9}
+                        fontFamily="JetBrains Mono, monospace"
+                        fontWeight={700}
+                        fill="#1E1F22"
+                      >
+                        H{idx + 1}
+                      </text>
+                      <rect
+                        x={274}
+                        y={yMid - 22}
+                        width={148}
+                        height={44}
+                        fill={colors[idx]}
+                        fillOpacity={0.16}
+                        stroke={colors[idx]}
+                        strokeWidth={1.3}
+                      />
+                      <text
+                        x={280}
+                        y={yMid - 7}
+                        fontSize={9.2}
+                        fontFamily="JetBrains Mono, monospace"
+                        fontWeight={600}
+                        fill="var(--text-primary)"
+                      >
+                        Mult: P(H{idx + 1}∩E) = {pJoint.toFixed(4)}
+                      </text>
+                      <text
+                        x={280}
+                        y={yMid + 10}
+                        fontSize={9.5}
+                        fontFamily="JetBrains Mono, monospace"
+                        fill="var(--text-secondary)"
+                      >
+                        Post P(H{idx + 1}|E) = {fmtPct(post, 1)}
+                      </text>
+                    </g>
+                  );
+                })}
+                <circle
+                  cx={34}
+                  cy={131}
+                  r={8}
+                  fill="var(--bg-canvas)"
+                  stroke="var(--border-strong)"
+                  strokeWidth={1.6}
+                />
+                <text
+                  x={34}
+                  y={152}
+                  textAnchor="middle"
+                  fontSize={10}
+                  fontFamily="JetBrains Mono, monospace"
+                  fill="var(--text-muted)"
+                >
+                  Ω
+                </text>
+              </svg>
+            </div>
+          </div>
+
+          {/* Law of Total Probability & Posterior Bar */}
+          <div className="p-4 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] space-y-2">
+            <div className="flex flex-wrap items-center justify-between gap-2 text-xs font-tabular-mono tabular-nums">
+              <span className="uppercase tracking-wider text-[var(--math-ink-z)] font-semibold">
+                Law of Total Probability &amp; Posterior Attribution
+              </span>
+              <span className="text-[var(--text-primary)]">
+                P(H₁|E)={fmtPct(threeStats.posteriors[0])} • P(H₂|E)={fmtPct(threeStats.posteriors[1])} • P(H₃|E)={fmtPct(threeStats.posteriors[2])}
+              </span>
+            </div>
+            <div className="w-full h-4 flex border border-[var(--border-subtle)] overflow-hidden">
+              <div
+                style={{ width: `${threeStats.posteriors[0] * 100}%`, backgroundColor: "#8D9FCE" }}
+                title={`H₁ posterior share: ${fmtPct(threeStats.posteriors[0])}`}
+              />
+              <div
+                style={{ width: `${threeStats.posteriors[1] * 100}%`, backgroundColor: "#96B898" }}
+                title={`H₂ posterior share: ${fmtPct(threeStats.posteriors[1])}`}
+              />
+              <div
+                style={{ width: `${threeStats.posteriors[2] * 100}%`, backgroundColor: "#D35323" }}
+                title={`H₃ posterior share: ${fmtPct(threeStats.posteriors[2])}`}
+              />
+            </div>
+            <div className="p-2.5 border border-[var(--border-subtle)] bg-[var(--bg-panel)] text-xs overflow-x-auto">
+              <KaTeXMath
+                math={`P(E) = \\sum_{i=1}^{3} P(H_i)P(E\\mid H_i) = ${threeStats.joints[0].toFixed(4)} + ${threeStats.joints[1].toFixed(4)} + ${threeStats.joints[2].toFixed(4)} = ${threeStats.pTotalE.toFixed(4)}`}
+                block
+              />
+            </div>
+          </div>
+        </div>
+      ) : (
+        <>
 
       {/* Parameter Sliders */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
@@ -348,7 +793,7 @@ export function BayesMosaicTreeLab() {
                 const x = 6 + col * 9.9;
                 const y = 6 + row * 9.9;
                 const isEvidence = cell === "TP" || cell === "FP";
-                let fill = "#35383F";
+                let fill = "var(--border-subtle)";
                 if (cell === "TP") fill = "#D5658B";
                 else if (cell === "FN") fill = "#AAA36D";
                 else if (cell === "FP") fill = "#D35323";
@@ -552,16 +997,16 @@ export function BayesMosaicTreeLab() {
               P(Hᶜ)={fmtPct(1 - activePrior)}
             </text>
 
-            <text x={225} y={42} fontSize={10} fontFamily="JetBrains Mono, monospace" fill="var(--math-ink-lower)">
-              {fmtPct(sens, 0)}
+            <text x={225} y={42} fontSize={9.5} fontFamily="JetBrains Mono, monospace" fill="var(--math-ink-lower)">
+              P(E⁺|H)={fmtPct(sens, 0)}
             </text>
-            <text x={225} y={96} fontSize={10} fontFamily="JetBrains Mono, monospace" fill="var(--math-ink-grid)" opacity={zoomConditioned ? 0.3 : 1}>
+            <text x={225} y={96} fontSize={9.5} fontFamily="JetBrains Mono, monospace" fill="var(--math-ink-grid)" opacity={zoomConditioned ? 0.3 : 1}>
               {fmtPct(1 - sens, 0)}
             </text>
-            <text x={225} y={168} fontSize={10} fontFamily="JetBrains Mono, monospace" fill="var(--math-ink-sweep)">
-              {fmtPct(fpr, 1)}
+            <text x={225} y={168} fontSize={9.5} fontFamily="JetBrains Mono, monospace" fill="var(--math-ink-sweep)">
+              P(E⁺|Hᶜ)={fmtPct(fpr, 1)}
             </text>
-            <text x={225} y={222} fontSize={10} fontFamily="JetBrains Mono, monospace" fill="var(--text-muted)" opacity={zoomConditioned ? 0.3 : 1}>
+            <text x={225} y={222} fontSize={9.5} fontFamily="JetBrains Mono, monospace" fill="var(--text-muted)" opacity={zoomConditioned ? 0.3 : 1}>
               {fmtPct(1 - fpr, 1)}
             </text>
 
@@ -662,7 +1107,7 @@ export function BayesMosaicTreeLab() {
         </div>
         <div className="p-2.5 border border-[var(--border-subtle)] bg-[var(--bg-panel)] text-xs overflow-x-auto">
           <KaTeXMath
-            math={`P(H \\mid E^+) = \\frac{${pTP.toFixed(4)}}{${pTP.toFixed(4)} + ${pFP.toFixed(4)}} = \\frac{${pTP.toFixed(4)}}{${pEvidence.toFixed(4)}} \\approx ${fmtPct(posterior)}`}
+            math={`P(E^+) = \\underbrace{P(H)P(E^+\\mid H)}_{${pTP.toFixed(4)}} + \\underbrace{P(H^c)P(E^+\\mid H^c)}_{${pFP.toFixed(4)}} = ${pEvidence.toFixed(4)}, \\qquad P(H \\mid E^+) = \\frac{${pTP.toFixed(4)}}{${pEvidence.toFixed(4)}} \\approx ${fmtPct(posterior)}`}
             block
           />
         </div>
@@ -670,6 +1115,8 @@ export function BayesMosaicTreeLab() {
           {preset.story}
         </p>
       </div>
+        </>
+      )}
     </section>
   );
 }

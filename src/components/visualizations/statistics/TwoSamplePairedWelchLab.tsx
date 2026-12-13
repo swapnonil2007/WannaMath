@@ -4,6 +4,8 @@ import React, { useMemo, useState } from "react";
 import { KaTeXMath } from "@/components/math/KaTeXMath";
 import {
   createSeededRng,
+  normalCdf,
+  normalInvCdf,
   normalPdf,
   sampleMean,
   sampleNormal,
@@ -11,31 +13,84 @@ import {
   sampleVariance,
   studentTCdf,
   studentTInvCdf,
+  studentTPdf,
 } from "./statMath";
 
-type LabMode = "paired" | "welch";
+type LabMode = "one_sample" | "paired" | "welch";
+type OneSampleTail = "two" | "right" | "left";
+type OneSampleStatKind = "student_t" | "z_known";
+type TwoSampleVariant = "welch" | "pooled";
 
 function fmt(n: number, digits = 2): string {
   return (Math.abs(n) < 1e-8 ? 0 : n).toFixed(digits);
 }
 
 /**
- * S.5.1 — Paired Before–After Slopegraph vs. Independent Welch's t-Test & Cohen's d Lab.
+ * S.10.2 — 1-Sample Z vs. Student's t, Paired Before–After Slopegraph,
+ * and Independent Welch's t vs. Equal-Variance Pooled t Laboratory.
  */
 export function TwoSamplePairedWelchLab() {
   const [mode, setMode] = useState<LabMode>("paired");
   const [seed, setSeed] = useState<number>(1);
 
+  // 1-Sample Z vs t controls
+  const [oneKind, setOneKind] = useState<OneSampleStatKind>("student_t");
+  const [oneTail, setOneTail] = useState<OneSampleTail>("two");
+  const [oneN, setOneN] = useState<number>(9);
+  const [oneXbar, setOneXbar] = useState<number>(53.2);
+  const [oneSd, setOneSd] = useState<number>(4.5);
+
   // Paired controls
   const [treatmentShift, setTreatmentShift] = useState<number>(3.5);
   const [baselineNoise, setBaselineNoise] = useState<number>(8.5);
 
-  // Independent Welch controls
+  // Independent Welch vs Pooled controls
+  const [twoVariant, setTwoVariant] = useState<TwoSampleVariant>("welch");
   const [groupDiff, setGroupDiff] = useState<number>(3.2);
   const [n1, setN1] = useState<number>(16);
   const [n2, setN2] = useState<number>(22);
   const [sd1, setSd1] = useState<number>(2.5);
   const [sd2, setSd2] = useState<number>(6.0);
+
+  // 1-Sample Z vs Student's t computation (H0: mu = 50)
+  const oneSampleData = useMemo(() => {
+    const mu0 = 50;
+    const df = Math.max(1, oneN - 1);
+    const se = oneSd / Math.sqrt(oneN);
+    const stat = (oneXbar - mu0) / Math.max(1e-6, se);
+
+    const tP =
+      oneTail === "two"
+        ? 2 * (1 - studentTCdf(Math.abs(stat), df))
+        : oneTail === "right"
+        ? 1 - studentTCdf(stat, df)
+        : studentTCdf(stat, df);
+
+    const zP =
+      oneTail === "two"
+        ? 2 * (1 - normalCdf(Math.abs(stat), 0, 1))
+        : oneTail === "right"
+        ? 1 - normalCdf(stat, 0, 1)
+        : normalCdf(stat, 0, 1);
+
+    const activeP = oneKind === "student_t" ? tP : zP;
+    const critVal =
+      oneKind === "student_t"
+        ? oneTail === "two"
+          ? studentTInvCdf(0.975, df)
+          : studentTInvCdf(0.95, df)
+        : oneTail === "two"
+        ? normalInvCdf(0.975)
+        : normalInvCdf(0.95);
+
+    const tCrit95 = studentTInvCdf(0.975, df);
+    const zCrit95 = normalInvCdf(0.975);
+    const activeCrit95 = oneKind === "student_t" ? tCrit95 : zCrit95;
+    const ciLow = oneXbar - activeCrit95 * se;
+    const ciHigh = oneXbar + activeCrit95 * se;
+
+    return { mu0, df, se, stat, tP, zP, activeP, critVal, ciLow, ciHigh };
+  }, [oneKind, oneTail, oneN, oneXbar, oneSd]);
 
   // Deterministic Paired dataset
   const pairedData = useMemo(() => {
@@ -115,6 +170,14 @@ export function TwoSamplePairedWelchLab() {
     const sPooled = Math.sqrt(
       ((n1 - 1) * v1 + (n2 - 1) * v2) / Math.max(1, n1 + n2 - 2)
     );
+    const sePooled = sPooled * Math.sqrt(1 / n1 + 1 / n2);
+    const tPooled = diff / Math.max(1e-6, sePooled);
+    const dfPooled = Math.max(1, n1 + n2 - 2);
+    const pPooled = 2 * (1 - studentTCdf(Math.abs(tPooled), dfPooled));
+    const tCritPooled = studentTInvCdf(0.975, dfPooled);
+    const ciLowPooled = diff - tCritPooled * sePooled;
+    const ciHighPooled = diff + tCritPooled * sePooled;
+
     const cohensD = diff / Math.max(1e-4, sPooled);
 
     return {
@@ -131,6 +194,12 @@ export function TwoSamplePairedWelchLab() {
       pWelch,
       ciLow,
       ciHigh,
+      sePooled,
+      tPooled,
+      dfPooled,
+      pPooled,
+      ciLowPooled,
+      ciHighPooled,
       cohensD,
     };
   }, [seed, groupDiff, n1, n2, sd1, sd2]);
@@ -152,14 +221,26 @@ export function TwoSamplePairedWelchLab() {
       <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3 border-b border-[var(--border-subtle)] pb-2.5">
         <div>
           <span className="text-[11px] font-tabular-mono uppercase tracking-wider text-[var(--math-ink-x)] block">
-            Interactive Laboratory S.5.1 • Canceling Baseline Noise vs. Unpooled Variance
+            Interactive Laboratory S.10.2 • 1-Sample Z/t, Paired Slopegraph &amp; Welch vs. Pooled t
           </span>
           <h2 className="font-math-serif text-lg sm:text-xl font-semibold text-[var(--text-primary)]">
-            Two-Group Comparisons: Paired <KaTeXMath math="t" /> vs. Welch&apos;s <KaTeXMath math="t" /> &amp; Cohen&apos;s <KaTeXMath math="d" />
+            Normal Mean Tests: 1-Sample <KaTeXMath math="Z/t" />, Paired <KaTeXMath math="t" /> &amp; Welch vs. Pooled <KaTeXMath math="t" />
           </h2>
         </div>
 
         <div className="flex flex-wrap items-center gap-1.5">
+          <button
+            type="button"
+            aria-pressed={mode === "one_sample"}
+            onClick={() => setMode("one_sample")}
+            className={`px-2.5 py-1 border text-xs font-tabular-mono cursor-pointer ${
+              mode === "one_sample"
+                ? "border-[var(--math-ink-sweep)] bg-[#D35323]/18 text-[var(--text-primary)] font-semibold"
+                : "border-[var(--border-subtle)] bg-[var(--bg-canvas)] text-[var(--text-secondary)]"
+            }`}
+          >
+            1. 1-Sample Z vs. t
+          </button>
           <button
             type="button"
             aria-pressed={mode === "paired"}
@@ -170,7 +251,7 @@ export function TwoSamplePairedWelchLab() {
                 : "border-[var(--border-subtle)] bg-[var(--bg-canvas)] text-[var(--text-secondary)]"
             }`}
           >
-            1. Paired Slopegraph
+            2. Paired Slopegraph
           </button>
           <button
             type="button"
@@ -182,12 +263,184 @@ export function TwoSamplePairedWelchLab() {
                 : "border-[var(--border-subtle)] bg-[var(--bg-canvas)] text-[var(--text-secondary)]"
             }`}
           >
-            2. Welch&apos;s t &amp; Cohen&apos;s d
+            3. Welch vs. Pooled t
           </button>
         </div>
       </div>
 
-      {mode === "paired" ? (
+      {mode === "one_sample" ? (
+        <>
+          <div className="grid grid-cols-1 md:grid-cols-4 gap-2.5">
+            <div className="p-2.5 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] space-y-1.5">
+              <span className="text-[11px] font-tabular-mono text-[var(--text-muted)] block">
+                Statistic &amp; Tail (H₀: μ = 50)
+              </span>
+              <div className="flex flex-wrap gap-1">
+                <button
+                  type="button"
+                  aria-pressed={oneKind === "student_t"}
+                  onClick={() => setOneKind("student_t")}
+                  className={`px-2 py-0.5 border text-[11px] font-tabular-mono cursor-pointer ${
+                    oneKind === "student_t"
+                      ? "border-[var(--math-ink-z)] bg-[#029091]/20 font-semibold"
+                      : "border-[var(--border-subtle)] bg-[var(--bg-panel)] text-[var(--text-secondary)]"
+                  }`}
+                >
+                  Student t
+                </button>
+                <button
+                  type="button"
+                  aria-pressed={oneKind === "z_known"}
+                  onClick={() => setOneKind("z_known")}
+                  className={`px-2 py-0.5 border text-[11px] font-tabular-mono cursor-pointer ${
+                    oneKind === "z_known"
+                      ? "border-[var(--math-ink-x)] bg-[#8D9FCE]/20 font-semibold"
+                      : "border-[var(--border-subtle)] bg-[var(--bg-panel)] text-[var(--text-secondary)]"
+                  }`}
+                >
+                  Known-σ Z
+                </button>
+              </div>
+              <div className="flex flex-wrap gap-1">
+                {(["two", "left", "right"] as OneSampleTail[]).map((tl) => (
+                  <button
+                    key={tl}
+                    type="button"
+                    aria-pressed={oneTail === tl}
+                    onClick={() => setOneTail(tl)}
+                    className={`px-2 py-0.5 border text-[10px] font-tabular-mono cursor-pointer ${
+                      oneTail === tl
+                        ? "border-[var(--math-ink-sweep)] bg-[#D35323]/18 font-semibold"
+                        : "border-[var(--border-subtle)] bg-[var(--bg-panel)] text-[var(--text-secondary)]"
+                    }`}
+                  >
+                    {tl === "two" ? "Two ≠" : tl === "left" ? "Left <" : "Right >"}
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            <label className="p-2.5 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] space-y-1 block">
+              <div className="flex justify-between text-xs font-tabular-mono tabular-nums">
+                <span className="text-[var(--math-ink-x)] font-semibold">Sample Size n</span>
+                <span className="font-semibold">n={oneN} (df={oneSampleData.df})</span>
+              </div>
+              <input type="range" min={3} max={50} step={1} value={oneN} onChange={(e) => setOneN(Number(e.target.value))} aria-label="One sample size n" className="w-full accent-[#8D9FCE] cursor-pointer" />
+            </label>
+
+            <label className="p-2.5 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] space-y-1 block">
+              <div className="flex justify-between text-xs font-tabular-mono tabular-nums">
+                <span className="text-[var(--math-ink-z)] font-semibold">Observed Mean x̄</span>
+                <span className="font-semibold">{fmt(oneXbar, 1)}</span>
+              </div>
+              <input type="range" min={42} max={58} step={0.2} value={oneXbar} onChange={(e) => setOneXbar(Number(e.target.value))} aria-label="Observed sample mean x bar" className="w-full accent-[#029091] cursor-pointer" />
+            </label>
+
+            <label className="p-2.5 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] space-y-1 block">
+              <div className="flex justify-between text-xs font-tabular-mono tabular-nums">
+                <span className="text-[var(--math-ink-sweep)] font-semibold">{oneKind === "student_t" ? "Sample SD s" : "Known SD σ"}</span>
+                <span className="font-semibold">{fmt(oneSd, 1)}</span>
+              </div>
+              <input type="range" min={2} max={12} step={0.5} value={oneSd} onChange={(e) => setOneSd(Number(e.target.value))} aria-label="Sample or known standard deviation" className="w-full accent-[#D35323] cursor-pointer" />
+            </label>
+          </div>
+
+          <div className="grid grid-cols-1 xl:grid-cols-12 gap-3.5">
+            <div className="xl:col-span-7 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-3 space-y-2">
+              <div className="flex flex-wrap items-center justify-between gap-2 text-xs font-tabular-mono tabular-nums">
+                <span className="text-[var(--text-secondary)]">
+                  Null Density ({oneKind === "student_t" ? `t_${oneSampleData.df}` : "N(0,1)"}) • Stat ={" "}
+                  <strong className="text-[var(--math-ink-sweep)]">{fmt(oneSampleData.stat, 2)}</strong>
+                </span>
+                <span className={`px-2 py-0.5 border font-semibold ${oneSampleData.activeP <= 0.05 ? "border-[var(--math-ink-upper)] bg-[#B95869]/15 text-[var(--math-ink-upper)]" : "border-[var(--math-ink-y)] bg-[#96B898]/15 text-[var(--math-ink-y)]"}`}>
+                  {oneSampleData.activeP <= 0.05 ? "Reject H₀ (α=0.05)" : "Fail to Reject H₀"}
+                </span>
+              </div>
+              <svg
+                viewBox="0 0 540 230"
+                role="img"
+                aria-label={`One-sample null distribution curve comparing ${oneKind === "student_t" ? "Student t" : "Standard Normal Z"} with observed statistic ${fmt(oneSampleData.stat, 2)} and p-value ${oneSampleData.activeP.toFixed(4)}.`}
+                className="w-full h-[235px] block border border-[var(--border-subtle)] bg-[var(--bg-panel)]"
+              >
+                {(() => {
+                  const xMin = -5;
+                  const xMax = 5;
+                  const toSX = (v: number) => 36 + ((Math.max(xMin, Math.min(xMax, v)) - xMin) / (xMax - xMin)) * 476;
+                  const toSY = (d: number) => 192 - Math.min(1, d / 0.45) * 160;
+                  let zPath = "";
+                  let tPath = "";
+                  for (let i = 0; i <= 160; i++) {
+                    const x = xMin + (i / 160) * (xMax - xMin);
+                    const cmd = i === 0 ? "M" : "L";
+                    zPath += `${cmd} ${toSX(x).toFixed(1)} ${toSY(normalPdf(x, 0, 1)).toFixed(1)} `;
+                    tPath += `${cmd} ${toSX(x).toFixed(1)} ${toSY(studentTPdf(x, oneSampleData.df)).toFixed(1)} `;
+                  }
+                  const buildTail = (from: number, to: number) => {
+                    if (to <= from) return "";
+                    const pts = [`${toSX(from).toFixed(1)},192`];
+                    for (let i = 0; i <= 40; i++) {
+                      const xv = from + (i / 40) * (to - from);
+                      const d = oneKind === "student_t" ? studentTPdf(xv, oneSampleData.df) : normalPdf(xv, 0, 1);
+                      pts.push(`${toSX(xv).toFixed(1)},${toSY(d).toFixed(1)}`);
+                    }
+                    pts.push(`${toSX(to).toFixed(1)},192`);
+                    return pts.join(" ");
+                  };
+                  const rightShade = oneTail === "left" ? "" : buildTail(oneSampleData.critVal, xMax);
+                  const leftShade = oneTail === "right" ? "" : buildTail(xMin, -oneSampleData.critVal);
+                  return (
+                    <>
+                      <line x1={36} x2={512} y1={192} y2={192} stroke="var(--border-strong)" strokeWidth={1.1} />
+                      {rightShade && <polygon points={rightShade} fill="#B95869" fillOpacity={0.35} />}
+                      {leftShade && <polygon points={leftShade} fill="#B95869" fillOpacity={0.35} />}
+                      <path d={zPath} fill="none" stroke="#8D9FCE" strokeWidth={oneKind === "z_known" ? 2.3 : 1.5} strokeDasharray={oneKind === "z_known" ? undefined : "4 3"} />
+                      <path d={tPath} fill="none" stroke="#029091" strokeWidth={oneKind === "student_t" ? 2.3 : 1.5} strokeOpacity={oneKind === "student_t" ? 1 : 0.45} />
+                      <line x1={toSX(oneSampleData.stat)} x2={toSX(oneSampleData.stat)} y1={22} y2={192} stroke="#D35323" strokeWidth={2.2} />
+                      <circle cx={toSX(oneSampleData.stat)} cy={192} r={4} fill="#D35323" />
+                      {[-4, -2, 0, 2, 4].map((tk) => (
+                        <text key={tk} x={toSX(tk)} y={210} textAnchor="middle" fontSize={9.5} fontFamily="JetBrains Mono, monospace" fill="var(--text-muted)">
+                          {tk}
+                        </text>
+                      ))}
+                    </>
+                  );
+                })()}
+              </svg>
+            </div>
+
+            <div className="xl:col-span-5 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-3.5 grid grid-cols-2 gap-2.5 text-xs font-tabular-mono tabular-nums content-between">
+              <div className="p-2.5 border border-[var(--border-subtle)] bg-[var(--bg-panel)]">
+                <span className="text-[10px] text-[var(--text-muted)] block">Test Statistic (T / Z)</span>
+                <span className="text-base font-semibold text-[var(--math-ink-sweep)]">{fmt(oneSampleData.stat, 3)}</span>
+              </div>
+              <div className="p-2.5 border border-[var(--border-subtle)] bg-[var(--bg-panel)]">
+                <span className="text-[10px] text-[var(--text-muted)] block">Critical Cutoff (α=0.05)</span>
+                <span className="text-base font-semibold text-[var(--math-ink-upper)]">
+                  {oneTail === "two" ? `±${fmt(oneSampleData.critVal, 3)}` : oneTail === "right" ? `+${fmt(oneSampleData.critVal, 3)}` : `-${fmt(oneSampleData.critVal, 3)}`}
+                </span>
+              </div>
+              <div className="p-2.5 border border-[var(--math-ink-z)] bg-[#029091]/10">
+                <span className="text-[10px] text-[var(--text-muted)] block">Student&apos;s t p-Value</span>
+                <span className="text-base font-semibold text-[var(--math-ink-z)]">
+                  {oneSampleData.tP < 0.0001 ? "< 0.0001" : oneSampleData.tP.toFixed(4)}
+                </span>
+              </div>
+              <div className="p-2.5 border border-[var(--border-subtle)] bg-[var(--bg-panel)]">
+                <span className="text-[10px] text-[var(--text-muted)] block">Normal Z p-Value</span>
+                <span className="text-base font-semibold text-[var(--math-ink-x)]">
+                  {oneSampleData.zP < 0.0001 ? "< 0.0001" : oneSampleData.zP.toFixed(4)}
+                </span>
+              </div>
+              <div className="col-span-2 p-2.5 border border-[var(--border-subtle)] bg-[var(--bg-panel)]">
+                <span className="text-[10px] text-[var(--text-muted)] block">95% Two-Sided CI for μ</span>
+                <span className="font-semibold text-[var(--text-primary)]">
+                  [{fmt(oneSampleData.ciLow, 2)}, {fmt(oneSampleData.ciHigh, 2)}]
+                </span>
+              </div>
+            </div>
+          </div>
+        </>
+      ) : mode === "paired" ? (
         <>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
             <label className="p-2.5 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] space-y-1 block">
@@ -378,13 +631,39 @@ export function TwoSamplePairedWelchLab() {
                 <span className="text-[var(--text-secondary)]">
                   Bell Overlap (d={fmt(welchData.cohensD, 2)}, x̄₂−x̄₁=<strong className="text-[var(--math-ink-z)]">{fmt(welchData.diff, 2)}</strong>)
                 </span>
-                <button
-                  type="button"
-                  onClick={() => setSeed((s) => s + 1)}
-                  className="px-2 py-0.5 border border-[var(--border-subtle)] bg-[var(--bg-panel)] hover:border-[var(--math-ink-y)] text-[11px] font-tabular-mono cursor-pointer"
-                >
-                  New Sample
-                </button>
+                <div className="flex flex-wrap items-center gap-1.5">
+                  <button
+                    type="button"
+                    aria-pressed={twoVariant === "welch"}
+                    onClick={() => setTwoVariant("welch")}
+                    className={`px-2 py-0.5 border text-[11px] font-tabular-mono cursor-pointer ${
+                      twoVariant === "welch"
+                        ? "border-[var(--math-ink-z)] bg-[#029091]/20 font-semibold"
+                        : "border-[var(--border-subtle)] bg-[var(--bg-panel)] text-[var(--text-secondary)]"
+                    }`}
+                  >
+                    Welch Unpooled
+                  </button>
+                  <button
+                    type="button"
+                    aria-pressed={twoVariant === "pooled"}
+                    onClick={() => setTwoVariant("pooled")}
+                    className={`px-2 py-0.5 border text-[11px] font-tabular-mono cursor-pointer ${
+                      twoVariant === "pooled"
+                        ? "border-[var(--math-ink-sweep)] bg-[#D35323]/18 font-semibold"
+                        : "border-[var(--border-subtle)] bg-[var(--bg-panel)] text-[var(--text-secondary)]"
+                    }`}
+                  >
+                    Pooled (σ₁=σ₂)
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setSeed((s) => s + 1)}
+                    className="px-2 py-0.5 border border-[var(--border-subtle)] bg-[var(--bg-panel)] hover:border-[var(--math-ink-y)] text-[11px] font-tabular-mono cursor-pointer"
+                  >
+                    New Sample
+                  </button>
+                </div>
               </div>
 
               <svg
@@ -426,17 +705,27 @@ export function TwoSamplePairedWelchLab() {
 
             <div className="xl:col-span-5 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-3.5 grid grid-cols-2 gap-2.5 text-xs font-tabular-mono tabular-nums content-between">
               <div className="p-2.5 border border-[var(--border-subtle)] bg-[var(--bg-panel)]">
-                <span className="text-[10px] text-[var(--text-muted)] block">Welch t-Statistic</span>
-                <span className="text-base font-semibold text-[var(--text-primary)]">{fmt(welchData.tWelch, 2)}</span>
+                <span className="text-[10px] text-[var(--text-muted)] block">
+                  {twoVariant === "welch" ? "Welch t-Statistic" : "Pooled t-Statistic"}
+                </span>
+                <span className="text-base font-semibold text-[var(--text-primary)]">
+                  {fmt(twoVariant === "welch" ? welchData.tWelch : welchData.tPooled, 2)}
+                </span>
               </div>
               <div className="p-2.5 border border-[var(--border-subtle)] bg-[var(--bg-panel)]">
-                <span className="text-[10px] text-[var(--text-muted)] block">Welch df (Fractional!)</span>
-                <span className="text-base font-semibold text-[var(--math-ink-x)]">{fmt(welchData.dfWelch, 1)}</span>
+                <span className="text-[10px] text-[var(--text-muted)] block">
+                  {twoVariant === "welch" ? "Welch df (Fractional!)" : "Pooled df (n₁+n₂−2)"}
+                </span>
+                <span className="text-base font-semibold text-[var(--math-ink-x)]">
+                  {twoVariant === "welch" ? fmt(welchData.dfWelch, 1) : welchData.dfPooled}
+                </span>
               </div>
               <div className="p-2.5 border border-[var(--border-subtle)] bg-[var(--bg-panel)]">
                 <span className="text-[10px] text-[var(--text-muted)] block">Two-Tailed p-Value</span>
                 <span className="text-base font-semibold text-[var(--math-ink-sweep)]">
-                  {welchData.pWelch < 0.0001 ? "< 0.0001" : welchData.pWelch.toFixed(4)}
+                  {(twoVariant === "welch" ? welchData.pWelch : welchData.pPooled) < 0.0001
+                    ? "< 0.0001"
+                    : (twoVariant === "welch" ? welchData.pWelch : welchData.pPooled).toFixed(4)}
                 </span>
               </div>
               <div className="p-2.5 border border-[var(--border-subtle)] bg-[var(--bg-panel)]">
@@ -444,9 +733,12 @@ export function TwoSamplePairedWelchLab() {
                 <span className="text-base font-semibold text-[var(--math-ink-y)]">{fmt(welchData.cohensD, 2)}</span>
               </div>
               <div className="col-span-2 p-2.5 border border-[var(--border-subtle)] bg-[var(--bg-panel)]">
-                <span className="text-[10px] text-[var(--text-muted)] block">95% CI of (μ₂ − μ₁)</span>
+                <span className="text-[10px] text-[var(--text-muted)] block">
+                  95% CI of (μ₂ − μ₁) • {twoVariant === "welch" ? `Welch vs Pooled p: ${welchData.pWelch.toFixed(3)} vs ${welchData.pPooled.toFixed(3)}` : `Pooled vs Welch p: ${welchData.pPooled.toFixed(3)} vs ${welchData.pWelch.toFixed(3)}`}
+                </span>
                 <span className="font-semibold text-[var(--text-primary)]">
-                  [{fmt(welchData.ciLow, 2)}, {fmt(welchData.ciHigh, 2)}]
+                  [{fmt(twoVariant === "welch" ? welchData.ciLow : welchData.ciLowPooled, 2)},{" "}
+                  {fmt(twoVariant === "welch" ? welchData.ciHigh : welchData.ciHighPooled, 2)}]
                 </span>
               </div>
             </div>

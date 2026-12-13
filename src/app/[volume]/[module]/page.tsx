@@ -16,6 +16,8 @@ import { buildModuleJsonLd } from "@/lib/seo/structuredData";
 import { buildPageMetadata } from "@/lib/seo/siteConfig";
 import { getAdaptiveAccentInk } from "@/lib/accentInk";
 import { stripMathDelimiters } from "@/lib/mathText";
+import { DoodleGazeRow } from "@/components/doodles/Doodle";
+import { getModuleDoodle } from "@/lib/doodles/placements";
 
 export function generateStaticParams() {
   const params: { volume: string; module: string }[] = [];
@@ -64,6 +66,7 @@ export default async function ModulePage({
 
   const { volume, module: mod } = resolved;
   const modAccent = getAdaptiveAccentInk(mod.accentHex ?? volume.accentHex);
+  const moduleDoodle = getModuleDoodle(volume.slug, mod.slug);
 
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-10">
@@ -90,23 +93,33 @@ export default async function ModulePage({
       </nav>
 
       {/* Module Header */}
-      <section className="space-y-3 max-w-4xl">
-        <div className="flex flex-wrap items-center gap-2">
-          <span
-            className="px-2.5 py-1 border border-[var(--border-strong)] bg-[var(--bg-panel)] text-xs font-tabular-mono font-semibold"
-            style={{ color: modAccent }}
-          >
-            VOLUME {volume.volumeNumber} • MODULE {mod.numberLabel}
-          </span>
-        </div>
+      <section>
+        <DoodleGazeRow
+          doodleId={moduleDoodle.id}
+          maxWidth={205}
+          maxHeight={188}
+          eager
+          whisper={moduleDoodle.whisper}
+          contentClassName="space-y-3 max-w-4xl min-w-0 flex-1"
+          doodleClassName="hidden sm:inline-flex sm:max-w-[130px] md:max-w-[170px] lg:max-w-none"
+        >
+          <div className="flex flex-wrap items-center gap-2">
+            <span
+              className="px-2.5 py-1 border border-[var(--border-strong)] bg-[var(--bg-panel)] text-xs font-tabular-mono font-semibold"
+              style={{ color: modAccent }}
+            >
+              VOLUME {volume.volumeNumber} • MODULE {mod.numberLabel}
+            </span>
+          </div>
 
-        <h1 className="font-math-serif text-4xl sm:text-5xl font-semibold text-[var(--text-primary)] tracking-tight leading-tight">
-          <MathRichText text={mod.title} />
-        </h1>
+          <h1 className="font-math-serif text-4xl sm:text-5xl font-semibold text-[var(--text-primary)] tracking-tight leading-tight">
+            <MathRichText text={mod.title} />
+          </h1>
 
-        <p className="font-math-serif text-lg text-[var(--text-secondary)] leading-relaxed">
-          <MathRichText text={mod.description} />
-        </p>
+          <p className="font-math-serif text-lg text-[var(--text-secondary)] leading-relaxed">
+            <MathRichText text={mod.description} />
+          </p>
+        </DoodleGazeRow>
       </section>
 
       {/* Chapters List (Top-Level + Optional Sub-Parent Groups) */}

@@ -14,6 +14,8 @@ import { MathRichText } from "@/components/math/MathRichText";
 import { getAdaptiveAccentInk } from "@/lib/accentInk";
 import { getFormulaSheetBySlug } from "@/lib/formulas";
 import type { FormulaSheetDefinition } from "@/lib/formulas/types";
+import { Doodle, DoodleGazeRow } from "@/components/doodles/Doodle";
+import { getFormulaSheetDoodle } from "@/lib/doodles/placements";
 
 interface FormulaSheetPageViewProps {
   sheet: FormulaSheetDefinition;
@@ -24,6 +26,7 @@ export function FormulaSheetPageView({ sheet }: FormulaSheetPageViewProps) {
   const relatedSheets = sheet.relatedSlugs
     .map((slug) => getFormulaSheetBySlug(slug))
     .filter((s): s is FormulaSheetDefinition => Boolean(s));
+  const sheetDoodle = getFormulaSheetDoodle(sheet.slug);
 
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-10">
@@ -60,26 +63,36 @@ export function FormulaSheetPageView({ sheet }: FormulaSheetPageViewProps) {
       </div>
 
       {/* Header */}
-      <header className="space-y-4 max-w-4xl">
-        <div className="flex flex-wrap items-center gap-2.5">
-          <span
-            className="px-2.5 py-0.5 text-xs font-tabular-mono font-semibold border border-[var(--border-strong)] bg-[var(--bg-panel)]"
-            style={{ color: accentInk }}
-          >
-            {sheet.badge}
-          </span>
-          <span className="px-2.5 py-0.5 text-xs font-tabular-mono border border-[var(--border-subtle)] bg-[var(--bg-panel)] text-[var(--text-muted)]">
-            {sheet.sections.length} Reference Sections
-          </span>
-        </div>
+      <header>
+        <DoodleGazeRow
+          doodleId={sheetDoodle.id}
+          maxWidth={195}
+          maxHeight={178}
+          eager
+          whisper={sheetDoodle.whisper}
+          contentClassName="space-y-4 max-w-4xl min-w-0 flex-1"
+          doodleClassName="hidden sm:inline-flex sm:max-w-[130px] md:max-w-[165px] lg:max-w-none"
+        >
+          <div className="flex flex-wrap items-center gap-2.5">
+            <span
+              className="px-2.5 py-0.5 text-xs font-tabular-mono font-semibold border border-[var(--border-strong)] bg-[var(--bg-panel)]"
+              style={{ color: accentInk }}
+            >
+              {sheet.badge}
+            </span>
+            <span className="px-2.5 py-0.5 text-xs font-tabular-mono border border-[var(--border-subtle)] bg-[var(--bg-panel)] text-[var(--text-muted)]">
+              {sheet.sections.length} Reference Sections
+            </span>
+          </div>
 
-        <h1 className="font-math-serif text-3xl sm:text-4xl lg:text-5xl font-semibold text-[var(--text-primary)] tracking-tight leading-tight">
-          {sheet.title}
-        </h1>
+          <h1 className="font-math-serif text-3xl sm:text-4xl lg:text-5xl font-semibold text-[var(--text-primary)] tracking-tight leading-tight">
+            {sheet.title}
+          </h1>
 
-        <p className="font-math-serif text-lg text-[var(--text-secondary)] leading-relaxed">
-          {sheet.subtitle}
-        </p>
+          <p className="font-math-serif text-lg text-[var(--text-secondary)] leading-relaxed">
+            {sheet.subtitle}
+          </p>
+        </DoodleGazeRow>
       </header>
 
       {/* Mathematical Rigor & Verification Notes */}
@@ -328,13 +341,22 @@ export function FormulaSheetPageView({ sheet }: FormulaSheetPageViewProps) {
             />
             <span>Related Formula Reference Sheets</span>
           </h2>
-          <Link
-            href="/formulas"
-            className="text-xs font-tabular-mono text-[var(--text-secondary)] hover:text-[var(--text-primary)] flex items-center gap-1"
-          >
-            <span>All Formula Sheets</span>
-            <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
-          </Link>
+          <div className="flex items-center gap-3">
+            <Link
+              href="/formulas"
+              className="text-xs font-tabular-mono text-[var(--text-secondary)] hover:text-[var(--text-primary)] flex items-center gap-1"
+            >
+              <span>All Formula Sheets</span>
+              <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+            </Link>
+            <Doodle
+              id="feather-quill"
+              maxWidth={60}
+              maxHeight={68}
+              whisperAlign="right"
+              className="hidden sm:inline-flex"
+            />
+          </div>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4">

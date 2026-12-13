@@ -388,6 +388,42 @@ export function ContinuousPdfCdfLesson() {
           </p>
         </div>
       </div>
+
+      <div className="p-4 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] flex flex-wrap items-center justify-between gap-3 text-xs font-math-serif text-[var(--text-secondary)]">
+        <span>
+          <strong className="font-tabular-mono uppercase text-[var(--math-ink-x)] mr-2">
+            Explore Deeper in Volume S:
+          </strong>
+          Mixed CDF jumps, seven special continuous families, Z-scores &amp; Q-Q plots, and multi-branch{" "}
+          <KaTeXMath math="Y = g(X)" /> Jacobian sums.
+        </span>
+        <div className="flex flex-wrap gap-2 font-tabular-mono">
+          <Link
+            href="/statistics/random-variables-moments/discrete-continuous-mixed-random-variables"
+            className="px-2.5 py-1 border border-[var(--border-subtle)] hover:border-[var(--math-ink-z)] bg-[var(--bg-panel)] text-[var(--math-ink-z)] transition-colors"
+          >
+            Ch. S.3.1 Mixed RVs →
+          </Link>
+          <Link
+            href="/statistics/special-distributions-reliability/special-continuous-distributions"
+            className="px-2.5 py-1 border border-[var(--border-subtle)] hover:border-[var(--math-ink-sweep)] bg-[var(--bg-panel)] text-[var(--math-ink-sweep)] transition-colors"
+          >
+            Ch. S.4.2 Continuous Laws →
+          </Link>
+          <Link
+            href="/statistics/special-distributions-reliability/normal-distribution-z-scores-qq-plots"
+            className="px-2.5 py-1 border border-[var(--border-subtle)] hover:border-[var(--math-ink-x)] bg-[var(--bg-panel)] text-[var(--math-ink-x)] transition-colors"
+          >
+            Ch. S.4.3 Normal &amp; Q-Q →
+          </Link>
+          <Link
+            href="/statistics/functions-of-random-variables/distribution-of-function-cdf-jacobian"
+            className="px-2.5 py-1 border border-[var(--border-subtle)] hover:border-[var(--math-ink-lower)] bg-[var(--bg-panel)] text-[var(--math-ink-lower)] transition-colors"
+          >
+            Ch. S.5.1 Y = g(X) →
+          </Link>
+        </div>
+      </div>
     </section>
   );
 }
@@ -458,6 +494,35 @@ export function JointBivariateCovarianceLesson() {
             <KaTeXMath math="\Sigma" /> with radii set by <KaTeXMath math="\sqrt{\lambda_i}" />, remaining strictly
             positive-definite while <KaTeXMath math="|\rho| < 1" />.
           </p>
+        </div>
+      </div>
+
+      <div className="p-4 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] flex flex-wrap items-center justify-between gap-3 text-xs font-math-serif text-[var(--text-secondary)]">
+        <span>
+          <strong className="font-tabular-mono uppercase text-[var(--math-ink-y)] mr-2">
+            Explore Deeper in Volume S:
+          </strong>
+          Non-rectangular joint supports, zero-covariance counterexamples, and 2D Mahalanobis Bivariate Normal ellipses.
+        </span>
+        <div className="flex flex-wrap gap-2 font-tabular-mono">
+          <Link
+            href="/statistics/joint-distributions/joint-pmf-pdf-nonrectangular-marginals"
+            className="px-2.5 py-1 border border-[var(--border-subtle)] hover:border-[var(--math-ink-grid)] bg-[var(--bg-panel)] text-[var(--math-ink-grid)] transition-colors"
+          >
+            Ch. S.6.1 Joint Supports →
+          </Link>
+          <Link
+            href="/statistics/joint-distributions/product-moments-correlation-independence"
+            className="px-2.5 py-1 border border-[var(--border-subtle)] hover:border-[var(--math-ink-z)] bg-[var(--bg-panel)] text-[var(--math-ink-z)] transition-colors"
+          >
+            Ch. S.6.2 Cov = 0 Traps →
+          </Link>
+          <Link
+            href="/statistics/joint-distributions/bivariate-normal-distribution"
+            className="px-2.5 py-1 border border-[var(--border-subtle)] hover:border-[var(--math-ink-x)] bg-[var(--bg-panel)] text-[var(--math-ink-x)] transition-colors"
+          >
+            Ch. S.6.3 Bivariate Normal →
+          </Link>
         </div>
       </div>
     </section>

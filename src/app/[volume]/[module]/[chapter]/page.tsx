@@ -94,14 +94,27 @@ import {
   VarianceBesselBoxplotLesson,
   KolmogorovVennIndependenceLesson,
   ConditionalBayesBaseRateLesson,
+  DiscreteContinuousMixedRvLesson,
+  ExpectationMomentsMgfChebyshevLesson,
   DiscreteBinomialPoissonLesson,
+  SpecialContinuousDistributionsLesson,
   NormalZScoreQqPlotLesson,
+  SystemReliabilitySeriesParallelLesson,
+  FunctionOfRandomVariableLesson,
+  ProbabilityIntegralTransformLesson,
+  JointPmfPdfNonrectangularLesson,
+  ProductMomentsCovarianceIndependenceLesson,
+  BivariateNormalExplorerLesson,
+  BivariateJacobianTransformsLesson,
+  SumsConvolutionMgfLesson,
   LlnCentralLimitTheoremLesson,
   ExactSamplingTChi2FLesson,
   MleBiasVarianceLesson,
   ConfidenceIntervalCoverageLesson,
+  ProportionConfidenceIntervalLesson,
   HypothesisTestingPowerLesson,
   PairedWelchTwoSampleLesson,
+  VarianceProportionTestsLesson,
   ChiSquareSimpsonsParadoxLesson,
   OneWayAnovaDecompositionLesson,
   CorrelationOlsAnscombeLesson,
@@ -4079,2153 +4092,217 @@ export default async function ChapterPage({
 
       {chapter.slug === "data-types-histograms-eda" && (
         <div className="space-y-8">
-          {/* Plain-English Story & Data Type Map */}
-          <section className="border border-[var(--border-subtle)] bg-[var(--bg-panel)] p-6 space-y-4">
-            <span className="text-xs font-tabular-mono uppercase tracking-wider text-[var(--math-ink-x)] block">
-              FIRST-TIMER GUIDE • BEFORE YOU TOUCH A FORMULA, LOOK AT THE DATA
-            </span>
-            <h2 className="font-math-serif text-2xl font-semibold text-[var(--text-primary)]">
-              Why Lists of Numbers Lie to Our Eyes—and How Histograms Reveal the Story
-            </h2>
-            <p className="font-math-serif text-base text-[var(--text-secondary)] leading-relaxed">
-              Imagine a teacher hands you 35 commute times in minutes:{" "}
-              <code>14, 41, 12, 39, 16, 43, ...</code>. Staring at a spreadsheet column, your brain
-              can barely tell whether everyone lives 25 minutes away or nobody does! In reality,
-              maybe half the class bikes 14 minutes while the other half rides a 41-minute highway bus.
-              <strong> Exploratory Data Analysis (EDA)</strong> solves this by sorting numbers into
-              buckets (bins) and stacking bars so the invisible <em>shape</em> of the crowd jumps right off the page.
-            </p>
-
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 pt-1">
-              <div className="p-3.5 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] space-y-1">
-                <span className="text-[11px] font-tabular-mono font-semibold text-[var(--math-ink-x)] block">
-                  1. NOMINAL (LABELS)
-                </span>
-                <p className="text-xs font-math-serif text-[var(--text-secondary)]">
-                  Pure categories with no order: blood types (<code>A, B, O</code>) or bus routes. Use bar charts, never histograms.
-                </p>
-              </div>
-              <div className="p-3.5 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] space-y-1">
-                <span className="text-[11px] font-tabular-mono font-semibold text-[var(--math-ink-y)] block">
-                  2. ORDINAL (RANKED)
-                </span>
-                <p className="text-xs font-math-serif text-[var(--text-secondary)]">
-                  Ordered labels with uneven gaps: star ratings (<code>1★–5★</code>) or shirt sizes (<code>S, M, L</code>).
-                </p>
-              </div>
-              <div className="p-3.5 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] space-y-1">
-                <span className="text-[11px] font-tabular-mono font-semibold text-[var(--math-ink-sweep)] block">
-                  3. DISCRETE (COUNTS)
-                </span>
-                <p className="text-xs font-math-serif text-[var(--text-secondary)]">
-                  Countable whole steps with gaps between them: number of defects, coin heads, or siblings (<code>0, 1, 2, ...</code>).
-                </p>
-              </div>
-              <div className="p-3.5 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] space-y-1">
-                <span className="text-[11px] font-tabular-mono font-semibold text-[var(--math-ink-z)] block">
-                  4. CONTINUOUS (MEASURED)
-                </span>
-                <p className="text-xs font-math-serif text-[var(--text-secondary)]">
-                  Smooth values along a ruler: height, voltage, latency (<code>12.47 ms</code>). Histograms and density curves shine here!
-                </p>
-              </div>
-            </div>
-          </section>
-
           <DynamicLabRenderer name="HistogramBinningShapeLab" />
-
-          {/* Why Does This Formula Work? + Tiny Worked Example */}
-          <section className="border border-[var(--border-subtle)] bg-[var(--bg-panel)] p-6 space-y-5">
-            <h2 className="font-math-serif text-xl font-semibold text-[var(--text-primary)]">
-              Why Does Density Scaling Divide by Both <KaTeXMath math="n" /> and <KaTeXMath math="\Delta x" />?
-            </h2>
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-              <div className="p-4 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] space-y-2">
-                <span className="text-xs font-tabular-mono font-semibold text-[var(--math-ink-x)] block">
-                  1. AREA = PROBABILITY SHARE
-                </span>
-                <div className="p-2 border border-[var(--border-subtle)] bg-[var(--bg-panel)] text-xs overflow-x-auto">
-                  <KaTeXMath
-                    math="\text{Height}_j = \frac{n_j}{n \cdot \Delta x} \implies \text{Area}_j = \text{Height}_j \cdot \Delta x = \frac{n_j}{n}"
-                    block
-                  />
-                </div>
-                <p className="text-xs text-[var(--text-secondary)] font-math-serif leading-relaxed">
-                  If you double bin width <KaTeXMath math="\Delta x" />, each bin catches roughly twice as many points.
-                  Dividing height by <KaTeXMath math="\Delta x" /> cancels that stretch so the histogram&apos;s total area
-                  always equals <code>1.000</code>—matching smooth probability curves!
-                </p>
-              </div>
-
-              <div className="p-4 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] space-y-2">
-                <span className="text-xs font-tabular-mono font-semibold text-[var(--math-ink-y)] block">
-                  2. KERNEL DENSITY (KDE) SMOOTHING
-                </span>
-                <div className="p-2 border border-[var(--border-subtle)] bg-[var(--bg-panel)] text-xs overflow-x-auto">
-                  <KaTeXMath
-                    math="\hat{f}_h(x) = \frac{1}{n h}\sum_{i=1}^n K\!\left(\frac{x - x_i}{h}\right)"
-                    block
-                  />
-                </div>
-                <p className="text-xs text-[var(--text-secondary)] font-math-serif leading-relaxed">
-                  Think of placing a tiny soft sandpile (Gaussian bell of width <KaTeXMath math="h" />) at every single
-                  observed dot <KaTeXMath math="x_i" />, then summing all sandpiles together. Unlike rigid bins, KDE never
-                  depends on where bin edges happen to start.
-                </p>
-              </div>
-
-              <div className="p-4 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] space-y-2">
-                <span className="text-xs font-tabular-mono font-semibold text-[var(--math-ink-grid)] block">
-                  3. TINY WORKED MICRO-EXAMPLE
-                </span>
-                <p className="text-xs text-[var(--text-secondary)] font-math-serif leading-relaxed">
-                  Suppose <KaTeXMath math="n = 10" /> quiz scores fall into bin <code>[60, 70)</code> with width{" "}
-                  <KaTeXMath math="\Delta x = 10" /> and count <KaTeXMath math="n_j = 3" />:
-                </p>
-                <div className="p-2 border border-[var(--border-subtle)] bg-[var(--bg-panel)] text-xs overflow-x-auto">
-                  <KaTeXMath
-                    math="\text{Density} = \frac{3}{10 \times 10} = 0.03, \quad \text{Area} = 0.03 \times 10 = 30\%"
-                    block
-                  />
-                </div>
-              </div>
-            </div>
-
-            {/* Common Beginner Traps */}
-            <div className="p-4 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] grid grid-cols-1 md:grid-cols-2 gap-4 text-xs font-math-serif text-[var(--text-secondary)]">
-              <div className="space-y-1">
-                <span className="font-tabular-mono font-semibold text-[var(--math-ink-sweep)] block">
-                  TRAP 1 • CHERRY-PICKING BIN WIDTHS
-                </span>
-                <p>
-                  Try setting <strong>Bin Count k = 3</strong> on the <em>Commute Times</em> preset above: the two distinct
-                  14-min and 41-min groups merge into one flat plateau! Conversely, setting <strong>k = 24</strong> creates
-                  artificial empty gaps. Always inspect multiple bin widths or overlay a KDE + rug plot.
-                </p>
-              </div>
-              <div className="space-y-1">
-                <span className="font-tabular-mono font-semibold text-[var(--math-ink-lower)] block">
-                  TRAP 2 • BAR CHARTS VS. HISTOGRAMS
-                </span>
-                <p>
-                  Bar charts plot <em>categories</em> with gaps between bars (order can often be swapped). Histograms plot
-                  <em>continuous intervals</em> touching edge-to-edge with zero gaps—unless a bin genuinely holds zero data!
-                </p>
-              </div>
-            </div>
-          </section>
           <HistogramsDensityKdeLesson />
         </div>
       )}
 
       {chapter.slug === "central-tendency-mean-median-mode" && (
         <div className="space-y-8">
-          {/* Plain-English Story */}
-          <section className="border border-[var(--border-subtle)] bg-[var(--bg-panel)] p-6 space-y-4">
-            <span className="text-xs font-tabular-mono uppercase tracking-wider text-[var(--math-ink-z)] block">
-              FIRST-TIMER GUIDE • WHAT DOES &ldquo;TYPICAL&rdquo; ACTUALLY MEAN?
-            </span>
-            <h2 className="font-math-serif text-2xl font-semibold text-[var(--text-primary)]">
-              The Billionaire in the Coffee Shop: Mean vs. Median vs. Mode
-            </h2>
-            <p className="font-math-serif text-base text-[var(--text-secondary)] leading-relaxed">
-              Picture 11 students sitting in a café, each with roughly \$5,000 in savings. Both their{" "}
-              <strong>Mean</strong> and <strong>Median</strong> savings sit around \$5,500. Now imagine one billionaire
-              walks through the door. Nobody else&apos;s bank account changed by a single cent—yet the{" "}
-              <strong>arithmetic mean</strong> skyrockets, while the <strong>median</strong> (the person standing in the exact
-              middle of the line) barely moves one spot! In the interactive seesaw below, the Mean is literally a{" "}
-              <em>center-of-mass pivot</em> where distance from the pivot multiplies a point&apos;s pull.
-            </p>
-          </section>
-
           <DynamicLabRenderer name="MeanMedianSeesawLab" />
-
-          {/* Why Does This Formula Work? + Tiny Worked Example */}
-          <section className="border border-[var(--border-subtle)] bg-[var(--bg-panel)] p-6 space-y-5">
-            <h2 className="font-math-serif text-xl font-semibold text-[var(--text-primary)]">
-              Why Squaring Errors Gives Outliers Quadratic Power
-            </h2>
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-              <div className="p-4 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] space-y-2">
-                <span className="text-xs font-tabular-mono font-semibold text-[var(--math-ink-z)] block">
-                  1. THE MEAN BALANCES TORQUE
-                </span>
-                <div className="p-2 border border-[var(--border-subtle)] bg-[var(--bg-panel)] text-xs overflow-x-auto">
-                  <KaTeXMath
-                    math="\sum_{i=1}^n (x_i - \bar{x}) = 0 \iff \bar{x} = \frac{1}{n}\sum_{i=1}^n x_i"
-                    block
-                  />
-                </div>
-                <p className="text-xs text-[var(--text-secondary)] font-math-serif leading-relaxed">
-                  Just like a seesaw balances when left-side torque equals right-side torque, a single point 10 units to the
-                  right pulls as hard as ten points 1 unit to the left. That is also the exact bottom of the smooth{" "}
-                  <KaTeXMath math="L_2(c) = \sum (x_i - c)^2" /> parabola!
-                </p>
-              </div>
-
-              <div className="p-4 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] space-y-2">
-                <span className="text-xs font-tabular-mono font-semibold text-[var(--math-ink-grid)] block">
-                  2. THE MEDIAN ONLY COUNTS SIDES
-                </span>
-                <div className="p-2 border border-[var(--border-subtle)] bg-[var(--bg-panel)] text-xs overflow-x-auto">
-                  <KaTeXMath
-                    math="\frac{d}{dc}\sum_{i=1}^n |x_i - c| = (\#\text{left}) - (\#\text{right}) = 0"
-                    block
-                  />
-                </div>
-                <p className="text-xs text-[var(--text-secondary)] font-math-serif leading-relaxed">
-                  In <KaTeXMath math="L_1(c)" /> absolute loss, moving a point from <code>15</code> to{" "}
-                  <code>10,000</code> doesn&apos;t change its pull on the slope—it still counts as just <em>one vote</em> on
-                  the right! That makes the Median immune to extreme outliers (50% breakdown point).
-                </p>
-              </div>
-
-              <div className="p-4 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] space-y-2">
-                <span className="text-xs font-tabular-mono font-semibold text-[var(--math-ink-y)] block">
-                  3. TINY WORKED MICRO-EXAMPLE
-                </span>
-                <p className="text-xs text-[var(--text-secondary)] font-math-serif leading-relaxed">
-                  Take 5 numbers: <code>2, 4, 5, 5, 24</code>.
-                </p>
-                <div className="p-2 border border-[var(--border-subtle)] bg-[var(--bg-panel)] text-xs overflow-x-auto">
-                  <KaTeXMath
-                    math="\bar{x} = \frac{2+4+5+5+24}{5} = 8, \quad \text{Med} = 5, \quad \text{Mode} = 5"
-                    block
-                  />
-                </div>
-                <p className="text-xs text-[var(--text-secondary)] font-math-serif">
-                  One outlier (<code>24</code>) pushed Mean above <strong>4 of the 5 numbers</strong>!
-                </p>
-              </div>
-            </div>
-
-            <div className="p-4 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] grid grid-cols-1 md:grid-cols-2 gap-4 text-xs font-math-serif text-[var(--text-secondary)]">
-              <div className="space-y-1">
-                <span className="font-tabular-mono font-semibold text-[var(--math-ink-sweep)] block">
-                  SKEWNESS COMPASS • MEAN VS. MEDIAN
-                </span>
-                <p>
-                  Because the Mean chases tails harder than the Median: <strong>Right-skewed</strong> data gives{" "}
-                  <KaTeXMath math="\text{Mean} > \text{Median}" />; <strong>Left-skewed</strong> data gives{" "}
-                  <KaTeXMath math="\text{Mean} < \text{Median}" />; symmetric unimodal data keeps{" "}
-                  <KaTeXMath math="\text{Mean} \approx \text{Median}" />.
-                </p>
-              </div>
-              <div className="space-y-1">
-                <span className="font-tabular-mono font-semibold text-[var(--math-ink-lower)] block">
-                  THE BIMODAL TRAP • &ldquo;AVERAGE&rdquo; IN AN EMPTY VALLEY
-                </span>
-                <p>
-                  Select the <strong>Two-Peak Split</strong> preset above: both Mean and Median land around <code>11</code>,
-                  where <em>not a single observation exists</em>! Never report a center without checking the distribution shape first.
-                </p>
-              </div>
-            </div>
-          </section>
           <MeanMedianLossOptimalityLesson />
         </div>
       )}
 
       {chapter.slug === "dispersion-variance-iqr-boxplots" && (
         <div className="space-y-8">
-          {/* Plain-English Story */}
-          <section className="border border-[var(--border-subtle)] bg-[var(--bg-panel)] p-6 space-y-4">
-            <span className="text-xs font-tabular-mono uppercase tracking-wider text-[var(--math-ink-sweep)] block">
-              FIRST-TIMER GUIDE • WHY CENTER ALONE CAN BE DEADLY
-            </span>
-            <h2 className="font-math-serif text-2xl font-semibold text-[var(--text-primary)]">
-              The River That Averages 3 Feet Deep: Spread, Deviation Squares &amp; Why (n − 1)
-            </h2>
-            <p className="font-math-serif text-base text-[var(--text-secondary)] leading-relaxed">
-              An old statistics joke warns: <em>never try to wade across a river whose average depth is 3 feet</em>—it
-              might be 1 foot at the edges and 12 feet in the middle! Center tells you where the middle sits;{" "}
-              <strong>dispersion (spread)</strong> tells you how wildly individual points wander around that middle.
-              Below, you can literally <em>see</em> variance as the average area of geometric squares built on each
-              point&apos;s distance from <KaTeXMath math="\bar{x}" />, compare it to outlier-proof{" "}
-              <strong>IQR boxplots</strong>, and run a live simulation proving why sample variance divides by{" "}
-              <code>n − 1</code> instead of <code>n</code>.
-            </p>
-          </section>
-
           <DynamicLabRenderer name="SpreadBoxplotBesselLab" />
-
-          {/* Why Does This Formula Work? + Tiny Worked Example */}
-          <section className="border border-[var(--border-subtle)] bg-[var(--bg-panel)] p-6 space-y-5">
-            <h2 className="font-math-serif text-xl font-semibold text-[var(--text-primary)]">
-              Three Beginner Questions Answered From First Principles
-            </h2>
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-              <div className="p-4 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] space-y-2">
-                <span className="text-xs font-tabular-mono font-semibold text-[var(--math-ink-x)] block">
-                  1. WHY SQUARE DEVIATIONS?
-                </span>
-                <div className="p-2 border border-[var(--border-subtle)] bg-[var(--bg-panel)] text-xs overflow-x-auto">
-                  <KaTeXMath
-                    math="\sum (x_i - \bar{x}) = 0 \;\text{always!}\quad s = \sqrt{\frac{\sum(x_i-\bar{x})^2}{n-1}}"
-                    block
-                  />
-                </div>
-                <p className="text-xs text-[var(--text-secondary)] font-math-serif leading-relaxed">
-                  Averaging plain signed deviations gives zero every single time because positives cancel negatives.
-                  Squaring makes every area positive, stays smooth for calculus, and taking <KaTeXMath math="\sqrt{\,\cdot\,}" />{" "}
-                  brings units right back from squared meters to meters!
-                </p>
-              </div>
-
-              <div className="p-4 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] space-y-2">
-                <span className="text-xs font-tabular-mono font-semibold text-[var(--math-ink-y)] block">
-                  2. WHY DIVIDE BY (n − 1)?
-                </span>
-                <div className="p-2 border border-[var(--border-subtle)] bg-[var(--bg-panel)] text-xs overflow-x-auto">
-                  <KaTeXMath
-                    math="\sum_{i=1}^n (x_i - \bar{x})^2 = \sum_{i=1}^n (x_i - \mu)^2 - n(\bar{x} - \mu)^2"
-                    block
-                  />
-                </div>
-                <p className="text-xs text-[var(--text-secondary)] font-math-serif leading-relaxed">
-                  When true <KaTeXMath math="\mu" /> is unknown, we plug in sample <KaTeXMath math="\bar{x}" />—which
-                  is fitted to minimize squared distance to <em>its own sample</em>! That shrinks the sum by{" "}
-                  <KaTeXMath math="n(\bar{x}-\mu)^2" /> (worth <KaTeXMath math="\sigma^2" /> on average), leaving only{" "}
-                  <KaTeXMath math="(n-1)\sigma^2" />. Dividing by <KaTeXMath math="n-1" /> restores exact unbiasedness!
-                </p>
-              </div>
-
-              <div className="p-4 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] space-y-2">
-                <span className="text-xs font-tabular-mono font-semibold text-[var(--math-ink-grid)] block">
-                  3. TINY WORKED MICRO-EXAMPLE
-                </span>
-                <p className="text-xs text-[var(--text-secondary)] font-math-serif leading-relaxed">
-                  Data: <code>2, 4, 6</code> (<KaTeXMath math="n = 3, \;\bar{x} = 4" />):
-                </p>
-                <div className="p-2 border border-[var(--border-subtle)] bg-[var(--bg-panel)] text-xs overflow-x-auto">
-                  <KaTeXMath
-                    math="s^2 = \frac{(2-4)^2 + (4-4)^2 + (6-4)^2}{3 - 1} = \frac{4 + 0 + 4}{2} = 4,\; s = 2"
-                    block
-                  />
-                </div>
-              </div>
-            </div>
-
-            <div className="p-4 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] grid grid-cols-1 md:grid-cols-2 gap-4 text-xs font-math-serif text-[var(--text-secondary)]">
-              <div className="space-y-1">
-                <span className="font-tabular-mono font-semibold text-[var(--math-ink-sweep)] block">
-                  ROBUST PAIRINGS • MATCH YOUR CENTER TO YOUR SPREAD
-                </span>
-                <p>
-                  Pair <strong>Mean + Standard Deviation</strong> for roughly symmetric, outlier-free data. Pair{" "}
-                  <strong>Median + IQR (<KaTeXMath math="Q_3 - Q_1" />)</strong> for skewed incomes, latencies, or datasets
-                  with extreme outliers beyond the <KaTeXMath math="1.5\times\text{IQR}" /> Tukey fences.
-                </p>
-              </div>
-              <div className="space-y-1">
-                <span className="font-tabular-mono font-semibold text-[var(--math-ink-lower)] block">
-                  WHAT EXCESS KURTOSIS (<KaTeXMath math="\gamma_2" />) WARNS ABOUT
-                </span>
-                <p>
-                  While skewness (<KaTeXMath math="\gamma_1" />) measures asymmetry, <strong>excess kurtosis</strong>{" "}
-                  measures tail heaviness relative to a Normal bell (<KaTeXMath math="\gamma_2 = 0" />). Positive{" "}
-                  <KaTeXMath math="\gamma_2 \gg 0" /> warns of rare, extreme black-swan spikes!
-                </p>
-              </div>
-            </div>
-          </section>
           <VarianceBesselBoxplotLesson />
         </div>
       )}
 
-      {chapter.slug === "sample-spaces-venn-axioms" && (
+      {chapter.slug === "probability-definitions-axioms-independence" && (
         <div className="space-y-8">
-          {/* Plain-English Story & Kolmogorov's 3 Rules */}
-          <section className="border border-[var(--border-subtle)] bg-[var(--bg-panel)] p-6 space-y-4">
-            <span className="text-xs font-tabular-mono uppercase tracking-wider text-[var(--math-ink-y)] block">
-              FIRST-TIMER GUIDE • PROBABILITY IS JUST NORMALIZED AREA
-            </span>
-            <h2 className="font-math-serif text-2xl font-semibold text-[var(--text-primary)]">
-              Throwing Darts at the Universe: Outcomes, Events &amp; Kolmogorov&apos;s Three Rules
-            </h2>
-            <p className="font-math-serif text-base text-[var(--text-secondary)] leading-relaxed">
-              Forget scary symbols for a second. Imagine a flat square tabletop{" "}
-              <KaTeXMath math="\Omega" /> (<strong>the Sample Space</strong>) whose total surface area is
-              exactly <code>1.000</code>. Every single pinpoint dot on the board is one{" "}
-              <strong>Outcome</strong>, and any painted shape <KaTeXMath math="A" /> on the board is an{" "}
-              <strong>Event</strong>. The probability <KaTeXMath math="P(A)" /> is simply the painted{" "}
-              <em>area</em> of shape <KaTeXMath math="A" />! Almost every law of probability—even{" "}
-              <em>&ldquo;not A&rdquo;</em> and <em>&ldquo;A or B&rdquo;</em>—comes straight from
-              measuring overlapping shapes on this <code>1×1</code> tabletop.
-            </p>
-
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-3 pt-1">
-              <div className="p-3.5 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] space-y-1.5">
-                <span className="text-[11px] font-tabular-mono font-semibold text-[var(--math-ink-x)] block">
-                  AXIOM 1 • NON-NEGATIVITY
-                </span>
-                <div className="p-2 border border-[var(--border-subtle)] bg-[var(--bg-panel)] text-xs">
-                  <KaTeXMath math="P(A) \ge 0" block />
-                </div>
-                <p className="text-xs font-math-serif text-[var(--text-secondary)]">
-                  No painted shape can ever have negative area. Impossible events have area{" "}
-                  <code>0</code>.
-                </p>
-              </div>
-              <div className="p-3.5 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] space-y-1.5">
-                <span className="text-[11px] font-tabular-mono font-semibold text-[var(--math-ink-y)] block">
-                  AXIOM 2 • NORMALIZATION
-                </span>
-                <div className="p-2 border border-[var(--border-subtle)] bg-[var(--bg-panel)] text-xs">
-                  <KaTeXMath math="P(\Omega) = 1" block />
-                </div>
-                <p className="text-xs font-math-serif text-[var(--text-secondary)]">
-                  Something in the sample space is guaranteed to happen, so the whole tabletop equals{" "}
-                  <code>100% = 1</code>.
-                </p>
-              </div>
-              <div className="p-3.5 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] space-y-1.5">
-                <span className="text-[11px] font-tabular-mono font-semibold text-[var(--math-ink-z)] block">
-                  AXIOM 3 • DISJOINT ADDITIVITY
-                </span>
-                <div className="p-2 border border-[var(--border-subtle)] bg-[var(--bg-panel)] text-xs">
-                  <KaTeXMath math="A \cap B = \emptyset \implies P(A \cup B) = P(A) + P(B)" block />
-                </div>
-                <p className="text-xs font-math-serif text-[var(--text-secondary)]">
-                  When two painted shapes do not overlap at all, their combined area is just their sum!
-                </p>
-              </div>
-            </div>
-          </section>
-
           <DynamicLabRenderer name="VennProbabilityAreaLab" />
-
-          {/* Why Inclusion-Exclusion, De Morgan, and Worked Example */}
-          <section className="border border-[var(--border-subtle)] bg-[var(--bg-panel)] p-6 space-y-5">
-            <h2 className="font-math-serif text-xl font-semibold text-[var(--text-primary)]">
-              Preventing Double-Counting &amp; Breaking the #1 Beginner Trap
-            </h2>
-
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-              <div className="p-4 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] space-y-2">
-                <span className="text-xs font-tabular-mono font-semibold text-[var(--math-ink-x)] block">
-                  1. INCLUSION–EXCLUSION EXPLAINED
-                </span>
-                <div className="p-2 border border-[var(--border-subtle)] bg-[var(--bg-panel)] text-xs overflow-x-auto">
-                  <KaTeXMath
-                    math="P(A \cup B) = P(A) + P(B) - P(A \cap B)"
-                    block
-                  />
-                </div>
-                <p className="text-xs text-[var(--text-secondary)] font-math-serif leading-relaxed">
-                  If you paint shape <KaTeXMath math="A" /> and then paint shape <KaTeXMath math="B" />, the
-                  overlapping middle lens <KaTeXMath math="A \cap B" /> got <em>two coats of paint</em>!
-                  Subtracting <KaTeXMath math="P(A \cap B)" /> once gives the exact true union area.
-                </p>
-              </div>
-
-              <div className="p-4 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] space-y-2">
-                <span className="text-xs font-tabular-mono font-semibold text-[var(--math-ink-grid)] block">
-                  2. DE MORGAN&apos;S FLIP LAWS
-                </span>
-                <div className="p-2 border border-[var(--border-subtle)] bg-[var(--bg-panel)] text-xs overflow-x-auto">
-                  <KaTeXMath
-                    math="(A \cup B)^c = A^c \cap B^c, \quad (A \cap B)^c = A^c \cup B^c"
-                    block
-                  />
-                </div>
-                <p className="text-xs text-[var(--text-secondary)] font-math-serif leading-relaxed">
-                  &ldquo;Neither rain nor wind&rdquo; is the exact same event as &ldquo;not rain{" "}
-                  <strong>AND</strong> not wind&rdquo;—and makes finding{" "}
-                  <KaTeXMath math="\text{at least one} = 1 - P(\text{none})" /> effortless!
-                </p>
-              </div>
-
-              <div className="p-4 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] space-y-2">
-                <span className="text-xs font-tabular-mono font-semibold text-[var(--math-ink-y)] block">
-                  3. TINY WORKED DICE EXAMPLE
-                </span>
-                <p className="text-xs text-[var(--text-secondary)] font-math-serif leading-relaxed">
-                  Roll 1 fair die (<KaTeXMath math="\{1,2,3,4,5,6\}" />). Let{" "}
-                  <KaTeXMath math="A = \{2,4,6\}" /> (Even, <KaTeXMath math="3/6" />) and{" "}
-                  <KaTeXMath math="B = \{5,6\}" /> (<KaTeXMath math=">4" />, <KaTeXMath math="2/6" />):
-                </p>
-                <div className="p-2 border border-[var(--border-subtle)] bg-[var(--bg-panel)] text-xs overflow-x-auto">
-                  <KaTeXMath
-                    math="P(A \cup B) = \frac{3}{6} + \frac{2}{6} - \frac{1}{6} = \frac{4}{6} = \frac{2}{3}"
-                    block
-                  />
-                </div>
-                <p className="text-xs text-[var(--text-secondary)] font-math-serif">
-                  Check independence: <KaTeXMath math="P(A)P(B) = \frac{1}{2}\cdot\frac{1}{3} = \frac{1}{6} = P(A\cap B)" />!
-                  On a die, Even and <KaTeXMath math=">4" /> happen to be independent!
-                </p>
-              </div>
-            </div>
-
-            <div className="p-4 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] grid grid-cols-1 md:grid-cols-2 gap-4 text-xs font-math-serif text-[var(--text-secondary)]">
-              <div className="space-y-1">
-                <span className="font-tabular-mono font-semibold text-[var(--math-ink-sweep)] block">
-                  TRAP 1 • DISJOINT ≠ INDEPENDENT!
-                </span>
-                <p>
-                  Many beginners think &ldquo;no overlap&rdquo; sounds &ldquo;independent.&rdquo; Click the{" "}
-                  <strong>Mutually Exclusive (Disjoint)</strong> preset above and look at the Unit Square: when{" "}
-                  <KaTeXMath math="A" /> and <KaTeXMath math="B" /> cannot happen together, knowing{" "}
-                  <KaTeXMath math="A" /> happened drops <KaTeXMath math="P(B)" /> instantly to <code>0%</code>!
-                  True independence means the vertical share of <KaTeXMath math="B" /> is identical inside{" "}
-                  <KaTeXMath math="A" /> and <KaTeXMath math="A^c" />.
-                </p>
-              </div>
-              <div className="space-y-1">
-                <span className="font-tabular-mono font-semibold text-[var(--math-ink-lower)] block">
-                  BRIDGE TO S.2.2 • ZOOMING IN ON CONDITIONING
-                </span>
-                <p>
-                  Look at that horizontal line <KaTeXMath math="P(B \mid A)" /> on the Unit Square. What happens
-                  when new evidence arrives and we throw away <KaTeXMath math="A^c" />? Chapter{" "}
-                  <strong>S.2.2</strong> turns that slice-and-zoom into <strong>Bayes&apos; Theorem</strong>.
-                </p>
-              </div>
-            </div>
-          </section>
           <KolmogorovVennIndependenceLesson />
         </div>
       )}
 
-      {chapter.slug === "conditional-probability-bayes-theorem" && (
+      {chapter.slug === "conditional-multiplication-total-probability-bayes" && (
         <div className="space-y-8">
-          {/* Plain-English Story */}
-          <section className="border border-[var(--border-subtle)] bg-[var(--bg-panel)] p-6 space-y-4">
-            <span className="text-xs font-tabular-mono uppercase tracking-wider text-[var(--math-ink-lower)] block">
-              FIRST-TIMER GUIDE • CONDITIONING SHRINKS THE UNIVERSE
-            </span>
-            <h2 className="font-math-serif text-2xl font-semibold text-[var(--text-primary)]">
-              Why 95% Test Accuracy Still Gives Only a 16% Chance: Bayes&apos; Theorem From First Principles
-            </h2>
-            <p className="font-math-serif text-base text-[var(--text-secondary)] leading-relaxed">
-              Suppose a rare condition affects only <strong>1%</strong> of people, and a screening test
-              correctly spots <strong>95%</strong> of sick people (with a <strong>5%</strong> false-positive
-              rate on healthy people). You test positive! How worried should you be? Most people guess{" "}
-              <em>95%</em>—yet the true answer is only <strong>16.1%</strong>! Why? Because there are so many
-              more healthy people than sick people that even a tiny 5% false alarm produces roughly{" "}
-              <strong>50 healthy positives</strong> alongside only <strong>10 true positives</strong>.
-              Click <strong>Zoom Into Evidence E⁺</strong> in the 1,000-person grid below to see conditioning
-              literally erase everyone who tested negative!
-            </p>
-          </section>
-
           <DynamicLabRenderer name="BayesMosaicTreeLab" />
-
-          {/* Derivation, Tiny Worked Example & Traps */}
-          <section className="border border-[var(--border-subtle)] bg-[var(--bg-panel)] p-6 space-y-5">
-            <h2 className="font-math-serif text-xl font-semibold text-[var(--text-primary)]">
-              Where Bayes&apos; Formula Comes From (One Line of Logic)
-            </h2>
-
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-              <div className="p-4 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] space-y-2">
-                <span className="text-xs font-tabular-mono font-semibold text-[var(--math-ink-lower)] block">
-                  1. CONDITIONING = NEW DENOMINATOR
-                </span>
-                <div className="p-2 border border-[var(--border-subtle)] bg-[var(--bg-panel)] text-xs overflow-x-auto">
-                  <KaTeXMath
-                    math="P(H \mid E) = \frac{P(H \cap E)}{P(E)}"
-                    block
-                  />
-                </div>
-                <p className="text-xs text-[var(--text-secondary)] font-math-serif leading-relaxed">
-                  Read <KaTeXMath math="H \mid E" /> as &ldquo;Hypothesis <KaTeXMath math="H" />,{" "}
-                  <em>given</em> we already know Evidence <KaTeXMath math="E" /> happened.&rdquo; We throw out
-                  all non-<KaTeXMath math="E" /> outcomes and divide the remaining{" "}
-                  <KaTeXMath math="H \cap E" /> slice by the new shrunk universe <KaTeXMath math="P(E)" />.
-                </p>
-              </div>
-
-              <div className="p-4 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] space-y-2">
-                <span className="text-xs font-tabular-mono font-semibold text-[var(--math-ink-y)] block">
-                  2. FLIPPING BOTH WAYS
-                </span>
-                <div className="p-2 border border-[var(--border-subtle)] bg-[var(--bg-panel)] text-xs overflow-x-auto">
-                  <KaTeXMath
-                    math="P(H \mid E) = \frac{P(E \mid H)P(H)}{P(E \mid H)P(H) + P(E \mid H^c)P(H^c)}"
-                    block
-                  />
-                </div>
-                <p className="text-xs text-[var(--text-secondary)] font-math-serif leading-relaxed">
-                  Since <KaTeXMath math="P(H \cap E) = P(E \mid H)P(H)" />, Bayes simply splits all ways
-                  evidence <KaTeXMath math="E" /> can happen into two tree branches: True Positives plus False
-                  Positives (the Law of Total Probability).
-                </p>
-              </div>
-
-              <div className="p-4 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] space-y-2">
-                <span className="text-xs font-tabular-mono font-semibold text-[var(--math-ink-z)] block">
-                  3. TINY 1,000-PERSON CALCULATION
-                </span>
-                <p className="text-xs text-[var(--text-secondary)] font-math-serif leading-relaxed">
-                  Out of <code>1,000</code> people at <code>1%</code> prevalence:
-                </p>
-                <ul className="text-xs font-tabular-mono text-[var(--text-secondary)] space-y-0.5 pl-3 list-disc">
-                  <li>10 sick → 9.5 test E⁺ (TP)</li>
-                  <li>990 healthy → 49.5 test E⁺ (FP)</li>
-                  <li>Total E⁺ = 9.5 + 49.5 = 59.0</li>
-                </ul>
-                <div className="p-2 border border-[var(--border-subtle)] bg-[var(--bg-panel)] text-xs overflow-x-auto">
-                  <KaTeXMath
-                    math="P(\text{Sick} \mid +) = \frac{9.5}{59.0} \approx 16.1\%"
-                    block
-                  />
-                </div>
-              </div>
-            </div>
-
-            <div className="p-4 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] grid grid-cols-1 md:grid-cols-2 gap-4 text-xs font-math-serif text-[var(--text-secondary)]">
-              <div className="space-y-1">
-                <span className="font-tabular-mono font-semibold text-[var(--math-ink-sweep)] block">
-                  TRAP • CONFUSING P(E | H) WITH P(H | E)
-                </span>
-                <p>
-                  This mistake is so dangerous in courtrooms it is called the{" "}
-                  <strong>Prosecutor&apos;s Fallacy</strong>: &ldquo;Probability of a random DNA match if innocent
-                  = 0.5%&rdquo; is <KaTeXMath math="P(E \mid H^c)" />, NOT &ldquo;chance the defendant is
-                  innocent given a DNA match&rdquo; <KaTeXMath math="P(H^c \mid E)" />! Always pause and draw the
-                  1,000-person tree first.
-                </p>
-              </div>
-              <div className="space-y-1">
-                <span className="font-tabular-mono font-semibold text-[var(--math-ink-x)] block">
-                  SEQUENTIAL LEARNING • POSTERIOR BECOMES NEXT PRIOR
-                </span>
-                <p>
-                  Click <strong>+ Apply 2nd Independent Positive Test</strong> above: your updated{" "}
-                  <code>16.1%</code> becomes the brand-new Prior, and a second positive leaps to{" "}
-                  <code>~78.4%</code>! Updating beliefs continuously as data arrives is the heartbeat of modern
-                  Bayesian AI.
-                </p>
-              </div>
-            </div>
-          </section>
           <ConditionalBayesBaseRateLesson />
         </div>
       )}
 
-      {chapter.slug === "discrete-distributions-binomial-poisson" && (
+      {chapter.slug === "discrete-continuous-mixed-random-variables" && (
         <div className="space-y-8">
-          {/* Plain-English Story */}
-          <section className="border border-[var(--border-subtle)] bg-[var(--bg-panel)] p-6 space-y-4">
-            <span className="text-xs font-tabular-mono uppercase tracking-wider text-[var(--math-ink-z)] block">
-              FIRST-TIMER GUIDE • FROM MESSY STORIES TO NUMBERED BARS
-            </span>
-            <h2 className="font-math-serif text-2xl font-semibold text-[var(--text-primary)]">
-              What Is a Random Variable? Four Discrete Laws That Power Counting &amp; Arrivals
-            </h2>
-            <p className="font-math-serif text-base text-[var(--text-secondary)] leading-relaxed">
-              A <strong>Random Variable</strong> <KaTeXMath math="X" /> is just a translator turning messy
-              real-world outcomes (<code>H, T, H, H</code>) into clean numbers you can average (<code>3 heads</code>).
-              Drop balls through the <strong>Galton Pegboard</strong> below: at every brass peg, a bead bounces
-              right with chance <KaTeXMath math="p" /> or left with chance <KaTeXMath math="1-p" />. Watching
-              beads pile up turns abstract factorial formulas into living geometry!
-            </p>
+          <DynamicLabRenderer name="RandomVariablesCdfLab" />
+          <DiscreteContinuousMixedRvLesson />
+        </div>
+      )}
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 pt-1">
-              <div className="p-3.5 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] space-y-1">
-                <span className="text-[11px] font-tabular-mono font-semibold text-[var(--math-ink-x)] block">
-                  1. BERNOULLI(p)
-                </span>
-                <p className="text-xs font-math-serif text-[var(--text-secondary)]">
-                  One single yes/no coin flip (<KaTeXMath math="X \in \{0, 1\}" />). Example: does one user
-                  click the button?
-                </p>
-              </div>
-              <div className="p-3.5 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] space-y-1">
-                <span className="text-[11px] font-tabular-mono font-semibold text-[var(--math-ink-z)] block">
-                  2. BINOMIAL(n, p)
-                </span>
-                <p className="text-xs font-math-serif text-[var(--text-secondary)]">
-                  Total successes out of <KaTeXMath math="n" /> independent Bernoulli flips. Example: defective
-                  chips in a batch of 20.
-                </p>
-              </div>
-              <div className="p-3.5 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] space-y-1">
-                <span className="text-[11px] font-tabular-mono font-semibold text-[var(--math-ink-y)] block">
-                  3. GEOMETRIC(p)
-                </span>
-                <p className="text-xs font-math-serif text-[var(--text-secondary)]">
-                  How many trials until your <strong>first</strong> success (<KaTeXMath math="k = 1, 2, 3, \dots" />).
-                  Memoryless!
-                </p>
-              </div>
-              <div className="p-3.5 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] space-y-1">
-                <span className="text-[11px] font-tabular-mono font-semibold text-[var(--math-ink-sweep)] block">
-                  4. POISSON(λ)
-                </span>
-                <p className="text-xs font-math-serif text-[var(--text-secondary)]">
-                  Number of rare, independent arrivals in a fixed window (emails per minute, photons per second).
-                </p>
-              </div>
-            </div>
-          </section>
+      {chapter.slug === "expectation-moments-mgf-chebyshev" && (
+        <div className="space-y-8">
+          <DynamicLabRenderer name="MomentsMgfChebyshevLab" />
+          <ExpectationMomentsMgfChebyshevLesson />
+        </div>
+      )}
 
+      {chapter.slug === "special-discrete-distributions" && (
+        <div className="space-y-8">
           <DynamicLabRenderer name="GaltonBoardDiscreteLab" />
-
-          {/* Symbol Breakdown, Worked Example & Traps */}
-          <section className="border border-[var(--border-subtle)] bg-[var(--bg-panel)] p-6 space-y-5">
-            <h2 className="font-math-serif text-xl font-semibold text-[var(--text-primary)]">
-              Why Binomial Counts Paths &amp; Morphs Into Poisson
-            </h2>
-
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-              <div className="p-4 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] space-y-2">
-                <span className="text-xs font-tabular-mono font-semibold text-[var(--math-ink-x)] block">
-                  1. PASCAL&apos;S PATH MULTIPLIER
-                </span>
-                <div className="p-2 border border-[var(--border-subtle)] bg-[var(--bg-panel)] text-xs overflow-x-auto">
-                  <KaTeXMath
-                    math="P(X=k) = \underbrace{\binom{n}{k}}_{\text{\# paths}} \cdot \underbrace{p^k(1-p)^{n-k}}_{\text{prob per path}}"
-                    block
-                  />
-                </div>
-                <p className="text-xs text-[var(--text-secondary)] font-math-serif leading-relaxed">
-                  To land in bin <KaTeXMath math="k" /> on the Galton board, a bead must bounce right{" "}
-                  <KaTeXMath math="k" /> times and left <KaTeXMath math="n-k" /> times. Every specific path
-                  has probability <KaTeXMath math="p^k(1-p)^{n-k}" />, and there are{" "}
-                  <KaTeXMath math="\binom{n}{k}" /> routes!
-                </p>
-              </div>
-
-              <div className="p-4 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] space-y-2">
-                <span className="text-xs font-tabular-mono font-semibold text-[var(--math-ink-sweep)] block">
-                  2. LAW OF RARE EVENTS
-                </span>
-                <div className="p-2 border border-[var(--border-subtle)] bg-[var(--bg-panel)] text-xs overflow-x-auto">
-                  <KaTeXMath
-                    math="\lim_{n\to\infty,\, np=\lambda} \binom{n}{k}p^k(1-p)^{n-k} = \frac{\lambda^k e^{-\lambda}}{k!}"
-                    block
-                  />
-                </div>
-                <p className="text-xs text-[var(--text-secondary)] font-math-serif leading-relaxed">
-                  Try clicking <strong>Rare-Event Limit (30, 0.06)</strong> above! Slice one minute into
-                  millions of millisecond coin flips with tiny click chance <KaTeXMath math="p=\lambda/n" />,
-                  and the Binomial pins snap right onto the Poisson diamonds.
-                </p>
-              </div>
-
-              <div className="p-4 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] space-y-2">
-                <span className="text-xs font-tabular-mono font-semibold text-[var(--math-ink-z)] block">
-                  3. TINY WORKED EXAMPLE
-                </span>
-                <p className="text-xs text-[var(--text-secondary)] font-math-serif leading-relaxed">
-                  Suppose an API sees <KaTeXMath math="\lambda = 2" /> timeouts per hour. Chance of{" "}
-                  <KaTeXMath math="0" /> or <KaTeXMath math="1" /> timeout next hour:
-                </p>
-                <div className="p-2 border border-[var(--border-subtle)] bg-[var(--bg-panel)] text-xs overflow-x-auto">
-                  <KaTeXMath
-                    math="P(X=0) = e^{-2} \approx 0.135, \quad P(X=1) = 2e^{-2} \approx 0.271"
-                    block
-                  />
-                </div>
-              </div>
-            </div>
-
-            <div className="p-4 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] grid grid-cols-1 md:grid-cols-2 gap-4 text-xs font-math-serif text-[var(--text-secondary)]">
-              <div className="space-y-1">
-                <span className="font-tabular-mono font-semibold text-[var(--math-ink-sweep)] block">
-                  TRAP 1 • STEP-CDF OPEN VS. CLOSED CIRCLES
-                </span>
-                <p>
-                  Switch the chart to <strong>Step-CDF P(X ≤ x)</strong>: notice how every bar turns into a flat
-                  staircase! The solid dot marks <KaTeXMath math="F(k)" /> (including <KaTeXMath math="k" />), while
-                  the hollow dot sits below at <KaTeXMath math="F(k-1)" />. The vertical jump height at{" "}
-                  <KaTeXMath math="k" /> is literally <KaTeXMath math="P(X=k)" />.
-                </p>
-              </div>
-              <div className="space-y-1">
-                <span className="font-tabular-mono font-semibold text-[var(--math-ink-y)] block">
-                  BRIDGE TO MODULE S.3 • SMOOTH BELL CURVES
-                </span>
-                <p>
-                  Look at the Binomial pins when <KaTeXMath math="n = 16, p = 0.5" />: that symmetric dome is
-                  already screaming to become a continuous <strong>Normal Bell Curve</strong>—our starting point
-                  in <strong>Module S.3</strong>!
-                </p>
-              </div>
-            </div>
-          </section>
           <DiscreteBinomialPoissonLesson />
         </div>
       )}
 
-      {chapter.slug === "normal-distribution-z-scores-68-95-997" && (
+      {chapter.slug === "special-continuous-distributions" && (
         <div className="space-y-8">
-          {/* Plain-English Story */}
-          <section className="border border-[var(--border-subtle)] bg-[var(--bg-panel)] p-6 space-y-4">
-            <span className="text-xs font-tabular-mono uppercase tracking-wider text-[var(--math-ink-x)] block">
-              FIRST-TIMER GUIDE • ONE UNIVERSAL RULER FOR EVERY BELL CURVE
-            </span>
-            <h2 className="font-math-serif text-2xl font-semibold text-[var(--text-primary)]">
-              Comparing Apples, Bolts &amp; Exam Scores: Why Z-Scores Replace Infinity With One Table
-            </h2>
-            <p className="font-math-serif text-base text-[var(--text-secondary)] leading-relaxed">
-              Imagine you scored <code>130</code> on a test with mean <KaTeXMath math="\mu = 100" /> and spread{" "}
-              <KaTeXMath math="\sigma = 15" />, while your friend stands <code>186 cm</code> tall in a class of
-              average <code>170 cm</code> (<KaTeXMath math="\sigma = 8" />). Who is more unusual? Subtracting the
-              average and dividing by one standard deviation step turns both into the exact same{" "}
-              <strong>Standard Score</strong>: <KaTeXMath math="Z = +2.0\sigma" />! On the interactive curves
-              below, shifting <KaTeXMath math="\mu" /> slides the upper bell curve while stretching{" "}
-              <KaTeXMath math="\sigma" /> flattens it—yet the shaded probability area{" "}
-              <KaTeXMath math="\Phi(z_2) - \Phi(z_1)" /> stays glued identically onto{" "}
-              <KaTeXMath math="\mathcal{N}(0, 1)" />!
-            </p>
-          </section>
+          <DynamicLabRenderer name="SpecialContinuousDistributionsLab" />
+          <SpecialContinuousDistributionsLesson />
+        </div>
+      )}
 
+      {chapter.slug === "normal-distribution-z-scores-qq-plots" && (
+        <div className="space-y-8">
           <DynamicLabRenderer name="NormalZScoreQQPlotLab" />
-
-          {/* Symbol Breakdown, Worked Example, Q-Q & Traps */}
-          <section className="border border-[var(--border-subtle)] bg-[var(--bg-panel)] p-6 space-y-5">
-            <h2 className="font-math-serif text-xl font-semibold text-[var(--text-primary)]">
-              Understanding Standardization, Empirical Bands &amp; Reading Q-Q Bends
-            </h2>
-
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-              <div className="p-4 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] space-y-2">
-                <span className="text-xs font-tabular-mono font-semibold text-[var(--math-ink-x)] block">
-                  1. THE Z-SCORE TRANSLATION
-                </span>
-                <div className="p-2 border border-[var(--border-subtle)] bg-[var(--bg-panel)] text-xs overflow-x-auto">
-                  <KaTeXMath
-                    math="Z = \frac{X - \mu}{\sigma} \quad (\text{unitless steps of }\sigma)"
-                    block
-                  />
-                </div>
-                <p className="text-xs text-[var(--text-secondary)] font-math-serif leading-relaxed">
-                  First subtract <KaTeXMath math="\mu" /> (centering the peak at <code>0</code>); then divide by{" "}
-                  <KaTeXMath math="\sigma" /> (canceling centimeters, grams, or dollars into pure{" "}
-                  <em>&ldquo;standard deviations above average&rdquo;</em>).
-                </p>
-              </div>
-
-              <div className="p-4 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] space-y-2">
-                <span className="text-xs font-tabular-mono font-semibold text-[var(--math-ink-y)] block">
-                  2. THE 68–95–99.7 EMPIRICAL RULE
-                </span>
-                <ul className="text-xs font-tabular-mono text-[var(--text-secondary)] space-y-1">
-                  <li>
-                    <KaTeXMath math="\mu \pm 1\sigma" /> → <strong>68.27%</strong> of data
-                  </li>
-                  <li>
-                    <KaTeXMath math="\mu \pm 2\sigma" /> → <strong>95.45%</strong> of data
-                  </li>
-                  <li>
-                    <KaTeXMath math="\mu \pm 3\sigma" /> → <strong>99.73%</strong> of data
-                  </li>
-                </ul>
-                <p className="text-xs text-[var(--text-secondary)] font-math-serif">
-                  Anything beyond <KaTeXMath math="|Z| &gt; 3" /> happens under <code>0.3%</code> of the time in a
-                  true Gaussian bell!
-                </p>
-              </div>
-
-              <div className="p-4 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] space-y-2">
-                <span className="text-xs font-tabular-mono font-semibold text-[var(--math-ink-grid)] block">
-                  3. TINY WORKED EXAMPLE
-                </span>
-                <p className="text-xs text-[var(--text-secondary)] font-math-serif leading-relaxed">
-                  Coffee packs average <KaTeXMath math="\mu = 250\text{ g}" /> with{" "}
-                  <KaTeXMath math="\sigma = 4\text{ g}" />. A pack weighs <code>242 g</code>:
-                </p>
-                <div className="p-2 border border-[var(--border-subtle)] bg-[var(--bg-panel)] text-xs overflow-x-auto">
-                  <KaTeXMath
-                    math="Z = \frac{242 - 250}{4} = -2.0 \implies P(X \le 242) \approx 2.28\%"
-                    block
-                  />
-                </div>
-              </div>
-            </div>
-
-            <div className="p-4 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] grid grid-cols-1 md:grid-cols-2 gap-4 text-xs font-math-serif text-[var(--text-secondary)]">
-              <div className="space-y-1">
-                <span className="font-tabular-mono font-semibold text-[var(--math-ink-sweep)] block">
-                  TRAP • ASSUMING REAL DATA IS NORMAL WITHOUT CHECKING Q-Q
-                </span>
-                <p>
-                  The 68–95–99.7 rule ONLY holds for bell-shaped Normal distributions! Use the{" "}
-                  <strong>Normal Q-Q Plot</strong> above: an <strong>S-curve</strong> warns of fat outlier
-                  tails (like stock crashes), while a <strong>U-bend</strong> warns of strong skew (like incomes).
-                </p>
-              </div>
-              <div className="space-y-1">
-                <span className="font-tabular-mono font-semibold text-[var(--math-ink-z)] block">
-                  BRIDGE TO S.3.2 • WHY BELL CURVES ARE EVERYWHERE ANYWAY
-                </span>
-                <p>
-                  Even when raw data looks wildly skewed or U-shaped, Chapter <strong>S.3.2</strong> reveals the
-                  miracle of the <strong>Central Limit Theorem</strong>: their sample averages STILL snap into a
-                  Normal bell!
-                </p>
-              </div>
-            </div>
-          </section>
           <NormalZScoreQqPlotLesson />
+        </div>
+      )}
+
+      {chapter.slug === "system-reliability-series-parallel" && (
+        <div className="space-y-8">
+          <DynamicLabRenderer name="SystemReliabilityLab" />
+          <SystemReliabilitySeriesParallelLesson />
+        </div>
+      )}
+
+      {chapter.slug === "distribution-of-function-cdf-jacobian" && (
+        <div className="space-y-8">
+          <DynamicLabRenderer name="FunctionOfRandomVariableLab" />
+          <FunctionOfRandomVariableLesson />
+        </div>
+      )}
+
+      {chapter.slug === "probability-integral-transform-simulation" && (
+        <div className="space-y-8">
+          <DynamicLabRenderer name="ProbabilityIntegralTransformLab" />
+          <ProbabilityIntegralTransformLesson />
+        </div>
+      )}
+
+      {chapter.slug === "joint-pmf-pdf-nonrectangular-marginals" && (
+        <div className="space-y-8">
+          <DynamicLabRenderer name="JointPMFPDFSupportLab" />
+          <JointPmfPdfNonrectangularLesson />
+        </div>
+      )}
+
+      {chapter.slug === "product-moments-correlation-independence" && (
+        <div className="space-y-8">
+          <DynamicLabRenderer name="JointMomentsCovarianceLab" />
+          <ProductMomentsCovarianceIndependenceLesson />
+        </div>
+      )}
+
+      {chapter.slug === "bivariate-normal-distribution" && (
+        <div className="space-y-8">
+          <DynamicLabRenderer name="BivariateNormalExplorerLab" />
+          <BivariateNormalExplorerLesson />
+        </div>
+      )}
+
+      {chapter.slug === "bivariate-jacobian-transformations" && (
+        <div className="space-y-8">
+          <DynamicLabRenderer name="BivariateJacobianTransformLab" />
+          <BivariateJacobianTransformsLesson />
+        </div>
+      )}
+
+      {chapter.slug === "sums-of-random-variables-convolution-mgf" && (
+        <div className="space-y-8">
+          <DynamicLabRenderer name="SumConvolutionMGFLab" />
+          <SumsConvolutionMgfLesson />
         </div>
       )}
 
       {chapter.slug === "law-of-large-numbers-central-limit-theorem" && (
         <div className="space-y-8">
-          {/* Plain-English Story */}
-          <section className="border border-[var(--border-subtle)] bg-[var(--bg-panel)] p-6 space-y-4">
-            <span className="text-xs font-tabular-mono uppercase tracking-wider text-[var(--math-ink-z)] block">
-              FIRST-TIMER GUIDE • THE CROWN JEWEL OF ALL STATISTICS
-            </span>
-            <h2 className="font-math-serif text-2xl font-semibold text-[var(--text-primary)]">
-              Why Skewed Waiting Times Turn Into a Symmetric Bell When Averaged: LLN &amp; CLT
-            </h2>
-            <p className="font-math-serif text-base text-[var(--text-secondary)] leading-relaxed">
-              Individual customer calls might be horribly right-skewed: most last 2 minutes, a few drag on for 9!
-              Now suppose you record the <em>average</em> of <code>n = 25</code> random calls, repeat that
-              hundreds of times, and make a histogram of those <strong>sample averages</strong>{" "}
-              <KaTeXMath math="\bar{X}" />. Even though the individual calls looked nothing like a bell curve,
-              extreme low and high calls inside each batch cancel each other out—causing the averages{" "}
-              <KaTeXMath math="\bar{X}" /> to pile symmetrically around true <KaTeXMath math="\mu" /> in a clean{" "}
-              <strong>Gaussian Bell Curve</strong>! Select <strong>U-Shaped (Arcsine)</strong> or{" "}
-              <strong>Heavily Right-Skewed</strong> below and hit <strong>Simulate +1,000</strong> to watch it happen live!
-            </p>
-
-            {/* The 3 Distributions Distinction */}
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-3 pt-1">
-              <div className="p-3.5 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] space-y-1">
-                <span className="text-[11px] font-tabular-mono font-semibold text-[var(--math-ink-x)] block">
-                  1. POPULATION DISTRIBUTION
-                </span>
-                <p className="text-xs font-math-serif text-[var(--text-secondary)]">
-                  Shape of ALL individual measurements (<KaTeXMath math="X" />). Can be flat, skewed, U-shaped,
-                  or bimodal—increasing <KaTeXMath math="n" /> never changes its parent shape!
-                </p>
-              </div>
-              <div className="p-3.5 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] space-y-1">
-                <span className="text-[11px] font-tabular-mono font-semibold text-[var(--math-ink-y)] block">
-                  2. ONE SAMPLE OF SIZE n
-                </span>
-                <p className="text-xs font-math-serif text-[var(--text-secondary)]">
-                  The <KaTeXMath math="n" /> teal dots drawn right now. It gives us ONE sample mean{" "}
-                  <KaTeXMath math="\bar{x}" /> (vertical orange pin).
-                </p>
-              </div>
-              <div className="p-3.5 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] space-y-1">
-                <span className="text-[11px] font-tabular-mono font-semibold text-[var(--math-ink-z)] block">
-                  3. SAMPLING DISTRIBUTION OF X̄
-                </span>
-                <p className="text-xs font-math-serif text-[var(--text-secondary)]">
-                  The histogram of MANY sample means <KaTeXMath math="\bar{X}" /> across repeated surveys.{" "}
-                  <strong>THIS</strong> is what turns Normal with spread <KaTeXMath math="\sigma/\sqrt{n}" />!
-                </p>
-              </div>
-            </div>
-          </section>
-
           <DynamicLabRenderer name="CentralLimitTheoremAnimatorLab" />
-
-          {/* Why sqrt(n), LLN vs CLT, and Worked Example */}
-          <section className="border border-[var(--border-subtle)] bg-[var(--bg-panel)] p-6 space-y-5">
-            <h2 className="font-math-serif text-xl font-semibold text-[var(--text-primary)]">
-              Why Standard Error Shrinks by <KaTeXMath math="1/\sqrt{n}" /> (Not <KaTeXMath math="1/n" />)
-            </h2>
-
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-              <div className="p-4 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] space-y-2">
-                <span className="text-xs font-tabular-mono font-semibold text-[var(--math-ink-z)] block">
-                  1. VARIANCE ADDS, SO SD GROWS AS √n
-                </span>
-                <div className="p-2 border border-[var(--border-subtle)] bg-[var(--bg-panel)] text-xs overflow-x-auto">
-                  <KaTeXMath
-                    math="\operatorname{Var}\!\left(\frac{1}{n}\sum_{i=1}^n X_i\right) = \frac{n\sigma^2}{n^2} = \frac{\sigma^2}{n} \implies \operatorname{SE} = \frac{\sigma}{\sqrt{n}}"
-                    block
-                  />
-                </div>
-                <p className="text-xs text-[var(--text-secondary)] font-math-serif leading-relaxed">
-                  Because independent random draws fluctuate in opposite directions, <em>variances</em> add
-                  linearly (<KaTeXMath math="n\sigma^2" />), making the average&apos;s standard error shrink at the
-                  square-root rate <KaTeXMath math="\sigma/\sqrt{n}" />.
-                </p>
-              </div>
-
-              <div className="p-4 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] space-y-2">
-                <span className="text-xs font-tabular-mono font-semibold text-[var(--math-ink-y)] block">
-                  2. LLN VS. CLT IN ONE BREATH
-                </span>
-                <p className="text-xs text-[var(--text-secondary)] font-math-serif leading-relaxed">
-                  <strong>Law of Large Numbers (LLN):</strong> tells you <em>where</em> the running mean goes (it
-                  locks onto true <KaTeXMath math="\mu" /> as draws grow).
-                  <br />
-                  <strong>Central Limit Theorem (CLT):</strong> tells you the <em>bell-curve shape and width</em>{" "}
-                  (<KaTeXMath math="\sigma/\sqrt{n}" />) of those sample means at moderate/large{" "}
-                  <KaTeXMath math="n" />!
-                </p>
-              </div>
-
-              <div className="p-4 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] space-y-2">
-                <span className="text-xs font-tabular-mono font-semibold text-[var(--math-ink-grid)] block">
-                  3. TINY WORKED POLLING EXAMPLE
-                </span>
-                <p className="text-xs text-[var(--text-secondary)] font-math-serif leading-relaxed">
-                  Suppose individual daily noise has <KaTeXMath math="\sigma = 10" />. Compare averaging{" "}
-                  <code>n = 4</code> vs <code>n = 100</code> measurements:
-                </p>
-                <div className="p-2 border border-[var(--border-subtle)] bg-[var(--bg-panel)] text-xs overflow-x-auto">
-                  <KaTeXMath
-                    math="\operatorname{SE}(4) = \frac{10}{\sqrt{4}} = 5, \qquad \operatorname{SE}(100) = \frac{10}{\sqrt{100}} = 1"
-                    block
-                  />
-                </div>
-                <p className="text-xs text-[var(--text-secondary)] font-math-serif">
-                  Need <strong>4× more data</strong> just to cut error in half!
-                </p>
-              </div>
-            </div>
-
-            <div className="p-4 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] grid grid-cols-1 md:grid-cols-2 gap-4 text-xs font-math-serif text-[var(--text-secondary)]">
-              <div className="space-y-1">
-                <span className="font-tabular-mono font-semibold text-[var(--math-ink-sweep)] block">
-                  TRAP • CLT DOES NOT MAKE INDIVIDUAL RAW DATA NORMAL!
-                </span>
-                <p>
-                  Look at the upper plot above: the parent population stays skewed even at <code>n = 50</code>.
-                  Only the <em>averages</em> (lower plot) turn Normal—and if the population has infinite variance
-                  (like heavy-tailed Cauchy), even CLT fails!
-                </p>
-              </div>
-              <div className="space-y-1">
-                <span className="font-tabular-mono font-semibold text-[var(--math-ink-lower)] block">
-                  BRIDGE TO S.3.3 • WHEN TRUE σ IS UNKNOWN
-                </span>
-                <p>
-                  Real life never hands us true <KaTeXMath math="\sigma" />—we must plug in noisy sample{" "}
-                  <KaTeXMath math="s" />. Chapter <strong>S.3.3</strong> shows how that extra wobble births{" "}
-                  <strong>Student&apos;s t</strong>, <KaTeXMath math="\chi^2" />, and <KaTeXMath math="F" />!
-                </p>
-              </div>
-            </div>
-          </section>
           <LlnCentralLimitTheoremLesson />
         </div>
       )}
 
-      {chapter.slug === "sampling-distributions-student-t-chi2-f" && (
+      {chapter.slug === "normal-sampling-distributions-t-chi2-f" && (
         <div className="space-y-8">
-          {/* Plain-English Story */}
-          <section className="border border-[var(--border-subtle)] bg-[var(--bg-panel)] p-6 space-y-4">
-            <span className="text-xs font-tabular-mono uppercase tracking-wider text-[var(--math-ink-sweep)] block">
-              FIRST-TIMER GUIDE • WHERE DO t, χ² &amp; F TABLES COME FROM?
-            </span>
-            <h2 className="font-math-serif text-2xl font-semibold text-[var(--text-primary)]">
-              Building Student&apos;s t, Chi-Square &amp; F Straight Out of Plain Normal Noise
-            </h2>
-            <p className="font-math-serif text-base text-[var(--text-secondary)] leading-relaxed">
-              In 1908, Guinness brewery chemist William Gosset (pen name <em>&ldquo;Student&rdquo;</em>) tested
-              small batches of barley (<KaTeXMath math="n = 4" />). He noticed something crucial: when you
-              standardize a sample mean using the <em>sample</em> standard deviation{" "}
-              <KaTeXMath math="s" /> instead of the unknown true <KaTeXMath math="\sigma" />, occasionally a
-              small batch happens to look suspiciously tight (<KaTeXMath math="s" /> lands way too tiny!), making{" "}
-              <KaTeXMath math="(\bar{X}-\mu)/(s/\sqrt{n})" /> blow up far outside normal Z bounds! That accidental
-              denominator wobble stretches the Normal bell into heavier tails—creating{" "}
-              <strong>Student&apos;s t</strong>, while squaring and dividing those Normal deviations creates{" "}
-              <KaTeXMath math="\chi^2" /> and <KaTeXMath math="F" />!
-            </p>
-          </section>
-
           <DynamicLabRenderer name="SamplingDistributionsTChi2FLab" />
-
-          {/* Symbol Breakdown, Degrees of Freedom & Traps */}
-          <section className="border border-[var(--border-subtle)] bg-[var(--bg-panel)] p-6 space-y-5">
-            <h2 className="font-math-serif text-xl font-semibold text-[var(--text-primary)]">
-              The Big Three Sampling Families Constructed From <KaTeXMath math="Z_i \sim \mathcal{N}(0, 1)" />
-            </h2>
-
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-              <div className="p-4 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] space-y-2">
-                <span className="text-xs font-tabular-mono font-semibold text-[var(--math-ink-z)] block">
-                  1. STUDENT&apos;S t (MEAN WITH UNKNOWN σ)
-                </span>
-                <div className="p-2 border border-[var(--border-subtle)] bg-[var(--bg-panel)] text-xs overflow-x-auto">
-                  <KaTeXMath
-                    math="t_\nu = \frac{\bar{X} - \mu}{S/\sqrt{n}} = \frac{Z}{\sqrt{\chi^2_\nu / \nu}}"
-                    block
-                  />
-                </div>
-                <p className="text-xs text-[var(--text-secondary)] font-math-serif leading-relaxed">
-                  Top is standard Normal <KaTeXMath math="Z" />; bottom is noisy sample SD{" "}
-                  <KaTeXMath math="S/\sigma = \sqrt{\chi^2_{n-1}/(n-1)}" />. As{" "}
-                  <KaTeXMath math="\nu = n-1 \to \infty" />, <KaTeXMath math="S \to \sigma" /> and{" "}
-                  <KaTeXMath math="t_\nu" /> merges smoothly into <KaTeXMath math="\mathcal{N}(0,1)" />!
-                </p>
-              </div>
-
-              <div className="p-4 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] space-y-2">
-                <span className="text-xs font-tabular-mono font-semibold text-[var(--math-ink-sweep)] block">
-                  2. CHI-SQUARE χ² (SUM OF SQUARES)
-                </span>
-                <div className="p-2 border border-[var(--border-subtle)] bg-[var(--bg-panel)] text-xs overflow-x-auto">
-                  <KaTeXMath
-                    math="\chi^2_k = \sum_{i=1}^k Z_i^2, \qquad \mathbb{E}[\chi^2_k] = k"
-                    block
-                  />
-                </div>
-                <p className="text-xs text-[var(--text-secondary)] font-math-serif leading-relaxed">
-                  Since every squared error <KaTeXMath math="Z_i^2 \ge 0" />, <KaTeXMath math="\chi^2_k" />{" "}
-                  lives strictly on <KaTeXMath math="[0, \infty)" />, leans right, and powers variance intervals
-                  and Chi-square goodness-of-fit tests!
-                </p>
-              </div>
-
-              <div className="p-4 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] space-y-2">
-                <span className="text-xs font-tabular-mono font-semibold text-[var(--math-ink-x)] block">
-                  3. FISHER&apos;S F (RATIO OF VARIANCES)
-                </span>
-                <div className="p-2 border border-[var(--border-subtle)] bg-[var(--bg-panel)] text-xs overflow-x-auto">
-                  <KaTeXMath
-                    math="F_{d_1, d_2} = \frac{\chi^2_{d_1}/d_1}{\chi^2_{d_2}/d_2} = \frac{S_1^2 / \sigma_1^2}{S_2^2 / \sigma_2^2}"
-                    block
-                  />
-                </div>
-                <p className="text-xs text-[var(--text-secondary)] font-math-serif leading-relaxed">
-                  Compares two scaled variance estimates (Signal-to-Noise!). Notice a neat identity: squaring a{" "}
-                  <KaTeXMath math="t_\nu" /> statistic gives <KaTeXMath math="t_\nu^2 = F_{1, \nu}" />!
-                </p>
-              </div>
-            </div>
-
-            <div className="p-4 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] grid grid-cols-1 md:grid-cols-2 gap-4 text-xs font-math-serif text-[var(--text-secondary)]">
-              <div className="space-y-1">
-                <span className="font-tabular-mono font-semibold text-[var(--math-ink-sweep)] block">
-                  WORKED INTUITION • WHY t HAS FAT TAILS AT ν = 2
-                </span>
-                <p>
-                  Suppose <KaTeXMath math="n = 3" /> (<KaTeXMath math="\nu = 2" />). You happen to draw{" "}
-                  <code>10.1, 10.1, 10.2</code> when true <KaTeXMath math="\mu = 8" />: sample{" "}
-                  <KaTeXMath math="s \approx 0.058" /> makes <KaTeXMath math="t = (10.13-8)/(0.058/\sqrt{3}) \approx +64" />!
-                  Even though Gaussian outliers never hit <KaTeXMath math="64\sigma" />, noisy tiny{" "}
-                  <KaTeXMath math="s" /> easily produces huge <KaTeXMath math="t" /> values.
-                </p>
-              </div>
-              <div className="space-y-1">
-                <span className="font-tabular-mono font-semibold text-[var(--math-ink-y)] block">
-                  BRIDGE TO MODULE S.4 • ENTER STATISTICAL INFERENCE!
-                </span>
-                <p>
-                  With Normal, <KaTeXMath math="t" />, <KaTeXMath math="\chi^2" />, and <KaTeXMath math="F" />{" "}
-                  sampling distributions unlocked, <strong>Module S.4</strong> flips probability backwards:
-                  estimating unknown parameters, building <strong>Confidence Intervals</strong>, and testing
-                  hypotheses!
-                </p>
-              </div>
-            </div>
-          </section>
           <ExactSamplingTChi2FLesson />
         </div>
       )}
 
-      {chapter.slug === "point-estimation-mle-bias-variance" && (
+      {chapter.slug === "point-estimation-unbiasedness-mom-mle" && (
         <div className="space-y-8">
-          {/* Plain-English Story */}
-          <section className="border border-[var(--border-subtle)] bg-[var(--bg-panel)] p-6 space-y-4">
-            <span className="text-xs font-tabular-mono uppercase tracking-wider text-[var(--math-ink-x)] block">
-              FIRST-TIMER GUIDE • REASONING BACKWARDS FROM OBSERVED DATA
-            </span>
-            <h2 className="font-math-serif text-2xl font-semibold text-[var(--text-primary)]">
-              Probability Looks Forward; Likelihood Looks Backward: Climbing the MLE Peak
-            </h2>
-            <p className="font-math-serif text-base text-[var(--text-secondary)] leading-relaxed">
-              In <strong>Probability</strong>, someone hands you a known coin bias (<KaTeXMath math="p = 0.7" />)
-              and asks how likely 8 heads in 12 flips are. In real science, it&apos;s backwards: you already
-              observed <code>8 heads in 12 flips</code>, and you want to guess the hidden parameter{" "}
-              <KaTeXMath math="\theta" />! <strong>Maximum Likelihood Estimation (MLE)</strong> slides every
-              candidate bell curve or coin bias over your frozen dots and asks:{" "}
-              <em>&ldquo;Which parameter makes the data we actually witnessed look least miraculous?&rdquo;</em>{" "}
-              Then check the <strong>Bias–Variance Dartboard</strong> right beside it to discover why
-              accepting a tiny bias can sometimes slash your overall prediction error!
-            </p>
-          </section>
-
           <DynamicLabRenderer name="MaximumLikelihoodBiasVarianceLab" />
-
-          {/* Symbol Breakdown, Worked Example & Traps */}
-          <section className="border border-[var(--border-subtle)] bg-[var(--bg-panel)] p-6 space-y-5">
-            <h2 className="font-math-serif text-xl font-semibold text-[var(--text-primary)]">
-              Why We Maximize Log-Likelihood &amp; How Bias² + Variance Governs Accuracy
-            </h2>
-
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-              <div className="p-4 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] space-y-2">
-                <span className="text-xs font-tabular-mono font-semibold text-[var(--math-ink-y)] block">
-                  1. WHY LOGARITHM TURNS PRODUCTS INTO SUMS
-                </span>
-                <div className="p-2 border border-[var(--border-subtle)] bg-[var(--bg-panel)] text-xs overflow-x-auto">
-                  <KaTeXMath
-                    math="\ell(\theta) = \ln \prod_{i=1}^n f(x_i \mid \theta) = \sum_{i=1}^n \ln f(x_i \mid \theta)"
-                    block
-                  />
-                </div>
-                <p className="text-xs text-[var(--text-secondary)] font-math-serif leading-relaxed">
-                  Multiplying 1,000 tiny numbers like <code>0.08 × 0.12 × ...</code> underflows computers to
-                  zero! Taking <KaTeXMath math="\ln" /> never moves the peak, prevents underflow, and turns hard
-                  products into clean sums for derivatives.
-                </p>
-              </div>
-
-              <div className="p-4 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] space-y-2">
-                <span className="text-xs font-tabular-mono font-semibold text-[var(--math-ink-sweep)] block">
-                  2. MSE = BIAS² + VARIANCE
-                </span>
-                <div className="p-2 border border-[var(--border-subtle)] bg-[var(--bg-panel)] text-xs overflow-x-auto">
-                  <KaTeXMath
-                    math="\operatorname{MSE}(\hat{\theta}) = \mathbb{E}\!\left[(\hat{\theta}-\theta)^2\right] = \operatorname{Bias}(\hat{\theta})^2 + \operatorname{Var}(\hat{\theta})"
-                    block
-                  />
-                </div>
-                <p className="text-xs text-[var(--text-secondary)] font-math-serif leading-relaxed">
-                  <strong>Bias</strong> is how far your darts land off bullseye on average;{" "}
-                  <strong>Variance</strong> is how wildly scattered they are around their own cluster. Try{" "}
-                  <strong>Zero Bias + High Var</strong> vs. <strong>Small Bias + Low Var</strong> above!
-                </p>
-              </div>
-
-              <div className="p-4 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] space-y-2">
-                <span className="text-xs font-tabular-mono font-semibold text-[var(--math-ink-x)] block">
-                  3. TINY BERNOULLI MLE PROOF
-                </span>
-                <p className="text-xs text-[var(--text-secondary)] font-math-serif leading-relaxed">
-                  With <code>k = 8</code> heads in <code>n = 12</code> flips, maximize{" "}
-                  <KaTeXMath math="\ell(p) = 8\ln p + 4\ln(1-p)" />:
-                </p>
-                <div className="p-2 border border-[var(--border-subtle)] bg-[var(--bg-panel)] text-xs overflow-x-auto">
-                  <KaTeXMath
-                    math="\frac{d\ell}{dp} = \frac{8}{p} - \frac{4}{1-p} = 0 \implies \hat{p}_{\text{MLE}} = \frac{8}{12} \approx 0.67"
-                    block
-                  />
-                </div>
-              </div>
-            </div>
-
-            <div className="p-4 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] grid grid-cols-1 md:grid-cols-2 gap-4 text-xs font-math-serif text-[var(--text-secondary)]">
-              <div className="space-y-1">
-                <span className="font-tabular-mono font-semibold text-[var(--math-ink-sweep)] block">
-                  SUBTLE TRAP • WHY GAUSSIAN MLE VARIANCE IS BIASED (÷ n)
-                </span>
-                <p>
-                  Maximizing Gaussian <KaTeXMath math="\ell(\mu, \sigma)" /> yields{" "}
-                  <KaTeXMath math="\hat{\sigma}^2_{\text{MLE}} = \frac{1}{n}\sum (x_i - \bar{x})^2" />—which, as
-                  we saw in Bessel&apos;s Correction (<strong>S.1.3</strong>), underestimates true{" "}
-                  <KaTeXMath math="\sigma^2" />! MLE is consistent as <KaTeXMath math="n \to \infty" />, not
-                  necessarily unbiased at tiny <KaTeXMath math="n" />.
-                </p>
-              </div>
-              <div className="space-y-1">
-                <span className="font-tabular-mono font-semibold text-[var(--math-ink-grid)] block">
-                  BRIDGE TO S.4.2 • FROM ONE GUESS TO AN UNCERTAINTY BRACKET
-                </span>
-                <p>
-                  A single point estimate <KaTeXMath math="\hat{\mu} = 5.2" /> never says whether your margin of
-                  error is <KaTeXMath math="\pm 0.1" /> or <KaTeXMath math="\pm 4.0" />! Chapter{" "}
-                  <strong>S.4.2</strong> wraps point guesses in calibrated <strong>Confidence Intervals</strong>.
-                </p>
-              </div>
-            </div>
-          </section>
           <MleBiasVarianceLesson />
         </div>
       )}
 
-      {chapter.slug === "confidence-intervals-coverage" && (
+      {chapter.slug === "normal-confidence-intervals-means-variances" && (
         <div className="space-y-8">
-          {/* Plain-English Story */}
-          <section className="border border-[var(--border-subtle)] bg-[var(--bg-panel)] p-6 space-y-4">
-            <span className="text-xs font-tabular-mono uppercase tracking-wider text-[var(--math-ink-grid)] block">
-              FIRST-TIMER GUIDE • FIXED TARGET VS. RANDOM NETS
-            </span>
-            <h2 className="font-math-serif text-2xl font-semibold text-[var(--text-primary)]">
-              Throwing 100 Rings at a Stationary Stake: What &ldquo;95% Confidence&rdquo; Truly Means
-            </h2>
-            <p className="font-math-serif text-base text-[var(--text-secondary)] leading-relaxed">
-              Picture a fixed tent stake hammered into the ground at <KaTeXMath math="\mu = 50" />. You stand
-              blindfolded and toss 100 circular hoops (<KaTeXMath math="[\bar{x}_i - \text{ME},\; \bar{x}_i + \text{ME}]" />).
-              Once ONE hoop lands on the grass—say <code>[46.2, 54.8]</code>—it either trapped the stake{" "}
-              (<strong>100%</strong>) or missed it (<strong>0%</strong>); the stake never hops in or out! What{" "}
-              <strong>&ldquo;95% confidence&rdquo;</strong> promises is about the <em>throwing method</em>: in the
-              long run, <strong>95 out of every 100 intervals</strong> tossed this way capture fixed{" "}
-              <KaTeXMath math="\mu" />!
-            </p>
-          </section>
-
           <DynamicLabRenderer name="ConfidenceIntervalCoverageLab" />
-
-          {/* Anatomy, Scaling Law & Traps */}
-          <section className="border border-[var(--border-subtle)] bg-[var(--bg-panel)] p-6 space-y-5">
-            <h2 className="font-math-serif text-xl font-semibold text-[var(--text-primary)]">
-              Anatomy of a Confidence Interval &amp; Why Sample Size Must Quadruple
-            </h2>
-
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-              <div className="p-4 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] space-y-2">
-                <span className="text-xs font-tabular-mono font-semibold text-[var(--math-ink-y)] block">
-                  1. THE UNIVERSAL 3-PART FORMULA
-                </span>
-                <div className="p-2 border border-[var(--border-subtle)] bg-[var(--bg-panel)] text-xs overflow-x-auto">
-                  <KaTeXMath
-                    math="\underbrace{\bar{x}}_{\text{Center}} \;\pm\; \underbrace{t_{\alpha/2,\, n-1}}_{\text{Multiplier}} \cdot \underbrace{\frac{s}{\sqrt{n}}}_{\text{SE}}"
-                    block
-                  />
-                </div>
-                <p className="text-xs text-[var(--text-secondary)] font-math-serif leading-relaxed">
-                  Higher confidence (95% → 99%) stretches the multiplier wider. Larger{" "}
-                  <KaTeXMath math="n" /> shrinks <KaTeXMath math="s/\sqrt{n}" /> narrower!
-                </p>
-              </div>
-
-              <div className="p-4 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] space-y-2">
-                <span className="text-xs font-tabular-mono font-semibold text-[var(--math-ink-sweep)] block">
-                  2. QUADRUPLE DATA TO HALVE WIDTH
-                </span>
-                <div className="p-2 border border-[var(--border-subtle)] bg-[var(--bg-panel)] text-xs overflow-x-auto">
-                  <KaTeXMath
-                    math="\text{ME}(4n) = t^*\frac{s}{\sqrt{4n}} = \frac{1}{2}\text{ME}(n)"
-                    block
-                  />
-                </div>
-                <p className="text-xs text-[var(--text-secondary)] font-math-serif leading-relaxed">
-                  Want to cut your poll&apos;s <KaTeXMath math="\pm 4\%" /> error bar in half down to{" "}
-                  <KaTeXMath math="\pm 2\%" />? Because of <KaTeXMath math="\sqrt{n}" />, you must interview{" "}
-                  <strong>4× as many people</strong>!
-                </p>
-              </div>
-
-              <div className="p-4 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] space-y-2">
-                <span className="text-xs font-tabular-mono font-semibold text-[var(--math-ink-x)] block">
-                  3. TINY WORKED EXAMPLE
-                </span>
-                <p className="text-xs text-[var(--text-secondary)] font-math-serif leading-relaxed">
-                  Sample <KaTeXMath math="n = 16" />, <KaTeXMath math="\bar{x} = 52" />,{" "}
-                  <KaTeXMath math="s = 8" />, <KaTeXMath math="t_{0.025, 15} = 2.131" />:
-                </p>
-                <div className="p-2 border border-[var(--border-subtle)] bg-[var(--bg-panel)] text-xs overflow-x-auto">
-                  <KaTeXMath
-                    math="52 \pm 2.131 \cdot \frac{8}{\sqrt{16}} = 52 \pm 4.26 = [47.74,\, 56.26]"
-                    block
-                  />
-                </div>
-              </div>
-            </div>
-
-            <div className="p-4 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] grid grid-cols-1 md:grid-cols-2 gap-4 text-xs font-math-serif text-[var(--text-secondary)]">
-              <div className="space-y-1">
-                <span className="font-tabular-mono font-semibold text-[var(--math-ink-diff)] block">
-                  TRAP • OVER-OPTIMISTIC SMALL-n Z INTERVALS
-                </span>
-                <p>
-                  Try switching the method above to <strong>Naive Z with s (Trap!)</strong> at{" "}
-                  <code>n = 4</code>: coverage collapses below <code>90%</code> because <code>1.96</code>{" "}
-                  pretends sample <KaTeXMath math="s" /> has zero uncertainty! Always use{" "}
-                  <strong>Student&apos;s t</strong> whenever <KaTeXMath math="\sigma" /> is unknown.
-                </p>
-              </div>
-              <div className="space-y-1">
-                <span className="font-tabular-mono font-semibold text-[var(--math-ink-y)] block">
-                  BRIDGE TO S.4.3 • TESTING SHARP HYPOTHESES
-                </span>
-                <p>
-                  Notice a neat duality: if a null value like <KaTeXMath math="\mu_0 = 50" /> falls{" "}
-                  <em>outside</em> your 95% CI, a two-tailed hypothesis test at <KaTeXMath math="\alpha = 0.05" />{" "}
-                  will reject <KaTeXMath math="H_0" />! Chapter <strong>S.4.3</strong> unpacks{" "}
-                  <KaTeXMath math="p" />-values and Power.
-                </p>
-              </div>
-            </div>
-          </section>
           <ConfidenceIntervalCoverageLesson />
         </div>
       )}
 
-      {chapter.slug === "hypothesis-testing-p-values-power" && (
+      {chapter.slug === "proportion-confidence-intervals" && (
         <div className="space-y-8">
-          {/* Plain-English Story */}
-          <section className="border border-[var(--border-subtle)] bg-[var(--bg-panel)] p-6 space-y-4">
-            <span className="text-xs font-tabular-mono uppercase tracking-wider text-[var(--math-ink-diff)] block">
-              FIRST-TIMER GUIDE • THE COURTROOM LOGIC OF HYPOTHESIS TESTING
-            </span>
-            <h2 className="font-math-serif text-2xl font-semibold text-[var(--text-primary)]">
-              Presumed Innocent Until Proven Otherwise: Decoding p-Values, Errors (α, β) &amp; Power
-            </h2>
-            <p className="font-math-serif text-base text-[var(--text-secondary)] leading-relaxed">
-              Null Hypothesis Significance Testing works just like a courtroom trial: start assuming the
-              skeptical status quo <strong><KaTeXMath math="H_0" /> (&ldquo;no real effect / innocent&rdquo;)</strong> is
-              true. Then compute the <strong><KaTeXMath math="p" />-value</strong>: if{" "}
-              <KaTeXMath math="H_0" /> really <em>were</em> true, how bizarre would it be to witness data at least
-              as extreme as ours? If <KaTeXMath math="p \le \alpha" /> (typically <code>0.05</code>), the verdict
-              crosses beyond reasonable doubt and we reject <KaTeXMath math="H_0" />. Click right along the axis
-              below to shade live <KaTeXMath math="p" />-values and see why low sample size hides genuine
-              breakthroughs (<KaTeXMath math="\beta" /> Miss Rate)!
-            </p>
-          </section>
+          <DynamicLabRenderer name="ProportionConfidenceIntervalLab" />
+          <ProportionConfidenceIntervalLesson />
+        </div>
+      )}
 
+      {chapter.slug === "hypothesis-testing-power-neyman-pearson" && (
+        <div className="space-y-8">
           <DynamicLabRenderer name="HypothesisPowerOverlapLab" />
-
-          {/* Four-quadrant Decision Matrix, Worked Example & Traps */}
-          <section className="border border-[var(--border-subtle)] bg-[var(--bg-panel)] p-6 space-y-5">
-            <h2 className="font-math-serif text-xl font-semibold text-[var(--text-primary)]">
-              The 2×2 Decision Matrix &amp; Stopping the Two Biggest <KaTeXMath math="p" />-Value Myths
-            </h2>
-
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-              <div className="p-4 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] space-y-2">
-                <span className="text-xs font-tabular-mono font-semibold text-[var(--math-ink-diff)] block">
-                  1. TYPE I ERROR (α) VS. TYPE II ERROR (β)
-                </span>
-                <ul className="text-xs font-math-serif text-[var(--text-secondary)] space-y-1.5 leading-relaxed">
-                  <li>
-                    <strong>Type I Error (<KaTeXMath math="\alpha" />):</strong> Convicting an innocent null
-                    (&ldquo;False Alarm&rdquo; when <KaTeXMath math="H_0" /> is true).
-                  </li>
-                  <li>
-                    <strong>Type II Error (<KaTeXMath math="\beta" />):</strong> Letting a real effect walk free
-                    (&ldquo;Missed Discovery&rdquo; when <KaTeXMath math="H_1" /> is true).
-                  </li>
-                  <li>
-                    <strong>Power (<KaTeXMath math="1 - \beta" />):</strong> Probability of catching a real
-                    effect of size <KaTeXMath math="\delta" />! Target <KaTeXMath math="\ge 80\%" />.
-                  </li>
-                </ul>
-              </div>
-
-              <div className="p-4 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] space-y-2">
-                <span className="text-xs font-tabular-mono font-semibold text-[var(--math-ink-sweep)] block">
-                  2. WHAT p = 0.03 ACTUALLY SAYS
-                </span>
-                <div className="p-2 border border-[var(--border-subtle)] bg-[var(--bg-panel)] text-xs overflow-x-auto">
-                  <KaTeXMath
-                    math="p = P(\text{extreme data} \mid H_0) \;\neq\; P(H_0 \mid \text{data})"
-                    block
-                  />
-                </div>
-                <p className="text-xs text-[var(--text-secondary)] font-math-serif leading-relaxed">
-                  Remember <strong>Bayes (S.2.2)</strong>! A 3% <KaTeXMath math="p" />-value does NOT mean
-                  &ldquo;3% chance the null is true&rdquo;—it assumes the null is true and scores how weird
-                  your data looks under that assumption!
-                </p>
-              </div>
-
-              <div className="p-4 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] space-y-2">
-                <span className="text-xs font-tabular-mono font-semibold text-[var(--math-ink-z)] block">
-                  3. TINY WORKED POWER CHECK
-                </span>
-                <p className="text-xs text-[var(--text-secondary)] font-math-serif leading-relaxed">
-                  With <KaTeXMath math="\sigma = 10" />, <KaTeXMath math="n = 25" /> (<KaTeXMath math="\text{SE}=2" />),
-                  two-tailed <KaTeXMath math="\alpha = 0.05" /> sets rejection cutoff at{" "}
-                  <KaTeXMath math="1.96 \times 2 = 3.92" />. If true <KaTeXMath math="\delta = 4" />:
-                </p>
-                <div className="p-2 border border-[var(--border-subtle)] bg-[var(--bg-panel)] text-xs overflow-x-auto">
-                  <KaTeXMath
-                    math="Z_{\text{pow}} = \frac{3.92 - 4}{2} = -0.04 \implies \text{Power} \approx 51.6\%"
-                    block
-                  />
-                </div>
-              </div>
-            </div>
-
-            <div className="p-4 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] grid grid-cols-1 md:grid-cols-2 gap-4 text-xs font-math-serif text-[var(--text-secondary)]">
-              <div className="space-y-1">
-                <span className="font-tabular-mono font-semibold text-[var(--math-ink-sweep)] block">
-                  TRAP • STATISTICAL SIGNIFICANCE ≠ PRACTICAL IMPORTANCE
-                </span>
-                <p>
-                  Slide <strong>n = 200</strong> with a tiny <strong>δ = 0.8</strong> (<code>d = 0.08</code>) and
-                  click at <code>1.5</code>: you can easily hit <KaTeXMath math="p &lt; 0.05" /> for a trivially
-                  useless effect! Always report <strong>Confidence Intervals + Effect Size</strong> alongside{" "}
-                  <KaTeXMath math="p" />.
-                </p>
-              </div>
-              <div className="space-y-1">
-                <span className="font-tabular-mono font-semibold text-[var(--math-ink-lower)] block">
-                  BRIDGE TO MODULE S.5 • COMPARING MULTIPLE REAL GROUPS
-                </span>
-                <p>
-                  Real A/B experiments rarely test against a fixed textbook <KaTeXMath math="\mu_0" />—they
-                  compare Group A vs. Group B, contingency tables, and multi-treatment{" "}
-                  <strong>ANOVA</strong> in <strong>Module S.5</strong>!
-                </p>
-              </div>
-            </div>
-          </section>
           <HypothesisTestingPowerLesson />
         </div>
       )}
 
-      {chapter.slug === "two-sample-tests-paired-welch" && (
+      {chapter.slug === "normal-mean-tests-one-two-sample" && (
         <div className="space-y-8">
-          {/* Plain-English Story */}
-          <section className="border border-[var(--border-subtle)] bg-[var(--bg-panel)] p-6 space-y-4">
-            <span className="text-xs font-tabular-mono uppercase tracking-wider text-[var(--math-ink-x)] block">
-              FIRST-TIMER GUIDE • TWO-GROUP COMPARISONS &amp; EFFECT SIZES
-            </span>
-            <h2 className="font-math-serif text-2xl font-semibold text-[var(--text-primary)]">
-              Why Pairing Cancels Human Noise—And Why Welch&apos;s Test Outsmarts Student&apos;s Equal-Variance t-Test
-            </h2>
-            <p className="font-math-serif text-base text-[var(--text-secondary)] leading-relaxed">
-              Suppose you test whether a sleep workshop lowers resting heart rate. You measure 12 people{" "}
-              <strong>before</strong> and <strong>after</strong>. One runner starts at 48 bpm, while a stressed
-              coder starts at 82 bpm—that giant 34-bpm gap between people has nothing to do with your workshop!
-              When you <strong>pair</strong> each person with their own baseline (<KaTeXMath math="d_i = \text{After}_i - \text{Before}_i" />),
-              every person&apos;s natural baseline subtracts cleanly to zero. On the flip side, if Group A and
-              Group B are <em>two completely separate sets of people</em>,{" "}
-              <strong>Welch&apos;s independent t-test</strong> safely handles unequal spreads without forcing
-              artificial variance pooling.
-            </p>
-          </section>
-
           <DynamicLabRenderer name="TwoSamplePairedWelchLab" />
-
-          {/* Symbol Breakdown, Why-It-Works Intuition & Worked Example */}
-          <section className="border border-[var(--border-subtle)] bg-[var(--bg-panel)] p-6 space-y-5">
-            <h2 className="font-math-serif text-xl font-semibold text-[var(--text-primary)]">
-              Paired Noise Cancellation, Welch&apos;s Formula &amp; Measuring Practical Impact (Cohen&apos;s d)
-            </h2>
-
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-              <div className="p-4 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] space-y-2">
-                <span className="text-xs font-tabular-mono font-semibold text-[var(--math-ink-x)] block">
-                  1. PAIRED VS. UNPAIRED STANDARD ERROR
-                </span>
-                <div className="p-2 border border-[var(--border-subtle)] bg-[var(--bg-panel)] text-xs overflow-x-auto">
-                  <KaTeXMath
-                    math="t_{\text{paired}} = \frac{\bar{d}}{s_d / \sqrt{n}}, \quad \text{df} = n - 1"
-                    block
-                  />
-                </div>
-                <p className="text-xs text-[var(--text-secondary)] font-math-serif leading-relaxed">
-                  Because <KaTeXMath math="\text{Var}(X - Y) = \text{Var}(X) + \text{Var}(Y) - 2\,\text{Cov}(X,Y)" />,
-                  positive correlation between Before &amp; After shrinks the difference variance dramatically!
-                </p>
-              </div>
-
-              <div className="p-4 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] space-y-2">
-                <span className="text-xs font-tabular-mono font-semibold text-[var(--math-ink-z)] block">
-                  2. WELCH&apos;S UNEQUAL-VARIANCE T-TEST
-                </span>
-                <div className="p-2 border border-[var(--border-subtle)] bg-[var(--bg-panel)] text-xs overflow-x-auto">
-                  <KaTeXMath
-                    math="t_{\text{Welch}} = \frac{\bar{x}_2 - \bar{x}_1}{\sqrt{\frac{s_1^2}{n_1} + \frac{s_2^2}{n_2}}}"
-                    block
-                  />
-                </div>
-                <p className="text-xs text-[var(--text-secondary)] font-math-serif leading-relaxed">
-                  Welch&apos;s denominator weights each sample&apos;s own variance by its own sample size, and uses
-                  the <strong>Welch–Satterthwaite fractional <KaTeXMath math="\nu" /></strong> so noisy small groups
-                  never inflate false positives.
-                </p>
-              </div>
-
-              <div className="p-4 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] space-y-2">
-                <span className="text-xs font-tabular-mono font-semibold text-[var(--math-ink-y)] block">
-                  3. TINY WORKED COHEN&apos;S d EXAMPLE
-                </span>
-                <p className="text-xs text-[var(--text-secondary)] font-math-serif leading-relaxed">
-                  If Group 2 averages <KaTeXMath math="\bar{x}_2 = 54" />, Group 1 averages{" "}
-                  <KaTeXMath math="\bar{x}_1 = 50" />, and pooled spread is <KaTeXMath math="s_p = 5" />:
-                </p>
-                <div className="p-2 border border-[var(--border-subtle)] bg-[var(--bg-panel)] text-xs overflow-x-auto">
-                  <KaTeXMath
-                    math="d = \frac{54 - 50}{5} = 0.80 \;\text{(Large effect!)}"
-                    block
-                  />
-                </div>
-                <p className="text-xs text-[var(--text-secondary)] font-math-serif leading-relaxed">
-                  Unlike <KaTeXMath math="p" />-values, <strong>Cohen&apos;s <KaTeXMath math="d" /></strong> does NOT
-                  shrink just by recruiting 10,000 people—it measures how many standard deviations apart the two clouds sit.
-                </p>
-              </div>
-            </div>
-
-            <div className="p-4 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] grid grid-cols-1 md:grid-cols-2 gap-4 text-xs font-math-serif text-[var(--text-secondary)]">
-              <div className="space-y-1">
-                <span className="font-tabular-mono font-semibold text-[var(--math-ink-sweep)] block">
-                  TRAP • NEVER POOL UNEQUAL VARIANCES BLINDLY
-                </span>
-                <p>
-                  In <strong>Independent Welch</strong> mode above, set <KaTeXMath math="n_1 = 8, s_1 = 2" /> and{" "}
-                  <KaTeXMath math="n_2 = 40, s_2 = 9" />. Student&apos;s equal-variance test over-trusts the big sample
-                  and understates uncertainty, whereas Welch adjusts <KaTeXMath math="\nu" /> down safely—make Welch
-                  your modern default!
-                </p>
-              </div>
-              <div className="space-y-1">
-                <span className="font-tabular-mono font-semibold text-[var(--math-ink-lower)] block">
-                  BRIDGE TO S.5.2 • WHAT ABOUT YES/NO COUNTS &amp; CATEGORIES?
-                </span>
-                <p>
-                  Both <KaTeXMath math="t" />-tests compare numerical group averages. When your outcomes are{" "}
-                  <strong>counts across categories</strong> (&ldquo;recovered vs. didn&apos;t recover&rdquo;, or die rolls),
-                  we switch to <strong>Chi-Square (<KaTeXMath math="\chi^2" />)</strong> in <strong>S.5.2</strong>!
-                </p>
-              </div>
-            </div>
-          </section>
           <PairedWelchTwoSampleLesson />
         </div>
       )}
 
-      {chapter.slug === "chi-square-goodness-of-fit-independence" && (
+      {chapter.slug === "variance-and-proportion-hypothesis-tests" && (
         <div className="space-y-8">
-          {/* Plain-English Story */}
-          <section className="border border-[var(--border-subtle)] bg-[var(--bg-panel)] p-6 space-y-4">
-            <span className="text-xs font-tabular-mono uppercase tracking-wider text-[var(--math-ink-lower)] block">
-              FIRST-TIMER GUIDE • CATEGORICAL COUNTS &amp; CONFOUNDING
-            </span>
-            <h2 className="font-math-serif text-2xl font-semibold text-[var(--text-primary)]">
-              Comparing Real Counts Against a Fair Baseline—And Catching Simpson&apos;s Paradox Red-Handed
-            </h2>
-            <p className="font-math-serif text-base text-[var(--text-secondary)] leading-relaxed">
-              Imagine rolling a board-game die 120 times and getting thirty 6s instead of the expected twenty. Is the die
-              rigged, or just lucky? Karl Pearson&apos;s <strong>Chi-Square (<KaTeXMath math="\chi^2" />)</strong> test
-              scores every category by how far <strong>Observed (<KaTeXMath math="O" />)</strong> counts drift from{" "}
-              <strong>Expected (<KaTeXMath math="E" />)</strong> counts—measured relative to <KaTeXMath math="E" />.
-              Even more eye-opening: in real hospitals or admissions offices, pooling two unequal sub-groups into one{" "}
-              <KaTeXMath math="2 \times 2" /> table can completely reverse which option wins—that optical illusion is{" "}
-              <strong>Simpson&apos;s Paradox</strong>!
-            </p>
-          </section>
+          <DynamicLabRenderer name="VarianceAndProportionTestsLab" />
+          <VarianceProportionTestsLesson />
+        </div>
+      )}
 
+      {chapter.slug === "chi-square-goodness-of-fit-contingency-simpson" && (
+        <div className="space-y-8">
           <DynamicLabRenderer name="ChiSquareContingencySimpsonLab" />
-
-          {/* Symbol Breakdown, Why-It-Works Intuition & Worked Example */}
-          <section className="border border-[var(--border-subtle)] bg-[var(--bg-panel)] p-6 space-y-5">
-            <h2 className="font-math-serif text-xl font-semibold text-[var(--text-primary)]">
-              The Chi-Square Formula, Expected Independence Counts &amp; Confounding Traps
-            </h2>
-
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-              <div className="p-4 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] space-y-2">
-                <span className="text-xs font-tabular-mono font-semibold text-[var(--math-ink-lower)] block">
-                  1. PEARSON&apos;S CHI-SQUARE STATISTIC
-                </span>
-                <div className="p-2 border border-[var(--border-subtle)] bg-[var(--bg-panel)] text-xs overflow-x-auto">
-                  <KaTeXMath
-                    math="\chi^2 = \sum \frac{(O - E)^2}{E}"
-                    block
-                  />
-                </div>
-                <p className="text-xs text-[var(--text-secondary)] font-math-serif leading-relaxed">
-                  Why divide by <KaTeXMath math="E" />? Being off by 5 counts out of{" "}
-                  <KaTeXMath math="E = 10" /> is huge, whereas being off by 5 counts out of{" "}
-                  <KaTeXMath math="E = 1{,}000" /> is tiny! Degrees of freedom are{" "}
-                  <KaTeXMath math="(r - 1)(c - 1)" /> for a table or <KaTeXMath math="k - 1" /> for goodness-of-fit.
-                </p>
-              </div>
-
-              <div className="p-4 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] space-y-2">
-                <span className="text-xs font-tabular-mono font-semibold text-[var(--math-ink-z)] block">
-                  2. EXPECTED COUNTS UNDER INDEPENDENCE
-                </span>
-                <div className="p-2 border border-[var(--border-subtle)] bg-[var(--bg-panel)] text-xs overflow-x-auto">
-                  <KaTeXMath
-                    math="E_{ij} = \frac{\text{Row Total}_i \times \text{Col Total}_j}{N}"
-                    block
-                  />
-                </div>
-                <p className="text-xs text-[var(--text-secondary)] font-math-serif leading-relaxed">
-                  From <strong>S.2.1</strong>, two events are independent when <KaTeXMath math="P(A \cap B) = P(A)P(B)" />.
-                  Multiplying by <KaTeXMath math="N" /> gives the exact counts we expect if row &amp; column are unrelated!
-                </p>
-              </div>
-
-              <div className="p-4 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] space-y-2">
-                <span className="text-xs font-tabular-mono font-semibold text-[var(--math-ink-y)] block">
-                  3. TINY WORKED GOODNESS-OF-FIT CHECK
-                </span>
-                <p className="text-xs text-[var(--text-secondary)] font-math-serif leading-relaxed">
-                  Toss a coin 100 times (<KaTeXMath math="E = 50" /> Heads, <KaTeXMath math="E = 50" /> Tails) and observe
-                  60 Heads, 40 Tails:
-                </p>
-                <div className="p-2 border border-[var(--border-subtle)] bg-[var(--bg-panel)] text-xs overflow-x-auto">
-                  <KaTeXMath
-                    math="\chi^2 = \frac{(60 - 50)^2}{50} + \frac{(40 - 50)^2}{50} = 2 + 2 = 4.00"
-                    block
-                  />
-                </div>
-                <p className="text-xs text-[var(--text-secondary)] font-math-serif leading-relaxed">
-                  With <KaTeXMath math="\text{df} = 1" />, <KaTeXMath math="\chi^2 = 4.00 > 3.84" />, giving{" "}
-                  <KaTeXMath math="p \approx 0.0455" />!
-                </p>
-              </div>
-            </div>
-
-            <div className="p-4 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] grid grid-cols-1 md:grid-cols-2 gap-4 text-xs font-math-serif text-[var(--text-secondary)]">
-              <div className="space-y-1">
-                <span className="font-tabular-mono font-semibold text-[var(--math-ink-sweep)] block">
-                  TRAP 1 &amp; 2 • PERCENTAGES LIE &amp; SIMPSON&apos;S PARADOX
-                </span>
-                <p>
-                  Never feed percentages into <KaTeXMath math="\chi^2" />—always feed <strong>raw counts</strong> (and
-                  switch to Fisher&apos;s Exact Test whenever any <KaTeXMath math="E_{ij} &lt; 5" />). Second, always
-                  inspect sub-group strata: Treatment A can lose overall only because doctors gave it to harder cases!
-                </p>
-              </div>
-              <div className="space-y-1">
-                <span className="font-tabular-mono font-semibold text-[var(--math-ink-x)] block">
-                  BRIDGE TO S.5.3 • COMPARING 3+ NUMERICAL GROUPS AT ONCE
-                </span>
-                <p>
-                  Chi-Square compares counts across multiple categories. What if you want to compare{" "}
-                  <strong>numerical averages across 3 or 4 treatments simultaneously</strong> without triggering false
-                  alarms? Welcome to <strong>One-Way ANOVA</strong> in <strong>S.5.3</strong>!
-                </p>
-              </div>
-            </div>
-          </section>
           <ChiSquareSimpsonsParadoxLesson />
         </div>
       )}
 
       {chapter.slug === "one-way-anova-f-test-variance-decomposition" && (
         <div className="space-y-8">
-          {/* Plain-English Story */}
-          <section className="border border-[var(--border-subtle)] bg-[var(--bg-panel)] p-6 space-y-4">
-            <span className="text-xs font-tabular-mono uppercase tracking-wider text-[var(--math-ink-y)] block">
-              FIRST-TIMER GUIDE • SIGNAL-TO-NOISE ACROSS 3+ GROUPS
-            </span>
-            <h2 className="font-math-serif text-2xl font-semibold text-[var(--text-primary)]">
-              One-Way ANOVA: Testing Many Group Means by Splitting Total Variation into Signal vs. Noise
-            </h2>
-            <p className="font-math-serif text-base text-[var(--text-secondary)] leading-relaxed">
-              Wait—why is a test for <strong>means</strong> called <strong>Analysis of Variance (ANOVA)</strong>?
-              Imagine 3 study groups taking the same exam. Even if every group learns identically, dots bounce up and down
-              inside each group (that&apos;s background <strong>Within-Group Noise</strong>). If the study methods actually
-              differ, the group centers pull far apart from the overall average (that&apos;s{" "}
-              <strong>Between-Group Signal</strong>). Ronald Fisher realized you can compare all groups in{" "}
-              <em>one single shot</em> by taking the ratio <KaTeXMath math="F = \text{Signal Variance} / \text{Noise Variance}" />—dodging
-              the false-alarm explosion you&apos;d get from running lots of separate <KaTeXMath math="t" />-tests!
-            </p>
-          </section>
-
           <DynamicLabRenderer name="AnovaBetweenWithinLab" />
-
-          {/* Symbol Breakdown, Why-It-Works Intuition & Worked Example */}
-          <section className="border border-[var(--border-subtle)] bg-[var(--bg-panel)] p-6 space-y-5">
-            <h2 className="font-math-serif text-xl font-semibold text-[var(--text-primary)]">
-              The Variance Identity, Mean Squares &amp; Multiple-Comparison Protection
-            </h2>
-
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-              <div className="p-4 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] space-y-2">
-                <span className="text-xs font-tabular-mono font-semibold text-[var(--math-ink-sweep)] block">
-                  1. PYTHAGOREAN VARIANCE SPLIT
-                </span>
-                <div className="p-2 border border-[var(--border-subtle)] bg-[var(--bg-panel)] text-xs overflow-x-auto">
-                  <KaTeXMath
-                    math="\text{SST} = \text{SSB} + \text{SSW}"
-                    block
-                  />
-                </div>
-                <p className="text-xs text-[var(--text-secondary)] font-math-serif leading-relaxed">
-                  Every point&apos;s total distance from the grand mean splits cleanly:{" "}
-                  <KaTeXMath math="(y_{gi} - \bar{y}) = (\bar{y}_g - \bar{y}) + (y_{gi} - \bar{y}_g)" />. Squaring and
-                  summing cancels the cross-term cleanly to zero!
-                </p>
-              </div>
-
-              <div className="p-4 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] space-y-2">
-                <span className="text-xs font-tabular-mono font-semibold text-[var(--math-ink-z)] block">
-                  2. FISHER&apos;S F-RATIO &amp; η² EFFECT SIZE
-                </span>
-                <div className="p-2 border border-[var(--border-subtle)] bg-[var(--bg-panel)] text-xs overflow-x-auto">
-                  <KaTeXMath
-                    math="F = \frac{\text{SSB} / (k - 1)}{\text{SSW} / (N - k)} = \frac{\text{MSB}}{\text{MSW}}"
-                    block
-                  />
-                </div>
-                <p className="text-xs text-[var(--text-secondary)] font-math-serif leading-relaxed">
-                  Under <KaTeXMath math="H_0" />, both <KaTeXMath math="\text{MSB}" /> and{" "}
-                  <KaTeXMath math="\text{MSW}" /> estimate the exact same <KaTeXMath math="\sigma^2" />, so{" "}
-                  <KaTeXMath math="F \approx 1" />. Meanwhile, <KaTeXMath math="\eta^2 = \text{SSB}/\text{SST}" /> tells
-                  you what fraction of total score variance the groups explain!
-                </p>
-              </div>
-
-              <div className="p-4 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] space-y-2">
-                <span className="text-xs font-tabular-mono font-semibold text-[var(--math-ink-y)] block">
-                  3. TINY WORKED ANOVA CHECK
-                </span>
-                <p className="text-xs text-[var(--text-secondary)] font-math-serif leading-relaxed">
-                  Suppose <KaTeXMath math="k = 3" /> groups (<KaTeXMath math="N = 30" />) give{" "}
-                  <KaTeXMath math="\text{SSB} = 180" /> and <KaTeXMath math="\text{SSW} = 540" />:
-                </p>
-                <div className="p-2 border border-[var(--border-subtle)] bg-[var(--bg-panel)] text-xs overflow-x-auto">
-                  <KaTeXMath
-                    math="F = \frac{180 / 2}{540 / 27} = \frac{90}{20} = 4.50 \;\;(p \approx 0.020)"
-                    block
-                  />
-                </div>
-                <p className="text-xs text-[var(--text-secondary)] font-math-serif leading-relaxed">
-                  And <KaTeXMath math="\eta^2 = 180 / (180 + 540) = 25\%" /> of total score variation comes from group choice!
-                </p>
-              </div>
-            </div>
-
-            <div className="p-4 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] grid grid-cols-1 md:grid-cols-2 gap-4 text-xs font-math-serif text-[var(--text-secondary)]">
-              <div className="space-y-1">
-                <span className="font-tabular-mono font-semibold text-[var(--math-ink-sweep)] block">
-                  TRAP • ANOVA ONLY SAYS &ldquo;AT LEAST ONE DIFFERS&rdquo;
-                </span>
-                <p>
-                  A tiny ANOVA <KaTeXMath math="p" />-value does NOT tell you <em>which</em> pair differs (A vs. B, or C vs.
-                  the rest)! Once <KaTeXMath math="F" /> rejects <KaTeXMath math="H_0" />, run <strong>Tukey HSD</strong>{" "}
-                  or <strong>Bonferroni (<KaTeXMath math="\alpha/m" />)</strong> post-hoc comparisons to pinpoint the culprit
-                  without false alarms.
-                </p>
-              </div>
-              <div className="space-y-1">
-                <span className="font-tabular-mono font-semibold text-[var(--math-ink-lower)] block">
-                  BRIDGE TO MODULE S.6 • LINEAR REGRESSION IS CONTINUOUS ANOVA!
-                </span>
-                <p>
-                  Notice <KaTeXMath math="\eta^2 = \text{SSB}/\text{SST}" />? In <strong>Module S.6 (S.6.1)</strong>, when
-                  group categories turn into a continuous predictor <KaTeXMath math="x" />,{" "}
-                  <KaTeXMath math="\text{SST} = \text{SSR} + \text{SSE}" /> turns straight into{" "}
-                  <strong>Ordinary Least Squares Regression &amp; <KaTeXMath math="R^2" /></strong>!
-                </p>
-              </div>
-            </div>
-          </section>
           <OneWayAnovaDecompositionLesson />
         </div>
       )}
 
       {chapter.slug === "correlation-ols-linear-regression" && (
         <div className="space-y-8">
-          {/* Plain-English Story */}
-          <section className="border border-[var(--border-subtle)] bg-[var(--bg-panel)] p-6 space-y-4">
-            <span className="text-xs font-tabular-mono uppercase tracking-wider text-[var(--math-ink-z)] block">
-              FIRST-TIMER GUIDE • LINEAR TREND FITTING &amp; VISUAL DIAGNOSTICS
-            </span>
-            <h2 className="font-math-serif text-2xl font-semibold text-[var(--text-primary)]">
-              Drawing Literal Residual Squares: What Least Squares Minimizes—And Why Anscombe&apos;s Quartet Demands Plotting
-            </h2>
-            <p className="font-math-serif text-base text-[var(--text-secondary)] leading-relaxed">
-              Every straight line misses data points by a vertical gap called a{" "}
-              <strong>residual (<KaTeXMath math="e_i = y_i - \hat{y}_i" />)</strong>. Turn each gap into a
-              literal square of area <KaTeXMath math="e_i^2" />: <strong>Ordinary Least Squares (OLS)</strong>{" "}
-              picks the unique slope and intercept that make the <em>total inked yellow area</em> as small as
-              mathematically possible! Even more astonishingly, load <strong>Anscombe&apos;s Quartet</strong> below:
-              four completely different datasets share the <em>exact same</em> mean, slope, <KaTeXMath math="r = 0.816" />,
-              and <KaTeXMath math="R^2 = 66.7\%" />—proving why summary statistics never replace looking at residuals.
-            </p>
-          </section>
-
           <DynamicLabRenderer name="OLSRegressionAnscombeLab" />
-
-          {/* Symbol Breakdown, Why-It-Works Intuition & Worked Example */}
-          <section className="border border-[var(--border-subtle)] bg-[var(--bg-panel)] p-6 space-y-5">
-            <h2 className="font-math-serif text-xl font-semibold text-[var(--text-primary)]">
-              Slope vs. Correlation (<KaTeXMath math="b_1" /> vs. <KaTeXMath math="r" />), Variance Explained (<KaTeXMath math="R^2" />) &amp; Regression Toward the Mean
-            </h2>
-
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-              <div className="p-4 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] space-y-2">
-                <span className="text-xs font-tabular-mono font-semibold text-[var(--math-ink-z)] block">
-                  1. CORRELATION r VS. OLS SLOPE b₁
-                </span>
-                <div className="p-2 border border-[var(--border-subtle)] bg-[var(--bg-panel)] text-xs overflow-x-auto">
-                  <KaTeXMath
-                    math="b_1 = r\,\frac{s_y}{s_x}, \qquad b_0 = \bar{y} - b_1\bar{x}"
-                    block
-                  />
-                </div>
-                <p className="text-xs text-[var(--text-secondary)] font-math-serif leading-relaxed">
-                  <strong>Pearson <KaTeXMath math="r \in [-1, 1]" /></strong> is unit-free tightness around a line;
-                  multiplying by <KaTeXMath math="s_y / s_x" /> converts SD-units into real <KaTeXMath math="y" />-per-<KaTeXMath math="x" /> units!
-                  Notice the line <em>always</em> passes through the centroid <KaTeXMath math="(\bar{x}, \bar{y})" />.
-                </p>
-              </div>
-
-              <div className="p-4 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] space-y-2">
-                <span className="text-xs font-tabular-mono font-semibold text-[var(--math-ink-x)] block">
-                  2. PROPORTION OF VARIANCE EXPLAINED (R²)
-                </span>
-                <div className="p-2 border border-[var(--border-subtle)] bg-[var(--bg-panel)] text-xs overflow-x-auto">
-                  <KaTeXMath
-                    math="R^2 = 1 - \frac{\text{SSE}}{\text{SST}} = r^2"
-                    block
-                  />
-                </div>
-                <p className="text-xs text-[var(--text-secondary)] font-math-serif leading-relaxed">
-                  Remember <KaTeXMath math="\text{SST} = \text{SSB} + \text{SSW}" /> from ANOVA (<strong>S.5.3</strong>)?
-                  In regression, <KaTeXMath math="R^2" /> measures how much of <KaTeXMath math="y" />&apos;s vertical spread
-                  your line explains compared to predicting a flat average <KaTeXMath math="\bar{y}" />!
-                </p>
-              </div>
-
-              <div className="p-4 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] space-y-2">
-                <span className="text-xs font-tabular-mono font-semibold text-[var(--math-ink-y)] block">
-                  3. TINY WORKED SLOPE &amp; REGRESSION CHECK
-                </span>
-                <p className="text-xs text-[var(--text-secondary)] font-math-serif leading-relaxed">
-                  If <KaTeXMath math="r = 0.60" />, <KaTeXMath math="s_x = 4" />, <KaTeXMath math="s_y = 10" />, and{" "}
-                  <KaTeXMath math="(\bar{x}, \bar{y}) = (10, 50)" />:
-                </p>
-                <div className="p-2 border border-[var(--border-subtle)] bg-[var(--bg-panel)] text-xs overflow-x-auto">
-                  <KaTeXMath
-                    math="b_1 = 0.60 \times \frac{10}{4} = 1.50 \implies \hat{y}(14) = 50 + 1.5(4) = 56"
-                    block
-                  />
-                </div>
-                <p className="text-xs text-[var(--text-secondary)] font-math-serif leading-relaxed">
-                  A parent +2 SDs above average predicts a child only <KaTeXMath math="r \times 2 = +1.2" /> SDs above average—that&apos;s{" "}
-                  <strong>Regression Toward the Mean</strong>!
-                </p>
-              </div>
-            </div>
-
-            <div className="p-4 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] grid grid-cols-1 md:grid-cols-2 gap-4 text-xs font-math-serif text-[var(--text-secondary)]">
-              <div className="space-y-1">
-                <span className="font-tabular-mono font-semibold text-[var(--math-ink-sweep)] block">
-                  TRAP • CORRELATION ≠ CAUSATION &amp; EXTRAPOLATION
-                </span>
-                <p>
-                  High <KaTeXMath math="r" /> never proves <KaTeXMath math="x" /> causes <KaTeXMath math="y" /> (hidden
-                  confounders like season can drive both ice-cream sales and sunburns), and dragging a single{" "}
-                  <strong>high-leverage corner outlier</strong> can flip a slope from negative to positive!
-                </p>
-              </div>
-              <div className="space-y-1">
-                <span className="font-tabular-mono font-semibold text-[var(--math-ink-lower)] block">
-                  BRIDGE TO S.6.2 • MULTIPLE PREDICTORS IN 3D &amp; REGULARIZATION
-                </span>
-                <p>
-                  Real systems depend on dozens of predictors (<KaTeXMath math="x_1, x_2, \dots" />). In{" "}
-                  <strong>S.6.2</strong>, our OLS line lifts into a <strong>3D Plane</strong>—and we see why correlated
-                  features need <strong>Ridge (<KaTeXMath math="L_2" />)</strong> or <strong>Lasso (<KaTeXMath math="L_1" />)</strong>!
-                </p>
-              </div>
-            </div>
-          </section>
           <CorrelationOlsAnscombeLesson />
         </div>
       )}
 
       {chapter.slug === "multiple-regression-diagnostics-regularization" && (
         <div className="space-y-8">
-          {/* Plain-English Story */}
-          <section className="border border-[var(--border-subtle)] bg-[var(--bg-panel)] p-6 space-y-4">
-            <span className="text-xs font-tabular-mono uppercase tracking-wider text-[var(--math-ink-sweep)] block">
-              FIRST-TIMER GUIDE • 3D PLANES, MULTICOLLINEARITY &amp; REGULARIZATION
-            </span>
-            <h2 className="font-math-serif text-2xl font-semibold text-[var(--text-primary)]">
-              Fitting a 3D Plane to Two Predictors—And Why Lasso&apos;s Diamond Snaps Useless Weights to Exact Zero
-            </h2>
-            <p className="font-math-serif text-base text-[var(--text-secondary)] leading-relaxed">
-              With two predictors (<KaTeXMath math="x_1, x_2" />), OLS no longer fits a line—it tilts a rigid{" "}
-              <strong>3D plane</strong> (<KaTeXMath math="\hat{y} = \beta_0 + \beta_1 x_1 + \beta_2 x_2" />) to minimize
-              vertical drop-lines! Trouble strikes when <KaTeXMath math="x_1" /> and <KaTeXMath math="x_2" /> move together
-              (<strong>multicollinearity</strong>): OLS gets confused about who deserves credit and explodes into{" "}
-              <KaTeXMath math="+50 x_1 - 49 x_2" />, failing badly on new test data. Adding a penalty{" "}
-              <KaTeXMath math="\lambda" /> shrinks weights smoothly toward stability—and changing the budget shape from a
-              smooth <strong>Ridge Circle</strong> to a pointy <strong>Lasso Diamond</strong> makes ellipses hit a corner
-              and kill redundant features!
-            </p>
-          </section>
-
           <DynamicLabRenderer name="MultipleRegression3DRegularizationLab" />
-
-          {/* Symbol Breakdown, Why-It-Works Intuition & Worked Example */}
-          <section className="border border-[var(--border-subtle)] bg-[var(--bg-panel)] p-6 space-y-5">
-            <h2 className="font-math-serif text-xl font-semibold text-[var(--text-primary)]">
-              Normal Equations Projection, Multicollinearity &amp; Ridge vs. Lasso Geometry
-            </h2>
-
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-              <div className="p-4 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] space-y-2">
-                <span className="text-xs font-tabular-mono font-semibold text-[var(--math-ink-x)] block">
-                  1. NORMAL EQUATIONS PROJECTION
-                </span>
-                <div className="p-2 border border-[var(--border-subtle)] bg-[var(--bg-panel)] text-xs overflow-x-auto">
-                  <KaTeXMath
-                    math="\hat{\boldsymbol{\beta}}_{\text{OLS}} = (X^T X)^{-1} X^T \mathbf{y}"
-                    block
-                  />
-                </div>
-                <p className="text-xs text-[var(--text-secondary)] font-math-serif leading-relaxed">
-                  Directly from <strong>Linear Algebra (2.2.3)</strong>: <KaTeXMath math="\hat{\mathbf{y}} = X\hat{\boldsymbol{\beta}}" />{" "}
-                  is the orthogonal shadow of <KaTeXMath math="\mathbf{y}" /> onto <KaTeXMath math="\operatorname{Col}(X)" />!
-                  When <KaTeXMath math="x_1 \approx x_2" />, <KaTeXMath math="X^T X" /> becomes nearly singular and its inverse explodes.
-                </p>
-              </div>
-
-              <div className="p-4 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] space-y-2">
-                <span className="text-xs font-tabular-mono font-semibold text-[var(--math-ink-sweep)] block">
-                  2. RIDGE (L₂) VS. LASSO (L₁) CORNERS
-                </span>
-                <div className="p-2 border border-[var(--border-subtle)] bg-[var(--bg-panel)] text-xs overflow-x-auto">
-                  <KaTeXMath
-                    math="\min_{\boldsymbol{\beta}} \;\|\mathbf{y} - X\boldsymbol{\beta}\|_2^2 + \lambda \|\boldsymbol{\beta}\|_p^p"
-                    block
-                  />
-                </div>
-                <p className="text-xs text-[var(--text-secondary)] font-math-serif leading-relaxed">
-                  A <strong>Ridge Circle (<KaTeXMath math="p=2" />)</strong> is smoothly round, so ellipses touch off-axis and
-                  shrink coefficients evenly without zeroing. A <strong>Lasso Diamond (<KaTeXMath math="p=1" />)</strong> has
-                  sharp vertices sitting right on <KaTeXMath math="\beta_1 = 0" /> or <KaTeXMath math="\beta_2 = 0" />—causing
-                  automatic sparse feature selection!
-                </p>
-              </div>
-
-              <div className="p-4 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] space-y-2">
-                <span className="text-xs font-tabular-mono font-semibold text-[var(--math-ink-z)] block">
-                  3. TINY WORKED TRAIN VS. TEST CHECK
-                </span>
-                <p className="text-xs text-[var(--text-secondary)] font-math-serif leading-relaxed">
-                  Notice in the 3D footer readout: adding noise predictors ALWAYS raises{" "}
-                  <strong>Train <KaTeXMath math="R^2" /></strong>, even while <strong>Test CV <KaTeXMath math="R^2" /></strong> drops!
-                </p>
-                <div className="p-2 border border-[var(--border-subtle)] bg-[var(--bg-panel)] text-xs overflow-x-auto">
-                  <KaTeXMath
-                    math="R^2_{\text{adj}} = 1 - \frac{\text{SSE}/(n - p - 1)}{\text{SST}/(n - 1)}"
-                    block
-                  />
-                </div>
-                <p className="text-xs text-[var(--text-secondary)] font-math-serif leading-relaxed">
-                  Always tune <KaTeXMath math="\lambda" /> using held-out <strong>Cross-Validation</strong>, never raw
-                  training <KaTeXMath math="R^2" />!
-                </p>
-              </div>
-            </div>
-
-            <div className="p-4 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] grid grid-cols-1 md:grid-cols-2 gap-4 text-xs font-math-serif text-[var(--text-secondary)]">
-              <div className="space-y-1">
-                <span className="font-tabular-mono font-semibold text-[var(--math-ink-sweep)] block">
-                  TRAP • STANDARDIZE FEATURES BEFORE REGULARIZING!
-                </span>
-                <p>
-                  Never apply <KaTeXMath math="\lambda(\beta_1^2 + \beta_2^2)" /> if <KaTeXMath math="x_1" /> is in{" "}
-                  <em>millimeters</em> and <KaTeXMath math="x_2" /> is in <em>kilometers</em>—unit scaling changes{" "}
-                  <KaTeXMath math="\beta" /> magnitudes! Convert every predictor to <KaTeXMath math="Z" />-scores first.
-                </p>
-              </div>
-              <div className="space-y-1">
-                <span className="font-tabular-mono font-semibold text-[var(--math-ink-y)] block">
-                  BRIDGE TO S.6.3 • THE BAYESIAN SECRET BEHIND RIDGE!
-                </span>
-                <p>
-                  Cool mathematical plot twist: adding Ridge penalty <KaTeXMath math="\lambda \|\boldsymbol{\beta}\|_2^2" /> is{" "}
-                  <em>mathematically identical</em> to placing a zero-centered Gaussian prior{" "}
-                  <KaTeXMath math="\boldsymbol{\beta} \sim \mathcal{N}(0, \tau^2 I)" /> in <strong>Bayesian Inference (S.6.3)</strong>!
-                </p>
-              </div>
-            </div>
-          </section>
           <MultipleRegressionRidgeLassoLesson />
         </div>
       )}
 
       {chapter.slug === "bayesian-updating-bootstrap-mcmc" && (
         <div className="space-y-8">
-          {/* Plain-English Story */}
-          <section className="border border-[var(--border-subtle)] bg-[var(--bg-panel)] p-6 space-y-4">
-            <span className="text-xs font-tabular-mono uppercase tracking-wider text-[var(--math-ink-y)] block">
-              FIRST-TIMER GUIDE • BAYESIAN BELIEF UPDATING &amp; COMPUTER-AGE RESAMPLING
-            </span>
-            <h2 className="font-math-serif text-2xl font-semibold text-[var(--text-primary)]">
-              Updating Beliefs Continuously With Data—And Measuring Uncertainty Without Any Bell-Curve Formula
-            </h2>
-            <p className="font-math-serif text-base text-[var(--text-secondary)] leading-relaxed">
-              Classical frequentist statistics treats an unknown conversion rate <KaTeXMath math="p" /> as a fixed
-              number and only describes how random samples wobble. <strong>Bayesian inference</strong> treats your
-              knowledge about <KaTeXMath math="p" /> as a living probability curve: start with a{" "}
-              <strong>Prior (<KaTeXMath math="\operatorname{Beta}(\alpha_0, \beta_0)" />)</strong>, multiply by observed{" "}
-              <strong>Likelihood</strong>, and watch the <strong>Posterior</strong> narrow around the truth! Meanwhile, in{" "}
-              <strong>Mode B (Efron&apos;s Bootstrap)</strong>, when messy small datasets have wild skew and zero closed-form
-              median formula, simply let the computer resample your own sample <em>with replacement</em> 1,000 times!
-            </p>
-          </section>
-
           <DynamicLabRenderer name="BayesianUpdatingAndBootstrapLab" />
-
-          {/* Symbol Breakdown, Why-It-Works Intuition & Worked Example */}
-          <section className="border border-[var(--border-subtle)] bg-[var(--bg-panel)] p-6 space-y-5">
-            <h2 className="font-math-serif text-xl font-semibold text-[var(--text-primary)]">
-              Conjugate Beta–Binomial Learning, Credible vs. Confidence Intervals &amp; Efron&apos;s Plug-In Principle
-            </h2>
-
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-              <div className="p-4 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] space-y-2">
-                <span className="text-xs font-tabular-mono font-semibold text-[var(--math-ink-z)] block">
-                  1. SEQUENTIAL BAYES CONJUGACY
-                </span>
-                <div className="p-2 border border-[var(--border-subtle)] bg-[var(--bg-panel)] text-xs overflow-x-auto">
-                  <KaTeXMath
-                    math="\operatorname{Beta}(\alpha_0, \beta_0) \xrightarrow{k \text{ hits in } n} \operatorname{Beta}(\alpha_0 + k,\; \beta_0 + n - k)"
-                    block
-                  />
-                </div>
-                <p className="text-xs text-[var(--text-secondary)] font-math-serif leading-relaxed">
-                  Think of <KaTeXMath math="\alpha_0, \beta_0" /> as &ldquo;virtual prior observations&rdquo;! Starting
-                  from <KaTeXMath math="\operatorname{Beta}(4,4)" /> acts like 4 heads + 4 tails of healthy skepticism
-                  before observing Trial #1, preventing wild 100% swings on tiny samples.
-                </p>
-              </div>
-
-              <div className="p-4 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] space-y-2">
-                <span className="text-xs font-tabular-mono font-semibold text-[var(--math-ink-x)] block">
-                  2. CREDIBLE VS. CONFIDENCE INTERVAL
-                </span>
-                <div className="p-2 border border-[var(--border-subtle)] bg-[var(--bg-panel)] text-xs overflow-x-auto">
-                  <KaTeXMath
-                    math="P(L \le p \le U \mid \text{data}) = 95\%"
-                    block
-                  />
-                </div>
-                <p className="text-xs text-[var(--text-secondary)] font-math-serif leading-relaxed">
-                  A <strong>Bayesian 95% Credible Interval</strong> really <em>does</em> mean &ldquo;95% posterior
-                  probability <KaTeXMath math="p" /> lies inside here given my prior &amp; data&rdquo;—matching what
-                  humans naturally want a Confidence Interval to mean!
-                </p>
-              </div>
-
-              <div className="p-4 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] space-y-2">
-                <span className="text-xs font-tabular-mono font-semibold text-[var(--math-ink-y)] block">
-                  3. BOOTSTRAP PLUG-IN PRINCIPLE
-                </span>
-                <p className="text-xs text-[var(--text-secondary)] font-math-serif leading-relaxed">
-                  Can&apos;t sample from the true universe? Treat your observed sample <KaTeXMath math="\hat{F}_n" /> as
-                  a mini-universe! Draw <KaTeXMath math="n" /> values <strong>with replacement</strong> 1,000 times:
-                </p>
-                <div className="p-2 border border-[var(--border-subtle)] bg-[var(--bg-panel)] text-xs overflow-x-auto">
-                  <KaTeXMath
-                    math="95\%\;\text{Percentile CI} = \bigl[\hat{\theta}^*_{(0.025)},\;\hat{\theta}^*_{(0.975)}\bigr]"
-                    block
-                  />
-                </div>
-                <p className="text-xs text-[var(--text-secondary)] font-math-serif leading-relaxed">
-                  Works cleanly for skewed medians, quantiles, correlations, or complex ML predictions!
-                </p>
-              </div>
-            </div>
-
-            <div className="p-4 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] grid grid-cols-1 md:grid-cols-2 gap-4 text-xs font-math-serif text-[var(--text-secondary)]">
-              <div className="space-y-1">
-                <span className="font-tabular-mono font-semibold text-[var(--math-ink-sweep)] block">
-                  TRAP • BOOTSTRAP DOES NOT INVENT MISSING DATA
-                </span>
-                <p>
-                  Resampling <KaTeXMath math="10{,}000" /> times measures uncertainty <em>accurately</em>, it does NOT add
-                  new information! If your original sample has <KaTeXMath math="n = 4" /> heavily biased points, your
-                  bootstrap interval still reflects a biased sample of size 4.
-                </p>
-              </div>
-              <div className="space-y-1">
-                <span className="font-tabular-mono font-semibold text-[var(--math-ink-lower)] block">
-                  CONGRATULATIONS • STATISTICS VOLUME COMPLETE (S.1.1 → S.6.3)!
-                </span>
-                <p>
-                  You&apos;ve bridged exploratory histograms (<strong>S.1</strong>), probability &amp; Bayes (
-                  <strong>S.2</strong>), CLT &amp; exact sampling distributions (<strong>S.3</strong>), MLE, CIs &amp;
-                  Power (<strong>S.4</strong>), ANOVA &amp; Simpson&apos;s Paradox (<strong>S.5</strong>), all the way to
-                  regularized 3D regression, Bayesian updating, and Bootstrap resampling (<strong>S.6</strong>)!
-                </p>
-              </div>
-            </div>
-          </section>
           <BayesianConjugateBootstrapLesson />
         </div>
       )}

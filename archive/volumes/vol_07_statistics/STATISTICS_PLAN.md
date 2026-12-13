@@ -1,11 +1,12 @@
 # Statistics Volume (`statistics`) — 6-Phase Master Plan & Workflow
 
-> **Scope:** Build and publish a standalone, beginner-friendly-to-advanced **Statistics Volume** (**Volume S: Interactive Statistics — From Foundations to Advanced Inference**, route `/statistics`, Accent: `#8D9FCE` Periwinkle Slate) alongside the existing 6-Volume Engineering Mathematics textbook.
-> **6-Volume TOC Invariant:** The existing **6-Volume TOC** (`TEXTBOOK_VOLUMES`: Volumes I–VI and `TextbookSidebar.tsx`) remains **100% untouched**. A dedicated **`StatisticsSidebar.tsx`** (`Statistics TOC`) button and `<dialog>` drawer sits right beside `6-Volume TOC` in `Navbar.tsx` and operates identically.
+> **Scope:** Build and publish a standalone, beginner-friendly-to-advanced **Statistics Volume** (**Volume S: Interactive Statistics & Probability — Foundations to Inference**, route `/statistics`, Accent: `#8D9FCE` Periwinkle Slate) alongside the existing 6-Volume Engineering Mathematics textbook.
+> **MA20104 Reorganization & Expansion Update (2026-12-13):** Following the initial 6-module (`18`-chapter) launch below, Volume S was reorganized and expanded to cover **MA20104 Units 1–9** alongside preserved EDA, ANOVA, OLS/Ridge/Lasso, and Bayesian/Bootstrap extensions—now totaling **11 Modules (`S.1`–`S.11`), 31 Chapters (`S.1.1`–`S.11.3`), 31 Interactive Labs, and 5 Formula Reference Sheets** (see [`README.md`](./README.md) for the current live 31-chapter index).
+> **6-Volume TOC Invariant:** The existing **6-Volume TOC** (`TEXTBOOK_VOLUMES`: Volumes I–VI and `TextbookSidebar.tsx`) remains **100% untouched**. A dedicated **`StatisticsSidebar.tsx`** (`Statistics`) button and `<dialog>` drawer sits right beside `Engineering Math` in `Navbar.tsx` and operates identically.
 > **Registry Target:** `src/registry/vol-statistics.ts`
 > **Visualization Directory:** `src/components/visualizations/statistics/`
 > **Workflow Model:** **Argon (Orchestrator)** authors the phasewise plan; **Hydrogen** implements one phase at a time with full verification (`npx tsc --noEmit` + `npm run build`) and clean git commit/push per phase.
-> **Status:** Phase 0 Blueprint Complete — Ready for **Phase 1 (Hydrogen)**.
+> **Status:** **100% Published & Expanded (`11` Modules, `31/31` Chapters, `31` Interactive Labs, `5` Formula Reference Sheets).**
 
 ---
 

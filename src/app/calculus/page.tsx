@@ -13,6 +13,7 @@ import {
 import { MULTIVARIABLE_CALCULUS_TOPICS } from "@/registry/curriculum";
 import { KaTeXMath } from "@/components/math/KaTeXMath";
 import { getAdaptiveAccentInk } from "@/lib/accentInk";
+import { Doodle } from "@/components/doodles/Doodle";
 
 export const metadata: Metadata = {
   title: "Multivariable & Vector Calculus",
@@ -52,9 +53,20 @@ export default function CalculusDomainPage() {
       {/* Domain Header */}
       <section className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
         <div className="lg:col-span-7 space-y-4">
-          <span className="px-2.5 py-1 border border-[var(--border-strong)] bg-[var(--bg-panel)] text-xs font-tabular-mono text-[var(--math-ink-x)] inline-block">
-            DOMAIN MATH-01 • 4 DEDICATED TOPIC LABORATORIES
-          </span>
+          <div className="flex items-center justify-between gap-3">
+            <span className="px-2.5 py-1 border border-[var(--border-strong)] bg-[var(--bg-panel)] text-xs font-tabular-mono text-[var(--math-ink-x)] inline-block">
+              DOMAIN MATH-01 • 4 DEDICATED TOPIC LABORATORIES
+            </span>
+            <Doodle
+              id="chilling-planet"
+              maxWidth={78}
+              maxHeight={70}
+              eager
+              whisperPlacement="bottom"
+              whisperAlign="right"
+              className="hidden sm:inline-flex"
+            />
+          </div>
           <h1 className="font-math-serif text-4xl sm:text-5xl font-semibold text-[var(--text-primary)] tracking-tight">
             Multivariable &amp; Integral Calculus
           </h1>

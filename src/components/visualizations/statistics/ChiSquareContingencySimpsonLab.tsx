@@ -2,16 +2,24 @@
 
 import React, { useMemo, useState } from "react";
 import { KaTeXMath } from "@/components/math/KaTeXMath";
-import { chiSquarePdf, chiSquarePValue } from "./statMath";
+import { binomialPmf, chiSquarePdf, chiSquarePValue, poissonPmf } from "./statMath";
 
 type TabMode = "chi2_table" | "chi2_gof" | "simpson";
+type GofPreset = "fair_die" | "mendelian" | "poisson_fit" | "binomial_fit";
+
+interface GofCell {
+  label: string;
+  o: number;
+  e: number;
+}
 
 function fmt(n: number, digits = 2): string {
   return (Math.abs(n) < 1e-8 ? 0 : n).toFixed(digits);
 }
 
 /**
- * S.5.2 — Chi-Square Contingency & Goodness-of-Fit Lab + Interactive Simpson's Paradox Reverser.
+ * S.10.4 — Chi-Square Goodness-of-Fit (with Estimated-Parameter df & Sparse-Cell Pooling),
+ * 2×2 Contingency Tables, and Interactive Simpson's Paradox Reverser.
  */
 export function ChiSquareContingencySimpsonLab() {
   const [tab, setTab] = useState<TabMode>("simpson");
@@ -22,8 +30,12 @@ export function ChiSquareContingencySimpsonLab() {
   const [o21, setO21] = useState<number>(22);
   const [o22, setO22] = useState<number>(78);
 
-  // Goodness-of-Fit Die rolls (6 faces, total 120 default)
+  // Goodness-of-Fit presets & observed counts
+  const [gofPreset, setGofPreset] = useState<GofPreset>("fair_die");
   const [dieCounts, setDieCounts] = useState<number[]>([14, 18, 17, 21, 19, 31]);
+  const [mendelCounts, setMendelCounts] = useState<number[]>([315, 108, 101, 32]);
+  const [poissonCounts, setPoissonCounts] = useState<number[]>([22, 34, 24, 12, 5, 3]);
+  const [binomialCounts, setBinomialCounts] = useState<number[]>([6, 22, 36, 26, 10]);
 
   // Simpson's Paradox state (Fixed subgroup true win rates; adjust assignment shares!)
   // Treatment A is BETTER in BOTH subgroups: Mild (93% vs 87%) and Severe (73% vs 69%)!
@@ -54,20 +66,112 @@ export function ChiSquareContingencySimpsonLab() {
     return { cells, stat, df: 1, pVal, minExpected, N };
   }, [o11, o12, o21, o22]);
 
-  // Goodness-of-Fit Die Computation
+  // Goodness-of-Fit Computation across presets + sparse-cell pooling & df >= 1 guard
   const chi2Gof = useMemo(() => {
-    const total = Math.max(6, dieCounts.reduce((a, b) => a + b, 0));
-    const expected = total / 6;
-    const cells = dieCounts.map((o, idx) => ({
-      face: idx + 1,
-      o,
-      e: expected,
-      contrib: ((o - expected) ** 2) / expected,
+    let rawCells: GofCell[] = [];
+    let estimatedParams = 0;
+    let estimatedParamText = "0 estimated params";
+
+    if (gofPreset === "fair_die") {
+      const total = Math.max(6, dieCounts.reduce((a, b) => a + b, 0));
+      const expected = total / 6;
+      rawCells = dieCounts.map((o, idx) => ({
+        label: `Face ${idx + 1}`,
+        o,
+        e: expected,
+      }));
+      estimatedParams = 0;
+    } else if (gofPreset === "mendelian") {
+      const total = Math.max(4, mendelCounts.reduce((a, b) => a + b, 0));
+      const ratios = [9 / 16, 3 / 16, 3 / 16, 1 / 16];
+      const labels = ["Round Yellow (9)", "Round Green (3)", "Wrinkled Yellow (3)", "Wrinkled Green (1)"];
+      rawCells = mendelCounts.map((o, idx) => ({
+        label: labels[idx],
+        o,
+        e: total * ratios[idx],
+      }));
+      estimatedParams = 0;
+    } else if (gofPreset === "poisson_fit") {
+      const total = Math.max(1, poissonCounts.reduce((a, b) => a + b, 0));
+      // Estimate lambda from observed bins (bin 5 represents k >= 5, approximate centroid 5.3 for MLE start)
+      const weightedSum = poissonCounts.reduce(
+        (acc, o, idx) => acc + o * (idx === 5 ? 5.3 : idx),
+        0
+      );
+      const lambdaHat = Math.max(0.15, weightedSum / total);
+      let prefixProb = 0;
+      rawCells = poissonCounts.map((o, idx) => {
+        if (idx < 5) {
+          const p = poissonPmf(idx, lambdaHat);
+          prefixProb += p;
+          return { label: `k = ${idx}`, o, e: total * p };
+        }
+        // Tail bin k >= 5: exact complement E_K = N * (1 - sum_{k=0}^{K-1} P(X=k)) so sum E_i = N
+        const tailP = Math.max(1e-6, 1 - prefixProb);
+        return { label: "k ≥ 5 (tail)", o, e: total * tailP };
+      });
+      estimatedParams = 1;
+      estimatedParamText = `λ̂ = ${lambdaHat.toFixed(2)} (m = 1)`;
+    } else {
+      const total = Math.max(1, binomialCounts.reduce((a, b) => a + b, 0));
+      const nTrials = 4;
+      const weightedSuccesses = binomialCounts.reduce((acc, o, idx) => acc + o * idx, 0);
+      const pHat = Math.max(0.05, Math.min(0.95, weightedSuccesses / (nTrials * total)));
+      rawCells = binomialCounts.map((o, idx) => ({
+        label: `k = ${idx}`,
+        o,
+        e: total * binomialPmf(idx, nTrials, pHat),
+      }));
+      estimatedParams = 1;
+      estimatedParamText = `p̂ = ${pHat.toFixed(3)} (n=4, m = 1)`;
+    }
+
+    const total = rawCells.reduce((s, c) => s + c.o, 0);
+    const hasSparse = rawCells.some((c) => c.e < 5);
+
+    // Automated sparse-cell pooling: merge adjacent cells until all E >= 5 (from tail inward)
+    const pooled: Array<{ label: string; o: number; e: number }> = [];
+    for (const cell of rawCells) {
+      if (pooled.length === 0) {
+        pooled.push({ ...cell });
+      } else {
+        const last = pooled[pooled.length - 1];
+        if (last.e < 5 || cell.e < 5) {
+          last.label = `${last.label} + ${cell.label}`;
+          last.o += cell.o;
+          last.e += cell.e;
+        } else {
+          pooled.push({ ...cell });
+        }
+      }
+    }
+    if (pooled.length >= 2 && pooled[pooled.length - 1].e < 5) {
+      const tail = pooled.pop()!;
+      pooled[pooled.length - 1].label += ` + ${tail.label}`;
+      pooled[pooled.length - 1].o += tail.o;
+      pooled[pooled.length - 1].e += tail.e;
+    }
+
+    const activeCells = (hasSparse ? pooled : rawCells).map((c) => ({
+      ...c,
+      contrib: c.e > 1e-6 ? ((c.o - c.e) ** 2) / c.e : 0,
     }));
-    const stat = cells.reduce((s, c) => s + c.contrib, 0);
-    const pVal = chiSquarePValue(stat, 5);
-    return { cells, stat, df: 5, pVal, total, expected };
-  }, [dieCounts]);
+    const stat = activeCells.reduce((s, c) => s + c.contrib, 0);
+    const df = Math.max(1, activeCells.length - 1 - estimatedParams);
+    const pVal = chiSquarePValue(stat, df);
+
+    return {
+      rawCells,
+      activeCells,
+      stat,
+      df,
+      pVal,
+      total,
+      hasSparse,
+      estimatedParams,
+      estimatedParamText,
+    };
+  }, [gofPreset, dieCounts, mendelCounts, poissonCounts, binomialCounts]);
 
   // Simpson's Paradox Computation
   const simpson = useMemo(() => {
@@ -100,7 +204,7 @@ export function ChiSquareContingencySimpsonLab() {
 
   // Active Chi2 curve SVG helper
   const activeChiStat = tab === "chi2_table" ? chi2Table.stat : chi2Gof.stat;
-  const activeDf = tab === "chi2_table" ? 1 : 5;
+  const activeDf = tab === "chi2_table" ? 1 : chi2Gof.df;
   const activeP = tab === "chi2_table" ? chi2Table.pVal : chi2Gof.pVal;
 
   return (
@@ -112,10 +216,10 @@ export function ChiSquareContingencySimpsonLab() {
       <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3 border-b border-[var(--border-subtle)] pb-2.5">
         <div>
           <span className="text-[11px] font-tabular-mono uppercase tracking-wider text-[var(--math-ink-lower)] block">
-            Interactive Laboratory S.5.2 • Observed vs. Expected &amp; Hidden Confounding
+            Interactive Laboratory S.10.4 • Observed vs. Expected &amp; Hidden Confounding
           </span>
           <h2 className="font-math-serif text-lg sm:text-xl font-semibold text-[var(--text-primary)]">
-            Chi-Square (<KaTeXMath math="\chi^2" />) Tables &amp; Simpson&apos;s Paradox Reverser
+            Chi-Square (<KaTeXMath math="\chi^2" />) Goodness-of-Fit, Contingency &amp; Simpson&apos;s Paradox
           </h2>
         </div>
 
@@ -123,7 +227,7 @@ export function ChiSquareContingencySimpsonLab() {
           {[
             { id: "simpson" as const, label: "1. Simpson's Paradox" },
             { id: "chi2_table" as const, label: "2. 2×2 Table" },
-            { id: "chi2_gof" as const, label: "3. Loaded Die (GoF)" },
+            { id: "chi2_gof" as const, label: "3. Goodness-of-Fit (GoF)" },
           ].map((item) => (
             <button
               key={item.id}
@@ -392,46 +496,94 @@ export function ChiSquareContingencySimpsonLab() {
               </div>
             ) : (
               <div className="p-3.5 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] space-y-3">
-                <div className="flex items-center justify-between text-xs font-tabular-mono">
+                <div className="flex flex-wrap items-center justify-between gap-2 text-xs font-tabular-mono">
                   <span className="text-[var(--text-primary)] font-semibold">
-                    6-Sided Die Fairness Check (Observed vs Fair E = {fmt(chi2Gof.expected, 1)})
+                    GoF Model Preset (N = {chi2Gof.total}, {chi2Gof.estimatedParamText}, df = {chi2Gof.df})
                   </span>
-                  <button
-                    type="button"
-                    onClick={() => setDieCounts([20, 20, 20, 20, 20, 20])}
-                    className="px-2 py-0.5 border border-[var(--border-subtle)] bg-[var(--bg-panel)] text-[11px] cursor-pointer"
-                  >
-                    Make Perfectly Fair
-                  </button>
+                  <div className="flex flex-wrap gap-1">
+                    {[
+                      { id: "fair_die" as const, label: "Fair Die" },
+                      { id: "mendelian" as const, label: "Mendelian 9:3:3:1" },
+                      { id: "poisson_fit" as const, label: "Poisson Fit (m=1)" },
+                      { id: "binomial_fit" as const, label: "Binomial Fit (m=1)" },
+                    ].map((p) => (
+                      <button
+                        key={p.id}
+                        type="button"
+                        aria-pressed={gofPreset === p.id}
+                        onClick={() => setGofPreset(p.id)}
+                        className={`px-2 py-0.5 border text-[11px] cursor-pointer ${
+                          gofPreset === p.id
+                            ? "border-[var(--math-ink-z)] bg-[#029091]/20 text-[var(--text-primary)] font-semibold"
+                            : "border-[var(--border-subtle)] bg-[var(--bg-panel)] text-[var(--text-secondary)]"
+                        }`}
+                      >
+                        {p.label}
+                      </button>
+                    ))}
+                  </div>
                 </div>
 
-                <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
-                  {chi2Gof.cells.map((cell, idx) => (
-                    <label
-                      key={cell.face}
-                      className="p-2 border border-[var(--border-subtle)] bg-[var(--bg-panel)] space-y-1 block"
-                    >
-                      <div className="flex justify-between text-[11px] font-tabular-mono">
-                        <span className="font-semibold">Face {cell.face}</span>
-                        <span className="tabular-nums text-[var(--math-ink-z)]">O={cell.o}</span>
-                      </div>
-                      <input
-                        type="range"
-                        min={2}
-                        max={45}
-                        step={1}
-                        value={cell.o}
-                        onChange={(e) => {
-                          const next = [...dieCounts];
-                          next[idx] = Number(e.target.value);
-                          setDieCounts(next);
-                        }}
-                        aria-label={`Observed rolls for face ${cell.face}`}
-                        className="w-full accent-[#029091] cursor-pointer"
-                      />
-                    </label>
-                  ))}
-                </div>
+                {(() => {
+                  const activeCounts =
+                    gofPreset === "fair_die"
+                      ? dieCounts
+                      : gofPreset === "mendelian"
+                      ? mendelCounts
+                      : gofPreset === "poisson_fit"
+                      ? poissonCounts
+                      : binomialCounts;
+                  const setCounts =
+                    gofPreset === "fair_die"
+                      ? setDieCounts
+                      : gofPreset === "mendelian"
+                      ? setMendelCounts
+                      : gofPreset === "poisson_fit"
+                      ? setPoissonCounts
+                      : setBinomialCounts;
+                  const maxVal = gofPreset === "mendelian" ? 360 : 60;
+                  return (
+                    <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
+                      {chi2Gof.rawCells.map((cell, idx) => (
+                        <label
+                          key={cell.label}
+                          className={`p-2 border bg-[var(--bg-panel)] space-y-1 block ${
+                            cell.e < 5 ? "border-[var(--math-ink-sweep)]" : "border-[var(--border-subtle)]"
+                          }`}
+                        >
+                          <div className="flex justify-between text-[11px] font-tabular-mono gap-1">
+                            <span className="font-semibold truncate">{cell.label}</span>
+                            <span className="tabular-nums text-[var(--math-ink-z)] shrink-0">
+                              O={cell.o} | E={fmt(cell.e, 1)}
+                            </span>
+                          </div>
+                          <input
+                            type="range"
+                            min={0}
+                            max={maxVal}
+                            step={1}
+                            value={activeCounts[idx]}
+                            onChange={(e) => {
+                              const next = [...activeCounts];
+                              next[idx] = Number(e.target.value);
+                              setCounts(next);
+                            }}
+                            aria-label={`Observed count for ${cell.label}`}
+                            className="w-full accent-[#029091] cursor-pointer"
+                          />
+                        </label>
+                      ))}
+                    </div>
+                  );
+                })()}
+
+                {chi2Gof.hasSparse && (
+                  <div className="p-2 border border-[var(--math-ink-sweep)] bg-[#D35323]/12 text-xs font-math-serif text-[var(--math-ink-sweep)]">
+                    <strong>Sparse-Cell Pooling Applied (Eᵢ &lt; 5):</strong> Adjacent bins were merged into{" "}
+                    <strong>{chi2Gof.activeCells.length}</strong> pooled bins so{" "}
+                    <KaTeXMath math={`\\text{df} = \\max(1,\\, k_{\\text{pooled}} - 1 - ${chi2Gof.estimatedParams}) = ${chi2Gof.df}`} />.
+                  </div>
+                )}
               </div>
             )}
           </div>
