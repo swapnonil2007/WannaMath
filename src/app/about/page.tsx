@@ -167,7 +167,7 @@ export default function AboutPage() {
             id="sailing-ship"
             maxWidth={108}
             maxHeight={86}
-            whisper="Ocean Engineering · IIT KGP"
+            whisper="Ocean Engineering · IIT KGP (yayyyyyy!!!!!)"
             whisperAlign="left"
             className="hidden sm:inline-flex"
           />
