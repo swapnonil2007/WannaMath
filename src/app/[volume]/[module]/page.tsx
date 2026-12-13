@@ -5,9 +5,7 @@ import { notFound } from "next/navigation";
 import {
   ArrowLeft,
   ArrowRight,
-  CheckCircle2,
   ChevronRight,
-  Clock,
   Layers,
 } from "lucide-react";
 import { getAllVolumes, getModuleBySlugs } from "@/registry/index";
@@ -100,9 +98,6 @@ export default async function ModulePage({
           >
             VOLUME {volume.volumeNumber} • MODULE {mod.numberLabel}
           </span>
-          <span className="px-2.5 py-1 border border-[var(--border-subtle)] bg-[var(--bg-panel)] text-xs font-tabular-mono text-[var(--text-secondary)]">
-            {mod.chapters.length} Chapters in Unit
-          </span>
         </div>
 
         <h1 className="font-math-serif text-4xl sm:text-5xl font-semibold text-[var(--text-primary)] tracking-tight leading-tight">
@@ -144,7 +139,6 @@ export default async function ModulePage({
           const chAccent = chapter.accentHex
             ? getAdaptiveAccentInk(chapter.accentHex)
             : modAccent;
-          const isPublished = chapter.status === "published";
 
           return (
             <article
@@ -160,28 +154,10 @@ export default async function ModulePage({
                     CHAPTER {chapter.id} • {chapter.dimensionBadge ?? "2D + 3D"}
                   </span>
 
-                  <span className="text-xs font-tabular-mono flex items-center gap-1 text-[var(--text-muted)]">
-                    {isPublished ? (
-                      <>
-                        <CheckCircle2
-                          className="w-3.5 h-3.5 text-[var(--math-ink-y)]"
-                          aria-hidden="true"
-                        />
-                        <span className="text-[var(--math-ink-y)]">
-                          {chapter.labs.length > 0
-                            ? `Published (${chapter.labs.length} Labs)`
-                            : "Published (Overview)"}
-                        </span>
-                      </>
-                    ) : (
-                      <>
-                        <Clock
-                          className="w-3.5 h-3.5 text-[var(--math-ink-diff)]"
-                          aria-hidden="true"
-                        />
-                        <span>Planned Syllabus</span>
-                      </>
-                    )}
+                  <span className="text-xs font-tabular-mono text-[var(--text-muted)]">
+                    {chapter.labs.length > 0
+                      ? `${chapter.labs.length} ${chapter.labs.length === 1 ? "Lab" : "Labs"}`
+                      : "Overview"}
                   </span>
                 </div>
 
@@ -242,11 +218,9 @@ export default async function ModulePage({
                   className="px-3.5 py-1.5 border border-[var(--border-strong)] bg-[var(--bg-canvas)] hover:bg-[var(--bg-panel-elevated)] text-xs font-tabular-mono font-medium text-[var(--text-primary)] flex items-center gap-1.5"
                 >
                   <span>
-                    {isPublished
-                      ? chapter.labs.length > 0
-                        ? "Open Chapter Labs"
-                        : "Open Overview"
-                      : "View Syllabus"}
+                    {chapter.labs.length > 0
+                      ? "Open Chapter Labs"
+                      : "Open Overview"}
                   </span>
                   <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
                 </Link>

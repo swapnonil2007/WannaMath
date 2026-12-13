@@ -182,7 +182,7 @@ export function GeneralMethodDegenerateExtremaLab() {
         <div className="space-y-0.5">
           <div className="flex flex-wrap items-center gap-2">
             <span className="px-2 py-0.5 text-[11px] font-tabular-mono uppercase tracking-wider border border-[var(--math-ink-diff)] text-[var(--math-ink-diff)] bg-[var(--bg-canvas)]">
-              LAB 3.1.8B • GENERAL METHOD WHEN D = rt − s² = 0
+              LAB 3.1.7B • GENERAL METHOD WHEN D = rt − s² = 0
             </span>
             <span className="px-2 py-0.5 text-[11px] font-tabular-mono border border-[var(--math-ink-sweep)] text-[var(--math-ink-sweep)] bg-[#D35323]/10 inline-flex items-center gap-1">
               <AlertTriangle className="w-3 h-3" aria-hidden="true" />

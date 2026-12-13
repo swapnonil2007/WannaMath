@@ -276,7 +276,7 @@ export function LagrangeMultipliersLab() {
         <div className="space-y-0.5">
           <div className="flex flex-wrap items-center gap-2">
             <span className="px-2 py-0.5 text-[11px] font-tabular-mono uppercase tracking-wider border border-[var(--math-ink-upper)] text-[var(--math-ink-upper)] bg-[var(--bg-canvas)]">
-              LAB 3.1.4 • LAGRANGE MULTIPLIERS &amp; CONSTRAINED TANGENCY
+              LAB 3.1.8 • LAGRANGE MULTIPLIERS &amp; CONSTRAINED TANGENCY
             </span>
             {activeState.isStationary && (
               <span className="px-2 py-0.5 text-[11px] font-tabular-mono uppercase tracking-wider border border-[var(--math-ink-diff)] text-[var(--math-ink-diff)] bg-[#FBEAA4]/15">

@@ -248,7 +248,7 @@ export function MultivariableTaylorHessianLab() {
         <div className="space-y-0.5">
           <div className="flex flex-wrap items-center gap-2">
             <span className="px-2 py-0.5 text-[11px] font-tabular-mono uppercase tracking-wider border border-[var(--math-ink-sweep)] text-[var(--math-ink-sweep)] bg-[var(--bg-canvas)]">
-              LAB 3.1.6B • 2D TAYLOR POLYNOMIALS T₁ &amp; T₂ (HESSIAN CURVATURE)
+              LAB 3.1.5B • 2D TAYLOR POLYNOMIALS T₁ &amp; T₂ (HESSIAN CURVATURE)
             </span>
             <span className="px-2 py-0.5 text-[11px] font-tabular-mono border border-[var(--math-ink-z)] text-[var(--math-ink-z)] bg-[#029091]/10">
               Center ({x0.toFixed(2)}, {y0.toFixed(2)})

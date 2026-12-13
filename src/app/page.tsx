@@ -327,7 +327,7 @@ export default function HomePage() {
                   Playgrounds
                 </dt>
                 <dd className="text-lg font-tabular-mono font-semibold text-[var(--math-ink-z)]">
-                  {totalLabs} Live Labs
+                  {totalLabs} Interactive Labs
                 </dd>
               </div>
               <div className="border border-[var(--border-subtle)] bg-[var(--bg-panel)] px-3 py-2.5">

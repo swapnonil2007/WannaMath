@@ -2,8 +2,6 @@ import React from "react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import {
-  CheckCircle2,
-  Clock,
   ChevronRight,
   ArrowRight,
   Layers,
@@ -72,11 +70,6 @@ export default function RoadmapPage() {
             (acc, m) => acc + m.chapters.length,
             0
           );
-          const publishedChapters = vol.modules.reduce(
-            (acc, m) =>
-              acc + m.chapters.filter((c) => c.status === "published").length,
-            0
-          );
 
           return (
             <div
@@ -95,11 +88,6 @@ export default function RoadmapPage() {
                     >
                       VOLUME {vol.volumeNumber} • {vol.modules.length} MODULES •{" "}
                       {totalChapters} CHAPTERS
-                    </span>
-                    <span className="text-xs font-tabular-mono text-[var(--text-muted)]">
-                      {publishedChapters > 0
-                        ? `${publishedChapters} Chapters Published Live`
-                        : "Syllabus & Route Shells Active"}
                     </span>
                   </div>
                   <h2 className="font-math-serif text-2xl sm:text-3xl font-semibold text-[var(--text-primary)]">
@@ -154,7 +142,6 @@ export default function RoadmapPage() {
                       <ul className="space-y-2 pt-1">
                         {mod.chapters.map((ch) => {
                           const chRoute = `/${vol.slug}/${mod.slug}/${ch.slug}`;
-                          const isPub = ch.status === "published";
                           return (
                             <li
                               key={ch.id}
@@ -177,17 +164,6 @@ export default function RoadmapPage() {
                                   </span>
                                   <MathRichText text={ch.title} />
                                 </Link>
-                                {isPub ? (
-                                  <CheckCircle2
-                                    className="w-3.5 h-3.5 text-[var(--math-ink-y)] shrink-0"
-                                    aria-label="Published"
-                                  />
-                                ) : (
-                                  <Clock
-                                    className="w-3.5 h-3.5 text-[var(--math-ink-diff)] shrink-0"
-                                    aria-label="Planned"
-                                  />
-                                )}
                               </div>
                               {ch.keyEquationsLatex[0] && (
                                 <div className="text-[11px] text-[var(--text-secondary)] overflow-x-auto">

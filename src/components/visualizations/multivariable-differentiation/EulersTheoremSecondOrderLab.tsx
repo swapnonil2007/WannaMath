@@ -188,7 +188,7 @@ export function EulersTheoremSecondOrderLab() {
         <div className="space-y-0.5">
           <div className="flex items-center gap-2">
             <span className="px-2 py-0.5 text-[11px] font-tabular-mono uppercase tracking-wider border border-[var(--math-ink-diff)] text-[var(--math-ink-diff)] bg-[var(--bg-canvas)]">
-              LAB 3.1.7B • 2ND-ORDER EULER IDENTITY &amp; DISGUISED HOMOGENEITY
+              LAB 3.1.6B • 2ND-ORDER EULER IDENTITY &amp; DISGUISED HOMOGENEITY
             </span>
           </div>
           <h3 className="text-base sm:text-lg font-serif font-semibold text-[var(--text-primary)]">

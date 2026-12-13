@@ -243,7 +243,7 @@ export function SingleVariableTaylorLab() {
         <div className="space-y-0.5">
           <div className="flex flex-wrap items-center gap-2">
             <span className="px-2 py-0.5 text-[11px] font-tabular-mono uppercase tracking-wider border border-[var(--math-ink-diff)] text-[var(--math-ink-diff)] bg-[var(--bg-canvas)]">
-              LAB 3.1.6A • 1D TAYLOR POLYNOMIAL Tₙ(x) &amp; REMAINDER
+              LAB 3.1.5A • 1D TAYLOR POLYNOMIAL Tₙ(x) &amp; REMAINDER
             </span>
             <span className="px-2 py-0.5 text-[11px] font-tabular-mono border border-[var(--math-ink-x)] text-[var(--math-ink-x)] bg-[#8D9FCE]/10">
               Degree n = {effDegree} around x₀ = {centerX0.toFixed(2)}

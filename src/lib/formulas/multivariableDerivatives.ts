@@ -14,7 +14,7 @@ export const MULTIVARIABLE_DERIVATIVES_FORMULA_SHEET: FormulaSheetDefinition = {
   accentHex: "#96B898",
   backChapterRoute:
     "/multivariable-calculus/differential-calculus/partial-derivatives-tangent-planes",
-  backChapterLabel: "Back to Ch. 3.1.2: Partial Derivatives & Tangent Planes",
+  backChapterLabel: "Back to Ch. 3.1.3: Partial Derivatives & Tangent Planes",
   relatedSlugs: ["ode-methods", "multiple-integrals-jacobians", "derivatives"],
   accuracyNotes: [
     "Partial Existence Does Not Imply Differentiability: Both $f_x$ and $f_y$ can exist at $(x_0, y_0)$ while $f$ fails to have a tangent plane (or even continuity). Total differentiability requires $\\lim_{(h,k)\\to(0,0)} \\frac{|f(x_0+h, y_0+k) - L(x_0+h, y_0+k)|}{\\sqrt{h^2+k^2}} = 0$; continuous partials ($C^1$) provide a sufficient guarantee.",

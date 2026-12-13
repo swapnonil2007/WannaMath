@@ -142,7 +142,7 @@ export const VOL4_DIFFERENTIAL_EQUATIONS: VolumeMetadata = {
             "Test conservative differential forms M(x,y)dx + N(x,y)dy = 0 via the curl condition ∂M/∂y = ∂N/∂x, reconstruct scalar potentials F(x,y) = C, and rescue non-exact forms with integrating factors μ(x) or μ(y).",
           status: "published",
           estimatedMinutes: 35,
-          prerequisites: ["3.1.2", "4.1.2"],
+          prerequisites: ["3.1.3", "4.1.2"],
           dimensionBadge: "2D",
           accentHex: "#029091",
           heroIntro: {
@@ -661,7 +661,7 @@ export const VOL4_DIFFERENTIAL_EQUATIONS: VolumeMetadata = {
             "See why ∂u/∂t = α ∇²u damps high-frequency spatial jaggedness exponentially faster than fundamental modes.",
           status: "published",
           estimatedMinutes: 35,
-          prerequisites: ["3.1.2", "4.2.1"],
+          prerequisites: ["3.1.3", "4.2.1"],
           dimensionBadge: "2D + 3D",
           accentHex: "#B95869",
           heroIntro: {

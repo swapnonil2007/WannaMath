@@ -196,7 +196,7 @@ export function HigherOrderChainImplicitLab() {
         <div className="space-y-0.5">
           <div className="flex items-center gap-2">
             <span className="px-2 py-0.5 text-[11px] font-tabular-mono uppercase tracking-wider border border-[var(--math-ink-y)] text-[var(--math-ink-y)] bg-[var(--bg-canvas)]">
-              LAB 3.1.2B • HIGHER-ORDER PARTIALS, CHAIN RULE &amp; IMPLICIT SURFACES
+              LAB 3.1.3B • HIGHER-ORDER PARTIALS, CHAIN RULE &amp; IMPLICIT SURFACES
             </span>
           </div>
           <h3 className="text-base sm:text-lg font-serif font-semibold text-[var(--text-primary)]">

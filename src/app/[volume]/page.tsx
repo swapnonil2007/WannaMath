@@ -5,9 +5,7 @@ import { notFound } from "next/navigation";
 import {
   ArrowRight,
   BookOpen,
-  CheckCircle2,
   ChevronRight,
-  Clock,
   Cpu,
   Layers,
 } from "lucide-react";
@@ -68,11 +66,6 @@ export default async function VolumePage({
     (acc, m) => acc + m.chapters.length,
     0
   );
-  const publishedChapters = volume.modules.reduce(
-    (acc, m) =>
-      acc + m.chapters.filter((c) => c.status === "published").length,
-    0
-  );
 
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-12">
@@ -101,11 +94,6 @@ export default async function VolumePage({
             >
               TEXTBOOK VOLUME {volume.volumeNumber} • {volume.modules.length}{" "}
               MODULES • {totalChapters} CHAPTERS
-            </span>
-            <span className="px-2.5 py-1 border border-[var(--border-subtle)] bg-[var(--bg-panel)] text-xs font-tabular-mono text-[var(--text-secondary)]">
-              {publishedChapters > 0
-                ? `${publishedChapters} Chapters Published Live`
-                : "Structured Curriculum Syllabus"}
             </span>
           </div>
 
@@ -212,7 +200,6 @@ export default async function VolumePage({
                     const chRoute = `/${volume.slug}/${mod.slug}/${chapter.slug}`;
                     const chAccent = chapter.accentHex ?? modAccent;
                     const chInk = getAdaptiveAccentInk(chAccent);
-                    const isPublished = chapter.status === "published";
                     return (
                       <article
                         key={chapter.id}
@@ -227,28 +214,10 @@ export default async function VolumePage({
                               CHAPTER {chapter.id} •{" "}
                               {chapter.dimensionBadge ?? "2D + 3D"}
                             </span>
-                            <span className="text-[11px] font-tabular-mono flex items-center gap-1 text-[var(--text-muted)]">
-                              {isPublished ? (
-                                <>
-                                  <CheckCircle2
-                                    className="w-3.5 h-3.5 text-[var(--math-ink-y)]"
-                                    aria-hidden="true"
-                                  />
-                                  <span className="text-[var(--math-ink-y)]">
-                                    {chapter.labs.length > 0
-                                      ? `Published (${chapter.labs.length} Labs)`
-                                      : "Published (Overview)"}
-                                  </span>
-                                </>
-                              ) : (
-                                <>
-                                  <Clock
-                                    className="w-3.5 h-3.5 text-[var(--math-ink-diff)]"
-                                    aria-hidden="true"
-                                  />
-                                  <span>Syllabus Ready</span>
-                                </>
-                              )}
+                            <span className="text-[11px] font-tabular-mono text-[var(--text-muted)]">
+                              {chapter.labs.length > 0
+                                ? `${chapter.labs.length} ${chapter.labs.length === 1 ? "Lab" : "Labs"}`
+                                : "Overview"}
                             </span>
                           </div>
 
@@ -276,12 +245,16 @@ export default async function VolumePage({
                             </div>
                           )}
 
-                          <div className="flex items-center justify-between">
-                            <span className="text-[11px] font-tabular-mono text-[var(--text-muted)] flex items-center gap-1">
-                              <Layers className="w-3 h-3" aria-hidden="true" />
-                              {chapter.labs.length > 0
-                                ? chapter.labs.map((l) => l.componentKey).join(", ")
-                                : "Overview Hub (Rolle, Lagrange, Cauchy)"}
+                          <div className="flex items-center justify-between gap-2">
+                            <span className="text-[11px] font-tabular-mono text-[var(--text-muted)] flex items-center gap-1 min-w-0">
+                              <Layers className="w-3 h-3 shrink-0" aria-hidden="true" />
+                              <span className="truncate">
+                                {chapter.labs.length > 0
+                                  ? chapter.labs
+                                      .map((l) => stripMathDelimiters(l.title))
+                                      .join(" • ")
+                                  : "Overview Hub (Rolle, Lagrange, Cauchy)"}
+                              </span>
                             </span>
 
                             <Link
@@ -289,11 +262,9 @@ export default async function VolumePage({
                               className="px-2.5 py-1 border border-[var(--border-strong)] bg-[var(--bg-panel)] hover:bg-[var(--bg-panel-elevated)] text-xs font-tabular-mono text-[var(--text-primary)] flex items-center gap-1 shrink-0"
                             >
                               <span>
-                                {isPublished
-                                  ? chapter.labs.length > 0
-                                    ? "Launch Labs"
-                                    : "Open Overview"
-                                  : "View Chapter"}
+                                {chapter.labs.length > 0
+                                  ? "Launch Labs"
+                                  : "Open Overview"}
                               </span>
                               <ArrowRight
                                 className="w-3 h-3"
