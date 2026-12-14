@@ -83,7 +83,7 @@ Phase 6 leaves your changes verified in the working tree without pushing. Once y
 commit and push
 ```
 
-The agent will stage cleanly, commit on `main` as `swapnonil2007 <swapnonil2007@gmail.com>`, and push to `origin/main`.
+The agent will stage cleanly, commit using your configured local Git identity, and push to your target branch/remote.
 
 ---
 
@@ -401,9 +401,9 @@ for (const f of files) {
 '
 ```
 
-### 7.4 Mandatory Git Commit & Push Pattern (Only When Explicitly Asked)
+### 7.4 Git Commit & Push Pattern (Only When Explicitly Asked)
 
-Per [`AGENTS.md`](./AGENTS.md), always commit on `main` as `swapnonil2007 <swapnonil2007@gmail.com>` and push to `origin/main` using single-quoted strings in PowerShell (avoiding backticks inside double-quoted `-m` flags):
+Per [`AGENTS.md`](./AGENTS.md), always commit using your existing local Git identity (`user.name` / `user.email`) and single-quoted strings in PowerShell (avoiding backticks inside double-quoted `-m` flags):
 
 ```powershell
 git add -A; git status --short

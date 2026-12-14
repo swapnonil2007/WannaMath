@@ -18,13 +18,10 @@ All project plans, design tokens, and volume/phase progress logs are stored in t
 
 ## 2. Git & Repository Rules
 
-- **Remote Repository:** `https://github.com/swapnonil2007/WannaMath.git`
-- **Branch:** `main`
-- **Commit Author & Push Identity (Mandatory):**
-  - `user.name`: `swapnonil2007`
-  - `user.email`: `swapnonil2007@gmail.com`
-  - `credential.https://github.com.username`: `swapnonil2007` (configured so Git Credential Manager selects `swapnonil2007` when pushing to `origin/main`)
-- **Workflow:** At the end of every phase or chapter milestone, update `archive/01_GLOBAL_STATUS.md` and `archive/01_CURRENT_STATUS.md`, verify `npm run build` passes with zero errors, and commit & push to `origin/main`.
+- **Upstream Repository:** `https://github.com/swapnonil2007/WannaMath.git`
+- **Default Branch:** `main`
+- **Commit Author & Identity:** Use your own local Git configuration (`git config user.name` and `git config user.email`). Never overwrite another contributor's Git config or hardcode a maintainer's personal identity or email.
+- **Contribution Workflow:** External contributors should work on a feature branch (or fork) and open a Pull Request against `main`. Before committing any phase or chapter milestone, update `archive/01_GLOBAL_STATUS.md` and `archive/01_CURRENT_STATUS.md` (when applicable) and verify `npx tsc --noEmit` and `npm run build` pass with zero errors.
 
 ---
 

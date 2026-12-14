@@ -34,4 +34,4 @@ Run in Windows PowerShell before concluding any phase:
 1. `npx tsc --noEmit` and `npm run build` must exit `0`.
 2. Scan `.next/server/app/**/*.html` for `katex-error` (`0` allowed) and verify newly touched routes appear in rendered HTML.
 3. Verify touched TSX files contain `0` multi-stop gradients, WCAG AA `getAdaptiveAccentInk` contrast, labeled inputs, and `aria-hidden="true"` on decorative Lucide icons.
-4. Keep changes uncommitted after Phase 6 until the user explicitly requests `commit and push` (author: `swapnonil2007 <swapnonil2007@gmail.com>`, branch: `main`, remote: `origin`).
+4. Keep changes uncommitted after Phase 6 until the user explicitly requests `commit and push` (using the contributor's existing local Git identity and active branch/remote).
