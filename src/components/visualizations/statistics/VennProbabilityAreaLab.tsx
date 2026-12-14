@@ -6,6 +6,67 @@ import { createSeededRng, solveCircleSeparationForArea } from "./statMath";
 
 type SetExpr = "union" | "intersection" | "complementA" | "diffAB" | "neither" | "xor";
 type PresetId = "independent" | "disjoint" | "correlated" | "subset";
+type ProbDefMode = "axiomatic" | "classical" | "relative_freq";
+type ClassicalExpId = "die" | "two_coins" | "two_dice";
+
+interface ClassicalOutcome {
+  label: string;
+  inA: boolean;
+  inB: boolean;
+}
+
+function buildClassicalExperiment(id: ClassicalExpId): {
+  title: string;
+  eventALabel: string;
+  eventBLabel: string;
+  cols: number;
+  outcomes: ClassicalOutcome[];
+} {
+  if (id === "die") {
+    return {
+      title: "Fair 6-Sided Die (|Ω| = 6)",
+      eventALabel: "A: Even {2, 4, 6}",
+      eventBLabel: "B: ≥ 4 {4, 5, 6}",
+      cols: 6,
+      outcomes: [1, 2, 3, 4, 5, 6].map((d) => ({
+        label: String(d),
+        inA: d % 2 === 0,
+        inB: d >= 4,
+      })),
+    };
+  }
+  if (id === "two_coins") {
+    const pairs = ["HH", "HT", "TH", "TT"];
+    return {
+      title: "Two Fair Coins (|Ω| = 4)",
+      eventALabel: "A: First is H {HH, HT}",
+      eventBLabel: "B: At least 1 T {HT, TH, TT}",
+      cols: 4,
+      outcomes: pairs.map((s) => ({
+        label: s,
+        inA: s[0] === "H",
+        inB: s.includes("T"),
+      })),
+    };
+  }
+  const outcomes: ClassicalOutcome[] = [];
+  for (let d1 = 1; d1 <= 6; d1++) {
+    for (let d2 = 1; d2 <= 6; d2++) {
+      outcomes.push({
+        label: `${d1},${d2}`,
+        inA: d1 + d2 >= 8,
+        inB: d1 === d2,
+      });
+    }
+  }
+  return {
+    title: "Two Fair Dice (|Ω| = 36)",
+    eventALabel: "A: Sum ≥ 8",
+    eventBLabel: "B: Doubles (d₁ = d₂)",
+    cols: 6,
+    outcomes,
+  };
+}
 
 interface DartPoint {
   x: number;
@@ -82,6 +143,25 @@ function isPointInExpr(inA: boolean, inB: boolean, expr: SetExpr): boolean {
  */
 export function VennProbabilityAreaLab() {
   const uid = useId().replace(/:/g, "");
+  const [defMode, setDefMode] = useState<ProbDefMode>("axiomatic");
+  const [classicalExp, setClassicalExp] = useState<ClassicalExpId>("two_dice");
+  const [relTrueP, setRelTrueP] = useState<number>(0.35);
+  const [relHistory, setRelHistory] = useState<number[]>(() => {
+    const rng = createSeededRng(20260211);
+    const arr: number[] = [];
+    let hits = 0;
+    for (let n = 1; n <= 120; n++) {
+      if (rng() < 0.35) hits++;
+      arr.push(hits / n);
+    }
+    return arr;
+  });
+  const relRngRef = useRef<() => number>(createSeededRng(20260212));
+  const relHitsRef = useRef<number>(
+    Math.round((relHistory[relHistory.length - 1] ?? 0.35) * relHistory.length)
+  );
+
+  const [activePreset, setActivePreset] = useState<PresetId | null>(null);
   const [pA, setPA] = useState<number>(0.45);
   const [pB, setPB] = useState<number>(0.36);
   const [pAB, setPAB] = useState<number>(0.162);
@@ -164,6 +244,7 @@ export function VennProbabilityAreaLab() {
   const applyPreset = (id: PresetId) => {
     setIsAnimatingDarts(false);
     setDarts([]);
+    setActivePreset(id);
     if (id === "independent") {
       setPA(0.5);
       setPB(0.4);
@@ -186,6 +267,7 @@ export function VennProbabilityAreaLab() {
   const handlePAChange = (nextPA: number) => {
     const nextMin = Math.max(0, nextPA + pB - 1);
     const nextMax = Math.min(nextPA, pB);
+    setActivePreset(null);
     setPA(nextPA);
     setPAB((prev) => clamp(prev, nextMin, nextMax));
     setDarts([]);
@@ -194,15 +276,51 @@ export function VennProbabilityAreaLab() {
   const handlePBChange = (nextPB: number) => {
     const nextMin = Math.max(0, pA + nextPB - 1);
     const nextMax = Math.min(pA, nextPB);
+    setActivePreset(null);
     setPB(nextPB);
     setPAB((prev) => clamp(prev, nextMin, nextMax));
     setDarts([]);
   };
 
   const handlePABChange = (nextPAB: number) => {
+    setActivePreset(null);
     setPAB(clamp(nextPAB, minOverlap, maxOverlap));
     setDarts([]);
   };
+
+  const runRelFreqTrials = (count: number) => {
+    setRelHistory((prev) => {
+      if (prev.length >= 500) return prev;
+      const rng = relRngRef.current;
+      let n = prev.length;
+      let hits = relHitsRef.current;
+      const next = [...prev];
+      const limit = Math.min(500, n + count);
+      while (n < limit) {
+        n++;
+        if (rng() < relTrueP) hits++;
+        next.push(hits / n);
+      }
+      relHitsRef.current = hits;
+      return next;
+    });
+  };
+
+  const resetRelFreq = (newTrueP = relTrueP) => {
+    relRngRef.current = createSeededRng(Math.round(20260212 + newTrueP * 1000));
+    relHitsRef.current = 0;
+    setRelHistory([]);
+  };
+
+  const classicalData = useMemo(() => {
+    const exp = buildClassicalExperiment(classicalExp);
+    const total = exp.outcomes.length;
+    const countA = exp.outcomes.filter((o) => o.inA).length;
+    const countB = exp.outcomes.filter((o) => o.inB).length;
+    const countAB = exp.outcomes.filter((o) => o.inA && o.inB).length;
+    const countUnion = exp.outcomes.filter((o) => o.inA || o.inB).length;
+    return { ...exp, total, countA, countB, countAB, countUnion };
+  }, [classicalExp]);
 
   const throwDarts = (count: number) => {
     const rng = rngRef.current;
@@ -331,14 +449,365 @@ export function VennProbabilityAreaLab() {
             <button
               key={preset.id}
               type="button"
-              onClick={() => applyPreset(preset.id)}
-              className="px-2.5 py-1 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] hover:border-[var(--math-ink-y)] text-xs font-tabular-mono text-[var(--text-primary)] cursor-pointer transition-colors"
+              aria-pressed={activePreset === preset.id}
+              onClick={() => {
+                setDefMode("axiomatic");
+                applyPreset(preset.id);
+              }}
+              className={`px-2.5 py-1 border text-xs font-tabular-mono cursor-pointer transition-colors ${
+                activePreset === preset.id && defMode === "axiomatic"
+                  ? "border-[var(--math-ink-y)] bg-[#96B898]/20 text-[var(--text-primary)] font-semibold"
+                  : "border-[var(--border-subtle)] bg-[var(--bg-canvas)] hover:border-[var(--math-ink-y)] text-[var(--text-primary)]"
+              }`}
             >
               {preset.label}
             </button>
           ))}
         </div>
       </div>
+
+      {/* 3 Probability Definitions Switcher */}
+      <div className="flex flex-wrap items-center justify-between gap-2 p-2.5 border border-[var(--border-subtle)] bg-[var(--bg-canvas)]">
+        <span className="text-[11px] font-tabular-mono uppercase tracking-wider text-[var(--text-muted)]">
+          3 Probability Definitions
+        </span>
+        <div className="flex flex-wrap gap-1.5">
+          {[
+            { id: "axiomatic" as const, label: "Axiomatic Area (Kolmogorov)" },
+            { id: "classical" as const, label: "Classical (|A| / |Ω|)" },
+            { id: "relative_freq" as const, label: "Relative Frequency (n_A / N)" },
+          ].map((m) => (
+            <button
+              key={m.id}
+              type="button"
+              aria-pressed={defMode === m.id}
+              onClick={() => setDefMode(m.id)}
+              className={`px-2.5 py-1 border text-xs font-tabular-mono cursor-pointer transition-colors ${
+                defMode === m.id
+                  ? "border-[var(--math-ink-z)] bg-[#029091]/20 text-[var(--text-primary)] font-semibold"
+                  : "border-[var(--border-subtle)] bg-[var(--bg-panel)] text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
+              }`}
+            >
+              {m.label}
+            </button>
+          ))}
+        </div>
+      </div>
+
+      {defMode === "classical" ? (
+        <div className="space-y-3">
+          <div className="flex flex-wrap items-center justify-between gap-2 p-3 border border-[var(--border-subtle)] bg-[var(--bg-canvas)]">
+            <div>
+              <span className="text-xs font-tabular-mono font-semibold text-[var(--math-ink-y)] block">
+                {classicalData.title}
+              </span>
+              <span className="text-xs font-math-serif text-[var(--text-secondary)]">
+                Equally likely outcomes: <KaTeXMath math="P(E) = \frac{|E|}{|\Omega|}" /> •{" "}
+                <span className="text-[var(--math-ink-x)]">{classicalData.eventALabel}</span> vs.{" "}
+                <span className="text-[var(--math-ink-y)]">{classicalData.eventBLabel}</span>
+              </span>
+            </div>
+            <div className="flex flex-wrap gap-1.5">
+              {(
+                [
+                  { id: "die", label: "Fair Die (6)" },
+                  { id: "two_coins", label: "Two Coins (4)" },
+                  { id: "two_dice", label: "Two Dice (36)" },
+                ] as const
+              ).map((exp) => (
+                <button
+                  key={exp.id}
+                  type="button"
+                  aria-pressed={classicalExp === exp.id}
+                  onClick={() => setClassicalExp(exp.id)}
+                  className={`px-2.5 py-1 border text-xs font-tabular-mono cursor-pointer ${
+                    classicalExp === exp.id
+                      ? "border-[var(--math-ink-x)] bg-[#8D9FCE]/20 text-[var(--text-primary)] font-semibold"
+                      : "border-[var(--border-subtle)] bg-[var(--bg-panel)] text-[var(--text-secondary)]"
+                  }`}
+                >
+                  {exp.label}
+                </button>
+              ))}
+            </div>
+          </div>
+
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-3.5">
+            <div className="lg:col-span-7 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-3">
+              <svg
+                viewBox="0 0 420 230"
+                role="img"
+                aria-label={`Classical sample space grid for ${classicalData.title} with ${classicalData.countA} outcomes in A, ${classicalData.countB} in B, and ${classicalData.countAB} in A intersect B.`}
+                className="w-full h-[230px] block border border-[var(--border-subtle)] bg-[var(--bg-panel)]"
+              >
+                {(() => {
+                  const rows = Math.ceil(classicalData.total / classicalData.cols);
+                  const padX = 16;
+                  const padY = 14;
+                  const cellW = (420 - 2 * padX) / classicalData.cols;
+                  const cellH = (230 - 2 * padY) / rows;
+                  return classicalData.outcomes.map((o, idx) => {
+                    const r = Math.floor(idx / classicalData.cols);
+                    const c = idx % classicalData.cols;
+                    const x = padX + c * cellW + 3;
+                    const y = padY + r * cellH + 3;
+                    const wBox = Math.max(12, cellW - 6);
+                    const hBox = Math.max(12, cellH - 6);
+                    let fill = "var(--bg-canvas)";
+                    let stroke = "var(--border-subtle)";
+                    if (o.inA && o.inB) {
+                      fill = "#029091";
+                      stroke = "#029091";
+                    } else if (o.inA) {
+                      fill = "#8D9FCE";
+                      stroke = "#8D9FCE";
+                    } else if (o.inB) {
+                      fill = "#96B898";
+                      stroke = "#96B898";
+                    }
+                    const highlighted = o.inA || o.inB;
+                    return (
+                      <g key={o.label}>
+                        <rect
+                          x={x}
+                          y={y}
+                          width={wBox}
+                          height={hBox}
+                          fill={fill}
+                          fillOpacity={highlighted ? 0.35 : 1}
+                          stroke={stroke}
+                          strokeWidth={highlighted ? 1.5 : 1}
+                        />
+                        <text
+                          x={x + wBox / 2}
+                          y={y + hBox / 2 + 4}
+                          textAnchor="middle"
+                          fontSize={classicalData.total > 12 ? 10 : 12}
+                          fontFamily="JetBrains Mono, monospace"
+                          fontWeight={highlighted ? 600 : 400}
+                          fill="var(--text-primary)"
+                        >
+                          {o.label}
+                        </text>
+                      </g>
+                    );
+                  });
+                })()}
+              </svg>
+            </div>
+
+            <div className="lg:col-span-5 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-3 space-y-2.5 text-xs font-tabular-mono tabular-nums">
+              <div className="grid grid-cols-2 gap-2">
+                <div className="p-2 border border-[var(--border-subtle)] bg-[var(--bg-panel)]">
+                  <div className="text-[10px] text-[var(--math-ink-x)]">P(A) = |A|/|Ω|</div>
+                  <div className="font-semibold text-[var(--text-primary)]">
+                    {classicalData.countA}/{classicalData.total} = {fmt(classicalData.countA / classicalData.total, 3)}
+                  </div>
+                </div>
+                <div className="p-2 border border-[var(--border-subtle)] bg-[var(--bg-panel)]">
+                  <div className="text-[10px] text-[var(--math-ink-y)]">P(B) = |B|/|Ω|</div>
+                  <div className="font-semibold text-[var(--text-primary)]">
+                    {classicalData.countB}/{classicalData.total} = {fmt(classicalData.countB / classicalData.total, 3)}
+                  </div>
+                </div>
+                <div className="p-2 border border-[var(--border-subtle)] bg-[var(--bg-panel)]">
+                  <div className="text-[10px] text-[var(--math-ink-z)]">P(A ∩ B)</div>
+                  <div className="font-semibold text-[var(--text-primary)]">
+                    {classicalData.countAB}/{classicalData.total} = {fmt(classicalData.countAB / classicalData.total, 3)}
+                  </div>
+                </div>
+                <div className="p-2 border border-[var(--border-subtle)] bg-[var(--bg-panel)]">
+                  <div className="text-[10px] text-[var(--math-ink-sweep)]">P(A ∪ B)</div>
+                  <div className="font-semibold text-[var(--text-primary)]">
+                    {classicalData.countUnion}/{classicalData.total} = {fmt(classicalData.countUnion / classicalData.total, 3)}
+                  </div>
+                </div>
+              </div>
+              <div className="p-2.5 border border-[var(--border-subtle)] bg-[var(--bg-panel)] text-xs font-math-serif text-[var(--text-secondary)]">
+                Check independence:{" "}
+                <KaTeXMath
+                  math={`P(A)P(B) = ${fmt(
+                    (classicalData.countA * classicalData.countB) /
+                      (classicalData.total * classicalData.total),
+                    3
+                  )}`}
+                />{" "}
+                vs.{" "}
+                <KaTeXMath
+                  math={`P(A \\cap B) = ${fmt(classicalData.countAB / classicalData.total, 3)}`}
+                />
+                . Classical probability assumes symmetry (every elementary outcome <KaTeXMath math="\omega" /> is equally likely).
+              </div>
+            </div>
+          </div>
+        </div>
+      ) : defMode === "relative_freq" ? (
+        <div className="space-y-3">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+            <label className="p-2.5 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] space-y-1 block">
+              <div className="flex items-center justify-between text-xs font-tabular-mono tabular-nums">
+                <span className="text-[var(--math-ink-z)] font-semibold">
+                  True Event Probability P(A)
+                </span>
+                <span className="font-semibold text-[var(--text-primary)]">
+                  {relTrueP.toFixed(2)}
+                </span>
+              </div>
+              <input
+                type="range"
+                min={0.08}
+                max={0.92}
+                step={0.01}
+                value={relTrueP}
+                onChange={(e) => {
+                  const nextP = Number(e.target.value);
+                  setRelTrueP(nextP);
+                  resetRelFreq(nextP);
+                }}
+                aria-label="True probability P of A for relative frequency trace"
+                className="w-full accent-[#029091] cursor-pointer"
+              />
+            </label>
+
+            <div className="p-2.5 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] flex flex-wrap items-center justify-between gap-2">
+              <div className="text-xs font-tabular-mono tabular-nums">
+                <span className="text-[var(--text-muted)] block text-[10px]">
+                  Empirical Ratio n_A / N
+                </span>
+                <span className="text-sm font-semibold text-[var(--math-ink-sweep)]">
+                  {relHistory.length > 0
+                    ? `${relHitsRef.current}/${relHistory.length} = ${fmt(
+                        relHistory[relHistory.length - 1],
+                        4
+                      )}`
+                    : "0 / 0 = —"}
+                </span>
+              </div>
+              <div className="flex flex-wrap gap-1.5">
+                <button
+                  type="button"
+                  onClick={() => runRelFreqTrials(10)}
+                  className="px-2 py-1 border border-[var(--border-subtle)] bg-[var(--bg-panel)] hover:border-[var(--math-ink-z)] text-xs font-tabular-mono cursor-pointer"
+                >
+                  +10 Trials
+                </button>
+                <button
+                  type="button"
+                  onClick={() => runRelFreqTrials(50)}
+                  className="px-2 py-1 border border-[var(--border-subtle)] bg-[var(--bg-panel)] hover:border-[var(--math-ink-z)] text-xs font-tabular-mono cursor-pointer"
+                >
+                  +50
+                </button>
+                <button
+                  type="button"
+                  onClick={() => runRelFreqTrials(500)}
+                  className="px-2 py-1 border border-[var(--math-ink-sweep)] bg-[#D35323]/15 text-xs font-tabular-mono font-semibold text-[var(--math-ink-sweep)] cursor-pointer"
+                >
+                  Run to 500
+                </button>
+                <button
+                  type="button"
+                  onClick={() => resetRelFreq(relTrueP)}
+                  className="px-2 py-1 border border-[var(--border-subtle)] bg-[var(--bg-panel)] text-xs font-tabular-mono text-[var(--text-muted)] cursor-pointer"
+                >
+                  Reset
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div className="border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-3 space-y-2">
+            <svg
+              viewBox="0 0 640 220"
+              role="img"
+              aria-label={`Relative frequency convergence trace n_A/N over ${relHistory.length} trials approaching true probability P(A)=${relTrueP.toFixed(2)}.`}
+              className="w-full h-[225px] block border border-[var(--border-subtle)] bg-[var(--bg-panel)]"
+            >
+              {(() => {
+                const padL = 46;
+                const padR = 20;
+                const padT = 18;
+                const padB = 30;
+                const plotW = 640 - padL - padR;
+                const plotH = 220 - padT - padB;
+                const maxN = Math.max(50, relHistory.length);
+                const toX = (n: number) => padL + (n / maxN) * plotW;
+                const toY = (val: number) => padT + (1 - val) * plotH;
+                const linePath = relHistory
+                  .map(
+                    (f, idx) =>
+                      `${idx === 0 ? "M" : "L"} ${toX(idx + 1).toFixed(1)} ${toY(f).toFixed(1)}`
+                  )
+                  .join(" ");
+                return (
+                  <g>
+                    {[0, 0.25, 0.5, 0.75, 1].map((yVal) => (
+                      <g key={yVal}>
+                        <line
+                          x1={padL}
+                          x2={640 - padR}
+                          y1={toY(yVal)}
+                          y2={toY(yVal)}
+                          stroke="var(--border-subtle)"
+                          strokeDasharray="3 3"
+                        />
+                        <text
+                          x={padL - 6}
+                          y={toY(yVal) + 3}
+                          textAnchor="end"
+                          fontSize={9.5}
+                          fontFamily="JetBrains Mono, monospace"
+                          fill="var(--text-muted)"
+                        >
+                          {yVal.toFixed(2)}
+                        </text>
+                      </g>
+                    ))}
+                    <line
+                      x1={padL}
+                      x2={640 - padR}
+                      y1={toY(relTrueP)}
+                      y2={toY(relTrueP)}
+                      stroke="#AAA36D"
+                      strokeWidth={1.6}
+                      strokeDasharray="5 3"
+                    />
+                    {linePath && (
+                      <path d={linePath} fill="none" stroke="#029091" strokeWidth={2} />
+                    )}
+                    <text
+                      x={640 - padR}
+                      y={toY(relTrueP) - 5}
+                      textAnchor="end"
+                      fontSize={10}
+                      fontFamily="JetBrains Mono, monospace"
+                      fill="var(--math-ink-grid)"
+                    >
+                      True P(A) = {relTrueP.toFixed(2)}
+                    </text>
+                    <text
+                      x={padL + plotW / 2}
+                      y={220 - 8}
+                      textAnchor="middle"
+                      fontSize={10}
+                      fontFamily="JetBrains Mono, monospace"
+                      fill="var(--text-muted)"
+                    >
+                      Trial Count N (1 to {maxN})
+                    </text>
+                  </g>
+                );
+              })()}
+            </svg>
+            <p className="text-xs font-math-serif text-[var(--text-secondary)]">
+              Frequentist stability: individual outcomes are unpredictable, yet the empirical ratio{" "}
+              <KaTeXMath math="f_N(A) = n_A / N" /> settles inside an ever-narrower band around{" "}
+              <KaTeXMath math="P(A)" /> as <KaTeXMath math="N \to \infty" />.
+            </p>
+          </div>
+        </div>
+      ) : (
+        <>
 
       {/* Controls Grid */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
@@ -889,6 +1358,8 @@ export function VennProbabilityAreaLab() {
           </p>
         </div>
       </div>
+        </>
+      )}
     </section>
   );
 }

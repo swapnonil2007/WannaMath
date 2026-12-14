@@ -1,6 +1,7 @@
 import React from "react";
 import Link from "next/link";
 import { ExternalLink, GitBranch, Globe, Linkedin } from "lucide-react";
+import { Doodle } from "@/components/doodles/Doodle";
 import { SEMANTIC_MATH_PALETTE } from "@/registry/curriculum";
 import { getTextbookVolumes } from "@/registry/index";
 import {
@@ -11,9 +12,9 @@ import {
 
 const INTERNAL_EXPLORE_LINKS = [
   { href: "/", label: "Home Overview" },
-  { href: "/formulas", label: "Formula Sheets (20 Guides)" },
-  { href: "/statistics", label: "Statistics Volume (18 Chapters)" },
-  { href: "/roadmap", label: "All Topics (103 Chapters)" },
+  { href: "/formulas", label: "Formula Sheets (22 Guides)" },
+  { href: "/statistics", label: "Statistics Volume (31 Chapters)" },
+  { href: "/roadmap", label: "All Topics (116 Chapters)" },
   { href: "/how-to-use", label: "How to Use Wanna Math" },
   { href: "/about", label: "About Wanna Math" },
   {
@@ -73,7 +74,7 @@ export function Footer() {
               Free interactive Engineering Math &amp; Statistics textbook—bridging
               symbolic <span className="font-tabular-mono text-xs">TeX</span>{" "}
               equations, coordinate geometry, and synchronized 2D/3D labs across
-              85 Engineering Math chapters, 18 Statistics chapters, and 20 formula sheets.
+              85 Engineering Math chapters, 31 Statistics chapters, and 22 formula sheets.
             </p>
 
             {/* Developed by Field + Creator Social Links */}
@@ -208,10 +209,20 @@ export function Footer() {
           </nav>
         </div>
 
+        {/* Cozy sleeping cat resting neatly above the bottom status divider */}
+        <div className="flex items-end justify-start -mb-10 pt-2">
+          <Doodle
+            id="sleeping-cat"
+            maxWidth={120}
+            maxHeight={62}
+            whisperAlign="left"
+          />
+        </div>
+
         {/* Bottom Legal / Status Row */}
         <div className="pt-6 border-t border-[var(--border-subtle)] flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs font-tabular-mono text-[var(--text-muted)]">
           <p>
-            Wanna Math • 6 Engineering Math Volumes + Statistics Volume • 103 Chapters • 122 Interactive Labs • 20 Formula Sheets
+            Wanna Math • 6 Engineering Math Volumes + Statistics Volume • 116 Chapters • 135 Interactive Labs • 22 Formula Sheets
           </p>
           <p>
             Developed by{" "}

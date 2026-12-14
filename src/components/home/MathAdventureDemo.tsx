@@ -1895,7 +1895,7 @@ export function MathAdventureDemo() {
 
               <div className="flex flex-wrap items-center gap-2 pt-1">
                 <Link
-                  href="/statistics/sampling-central-limit-theorem/law-of-large-numbers-central-limit-theorem"
+                  href="/statistics/sampling-distributions-clt/law-of-large-numbers-central-limit-theorem"
                   className="px-3.5 py-2 border border-[var(--border-strong)] bg-[var(--bg-canvas)] hover:bg-[var(--bg-panel-elevated)] text-xs font-sans font-semibold text-[var(--text-primary)] inline-flex items-center gap-1.5 transition-colors"
                 >
                   <span>Try Full CLT Lab</span>
@@ -1948,7 +1948,7 @@ export function MathAdventureDemo() {
               href="/roadmap"
               className="px-3.5 py-1.5 border border-[var(--border-strong)] bg-[#016869] text-[#FFFBE4] text-xs font-sans font-semibold inline-flex items-center gap-1.5 hover:opacity-95"
             >
-              <span>Explore All 103 Chapters</span>
+              <span>Explore All 116 Chapters</span>
               <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
             </Link>
           )}

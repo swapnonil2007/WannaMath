@@ -1,6 +1,7 @@
 import React from "react";
 import Link from "next/link";
 import {
+  ArrowDown,
   ArrowLeft,
   ArrowRight,
   ChevronRight,
@@ -9,15 +10,24 @@ import {
   Layers,
   GitBranch,
   HelpCircle,
+  Link2,
 } from "lucide-react";
 import {
   getAdjacentChapters,
   getChapterById,
   getPrerequisiteChapters,
+  getRelatedChapters,
 } from "@/registry/index";
 import { KaTeXMath } from "@/components/math/KaTeXMath";
 import { MathRichText } from "@/components/math/MathRichText";
 import { getAdaptiveAccentInk } from "@/lib/accentInk";
+import { Doodle } from "@/components/doodles/Doodle";
+import { DOODLE_CATALOG } from "@/lib/doodles/catalog";
+import {
+  getChapterClosingDoodle,
+  getChapterHeroBadgeDoodle,
+  getChapterHeroDoodle,
+} from "@/lib/doodles/placements";
 
 interface TopicPageShellProps {
   topicId?: string;
@@ -40,8 +50,28 @@ export function TopicPageShell({
   const { volume, module: mod, chapter } = resolved;
   const { prev, next } = getAdjacentChapters(chapter.id);
   const prereqs = getPrerequisiteChapters(chapter.id);
+  const related = getRelatedChapters(chapter.id);
   const accentHex = chapter.accentHex ?? mod.accentHex ?? volume.accentHex;
   const accentInk = getAdaptiveAccentInk(accentHex);
+  const chapterIndex = mod.chapters.findIndex((c) => c.id === chapter.id);
+  const heroDoodle = getChapterHeroDoodle(
+    volume.slug,
+    mod.slug,
+    chapter.slug,
+    Math.max(0, chapterIndex)
+  );
+  const heroDoodleEntry = DOODLE_CATALOG[heroDoodle.id];
+  const heroPlaceLeft = heroDoodleEntry.facing === "right";
+  const heroBadgeDoodle = getChapterHeroBadgeDoodle(
+    volume.slug,
+    mod.slug,
+    heroDoodle.id
+  );
+  const heroBadgePlaceLeft =
+    DOODLE_CATALOG[heroBadgeDoodle.id].facing === "right";
+  const closingDoodleId = getChapterClosingDoodle(chapter.id);
+  const closingDoodleEntry = DOODLE_CATALOG[closingDoodleId];
+  const closingPlaceLeft = closingDoodleEntry.facing === "right";
 
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-7">
@@ -143,24 +173,85 @@ export function TopicPageShell({
         )}
       </div>
 
+      {/* Cross-Volume Connections Strip */}
+      {related.length > 0 && (
+        <div className="flex flex-wrap md:flex-nowrap items-center gap-2 border border-[var(--border-subtle)] bg-[var(--bg-panel)] px-4 py-2.5 md:overflow-x-auto">
+          <span className="text-xs font-tabular-mono uppercase tracking-wider text-[var(--text-muted)] flex items-center gap-1.5 mr-1 whitespace-nowrap shrink-0">
+            <Link2
+              className="w-3.5 h-3.5 text-[var(--math-ink-z)]"
+              aria-hidden="true"
+            />
+            <span>Cross-Volume Connections:</span>
+          </span>
+          {related.map((r) => (
+            <Link
+              key={r.chapter.id}
+              href={r.route}
+              className="px-2.5 py-1 border border-[var(--border-subtle)] hover:border-[var(--border-strong)] bg-[var(--bg-canvas)] text-xs font-sans font-medium text-[var(--text-primary)] flex items-center gap-1.5 transition-colors whitespace-nowrap shrink-0"
+            >
+              <span
+                className="w-1.5 h-1.5 inline-block shrink-0"
+                style={{
+                  backgroundColor:
+                    r.chapter.accentHex ?? r.volume.accentHex,
+                }}
+                aria-hidden="true"
+              />
+              <span className="font-tabular-mono text-[var(--text-muted)]">
+                VOL. {r.volume.volumeNumber} • {r.chapter.id}
+              </span>
+              <span>
+                <MathRichText text={r.chapter.title} />
+              </span>
+            </Link>
+          ))}
+        </div>
+      )}
+
       {/* Academic Chapter Header */}
       <section className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
         <div className="lg:col-span-7 space-y-4">
-          <div className="flex flex-wrap items-center gap-2.5">
-            <span
-              className="px-2.5 py-0.5 text-xs font-tabular-mono font-semibold border border-[var(--border-strong)] bg-[var(--bg-panel)]"
-              style={{ color: accentInk }}
-            >
-              CHAPTER {chapter.id} • {chapter.dimensionBadge ?? "2D + 3D"}
-            </span>
-            <span className="px-2.5 py-0.5 text-xs font-tabular-mono border border-[var(--border-subtle)] bg-[var(--bg-panel)] text-[var(--text-secondary)]">
-              {chapter.labs.length > 0
-                ? `${chapter.labs.length} ${chapter.labs.length === 1 ? "Lab" : "Labs"}`
-                : "Overview"}
-            </span>
-            <span className="px-2.5 py-0.5 text-xs font-tabular-mono border border-[var(--border-subtle)] bg-[var(--bg-panel)] text-[var(--text-muted)]">
-              ~{chapter.estimatedMinutes} min study
-            </span>
+          <div className="flex items-center justify-between gap-3">
+            {heroBadgePlaceLeft && (
+              <Doodle
+                id={heroBadgeDoodle.id}
+                maxWidth={78}
+                maxHeight={68}
+                eager
+                whisper={heroBadgeDoodle.whisper}
+                whisperPlacement="bottom"
+                whisperAlign="left"
+                className="hidden sm:inline-flex"
+              />
+            )}
+            <div className="flex flex-wrap items-center gap-2.5 flex-1">
+              <span
+                className="px-2.5 py-0.5 text-xs font-tabular-mono font-semibold border border-[var(--border-strong)] bg-[var(--bg-panel)]"
+                style={{ color: accentInk }}
+              >
+                CHAPTER {chapter.id} • {chapter.dimensionBadge ?? "2D + 3D"}
+              </span>
+              <span className="px-2.5 py-0.5 text-xs font-tabular-mono border border-[var(--border-subtle)] bg-[var(--bg-panel)] text-[var(--text-secondary)]">
+                {chapter.labs.length > 0
+                  ? `${chapter.labs.length} ${chapter.labs.length === 1 ? "Lab" : "Labs"}`
+                  : "Overview"}
+              </span>
+              <span className="px-2.5 py-0.5 text-xs font-tabular-mono border border-[var(--border-subtle)] bg-[var(--bg-panel)] text-[var(--text-muted)]">
+                ~{chapter.estimatedMinutes} min study
+              </span>
+            </div>
+            {!heroBadgePlaceLeft && (
+              <Doodle
+                id={heroBadgeDoodle.id}
+                maxWidth={78}
+                maxHeight={68}
+                eager
+                whisper={heroBadgeDoodle.whisper}
+                whisperPlacement="bottom"
+                whisperAlign="right"
+                className="hidden sm:inline-flex"
+              />
+            )}
           </div>
 
           <h1 className="font-math-serif text-3xl sm:text-4xl font-semibold text-[var(--text-primary)] tracking-tight leading-tight">
@@ -171,9 +262,19 @@ export function TopicPageShell({
             <MathRichText text={chapter.subtitle} />
           </p>
 
-          {chapter.heroActionLinks && chapter.heroActionLinks.length > 0 && (
+          {(chapter.labs.length > 0 ||
+            (chapter.heroActionLinks && chapter.heroActionLinks.length > 0)) && (
             <div className="flex flex-wrap items-center gap-3 pt-1">
-              {chapter.heroActionLinks.map((action) => (
+              {chapter.labs.length > 0 && (
+                <a
+                  href="#chapter-labs"
+                  className="inline-flex items-center gap-2 px-4 py-2.5 border border-[var(--border-strong)] bg-[#8D9FCE] text-[#1E1F22] hover:opacity-95 text-sm font-sans font-semibold transition-opacity"
+                >
+                  <span>Jump straight to lab</span>
+                  <ArrowDown className="w-4 h-4 shrink-0" aria-hidden="true" />
+                </a>
+              )}
+              {chapter.heroActionLinks?.map((action) => (
                 <Link
                   key={action.href}
                   href={action.href}
@@ -227,7 +328,7 @@ export function TopicPageShell({
           {chapter.keyEquationsLatex.map((eq, idx) => (
             <div
               key={idx}
-              className="p-3 min-h-[88px] flex items-center bg-[var(--bg-canvas)] border border-[var(--border-subtle)] text-[var(--text-primary)] overflow-x-auto"
+              className="p-3 min-h-[88px] flex items-center bg-[var(--bg-canvas)] border border-[var(--border-subtle)] text-[var(--text-primary)] overflow-x-auto chapter-key-eq"
             >
               <KaTeXMath math={eq} block className="w-full" />
             </div>
@@ -250,32 +351,58 @@ export function TopicPageShell({
       {chapter.heroIntro && (
         <section
           aria-label="Chapter Intuition and Overview"
-          className="max-w-4xl space-y-6 pt-6 border-t border-[var(--border-subtle)]"
+          className="pt-6 border-t border-[var(--border-subtle)] grid grid-cols-1 lg:grid-cols-12 gap-8 items-center"
         >
-          <div className="space-y-1.5">
-            <h2
-              className="text-xs font-tabular-mono uppercase tracking-wider font-semibold"
-              style={{ color: accentInk }}
-            >
-              The Question You Should Ask
-            </h2>
-            <p className="font-math-serif text-xl sm:text-2xl font-medium text-[var(--text-primary)] leading-snug">
-              <MathRichText text={chapter.heroIntro.questionToAsk} />
-            </p>
-          </div>
+          {heroPlaceLeft && (
+            <div className="hidden lg:flex lg:col-span-3 justify-center">
+              <Doodle
+                id={heroDoodle.id}
+                maxWidth={220}
+                maxHeight={210}
+                whisper={heroDoodle.whisper}
+                whisperAlign="left"
+              />
+            </div>
+          )}
 
-          <div className="space-y-2.5">
-            <h2 className="text-xs font-tabular-mono uppercase tracking-wider font-semibold text-[var(--text-muted)]">
-              In Simple Words &amp; Math
-            </h2>
-            <div className="font-math-serif text-base sm:text-[17px] text-[var(--text-secondary)] leading-relaxed space-y-3">
-              {chapter.heroIntro.briefExplanation.map((paragraph, idx) => (
-                <p key={idx}>
-                  <MathRichText text={paragraph} />
-                </p>
-              ))}
+          <div className="lg:col-span-9 max-w-4xl space-y-6">
+            <div className="space-y-1.5">
+              <h2
+                className="text-xs font-tabular-mono uppercase tracking-wider font-semibold"
+                style={{ color: accentInk }}
+              >
+                The Question You Should Ask
+              </h2>
+              <p className="font-math-serif text-xl sm:text-2xl font-medium text-[var(--text-primary)] leading-snug">
+                <MathRichText text={chapter.heroIntro.questionToAsk} />
+              </p>
+            </div>
+
+            <div className="space-y-2.5">
+              <h2 className="text-xs font-tabular-mono uppercase tracking-wider font-semibold text-[var(--text-muted)]">
+                In Simple Words &amp; Math
+              </h2>
+              <div className="font-math-serif text-base sm:text-[17px] text-[var(--text-secondary)] leading-relaxed space-y-3">
+                {chapter.heroIntro.briefExplanation.map((paragraph, idx) => (
+                  <p key={idx}>
+                    <MathRichText text={paragraph} />
+                  </p>
+                ))}
+              </div>
             </div>
           </div>
+
+          {!heroPlaceLeft && (
+            <div className="hidden lg:flex lg:col-span-3 justify-center">
+              <Doodle
+                id={heroDoodle.id}
+                maxWidth={220}
+                maxHeight={210}
+                whisper={heroDoodle.whisper}
+                whisperAlign="right"
+              />
+            </div>
+          )}
         </section>
       )}
 
@@ -316,11 +443,11 @@ export function TopicPageShell({
               </p>
             </div>
 
-            <div className="p-3.5 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] space-y-1.5 overflow-x-auto">
+            <div className="p-3.5 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] space-y-1.5 min-w-0">
               <span className="text-[11px] font-tabular-mono font-semibold text-[var(--math-ink-diff)] block">
                 STEP 3 • SYMBOLIC FORMALIZATION
               </span>
-              <div className="text-xs pt-1">
+              <div className="text-xs pt-1 overflow-x-auto chapter-step3-eq">
                 <KaTeXMath
                   math={chapter.pedagogicalRhythm.symbolicFormalizationLatex}
                 />
@@ -386,7 +513,24 @@ export function TopicPageShell({
       )}
 
       {/* Main Interactive Workspace Slot */}
-      {children}
+      <div id="chapter-labs" className="scroll-mt-20">
+        {children}
+      </div>
+
+      {/* Quiet Chapter Closing Companion (Strictly Below All Labs) */}
+      <div className="flex items-center justify-center gap-4 pt-4">
+        {closingPlaceLeft && (
+          <Doodle id={closingDoodleId} maxWidth={98} maxHeight={76} />
+        )}
+        <span className="text-xs font-math-serif italic text-[var(--text-muted)] text-center">
+          {next
+            ? "Ready to carry this intuition into the next chapter?"
+            : "End of this volume — pick your next trail"}
+        </span>
+        {!closingPlaceLeft && (
+          <Doodle id={closingDoodleId} maxWidth={98} maxHeight={76} />
+        )}
+      </div>
 
       {/* Sequential Prev / Next Chapter Footer Navigation Across Modules & Volumes */}
       <nav

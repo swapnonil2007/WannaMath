@@ -11,19 +11,28 @@ import {
   sampleMean,
   sampleNormal,
   sampleStdDev,
+  sampleVariance,
   studentTPdf,
 } from "./statMath";
 
-type FamilyTab = "student_t" | "chi2" | "fisher_f";
+type FamilyTab = "student_t" | "chi2" | "fisher_f" | "cochran";
+type CochranParent = "normal" | "exponential";
+
+interface CochranPoint {
+  xbar: number;
+  s2: number;
+  q: number;
+}
 
 function fmt(n: number, digits = 3): string {
   return (Math.abs(n) < 1e-8 ? 0 : n).toFixed(digits);
 }
 
 /**
- * S.3.3 — Exact Sampling Distributions Builder: Student's t, Chi-Square (χ²), and Fisher's F.
- * Generates live standard Normal draws Z_i ~ N(0, 1) to empirically construct
- * t_ν, χ²_k, and F_{d₁,d₂} and overlay them on the exact analytical PDFs.
+ * S.8.2 — Exact Sampling Distributions Builder: Student's t, Chi-Square (χ²),
+ * Fisher's F, and Cochran's Theorem (X̄ ⊥ S² and (n−1)S²/σ² ~ χ²_{n−1}).
+ * Generates live standard Normal (or skewed Exponential trap) draws to empirically
+ * construct t_ν, χ²_k, F_{d₁,d₂}, and Cochran joint (X̄, S²) pairs.
  */
 export function SamplingDistributionsTChi2FLab() {
   const [tab, setTab] = useState<FamilyTab>("student_t");
@@ -31,6 +40,9 @@ export function SamplingDistributionsTChi2FLab() {
   const [kChi2, setKChi2] = useState<number>(4);
   const [d1F, setD1F] = useState<number>(4);
   const [d2F, setD2F] = useState<number>(12);
+  const [cochranN, setCochranN] = useState<number>(8);
+  const [cochranParent, setCochranParent] = useState<CochranParent>("normal");
+  const [cochranPoints, setCochranPoints] = useState<CochranPoint[]>([]);
   const [showNormalRef, setShowNormalRef] = useState<boolean>(true);
   const [samples, setSamples] = useState<number[]>([]);
   const [lastRecipe, setLastRecipe] = useState<string>("");
@@ -41,6 +53,7 @@ export function SamplingDistributionsTChi2FLab() {
   const clearSamples = () => {
     setIsStreaming(false);
     setSamples([]);
+    setCochranPoints([]);
     setLastRecipe("");
   };
 
@@ -52,12 +65,18 @@ export function SamplingDistributionsTChi2FLab() {
       const upper = Math.max(16, Math.ceil(kChi2 + 4 * Math.sqrt(2 * kChi2)));
       return { xMin: 0, xMax: upper, bins: 38 };
     }
+    if (tab === "cochran") {
+      const df = cochranN - 1;
+      const upper = Math.max(18, Math.ceil(df + 4.5 * Math.sqrt(2 * df)));
+      return { xMin: 0, xMax: upper, bins: 34 };
+    }
     return { xMin: 0, xMax: 6.5, bins: 38 };
-  }, [tab, kChi2]);
+  }, [tab, kChi2, cochranN]);
 
   const drawSamples = (count: number) => {
     const rng = rngRef.current;
     const out: number[] = [];
+    const cochranOut: CochranPoint[] = [];
     let recipeText = "";
 
     for (let m = 0; m < count; m++) {
@@ -85,6 +104,20 @@ export function SamplingDistributionsTChi2FLab() {
         if (m === count - 1) {
           recipeText = `Σ Zᵢ² (${kChi2} terms: ${sqParts.map((v) => fmt(v, 2)).join(" + ")}${kChi2 > 3 ? " + …" : ""}) = ${fmt(sumSq, 2)}`;
         }
+      } else if (tab === "cochran") {
+        const draws = Array.from({ length: cochranN }, () =>
+          cochranParent === "normal"
+            ? sampleNormal(rng, 0, 1)
+            : -Math.log(Math.max(1e-12, rng()))
+        );
+        const xbar = sampleMean(draws);
+        const s2 = sampleVariance(draws, 1);
+        const q = (cochranN - 1) * s2; // sigma^2 = 1 for both N(0,1) and Exp(1)
+        cochranOut.push({ xbar, s2, q });
+        out.push(q);
+        if (m === count - 1) {
+          recipeText = `n=${cochranN} ${cochranParent === "normal" ? "N(0,1)" : "Exp(1)"} → x̄=${fmt(xbar, 2)}, S²=${fmt(s2, 2)}, Q=${fmt(q, 2)}`;
+        }
       } else {
         // Numerator chi2/d1 and denominator chi2/d2
         let num = 0;
@@ -106,6 +139,9 @@ export function SamplingDistributionsTChi2FLab() {
     }
 
     setSamples((prev) => [...prev, ...out].slice(-2500));
+    if (cochranOut.length > 0) {
+      setCochranPoints((prev) => [...prev, ...cochranOut].slice(-1200));
+    }
     if (recipeText) setLastRecipe(recipeText);
   };
 
@@ -122,11 +158,12 @@ export function SamplingDistributionsTChi2FLab() {
     };
     rafId = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(rafId);
-  }, [isStreaming, tab, nuT, kChi2, d1F, d2F]);
+  }, [isStreaming, tab, nuT, kChi2, d1F, d2F, cochranN, cochranParent]);
 
   const evalPdf = (x: number): number => {
     if (tab === "student_t") return studentTPdf(x, nuT);
     if (tab === "chi2") return chiSquarePdf(x, kChi2);
+    if (tab === "cochran") return chiSquarePdf(x, cochranN - 1);
     return fisherFPdf(x, d1F, d2F);
   };
 
@@ -177,7 +214,33 @@ export function SamplingDistributionsTChi2FLab() {
     });
 
     return { bins, yMax, toX, toY, mainPath, refPath };
-  }, [tab, nuT, kChi2, d1F, d2F, samples, domain]);
+  }, [tab, nuT, kChi2, d1F, d2F, cochranN, samples, domain]);
+
+  const cochranStats = useMemo(() => {
+    if (cochranPoints.length < 2) {
+      return { corr: 0, slope: 0, intercept: 1, meanQ: 0 };
+    }
+    const xs = cochranPoints.map((p) => p.xbar);
+    const ys = cochranPoints.map((p) => p.s2);
+    const mx = sampleMean(xs);
+    const my = sampleMean(ys);
+    let sxx = 0;
+    let syy = 0;
+    let sxy = 0;
+    let sumQ = 0;
+    for (let i = 0; i < cochranPoints.length; i++) {
+      const dx = xs[i] - mx;
+      const dy = ys[i] - my;
+      sxx += dx * dx;
+      syy += dy * dy;
+      sxy += dx * dy;
+      sumQ += cochranPoints[i].q;
+    }
+    const corr = sxx > 1e-10 && syy > 1e-10 ? sxy / Math.sqrt(sxx * syy) : 0;
+    const slope = sxx > 1e-10 ? sxy / sxx : 0;
+    const intercept = my - slope * mx;
+    return { corr, slope, intercept, meanQ: sumQ / cochranPoints.length };
+  }, [cochranPoints]);
 
   const theoreticalSummary = useMemo(() => {
     if (tab === "student_t") {
@@ -199,6 +262,17 @@ export function SamplingDistributionsTChi2FLab() {
         formula: `\\chi^2_{${kChi2}} = \\sum_{i=1}^{${kChi2}} Z_i^2`,
       };
     }
+    if (tab === "cochran") {
+      const df = cochranN - 1;
+      return {
+        mean: cochranParent === "normal" ? `E[Q] = ${df} (df)` : `E[Q] = ${df} (non-χ²)`,
+        variance: cochranParent === "normal" ? `Var(Q) = ${2 * df}` : "Heavy-tailed!",
+        formula:
+          cochranParent === "normal"
+            ? `\\bar{X} \\perp S^2, \\quad Q = \\frac{(${cochranN}-1)S^2}{\\sigma^2} \\sim \\chi^2_{${df}}`
+            : `\\text{Exp}(1) \\text{ skew} \\implies \\operatorname{Corr}(\\bar{X}, S^2) > 0`,
+      };
+    }
     return {
       mean: d2F > 2 ? `${fmt(d2F / (d2F - 2), 2)} (d₂/(d₂−2))` : "∞ (d₂ ≤ 2)",
       variance:
@@ -211,7 +285,7 @@ export function SamplingDistributionsTChi2FLab() {
           : "∞ (d₂ ≤ 4)",
       formula: `F_{${d1F},${d2F}} = \\frac{\\chi^2_{${d1F}}/${d1F}}{\\chi^2_{${d2F}}/${d2F}}`,
     };
-  }, [tab, nuT, kChi2, d1F, d2F]);
+  }, [tab, nuT, kChi2, d1F, d2F, cochranN, cochranParent]);
 
   return (
     <section
@@ -222,11 +296,11 @@ export function SamplingDistributionsTChi2FLab() {
       <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3 border-b border-[var(--border-subtle)] pb-2.5">
         <div>
           <span className="text-[11px] font-tabular-mono uppercase tracking-wider text-[var(--math-ink-sweep)] block">
-            Interactive Laboratory S.3.3 • Built Directly From Zᵢ ~ N(0, 1)
+            Interactive Laboratory S.8.2 • Built Directly From Zᵢ ~ N(0, 1)
           </span>
           <h2 className="font-math-serif text-lg sm:text-xl font-semibold text-[var(--text-primary)]">
             Exact Sampling Laws: Student&apos;s <KaTeXMath math="t_\nu" />,{" "}
-            <KaTeXMath math="\chi^2_k" /> &amp; Fisher&apos;s <KaTeXMath math="F_{d_1,d_2}" />
+            <KaTeXMath math="\chi^2_k" />, Fisher&apos;s <KaTeXMath math="F_{d_1,d_2}" /> &amp; Cochran&apos;s <KaTeXMath math="\bar{X} \perp S^2" />
           </h2>
         </div>
 
@@ -235,6 +309,7 @@ export function SamplingDistributionsTChi2FLab() {
             { id: "student_t" as const, label: "Student's t (t_ν)" },
             { id: "chi2" as const, label: "Chi-Square (χ²_k)" },
             { id: "fisher_f" as const, label: "Fisher's F (F_{d₁,d₂})" },
+            { id: "cochran" as const, label: "Cochran (X̄ ⊥ S²)" },
           ].map((item) => (
             <button
               key={item.id}
@@ -321,6 +396,74 @@ export function SamplingDistributionsTChi2FLab() {
             </label>
           )}
 
+          {tab === "cochran" && (
+            <div className="p-2.5 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] space-y-2.5">
+              <div className="flex flex-wrap gap-1.5">
+                <button
+                  type="button"
+                  aria-pressed={cochranParent === "normal"}
+                  onClick={() => {
+                    setCochranParent("normal");
+                    clearSamples();
+                  }}
+                  className={`flex-1 px-2 py-1 border text-xs font-tabular-mono cursor-pointer ${
+                    cochranParent === "normal"
+                      ? "border-[var(--math-ink-z)] bg-[#029091]/18 text-[var(--text-primary)] font-semibold"
+                      : "border-[var(--border-subtle)] bg-[var(--bg-panel)] text-[var(--text-secondary)]"
+                  }`}
+                >
+                  Normal(0, 1) • Cochran Holds
+                </button>
+                <button
+                  type="button"
+                  aria-pressed={cochranParent === "exponential"}
+                  onClick={() => {
+                    setCochranParent("exponential");
+                    clearSamples();
+                  }}
+                  className={`flex-1 px-2 py-1 border text-xs font-tabular-mono cursor-pointer ${
+                    cochranParent === "exponential"
+                      ? "border-[var(--math-ink-sweep)] bg-[#D35323]/18 text-[var(--text-primary)] font-semibold"
+                      : "border-[var(--border-subtle)] bg-[var(--bg-panel)] text-[var(--text-secondary)]"
+                  }`}
+                >
+                  Exp(1) Skew • Trap!
+                </button>
+              </div>
+              <label className="space-y-1 block">
+                <div className="flex justify-between text-xs font-tabular-mono tabular-nums">
+                  <span className="text-[var(--math-ink-z)] font-semibold">Sample Size (n)</span>
+                  <span className="font-semibold">n = {cochranN} (df = {cochranN - 1})</span>
+                </div>
+                <input
+                  type="range"
+                  min={3}
+                  max={25}
+                  step={1}
+                  value={cochranN}
+                  onChange={(e) => {
+                    setCochranN(Number(e.target.value));
+                    clearSamples();
+                  }}
+                  aria-label="Cochran theorem sample size n"
+                  className="w-full accent-[#029091] cursor-pointer"
+                />
+              </label>
+              <div className="flex items-center justify-between text-xs font-tabular-mono tabular-nums pt-0.5 border-t border-[var(--border-subtle)]">
+                <span className="text-[var(--text-secondary)]">Corr(X̄, S²):</span>
+                <span
+                  className={`font-semibold ${
+                    Math.abs(cochranStats.corr) > 0.2
+                      ? "text-[var(--math-ink-sweep)]"
+                      : "text-[var(--math-ink-y)]"
+                  }`}
+                >
+                  r = {cochranPoints.length >= 2 ? fmt(cochranStats.corr, 3) : "—"}
+                </span>
+              </div>
+            </div>
+          )}
+
           {tab === "fisher_f" && (
             <div className="grid grid-cols-2 gap-2.5">
               <label className="p-2.5 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] space-y-1 block">
@@ -386,6 +529,10 @@ export function SamplingDistributionsTChi2FLab() {
                 ? "At ν = 1–4, Student's t has fatter tails than dashed N(0,1); slide ν → 30 to watch them fuse."
                 : tab === "chi2"
                 ? "Built solely by drawing k independent Standard Normals Zᵢ and summing Zᵢ² (strictly ≥ 0)."
+                : tab === "cochran"
+                ? cochranParent === "normal"
+                  ? "Under Normal sampling, X̄ and S² are statistically independent (flat scatter r ≈ 0) AND (n−1)S²/σ² follows χ²_{n−1}!"
+                  : "Switch to Exp(1): skewness couples X̄ and S² strongly (r > 0.5) and shatters the χ²_{n−1} variance law!"
                 : "Compares two independent sample variances scaled by true variance—the engine behind One-Way ANOVA."}
             </p>
           </div>
@@ -440,7 +587,7 @@ export function SamplingDistributionsTChi2FLab() {
             viewBox={`0 0 ${svgW} ${svgH}`}
             role="img"
             aria-label={`Sampling distribution density plot for ${tab} with ${samples.length} empirical draws simulated from standard Normal variables.`}
-            className="w-full h-[275px] block border border-[var(--border-subtle)] bg-[var(--bg-panel)]"
+            className={`w-full ${tab === "cochran" ? "h-[185px]" : "h-[275px]"} block border border-[var(--border-subtle)] bg-[var(--bg-panel)]`}
           >
             {/* Axis */}
             <line
@@ -515,6 +662,68 @@ export function SamplingDistributionsTChi2FLab() {
               );
             })}
           </svg>
+
+          {tab === "cochran" && (
+            <div className="space-y-1">
+              <div className="flex items-center justify-between text-[11px] font-tabular-mono tabular-nums">
+                <span className="text-[var(--math-ink-x)] font-semibold">
+                  Joint Scatter (X̄, S²) • {cochranParent === "normal" ? "Normal: Independent r ≈ 0" : "Exponential: Coupled r > 0!"}
+                </span>
+                <span className="text-[var(--text-muted)]">
+                  Empirical r = {cochranPoints.length >= 2 ? fmt(cochranStats.corr, 3) : "—"}
+                </span>
+              </div>
+              <svg
+                viewBox="0 0 580 155"
+                role="img"
+                aria-label={`Cochran scatter plot of sample mean X-bar versus sample variance S squared under ${cochranParent} sampling, empirical correlation ${fmt(cochranStats.corr, 3)}.`}
+                className="w-full h-[150px] block border border-[var(--border-subtle)] bg-[var(--bg-panel)]"
+              >
+                {(() => {
+                  const sxMin = cochranParent === "normal" ? -1.4 : 0;
+                  const sxMax = cochranParent === "normal" ? 1.4 : 2.6;
+                  const syMax = cochranParent === "normal" ? 3.5 : 5.5;
+                  const toSX = (x: number) => 46 + ((Math.max(sxMin, Math.min(sxMax, x)) - sxMin) / (sxMax - sxMin)) * 514;
+                  const toSY = (y: number) => 128 - (Math.max(0, Math.min(syMax, y)) / syMax) * 108;
+                  const yLine1 = cochranStats.intercept + cochranStats.slope * sxMin;
+                  const yLine2 = cochranStats.intercept + cochranStats.slope * sxMax;
+                  return (
+                    <>
+                      <line x1={46} x2={560} y1={128} y2={128} stroke="var(--border-strong)" strokeWidth={1} />
+                      <line x1={46} x2={46} y1={16} y2={128} stroke="var(--border-strong)" strokeWidth={1} />
+                      <line x1={46} x2={560} y1={toSY(1)} y2={toSY(1)} stroke="#AAA36D" strokeDasharray="4 3" strokeWidth={1.1} />
+                      {cochranPoints.slice(-450).map((pt, idx) => (
+                        <circle
+                          key={idx}
+                          cx={toSX(pt.xbar)}
+                          cy={toSY(pt.s2)}
+                          r={2.1}
+                          fill={cochranParent === "normal" ? "#029091" : "#D35323"}
+                          fillOpacity={0.55}
+                        />
+                      ))}
+                      {cochranPoints.length >= 6 && (
+                        <line
+                          x1={toSX(sxMin)}
+                          y1={toSY(yLine1)}
+                          x2={toSX(sxMax)}
+                          y2={toSY(yLine2)}
+                          stroke="#B95869"
+                          strokeWidth={1.8}
+                        />
+                      )}
+                      <text x={303} y={145} textAnchor="middle" fontSize={9.5} fontFamily="JetBrains Mono, monospace" fill="var(--text-muted)">
+                        Sample Mean X̄ ({sxMin} to {sxMax})
+                      </text>
+                      <text x={14} y={72} textAnchor="middle" transform="rotate(-90 14 72)" fontSize={9.5} fontFamily="JetBrains Mono, monospace" fill="var(--text-muted)">
+                        S²
+                      </text>
+                    </>
+                  );
+                })()}
+              </svg>
+            </div>
+          )}
         </div>
       </div>
     </section>

@@ -44,6 +44,7 @@ export interface ChapterMetadata {
   status: ContentStatus;
   estimatedMinutes: number;
   prerequisites: string[];
+  relatedChapters?: string[];
   keyEquationsLatex: string[];
   labs: LabMetadata[];
   dimensionBadge?: string;

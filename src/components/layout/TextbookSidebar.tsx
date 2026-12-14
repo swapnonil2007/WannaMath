@@ -11,6 +11,7 @@ import {
 } from "lucide-react";
 import { getAdaptiveAccentInk } from "@/lib/accentInk";
 import { stripMathDelimiters } from "@/lib/mathText";
+import { Doodle } from "@/components/doodles/Doodle";
 import type { TocVolumeItem } from "@/registry/types";
 
 export function TextbookSidebar({ volumes }: { volumes: TocVolumeItem[] }) {
@@ -88,13 +89,23 @@ export function TextbookSidebar({ volumes }: { volumes: TocVolumeItem[] }) {
         >
           {/* Drawer Header */}
           <div className="p-4 border-b border-[var(--border-subtle)] bg-[var(--bg-canvas)] flex items-center justify-between gap-3">
-            <div>
-              <span className="text-[10px] font-tabular-mono uppercase tracking-wider text-[var(--math-ink-z)] block">
-                Browse 6 Volumes • 85 Chapters
-              </span>
-              <h2 className="font-math-serif text-lg font-semibold text-[var(--text-primary)]">
-                Engineering Math Volumes I–VI
-              </h2>
+            <div className="flex items-center gap-3 min-w-0">
+              <div className="min-w-0">
+                <span className="text-[10px] font-tabular-mono uppercase tracking-wider text-[var(--math-ink-z)] block">
+                  Browse 6 Volumes • 85 Chapters
+                </span>
+                <h2 className="font-math-serif text-lg font-semibold text-[var(--text-primary)]">
+                  Engineering Math Volumes I–VI
+                </h2>
+              </div>
+              <Doodle
+                id="butterfly"
+                maxWidth={38}
+                maxHeight={34}
+                lowPriority
+                showWhisper={false}
+                className="hidden min-[380px]:inline-flex"
+              />
             </div>
 
             <button

@@ -17,6 +17,8 @@ export const PROBABILITY_DISTRIBUTIONS_FORMULA_SHEET: FormulaSheetDefinition = {
   backChapterLabel:
     "Back to Ch. 6.1.1: Continuous PDFs, CDFs & Expectation Integrals",
   relatedSlugs: [
+    "statistics-descriptive-probability",
+    "statistics-distributions-transforms",
     "numerical-analysis",
     "multiple-integrals-jacobians",
     "convergence-gamma-beta",

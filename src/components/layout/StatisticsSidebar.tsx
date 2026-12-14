@@ -11,6 +11,7 @@ import {
 } from "lucide-react";
 import { getAdaptiveAccentInk } from "@/lib/accentInk";
 import { stripMathDelimiters } from "@/lib/mathText";
+import { Doodle } from "@/components/doodles/Doodle";
 import type { TocVolumeItem } from "@/registry/types";
 
 export function StatisticsSidebar({ volume }: { volume: TocVolumeItem }) {
@@ -20,15 +21,10 @@ export function StatisticsSidebar({ volume }: { volume: TocVolumeItem }) {
   const sheetRef = useRef<HTMLDivElement | null>(null);
   const [isOpen, setIsOpen] = useState(false);
 
-  // Default expand all published Modules S.1–S.6
-  const [expandedModules, setExpandedModules] = useState<Record<string, boolean>>({
-    "descriptive-statistics": true,
-    "probability-foundations-discrete": true,
-    "sampling-central-limit-theorem": true,
-    "statistical-inference": true,
-    "group-comparisons-anova": true,
-    "regression-bayesian-advanced": true,
-  });
+  // Default expand all published Modules dynamically from volume.modules
+  const [expandedModules, setExpandedModules] = useState<Record<string, boolean>>(
+    () => Object.fromEntries(volume.modules.map((m) => [m.slug, true]))
+  );
 
   const openDrawer = () => {
     const dlg = dialogRef.current;
@@ -101,13 +97,23 @@ export function StatisticsSidebar({ volume }: { volume: TocVolumeItem }) {
         >
           {/* Drawer Header */}
           <div className="p-4 border-b border-[var(--border-subtle)] bg-[var(--bg-canvas)] flex items-center justify-between gap-3">
-            <div>
-              <span className="text-[10px] font-tabular-mono uppercase tracking-wider text-[var(--math-ink-x)] block">
-                Browse 6 Modules • 18 Chapters
-              </span>
-              <h2 className="font-math-serif text-lg font-semibold text-[var(--text-primary)]">
-                Statistics &amp; Inference (S.1–S.6)
-              </h2>
+            <div className="flex items-center gap-3 min-w-0">
+              <div className="min-w-0">
+                <span className="text-[10px] font-tabular-mono uppercase tracking-wider text-[var(--math-ink-x)] block">
+                  Browse {volume.modules.length} Modules • {totalChapters} Chapters
+                </span>
+                <h2 className="font-math-serif text-lg font-semibold text-[var(--text-primary)]">
+                  Statistics &amp; Inference (S.1–S.{volume.modules.length})
+                </h2>
+              </div>
+              <Doodle
+                id="dice"
+                maxWidth={44}
+                maxHeight={30}
+                lowPriority
+                showWhisper={false}
+                className="hidden min-[380px]:inline-flex"
+              />
             </div>
 
             <button

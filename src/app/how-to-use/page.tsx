@@ -19,6 +19,7 @@ import { getAdaptiveAccentInk } from "@/lib/accentInk";
 import { buildPageMetadata } from "@/lib/seo/siteConfig";
 import { buildHowToUseJsonLd } from "@/lib/seo/structuredData";
 import { getChapterById } from "@/registry/index";
+import { Doodle } from "@/components/doodles/Doodle";
 
 export const metadata: Metadata = buildPageMetadata({
   title: "How to Use Wanna Math",
@@ -94,8 +95,8 @@ export default function HowToUsePage() {
         { id: "S.1.1", label: "S.1.1 Histograms" },
         { id: "S.1.2", label: "S.1.2 Mean/Median Seesaw" },
         { id: "S.2.2", label: "S.2.2 Bayes' Theorem" },
-        { id: "S.3.2", label: "S.3.2 Central Limit Theorem" },
-        { id: "S.6.1", label: "S.6.1 OLS & Anscombe's Quartet" },
+        { id: "S.8.1", label: "S.8.1 Central Limit Theorem" },
+        { id: "S.11.1", label: "S.11.1 OLS & Anscombe's Quartet" },
       ]),
     },
     {
@@ -147,20 +148,30 @@ export default function HowToUsePage() {
 
       {/* Section 1: Hero & 60-Second Quick Start */}
       <section className="space-y-6">
-        <div className="max-w-3xl space-y-3">
-          <span className="px-2.5 py-1 border border-[var(--border-strong)] bg-[var(--bg-panel)] text-xs font-tabular-mono text-[var(--math-ink-y)] inline-block">
-            USER GUIDE • 6 CORE VOLUMES + DEDICATED STATISTICS VOLUME
-          </span>
-          <h1 className="font-math-serif text-4xl sm:text-5xl font-semibold text-[var(--text-primary)] tracking-tight">
-            How to Use Wanna Math
-          </h1>
-          <p className="font-math-serif text-lg text-[var(--text-secondary)] leading-relaxed">
-            <strong>wanna math</strong> combines <strong>6 Core Engineering Mathematics Volumes</strong>{" "}
-            (85 chapters, 104 interactive labs, 20 formula reference sheets across all 7 volumes) and a standalone{" "}
-            <strong>Interactive Statistics Volume</strong> (18 chapters, 18 labs)—giving you{" "}
-            <strong>103 chapters and 122 live simulations</strong> built so you can poke, stretch,
-            and verify every theorem visually before memorizing a single symbol.
-          </p>
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-6">
+          <div className="max-w-3xl space-y-3">
+            <span className="px-2.5 py-1 border border-[var(--border-strong)] bg-[var(--bg-panel)] text-xs font-tabular-mono text-[var(--math-ink-y)] inline-block">
+              USER GUIDE • 6 CORE VOLUMES + DEDICATED STATISTICS VOLUME
+            </span>
+            <h1 className="font-math-serif text-4xl sm:text-5xl font-semibold text-[var(--text-primary)] tracking-tight">
+              How to Use Wanna Math
+            </h1>
+            <p className="font-math-serif text-lg text-[var(--text-secondary)] leading-relaxed">
+              <strong>wanna math</strong> combines <strong>6 Core Engineering Mathematics Volumes</strong>{" "}
+              (85 chapters, 104 interactive labs, 22 formula reference sheets across all 7 volumes) and a standalone{" "}
+              <strong>Interactive Statistics Volume</strong> (31 chapters, 31 labs)—giving you{" "}
+              <strong>116 chapters and 135 live simulations</strong> built so you can poke, stretch,
+              and verify every theorem visually before memorizing a single symbol.
+            </p>
+          </div>
+          <Doodle
+            id="in-love-with-laptop"
+            maxWidth={205}
+            maxHeight={220}
+            eager
+            whisperAlign="right"
+            className="hidden sm:inline-flex sm:max-w-[130px] md:max-w-[170px] lg:max-w-none"
+          />
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
@@ -230,9 +241,18 @@ export default function HowToUsePage() {
 
         {/* Keyboard Syntax Cheat Sheet */}
         <div className="border border-[var(--border-subtle)] bg-[var(--bg-panel)] p-5 space-y-3">
-          <h3 className="font-math-serif text-lg font-semibold text-[var(--text-primary)]">
-            Custom Equation Syntax Cheat Sheet (<code className="font-tabular-mono text-sm">MathExpressionInput</code>)
-          </h3>
+          <div className="flex items-center gap-3">
+            <Doodle
+              id="hand-holding-pencil"
+              maxWidth={108}
+              maxHeight={54}
+              whisperAlign="left"
+              className="hidden sm:inline-flex"
+            />
+            <h3 className="font-math-serif text-lg font-semibold text-[var(--text-primary)]">
+              Custom Equation Syntax Cheat Sheet (<code className="font-tabular-mono text-sm">MathExpressionInput</code>)
+            </h3>
+          </div>
           <div className="overflow-x-auto">
             <table className="w-full text-left border-collapse text-xs">
               <thead>
@@ -264,14 +284,23 @@ export default function HowToUsePage() {
 
       {/* Section 3: Mastering 2D & 3D Laboratory Controls */}
       <section className="space-y-4">
-        <div className="border-b border-[var(--border-subtle)] pb-3 space-y-1">
-          <span className="text-xs font-tabular-mono uppercase tracking-wider text-[var(--math-ink-sweep)] flex items-center gap-1.5">
-            <SlidersHorizontal className="w-3.5 h-3.5" aria-hidden="true" />
-            <span>Step 3 • Spatial &amp; Simulation Controls</span>
-          </span>
-          <h2 className="font-math-serif text-2xl sm:text-3xl font-semibold text-[var(--text-primary)]">
-            Mastering 3D Viewports &amp; Interactive Statistical Simulators
-          </h2>
+        <div className="flex flex-wrap items-end justify-between gap-4 border-b border-[var(--border-subtle)] pb-3">
+          <div className="space-y-1">
+            <span className="text-xs font-tabular-mono uppercase tracking-wider text-[var(--math-ink-sweep)] flex items-center gap-1.5">
+              <SlidersHorizontal className="w-3.5 h-3.5" aria-hidden="true" />
+              <span>Step 3 • Spatial &amp; Simulation Controls</span>
+            </span>
+            <h2 className="font-math-serif text-2xl sm:text-3xl font-semibold text-[var(--text-primary)]">
+              Mastering 3D Viewports &amp; Interactive Statistical Simulators
+            </h2>
+          </div>
+          <Doodle
+            id="laptop-1"
+            maxWidth={128}
+            maxHeight={92}
+            whisperAlign="right"
+            className="hidden sm:inline-flex"
+          />
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
@@ -306,8 +335,8 @@ export default function HowToUsePage() {
               <li>
                 <strong>Click or Drag Directly Inside Plots:</strong> Drop sample points onto balance
                 beams (<code className="font-tabular-mono text-xs">S.1.2</code>), drag regression dots
-                (<code className="font-tabular-mono text-xs">S.6.1</code>), or click the test axis to shade live{" "}
-                <KaTeXMath math="p" />-values (<code className="font-tabular-mono text-xs">S.4.3</code>).
+                (<code className="font-tabular-mono text-xs">S.11.1</code>), or click the test axis to shade live{" "}
+                <KaTeXMath math="p" />-values (<code className="font-tabular-mono text-xs">S.10.1</code>).
               </li>
               <li>
                 <strong>Step-by-Step vs. Bulk Sampling:</strong> Watch <em>one</em> sample drop first
@@ -325,13 +354,22 @@ export default function HowToUsePage() {
 
       {/* Section 4: Curated Starter Paths */}
       <section className="space-y-5">
-        <div className="border-b border-[var(--border-subtle)] pb-3 space-y-1">
-          <span className="text-xs font-tabular-mono uppercase tracking-wider text-[var(--math-ink-y)] block">
-            Recommended Routes • Pick One and Dive In
-          </span>
-          <h2 className="font-math-serif text-2xl sm:text-3xl font-semibold text-[var(--text-primary)]">
-            Where Should I Begin?
-          </h2>
+        <div className="flex items-center gap-4 border-b border-[var(--border-subtle)] pb-3">
+          <Doodle
+            id="little-elephant"
+            maxWidth={104}
+            maxHeight={92}
+            whisperAlign="left"
+            className="hidden sm:inline-flex"
+          />
+          <div className="space-y-1">
+            <span className="text-xs font-tabular-mono uppercase tracking-wider text-[var(--math-ink-y)] block">
+              Recommended Routes • Pick One and Dive In
+            </span>
+            <h2 className="font-math-serif text-2xl sm:text-3xl font-semibold text-[var(--text-primary)]">
+              Where Should I Begin?
+            </h2>
+          </div>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-5">

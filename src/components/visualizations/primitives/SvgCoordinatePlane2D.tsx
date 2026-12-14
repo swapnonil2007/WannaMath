@@ -91,6 +91,10 @@ export function SvgCoordinatePlane2D({
       aria-label={ariaLabel}
       onClick={handleClick}
       className={`${className} ${onSelectPoint ? "cursor-crosshair" : ""}`}
+      style={{
+        fontVariantLigatures: "none",
+        fontFeatureSettings: '"liga" 0, "clig" 0, "calt" 0',
+      }}
     >
       {/* Background Grid Lines */}
       {gridTicks.map((t, i) => {

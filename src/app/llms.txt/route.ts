@@ -25,10 +25,12 @@ const FLAGSHIP_CHAPTER_IDS = new Set([
   "5.4.2",
   "6.2.5",
   "S.1.2",
-  "S.3.2",
-  "S.5.2",
-  "S.6.1",
+  "S.4.4",
   "S.6.3",
+  "S.8.1",
+  "S.10.1",
+  "S.11.1",
+  "S.11.3",
 ]);
 
 export function GET() {
@@ -54,7 +56,7 @@ export function GET() {
     "",
     "## Core Entry Points",
     "",
-    `- [Home Overview](${absoluteUrl("/")}): Interactive 3D preview, Module 3.2 highlights, 6-volume directory, and Statistics Volume (18 chapters).`,
+    `- [Home Overview](${absoluteUrl("/")}): Interactive 3D preview, Module 3.2 highlights, 6-volume directory, and Statistics Volume (31 chapters).`,
     `- [All Topics](${absoluteUrl("/roadmap")}): Complete structured map across all ${volumes.length} volumes and ${totalChapters} chapters.`,
     `- [Formula Reference Sheets](${absoluteUrl("/formulas")}): ${formulaSheets.length} verified engineering mathematics reference sheets (${formulaSheets.map((s) => `[${s.shortTitle}](${absoluteUrl(`/formulas/${s.slug}`)})`).join(", ")}).`,
     `- [How to Use Guide](${absoluteUrl("/how-to-use")}): Quick-start orientation, interactive formula sandbox, 2D/3D viewport controls, and starter tracks.`,

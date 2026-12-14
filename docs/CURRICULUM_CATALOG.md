@@ -1,6 +1,6 @@
 # Complete Curriculum Catalog — Volumes I–VI
 
-All **6 Core Volumes, 20 Modules, 85 Chapters, and 104 Interactive Laboratories** in **wanna math** (`v2.0`) are **`published`** and statically pre-rendered under `/[volume]/[module]/[chapter]` (alongside the **18-Chapter Statistics Volume (`Volume S`, `/statistics`)** for **103 Chapters and 122 Labs** textbook-wide, plus **20 Dedicated Formula Reference Sheets** under `/formulas`).
+All **6 Core Volumes, 20 Modules, 85 Chapters, and 104 Interactive Laboratories** in **wanna math** (`v2.0`) are **`published`** and statically pre-rendered under `/[volume]/[module]/[chapter]` (alongside the **11-Module, 31-Chapter Statistics Volume (`Volume S`, `/statistics`)** for **116 Chapters and 135 Labs** textbook-wide across **31 Modules**, plus **22 Dedicated Formula Reference Sheets** under `/formulas`).
 
 ---
 
@@ -15,7 +15,8 @@ All **6 Core Volumes, 20 Modules, 85 Chapters, and 104 Interactive Laboratories*
 | **Volume V: Transforms & Complex Analysis** | `/transforms-complex-analysis` | `#D5658B` (Dusty Rose) | 4 | 10 | 11 *(+2 Formula Sheets)* | `published` |
 | **Volume VI: Probability, Statistics & Numerical Methods** | `/probability-numerical-methods` | `#AAA36D` (Olive Gold) | 2 | 7 | 9 *(+2 Formula Sheets)* | `published` |
 | **Core 6-Volume Total** | **`/[volume]/[module]/[chapter]`** | **6-Volume Textbook** | **20** | **85** | **104** *(+17 Core Sheets)* | **100% Live** |
-| **Volume S: Interactive Statistics** | `/statistics` | `#8D9FCE` (Periwinkle) | 6 | 18 | 18 *(+3 Formula Sheets)* | **100% Live** |
+| **Volume S: Interactive Statistics & Probability** | `/statistics` | `#8D9FCE` (Periwinkle) | 11 | 31 | 31 *(+5 Formula Sheets)* | **100% Live** |
+| **Textbook-Wide Total (Volumes I–VI + S)** | **`/[volume]/[module]/[chapter]`** | **7 Volumes** | **31** | **116** | **135** *(+22 Total Sheets)* | **100% Live** |
 
 ---
 
@@ -273,3 +274,95 @@ All **6 Core Volumes, 20 Modules, 85 Chapters, and 104 Interactive Laboratories*
 | :--- | :--- | :--- | :--- |
 | `probability-distributions` | `/formulas/probability-distributions` | `6.1.1`, `6.1.2` | Continuous PDFs/CDFs, survival & hazard rates, monotone transformation Jacobian, LOTUS/MGF/Chebyshev bounds, $6$ canonical distributions, marginalization, $\operatorname{Cov}=0 \not\Rightarrow$ independence trap, exact conditional Gaussian slice & Mahalanobis ellipses |
 | `numerical-analysis` | `/formulas/numerical-analysis` | `6.2.1`–`6.2.5` | Jacobi & Gauss–Seidel ($A=D+L+U$, strict diagonal dominance caveat), Bisection/Regula Falsi/Fixed-Point ($|g'|<1$)/Newton–Raphson ($f'\neq 0$ caveat), finite difference operators, Newton forward/backward, Lagrange basis & Cauchy error remainder, Trapezoidal ($O(h^2)$), Simpson's 1/3 ($O(h^4)$, even-$n$ caveat), Gauss–Legendre ($2n-1$), and Euler/Heun/RK4 |
+
+---
+
+## Volume S: Interactive Statistics & Probability: Foundations to Inference (`/statistics`)
+
+- **Registry Source:** [`src/registry/vol-statistics.ts`](../src/registry/vol-statistics.ts)
+- **Lab Directory:** `src/components/visualizations/statistics/`
+- **Written Lessons Module:** [`VolSWrittenLessons.tsx`](../src/components/lessons/VolSWrittenLessons.tsx) (`31/31` chapters)
+
+### Module S.1: Exploratory Data Analysis & Descriptive Statistics (`/statistics/exploratory-data-analysis`)
+| ID | Route | Chapter Title | Est. | Mode | Interactive Lab (`componentKey`) |
+| :--- | :--- | :--- | :---: | :---: | :--- |
+| `S.1.1` | `/statistics/exploratory-data-analysis/data-types-histograms-eda` | Data Types, Histograms, Binning & Empirical Distributions | 25 min | `2D` | `HistogramBinningShapeLab` *(Hero Link: `/formulas/statistics-descriptive-probability#descriptive-eda-center-spread`)* |
+| `S.1.2` | `/statistics/exploratory-data-analysis/central-tendency-mean-median-mode` | Measures of Center: Mean, Median, Mode & Outlier Leverage | 25 min | `2D` | `MeanMedianSeesawLab` *(Hero Link: `/formulas/statistics-descriptive-probability#descriptive-eda-center-spread`)* |
+| `S.1.3` | `/statistics/exploratory-data-analysis/dispersion-variance-iqr-boxplots` | Spread, Variance ($n - 1$ Bessel's Correction), Boxplots & Skewness | 30 min | `2D` | `SpreadBoxplotBesselLab` *(Hero Link: `/formulas/statistics-descriptive-probability#descriptive-eda-center-spread`)* |
+
+### Module S.2: Probability Foundations, Conditioning & Bayes' Theorem (`/statistics/probability-axioms-bayes`)
+| ID | Route | Chapter Title | Est. | Mode | Interactive Lab (`componentKey`) |
+| :--- | :--- | :--- | :---: | :---: | :--- |
+| `S.2.1` | `/statistics/probability-axioms-bayes/probability-definitions-axioms-independence` | Classical, Relative Frequency & Axiomatic Probability, Set Algebra & Independence | 25 min | `2D` | `VennProbabilityAreaLab` *(Hero Link: `/formulas/statistics-descriptive-probability#probability-axioms-bayes`)* |
+| `S.2.2` | `/statistics/probability-axioms-bayes/conditional-multiplication-total-probability-bayes` | Conditional Probability, Multiplication Rule, Law of Total Probability & Bayes' Theorem | 30 min | `2D` | `BayesMosaicTreeLab` *(Hero Link: `/formulas/statistics-descriptive-probability#probability-axioms-bayes`)* |
+
+### Module S.3: Random Variables, Moments, MGFs & Inequalities (`/statistics/random-variables-moments`)
+| ID | Route | Chapter Title | Est. | Mode | Interactive Lab (`componentKey`) |
+| :--- | :--- | :--- | :---: | :---: | :--- |
+| `S.3.1` | `/statistics/random-variables-moments/discrete-continuous-mixed-random-variables` | Discrete, Continuous & Mixed Random Variables: PMF, PDF & CDF Jumps | 30 min | `2D` | `RandomVariablesCdfLab` *(Linked to `6.1.1`; Hero Link: `/formulas/statistics-descriptive-probability#random-variables-cdf`)* |
+| `S.3.2` | `/statistics/random-variables-moments/expectation-moments-mgf-chebyshev` | Expectation, Moments, MGFs ($M_X(t)$), Quantiles & Chebyshev's Inequality | 35 min | `2D` | `MomentsMgfChebyshevLab` *(Hero Link: `/formulas/statistics-descriptive-probability#moments-mgf-chebyshev`)* |
+
+### Module S.4: Special Distributions & System Reliability (`/statistics/special-distributions-reliability`)
+| ID | Route | Chapter Title | Est. | Mode | Interactive Lab (`componentKey`) |
+| :--- | :--- | :--- | :---: | :---: | :--- |
+| `S.4.1` | `/statistics/special-distributions-reliability/special-discrete-distributions` | Special Discrete Laws: Uniform, Binomial, Geometric, Negative Binomial, Hypergeometric & Poisson | 35 min | `2D` | `GaltonBoardDiscreteLab` *(Hero Link: `/formulas/statistics-distributions-transforms#special-discrete-distributions`)* |
+| `S.4.2` | `/statistics/special-distributions-reliability/special-continuous-distributions` | Special Continuous Laws: Uniform, Exponential, Gamma, Weibull, Pareto, Beta & Cauchy | 35 min | `2D` | `SpecialContinuousDistributionsLab` *(Linked to `6.1.1`; Hero Link: `/formulas/statistics-distributions-transforms#special-continuous-distributions`)* |
+| `S.4.3` | `/statistics/special-distributions-reliability/normal-distribution-z-scores-qq-plots` | The Normal Distribution, $Z$-Scores, 68–95–99.7 Rule & Q-Q Diagnostics | 25 min | `2D` | `NormalZScoreQQPlotLab` *(Linked to `6.1.1`; Hero Link: `/formulas/statistics-distributions-transforms#special-continuous-distributions`)* |
+| `S.4.4` | `/statistics/special-distributions-reliability/system-reliability-series-parallel` | Reliability Engineering: Survival, Hazard Rate, Series, Parallel & $k$-out-of-$n$ Systems | 30 min | `2D` | `SystemReliabilityLab` *(Hero Link: `/formulas/statistics-distributions-transforms#system-reliability`)* |
+
+### Module S.5: Functions of a Random Variable (`/statistics/functions-of-random-variables`)
+| ID | Route | Chapter Title | Est. | Mode | Interactive Lab (`componentKey`) |
+| :--- | :--- | :--- | :---: | :---: | :--- |
+| `S.5.1` | `/statistics/functions-of-random-variables/distribution-of-function-cdf-jacobian` | Distribution of $Y = g(X)$: CDF Method, Monotone & Many-to-One Branch Transformations | 30 min | `2D` | `FunctionOfRandomVariableLab` *(Linked to `6.1.1`; Hero Link: `/formulas/statistics-distributions-transforms#functions-of-random-variable`)* |
+| `S.5.2` | `/statistics/functions-of-random-variables/probability-integral-transform-simulation` | The Probability Integral Transform & Generalized Inverse-CDF Simulation | 25 min | `2D` | `ProbabilityIntegralTransformLab` *(Hero Link: `/formulas/statistics-distributions-transforms#functions-of-random-variable`)* |
+
+### Module S.6: Joint Distributions, Covariance & Bivariate Normal (`/statistics/joint-distributions`)
+| ID | Route | Chapter Title | Est. | Mode | Interactive Lab (`componentKey`) |
+| :--- | :--- | :--- | :---: | :---: | :--- |
+| `S.6.1` | `/statistics/joint-distributions/joint-pmf-pdf-nonrectangular-marginals` | Joint PMF Tables, Non-Rectangular Joint PDFs & Marginal/Conditional Laws | 35 min | `2D` | `JointPMFPDFSupportLab` *(Linked to `6.1.2`; Hero Link: `/formulas/statistics-distributions-transforms#joint-distributions-bivariate-normal`)* |
+| `S.6.2` | `/statistics/joint-distributions/product-moments-correlation-independence` | Product Moments, Correlation, Total Expectation & Independence vs. Zero Covariance | 30 min | `2D` | `JointMomentsCovarianceLab` *(Linked to `6.1.2`; Hero Link: `/formulas/statistics-distributions-transforms#joint-distributions-bivariate-normal`)* |
+| `S.6.3` | `/statistics/joint-distributions/bivariate-normal-distribution` | The Bivariate Normal Distribution, Conditional Regression & Mahalanobis Ellipses | 30 min | `2D` | `BivariateNormalExplorerLab` *(Linked to `6.1.2`; Hero Link: `/formulas/statistics-distributions-transforms#joint-distributions-bivariate-normal`)* |
+
+### Module S.7: Transformations & Sums of Random Variables (`/statistics/transformations-sums-rvs`)
+| ID | Route | Chapter Title | Est. | Mode | Interactive Lab (`componentKey`) |
+| :--- | :--- | :--- | :---: | :---: | :--- |
+| `S.7.1` | `/statistics/transformations-sums-rvs/bivariate-jacobian-transformations` | 2D Random-Vector Jacobian Transformations $(U, V) = g(X, Y)$ | 30 min | `Dual 2D` | `BivariateJacobianTransformLab` *(Hero Link: `/formulas/statistics-distributions-transforms#transformations-sums-convolution`)* |
+| `S.7.2` | `/statistics/transformations-sums-rvs/sums-of-random-variables-convolution-mgf` | Distributions of Sums of Random Variables: Convolution & MGF Methods | 30 min | `2D` | `SumConvolutionMGFLab` *(Hero Link: `/formulas/statistics-distributions-transforms#transformations-sums-convolution`)* |
+
+### Module S.8: Sampling Distributions & The Central Limit Theorem (`/statistics/sampling-distributions-clt`)
+| ID | Route | Chapter Title | Est. | Mode | Interactive Lab (`componentKey`) |
+| :--- | :--- | :--- | :---: | :---: | :--- |
+| `S.8.1` | `/statistics/sampling-distributions-clt/law-of-large-numbers-central-limit-theorem` | The Law of Large Numbers (LLN) & The Central Limit Theorem (CLT) | 35 min | `2D` | `CentralLimitTheoremAnimatorLab` *(Hero Link: `/formulas/statistics-sampling-estimation#lln-clt-asymptotics`)* |
+| `S.8.2` | `/statistics/sampling-distributions-clt/normal-sampling-distributions-t-chi2-f` | Normal Sampling Laws: $\bar{X} \perp S^2$, $(n-1)S^2/\sigma^2 \sim \chi^2_{n-1}$, Student's $t$, $\chi^2$ & Fisher's $F$ | 35 min | `2D` | `SamplingDistributionsTChi2FLab` *(Hero Link: `/formulas/statistics-sampling-estimation#normal-sampling-distributions`)* |
+
+### Module S.9: Point Estimation & Confidence Intervals (`/statistics/estimation-confidence-intervals`)
+| ID | Route | Chapter Title | Est. | Mode | Interactive Lab (`componentKey`) |
+| :--- | :--- | :--- | :---: | :---: | :--- |
+| `S.9.1` | `/statistics/estimation-confidence-intervals/point-estimation-unbiasedness-mom-mle` | Point Estimation: Unbiasedness, Consistency, Method of Moments (MoM) vs. MLE & MSE | 30 min | `2D` | `MaximumLikelihoodBiasVarianceLab` *(Hero Link: `/formulas/statistics-sampling-estimation#point-estimation-mom-mle`)* |
+| `S.9.2` | `/statistics/estimation-confidence-intervals/normal-confidence-intervals-means-variances` | 1-Sample & 2-Sample Normal Confidence Intervals: Means ($\mu$, $\mu_1-\mu_2$) & Variances ($\sigma^2$, $\sigma_1^2/\sigma_2^2$) | 30 min | `2D` | `ConfidenceIntervalCoverageLab` *(Hero Link: `/formulas/statistics-sampling-estimation#confidence-intervals-normal-proportions`)* |
+| `S.9.3` | `/statistics/estimation-confidence-intervals/proportion-confidence-intervals` | 1-Sample & 2-Sample Confidence Intervals for Proportions (Wald vs. Wilson Score) | 25 min | `2D` | `ProportionConfidenceIntervalLab` *(Hero Link: `/formulas/statistics-sampling-estimation#confidence-intervals-normal-proportions`)* |
+
+### Module S.10: Hypothesis Testing, Categorical Tests & ANOVA (`/statistics/hypothesis-testing-anova`)
+| ID | Route | Chapter Title | Est. | Mode | Interactive Lab (`componentKey`) |
+| :--- | :--- | :--- | :---: | :---: | :--- |
+| `S.10.1` | `/statistics/hypothesis-testing-anova/hypothesis-testing-power-neyman-pearson` | Hypothesis Testing, Critical Regions, Type I/II Errors, Power & Neyman–Pearson Lemma | 35 min | `2D` | `HypothesisPowerOverlapLab` *(Hero Link: `/formulas/statistics-inference-anova#hypothesis-power-neyman-pearson`)* |
+| `S.10.2` | `/statistics/hypothesis-testing-anova/normal-mean-tests-one-two-sample` | 1-Sample & 2-Sample Normal Mean Tests: $Z$, Student's $t$, Paired $t$ & Welch's $t$ | 30 min | `2D` | `TwoSamplePairedWelchLab` *(Hero Link: `/formulas/statistics-inference-anova#normal-mean-variance-proportion-tests`)* |
+| `S.10.3` | `/statistics/hypothesis-testing-anova/variance-and-proportion-hypothesis-tests` | 1- & 2-Sample Variance Tests ($\chi^2$, $F$) & Proportion $Z$-Tests | 30 min | `2D` | `VarianceAndProportionTestsLab` *(Hero Link: `/formulas/statistics-inference-anova#normal-mean-variance-proportion-tests`)* |
+| `S.10.4` | `/statistics/hypothesis-testing-anova/chi-square-goodness-of-fit-contingency-simpson` | Chi-Square Goodness-of-Fit, Contingency Tables & Simpson's Paradox | 30 min | `2D` | `ChiSquareContingencySimpsonLab` *(Hero Link: `/formulas/statistics-inference-anova#chi-square-gof-contingency`)* |
+| `S.10.5` | `/statistics/hypothesis-testing-anova/one-way-anova-f-test-variance-decomposition` | One-Way ANOVA: Between vs. Within Variance & Multiple Comparisons | 30 min | `2D` | `AnovaBetweenWithinLab` *(Hero Link: `/formulas/statistics-inference-anova#one-way-anova-f-test`)* |
+
+### Module S.11: Regression, Regularization & Bayesian Modeling (`/statistics/regression-bayesian-modeling`)
+| ID | Route | Chapter Title | Est. | Mode | Interactive Lab (`componentKey`) |
+| :--- | :--- | :--- | :---: | :---: | :--- |
+| `S.11.1` | `/statistics/regression-bayesian-modeling/correlation-ols-linear-regression` | Correlation ($r$), OLS Linear Regression, $R^2$ & Anscombe's Quartet | 30 min | `2D` | `OLSRegressionAnscombeLab` *(Hero Link: `/formulas/statistics-regression-bayesian#correlation-ols-simple`)* |
+| `S.11.2` | `/statistics/regression-bayesian-modeling/multiple-regression-diagnostics-regularization` | Multiple Linear Regression (3D), Diagnostics & Ridge/Lasso Shrinkage | 35 min | `2D + 3D` | `MultipleRegression3DRegularizationLab` *(Hero Link: `/formulas/statistics-regression-bayesian#multiple-regression-regularization`)* |
+| `S.11.3` | `/statistics/regression-bayesian-modeling/bayesian-updating-bootstrap-mcmc` | Bayesian Conjugate Updating (Prior $\to$ Posterior) & Bootstrap Resampling | 35 min | `2D` | `BayesianUpdatingAndBootstrapLab` *(Hero Link: `/formulas/statistics-regression-bayesian#bayesian-conjugate-bootstrap`)* |
+
+### Volume S Formula Reference Sheets (`/formulas`)
+| Sheet Slug | Canonical Route | Linked Volume S Modules | Scope & Special Verifications |
+| :--- | :--- | :--- | :--- |
+| `statistics-descriptive-probability` | `/formulas/statistics-descriptive-probability` | `S.1`–`S.3` | Density histograms, $L_1/L_2$ optimality, Bessel $(n-1)$, Kolmogorov axioms, Multiplication & Total Probability, Bayes, Discrete/Continuous/Mixed CDF jumps, moments, MGFs & Cauchy caveat, Markov/Chebyshev |
+| `statistics-distributions-transforms` | `/formulas/statistics-distributions-transforms` | `S.4`–`S.7` | 7 discrete & 8 continuous distributions (incl. Cauchy), Series/Parallel/$k$-out-of-$n$ reliability & MTTF, $Y=g(X)$ branches & PIT, non-rectangular supports, $\operatorname{Cov}=0 \not\Rightarrow$ indep., Bivariate Normal, 2D Jacobians & Convolution/MGF additivity |
+| `statistics-sampling-estimation` | `/formulas/statistics-sampling-estimation` | `S.8`–`S.9` | LLN & CLT, Cochran $\bar{X}\perp S^2$ & $(n-1)S^2/\sigma^2\sim\chi^2_{n-1}$, $t/\chi^2/F$, MoM vs. MLE, CRLB, 1/2-sample Normal mean & asymmetric $\chi^2/F$ variance CIs, Wald vs. Wilson/Newcombe proportion CIs |
+| `statistics-inference-anova` | `/formulas/statistics-inference-anova` | `S.10` | Critical/acceptance regions, Type I/II, Power & Neyman–Pearson Lemma, 1/2-sample $Z/t$/Paired/Welch tests, $\chi^2/F$ variance & pooled proportion $Z$-tests, GoF ($k-1-m$) & Simpson's Paradox, One-Way ANOVA |
+| `statistics-regression-bayesian` | `/formulas/statistics-regression-bayesian` | `S.11` | Pearson $r$, OLS $b_1$, $R^2$, confidence vs. prediction bands, normal equations, VIF, Ridge ($L_2$) vs. Lasso ($L_1$) geometry, Beta–Binomial/Normal–Normal conjugate updates & Bootstrap |

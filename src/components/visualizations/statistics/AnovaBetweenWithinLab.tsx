@@ -22,7 +22,7 @@ function fmt(n: number, digits = 2): string {
 }
 
 /**
- * S.5.3 — One-Way ANOVA: Between-Group Signal vs. Within-Group Noise,
+ * S.10.5 — One-Way ANOVA: Between-Group Signal vs. Within-Group Noise,
  * Variance Decomposition (SST = SSB + SSW), Skewed F-Distribution Tail,
  * and Multiple-Comparisons Family-Wise Error Rate Meter.
  */

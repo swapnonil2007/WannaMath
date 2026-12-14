@@ -7,11 +7,22 @@ import {
   binomialCoeff,
   binomialPmf,
   createSeededRng,
+  discreteUniformPmf,
   geometricPmf,
+  hypergeometricPmf,
+  hypergeometricVariance,
+  negativeBinomialPmf,
   poissonPmf,
 } from "./statMath";
 
-type DistFamily = "binomial" | "bernoulli" | "geometric" | "poisson";
+type DistFamily =
+  | "binomial"
+  | "bernoulli"
+  | "geometric"
+  | "negative_binomial"
+  | "hypergeometric"
+  | "discrete_uniform"
+  | "poisson";
 type ChartMode = "pmf" | "cdf";
 
 interface FallingBead {
@@ -28,7 +39,7 @@ function fmt(n: number, digits = 3): string {
 }
 
 /**
- * S.2.3 — Animated Galton Pegboard, Discrete PMF/Step-CDF & Binomial-Poisson Limit Lab.
+ * S.4.1 — Animated Galton Pegboard, Special Discrete Laws & Binomial-Poisson / Hypergeometric Limit Lab.
  */
 export function GaltonBoardDiscreteLab() {
   const [dist, setDist] = useState<DistFamily>("binomial");
@@ -36,7 +47,14 @@ export function GaltonBoardDiscreteLab() {
   const [nTrials, setNTrials] = useState<number>(10);
   const [pSuccess, setPSuccess] = useState<number>(0.5);
   const [lambdaRate, setLambdaRate] = useState<number>(3.2);
+  const [nbSuccesses, setNbSuccesses] = useState<number>(3);
+  const [unifA, setUnifA] = useState<number>(1);
+  const [unifB, setUnifB] = useState<number>(6);
+  const [hypPopN, setHypPopN] = useState<number>(30);
+  const [hypSuccK, setHypSuccK] = useState<number>(12);
+  const [hypDrawN, setHypDrawN] = useState<number>(8);
   const [overlayPoisson, setOverlayPoisson] = useState<boolean>(false);
+  const [overlayBinomialHyp, setOverlayBinomialHyp] = useState<boolean>(false);
   const [isStreaming, setIsStreaming] = useState<boolean>(false);
   const [lastArrivals, setLastArrivals] = useState<number[]>([]);
 
@@ -62,6 +80,13 @@ export function GaltonBoardDiscreteLab() {
     resetTallies();
   };
 
+  // Clamped Hypergeometric params
+  const safeHypN = Math.max(1, Math.floor(hypPopN));
+  const safeHypK = Math.max(0, Math.min(safeHypN, Math.floor(hypSuccK)));
+  const safeHypDraw = Math.max(1, Math.min(safeHypN, Math.floor(hypDrawN)));
+  const safeUnifA = Math.floor(unifA);
+  const safeUnifB = Math.max(safeUnifA, Math.floor(unifB));
+
   // Support range & exact theoretical PMF + moments
   const theory = useMemo(() => {
     let minK = 0;
@@ -84,6 +109,27 @@ export function GaltonBoardDiscreteLab() {
       maxK = Math.min(28, Math.max(10, Math.ceil(5 / Math.max(0.1, pSuccess))));
       mean = 1 / Math.max(0.05, pSuccess);
       variance = (1 - pSuccess) / (pSuccess * pSuccess);
+    } else if (dist === "negative_binomial") {
+      minK = 0;
+      const nbMean = (nbSuccesses * (1 - pSuccess)) / Math.max(0.05, pSuccess);
+      const nbStd = Math.sqrt(
+        (nbSuccesses * (1 - pSuccess)) / (Math.max(0.05, pSuccess) * Math.max(0.05, pSuccess))
+      );
+      maxK = Math.min(32, Math.max(10, Math.ceil(nbMean + 3.5 * nbStd + 2)));
+      mean = nbMean;
+      variance = nbStd * nbStd;
+    } else if (dist === "hypergeometric") {
+      minK = Math.max(0, safeHypDraw + safeHypK - safeHypN);
+      maxK = Math.min(safeHypDraw, safeHypK);
+      const pRatio = safeHypK / safeHypN;
+      mean = safeHypDraw * pRatio;
+      variance = hypergeometricVariance(safeHypN, safeHypK, safeHypDraw);
+    } else if (dist === "discrete_uniform") {
+      minK = safeUnifA;
+      maxK = safeUnifB;
+      const m = safeUnifB - safeUnifA + 1;
+      mean = 0.5 * (safeUnifA + safeUnifB);
+      variance = (m * m - 1) / 12;
     } else {
       minK = 0;
       maxK = Math.min(28, Math.max(12, Math.ceil(lambdaRate + 4 * Math.sqrt(lambdaRate) + 3)));
@@ -95,7 +141,7 @@ export function GaltonBoardDiscreteLab() {
       k: number;
       pmf: number;
       cdf: number;
-      poissonApprox: number;
+      overlayApprox: number;
     }> = [];
     let runningCdf = 0;
     for (let k = minK; k <= maxK; k++) {
@@ -103,16 +149,30 @@ export function GaltonBoardDiscreteLab() {
       if (dist === "bernoulli") pmf = bernoulliPmf(k, pSuccess);
       else if (dist === "binomial") pmf = binomialPmf(k, nTrials, pSuccess);
       else if (dist === "geometric") pmf = geometricPmf(k, pSuccess);
+      else if (dist === "negative_binomial")
+        pmf = negativeBinomialPmf(k, nbSuccesses, pSuccess);
+      else if (dist === "hypergeometric")
+        pmf = hypergeometricPmf(k, safeHypN, safeHypK, safeHypDraw);
+      else if (dist === "discrete_uniform")
+        pmf = discreteUniformPmf(k, safeUnifA, safeUnifB);
       else pmf = poissonPmf(k, lambdaRate);
       runningCdf = Math.min(1, runningCdf + pmf);
-      const poissonApprox =
-        dist === "binomial" ? poissonPmf(k, nTrials * pSuccess) : 0;
-      items.push({ k, pmf, cdf: runningCdf, poissonApprox });
+      const overlayApprox =
+        dist === "binomial"
+          ? poissonPmf(k, nTrials * pSuccess)
+          : dist === "hypergeometric"
+          ? binomialPmf(k, safeHypDraw, safeHypK / safeHypN)
+          : 0;
+      items.push({ k, pmf, cdf: runningCdf, overlayApprox });
     }
+
+    const showOverlay =
+      (dist === "binomial" && overlayPoisson) ||
+      (dist === "hypergeometric" && overlayBinomialHyp);
 
     const peakPmf = Math.max(
       0.08,
-      ...items.map((it) => Math.max(it.pmf, overlayPoisson ? it.poissonApprox : 0))
+      ...items.map((it) => Math.max(it.pmf, showOverlay ? it.overlayApprox : 0))
     );
 
     return {
@@ -124,7 +184,20 @@ export function GaltonBoardDiscreteLab() {
       items,
       peakPmf,
     };
-  }, [dist, nTrials, pSuccess, lambdaRate, overlayPoisson]);
+  }, [
+    dist,
+    nTrials,
+    pSuccess,
+    lambdaRate,
+    nbSuccesses,
+    safeUnifA,
+    safeUnifB,
+    safeHypN,
+    safeHypK,
+    safeHypDraw,
+    overlayPoisson,
+    overlayBinomialHyp,
+  ]);
 
   const totalSamples = useMemo(
     () => Object.values(empiricalCounts).reduce((a, b) => a + b, 0),
@@ -150,6 +223,34 @@ export function GaltonBoardDiscreteLab() {
         k++;
       }
       return k;
+    }
+    if (dist === "negative_binomial") {
+      let successes = 0;
+      let failures = 0;
+      while (successes < nbSuccesses && failures < 120) {
+        if (rng() < pSuccess) successes++;
+        else failures++;
+      }
+      return failures;
+    }
+    if (dist === "hypergeometric") {
+      // Exact Fisher-Yates partial draw without replacement
+      let remSucc = safeHypK;
+      let remPop = safeHypN;
+      let hits = 0;
+      for (let i = 0; i < safeHypDraw; i++) {
+        if (remPop <= 0) break;
+        if (rng() < remSucc / remPop) {
+          hits++;
+          remSucc--;
+        }
+        remPop--;
+      }
+      return hits;
+    }
+    if (dist === "discrete_uniform") {
+      const m = safeUnifB - safeUnifA + 1;
+      return safeUnifA + Math.min(m - 1, Math.floor(rng() * m));
     }
     // Knuth exact Poisson sampler
     const L = Math.exp(-lambdaRate);
@@ -248,6 +349,30 @@ export function GaltonBoardDiscreteLab() {
             let k = 1;
             while (rng() >= pSuccess && k < 100) k++;
             val = k;
+          } else if (dist === "negative_binomial") {
+            let successes = 0;
+            let failures = 0;
+            while (successes < nbSuccesses && failures < 120) {
+              if (rng() < pSuccess) successes++;
+              else failures++;
+            }
+            val = failures;
+          } else if (dist === "hypergeometric") {
+            let remSucc = safeHypK;
+            let remPop = safeHypN;
+            let hits = 0;
+            for (let i = 0; i < safeHypDraw; i++) {
+              if (remPop <= 0) break;
+              if (rng() < remSucc / remPop) {
+                hits++;
+                remSucc--;
+              }
+              remPop--;
+            }
+            val = hits;
+          } else if (dist === "discrete_uniform") {
+            const m = safeUnifB - safeUnifA + 1;
+            val = safeUnifA + Math.min(m - 1, Math.floor(rng() * m));
           } else {
             const L = Math.exp(-lambdaRate);
             let k = 0;
@@ -298,7 +423,20 @@ export function GaltonBoardDiscreteLab() {
 
     rafId = requestAnimationFrame(frame);
     return () => cancelAnimationFrame(rafId);
-  }, [isStreaming, hasActiveBeads, dist, nTrials, pSuccess, lambdaRate]);
+  }, [
+    isStreaming,
+    hasActiveBeads,
+    dist,
+    nTrials,
+    pSuccess,
+    lambdaRate,
+    nbSuccesses,
+    safeUnifA,
+    safeUnifB,
+    safeHypN,
+    safeHypK,
+    safeHypDraw,
+  ]);
 
   // SVG dimensions for PMF/CDF Chart
   const chartW = 540;
@@ -337,10 +475,10 @@ export function GaltonBoardDiscreteLab() {
       <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3 border-b border-[var(--border-subtle)] pb-2.5">
         <div>
           <span className="text-[11px] font-tabular-mono uppercase tracking-wider text-[var(--math-ink-z)] block">
-            Interactive Laboratory S.2.3 • Discrete Laws &amp; Rare-Event Convergence
+            Interactive Laboratory S.4.1 • Special Discrete Laws &amp; Rare-Event Convergence
           </span>
           <h2 className="font-math-serif text-lg sm:text-xl font-semibold text-[var(--text-primary)]">
-            Galton Pegboard, PMF / Step-CDF &amp; Binomial → Poisson Limit
+            Galton Pegboard, Special Discrete Laws &amp; Binomial → Poisson Limit
           </h2>
         </div>
 
@@ -348,7 +486,10 @@ export function GaltonBoardDiscreteLab() {
           {[
             { id: "binomial" as const, label: "Binomial(n, p)" },
             { id: "bernoulli" as const, label: "Bernoulli(p)" },
-            { id: "geometric" as const, label: "Geometric(p)" },
+            { id: "discrete_uniform" as const, label: "Uniform{a..b}" },
+            { id: "geometric" as const, label: "Geometric (k ≥ 1)" },
+            { id: "negative_binomial" as const, label: "NegBin (k ≥ 0)" },
+            { id: "hypergeometric" as const, label: "Hypergeom(N,K,n)" },
             { id: "poisson" as const, label: "Poisson(λ)" },
           ].map((tab) => (
             <button
@@ -397,7 +538,10 @@ export function GaltonBoardDiscreteLab() {
           </label>
         )}
 
-        {dist !== "poisson" && (
+        {(dist === "binomial" ||
+          dist === "bernoulli" ||
+          dist === "geometric" ||
+          dist === "negative_binomial") && (
           <label className="p-2.5 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] space-y-1 block">
             <div className="flex items-center justify-between text-xs font-tabular-mono tabular-nums">
               <span className="text-[var(--math-ink-y)] font-semibold">
@@ -409,7 +553,7 @@ export function GaltonBoardDiscreteLab() {
             </div>
             <input
               type="range"
-              min={0.05}
+              min={0.08}
               max={0.95}
               step={0.01}
               value={pSuccess}
@@ -422,6 +566,160 @@ export function GaltonBoardDiscreteLab() {
               className="w-full accent-[#96B898] cursor-pointer"
             />
           </label>
+        )}
+
+        {dist === "negative_binomial" && (
+          <label className="p-2.5 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] space-y-1 block">
+            <div className="flex items-center justify-between text-xs font-tabular-mono tabular-nums">
+              <span className="text-[var(--math-ink-x)] font-semibold">
+                Target Successes (r)
+              </span>
+              <span className="font-semibold text-[var(--text-primary)]">
+                r = {nbSuccesses}
+              </span>
+            </div>
+            <input
+              type="range"
+              min={1}
+              max={8}
+              step={1}
+              value={nbSuccesses}
+              onChange={(e) => {
+                setIsStreaming(false);
+                setNbSuccesses(Number(e.target.value));
+                resetTallies();
+              }}
+              aria-label="Target number of successes r for Negative Binomial"
+              className="w-full accent-[#8D9FCE] cursor-pointer"
+            />
+          </label>
+        )}
+
+        {dist === "discrete_uniform" && (
+          <>
+            <label className="p-2.5 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] space-y-1 block">
+              <div className="flex items-center justify-between text-xs font-tabular-mono tabular-nums">
+                <span className="text-[var(--math-ink-x)] font-semibold">
+                  Lower Integer (a)
+                </span>
+                <span className="font-semibold text-[var(--text-primary)]">
+                  a = {safeUnifA}
+                </span>
+              </div>
+              <input
+                type="range"
+                min={-4}
+                max={4}
+                step={1}
+                value={safeUnifA}
+                onChange={(e) => {
+                  const nextA = Number(e.target.value);
+                  setIsStreaming(false);
+                  setUnifA(nextA);
+                  if (unifB < nextA) setUnifB(nextA);
+                  resetTallies();
+                }}
+                aria-label="Discrete uniform lower bound a"
+                className="w-full accent-[#8D9FCE] cursor-pointer"
+              />
+            </label>
+            <label className="p-2.5 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] space-y-1 block">
+              <div className="flex items-center justify-between text-xs font-tabular-mono tabular-nums">
+                <span className="text-[var(--math-ink-y)] font-semibold">
+                  Upper Integer (b)
+                </span>
+                <span className="font-semibold text-[var(--text-primary)]">
+                  b = {safeUnifB}
+                </span>
+              </div>
+              <input
+                type="range"
+                min={safeUnifA}
+                max={safeUnifA + 12}
+                step={1}
+                value={safeUnifB}
+                onChange={(e) => {
+                  setIsStreaming(false);
+                  setUnifB(Number(e.target.value));
+                  resetTallies();
+                }}
+                aria-label="Discrete uniform upper bound b"
+                className="w-full accent-[#96B898] cursor-pointer"
+              />
+            </label>
+          </>
+        )}
+
+        {dist === "hypergeometric" && (
+          <>
+            <label className="p-2.5 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] space-y-1 block">
+              <div className="flex items-center justify-between text-xs font-tabular-mono tabular-nums">
+                <span className="text-[var(--math-ink-x)] font-semibold">
+                  Population Size (N)
+                </span>
+                <span className="font-semibold text-[var(--text-primary)]">
+                  N = {safeHypN}
+                </span>
+              </div>
+              <input
+                type="range"
+                min={1}
+                max={60}
+                step={1}
+                value={safeHypN}
+                onChange={(e) => {
+                  const nextN = Number(e.target.value);
+                  setIsStreaming(false);
+                  setHypPopN(nextN);
+                  setHypSuccK((prev) => Math.min(prev, nextN));
+                  setHypDrawN((prev) => Math.min(prev, nextN));
+                  resetTallies();
+                }}
+                aria-label="Hypergeometric population size N"
+                className="w-full accent-[#8D9FCE] cursor-pointer"
+              />
+            </label>
+            <label className="p-2.5 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] space-y-1 block">
+              <div className="flex items-center justify-between text-xs font-tabular-mono tabular-nums">
+                <span className="text-[var(--math-ink-y)] font-semibold">
+                  Successes in Urn (K) &amp; Draws (n)
+                </span>
+                <span className="font-semibold text-[var(--text-primary)]">
+                  K={safeHypK}, n={safeHypDraw}
+                </span>
+              </div>
+              <div className="grid grid-cols-2 gap-2">
+                <input
+                  type="range"
+                  min={0}
+                  max={safeHypN}
+                  step={1}
+                  value={safeHypK}
+                  onChange={(e) => {
+                    setIsStreaming(false);
+                    setHypSuccK(Number(e.target.value));
+                    resetTallies();
+                  }}
+                  aria-label="Hypergeometric success count K in population"
+                  className="w-full accent-[#96B898] cursor-pointer"
+                />
+                <input
+                  type="range"
+                  min={1}
+                  max={safeHypN}
+                  step={1}
+                  value={safeHypDraw}
+                  onChange={(e) => {
+                    setIsStreaming(false);
+                    setHypDrawN(Number(e.target.value));
+                    resetTallies();
+                  }}
+                  aria-label="Hypergeometric sample size n"
+                  className="w-full accent-[#029091] cursor-pointer"
+                />
+              </div>
+            </label>
+          </>
         )}
 
         {dist === "poisson" && (
@@ -451,7 +749,7 @@ export function GaltonBoardDiscreteLab() {
           </label>
         )}
 
-        {/* Poisson Limit & Quick Presets */}
+        {/* Poisson / Hypergeometric Limit & Quick Presets */}
         <div className="p-2.5 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] flex flex-wrap items-center justify-between gap-2 text-[11px] font-tabular-mono">
           {dist === "binomial" ? (
             <>
@@ -483,9 +781,40 @@ export function GaltonBoardDiscreteLab() {
                 Rare-Event (30, 0.06)
               </button>
             </>
+          ) : dist === "hypergeometric" ? (
+            <>
+              <button
+                type="button"
+                aria-pressed={overlayBinomialHyp}
+                onClick={() => setOverlayBinomialHyp((v) => !v)}
+                className={`px-2 py-1 border cursor-pointer ${
+                  overlayBinomialHyp
+                    ? "border-[var(--math-ink-sweep)] bg-[#D35323]/15 text-[var(--math-ink-sweep)] font-semibold"
+                    : "border-[var(--border-subtle)] text-[var(--text-secondary)]"
+                }`}
+              >
+                {overlayBinomialHyp
+                  ? `Binomial(${safeHypDraw}, ${(safeHypK / safeHypN).toFixed(2)}) ON`
+                  : "Overlay Binomial(n, K/N)"}
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  setIsStreaming(false);
+                  setHypPopN(60);
+                  setHypSuccK(24);
+                  setHypDrawN(6);
+                  setOverlayBinomialHyp(true);
+                  resetTallies();
+                }}
+                className="px-2 py-1 border border-[var(--border-subtle)] hover:border-[var(--math-ink-y)] text-[var(--math-ink-y)] cursor-pointer"
+              >
+                Large N Limit (N=60)
+              </button>
+            </>
           ) : (
             <span className="text-[var(--text-muted)]">
-              Use the Pegboard / Mechanism stage buttons below to drop trials and watch empirical bars match theory.
+              Use the Mechanism stage buttons below to drop trials and watch empirical bars match theory.
             </span>
           )}
         </div>
@@ -502,7 +831,13 @@ export function GaltonBoardDiscreteLab() {
                 : dist === "bernoulli"
                 ? "Bernoulli Flip"
                 : dist === "geometric"
-                ? "First Success Wait"
+                ? "Geometric (k ≥ 1 trials)"
+                : dist === "negative_binomial"
+                ? `NegBin (k ≥ 0 failures, r=${nbSuccesses})`
+                : dist === "hypergeometric"
+                ? `Urn Draw (N=${safeHypN}, K=${safeHypK}, n=${safeHypDraw})`
+                : dist === "discrete_uniform"
+                ? `Uniform {${safeUnifA}..${safeUnifB}}`
                 : "Poisson Arrivals"}{" "}
               • <strong className="text-[var(--math-ink-z)]">n={totalSamples}</strong>
             </span>
@@ -690,9 +1025,65 @@ export function GaltonBoardDiscreteLab() {
                     </div>
                   </div>
                   <p className="text-xs font-math-serif text-[var(--text-secondary)] leading-relaxed">
-                    Wait <code>k = 1, 2, 3, ...</code> coin flips until your <strong>very first</strong>{" "}
-                    success. Past failures never &ldquo;build up&rdquo; luck—on trial #6, the coin still behaves
-                    as if you just started!
+                    <strong>Trials until 1st success (k ≥ 1):</strong> Wait <code>k = 1, 2, 3, ...</code> coin flips
+                    until your very first success (contrast with Negative Binomial, which counts{" "}
+                    <code>k ≥ 0</code> failures before <KaTeXMath math="r" /> successes). Past failures never build up luck!
+                  </p>
+                </>
+              ) : dist === "negative_binomial" ? (
+                <>
+                  <div className="space-y-2">
+                    <span className="text-xs font-tabular-mono font-semibold text-[var(--math-ink-lower)] block">
+                      Failures k ≥ 0 Before r={nbSuccesses} Successes
+                    </span>
+                    <div className="p-2 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] text-xs overflow-x-auto">
+                      <KaTeXMath
+                        math="P(X = k) = \binom{k + r - 1}{k} p^r (1-p)^k, \quad k \ge 0"
+                        block
+                      />
+                    </div>
+                  </div>
+                  <p className="text-xs font-math-serif text-[var(--text-secondary)] leading-relaxed">
+                    <strong>Failures convention (<KaTeXMath math="k \ge 0" />):</strong> Counts how many failures occur before collecting{" "}
+                    <KaTeXMath math={`r = ${nbSuccesses}`} /> successes (unlike Geometric, which counts total trials{" "}
+                    <KaTeXMath math="k \ge 1" />). At <KaTeXMath math="r = 1" />, <KaTeXMath math="X = \text{Geom}_{\text{trials}} - 1" />.
+                  </p>
+                </>
+              ) : dist === "hypergeometric" ? (
+                <>
+                  <div className="space-y-2">
+                    <span className="text-xs font-tabular-mono font-semibold text-[var(--math-ink-sweep)] block">
+                      Sampling Without Replacement (Finite Population N={safeHypN})
+                    </span>
+                    <div className="p-2 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] text-xs overflow-x-auto">
+                      <KaTeXMath
+                        math="\operatorname{Var}(X) = n\frac{K}{N}\left(1-\frac{K}{N}\right)\frac{N-n}{N-1}"
+                        block
+                      />
+                    </div>
+                  </div>
+                  <p className="text-xs font-math-serif text-[var(--text-secondary)] leading-relaxed">
+                    {safeHypN <= 1
+                      ? "Degenerate N = 1 urn: every draw exhausts the single item, so Var(X) = 0 (zero-variance guard active)."
+                      : "Draws without replacement shrink variance by the finite-population correction (N−n)/(N−1). Toggle Overlay Binomial(n, K/N) as N grows!"}
+                  </p>
+                </>
+              ) : dist === "discrete_uniform" ? (
+                <>
+                  <div className="space-y-2">
+                    <span className="text-xs font-tabular-mono font-semibold text-[var(--math-ink-x)] block">
+                      Equally Likely Integers {`{${safeUnifA}, ..., ${safeUnifB}}`}
+                    </span>
+                    <div className="p-2 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] text-xs overflow-x-auto">
+                      <KaTeXMath
+                        math="P(X = k) = \frac{1}{b - a + 1}, \qquad \operatorname{Var}(X) = \frac{(b-a+1)^2 - 1}{12}"
+                        block
+                      />
+                    </div>
+                  </div>
+                  <p className="text-xs font-math-serif text-[var(--text-secondary)] leading-relaxed">
+                    Every integer in <KaTeXMath math={`\\{${safeUnifA}, \\dots, ${safeUnifB}\\}`} /> carries identical mass{" "}
+                    <KaTeXMath math={`1/${safeUnifB - safeUnifA + 1}`} />, producing a flat PMF and linear-staircase CDF.
                   </p>
                 </>
               ) : (
@@ -854,10 +1245,11 @@ export function GaltonBoardDiscreteLab() {
                         fill="#8D9FCE"
                       />
 
-                      {/* Optional Poisson Overlay Diamond */}
-                      {dist === "binomial" && overlayPoisson && (
+                      {/* Optional Poisson / Binomial Overlay Diamond */}
+                      {((dist === "binomial" && overlayPoisson) ||
+                        (dist === "hypergeometric" && overlayBinomialHyp)) && (
                         <polygon
-                          points={`${cx},${toChartY(it.poissonApprox) - 4.5} ${cx + 4.5},${toChartY(it.poissonApprox)} ${cx},${toChartY(it.poissonApprox) + 4.5} ${cx - 4.5},${toChartY(it.poissonApprox)}`}
+                          points={`${cx},${toChartY(it.overlayApprox) - 4.5} ${cx + 4.5},${toChartY(it.overlayApprox)} ${cx},${toChartY(it.overlayApprox) + 4.5} ${cx - 4.5},${toChartY(it.overlayApprox)}`}
                           fill="#D35323"
                           stroke="var(--bg-panel)"
                           strokeWidth={0.7}
@@ -960,7 +1352,13 @@ export function GaltonBoardDiscreteLab() {
             {dist === "binomial"
               ? `n · p = ${nTrials} × ${pSuccess.toFixed(2)}`
               : dist === "geometric"
-              ? `1 / p = 1 / ${pSuccess.toFixed(2)}`
+              ? `1 / p = 1 / ${pSuccess.toFixed(2)} (trials k ≥ 1)`
+              : dist === "negative_binomial"
+              ? `r(1−p)/p (failures k ≥ 0)`
+              : dist === "hypergeometric"
+              ? `n · (K/N) = ${safeHypDraw} × ${(safeHypK / safeHypN).toFixed(2)}`
+              : dist === "discrete_uniform"
+              ? `(a + b) / 2 = (${safeUnifA} + ${safeUnifB}) / 2`
               : dist === "poisson"
               ? `λ = ${lambdaRate.toFixed(1)}`
               : `p = ${pSuccess.toFixed(2)}`}
@@ -979,6 +1377,14 @@ export function GaltonBoardDiscreteLab() {
               ? `np(1−p) • Center bin C(${nTrials},${Math.round(nTrials * pSuccess)})=${binomialCoeff(nTrials, Math.round(nTrials * pSuccess))}`
               : dist === "geometric"
               ? `(1 − p) / p²`
+              : dist === "negative_binomial"
+              ? `r(1 − p) / p²`
+              : dist === "hypergeometric"
+              ? safeHypN <= 1
+                ? "N = 1 → Var(X) = 0 (finite-pop guard)"
+                : `np(1−p)·(N−n)/(N−1)`
+              : dist === "discrete_uniform"
+              ? `((b−a+1)² − 1) / 12`
               : dist === "poisson"
               ? `Equal to Mean: Var(X) = λ`
               : `p(1 − p)`}

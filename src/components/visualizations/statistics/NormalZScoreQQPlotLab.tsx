@@ -92,7 +92,7 @@ function fmt(n: number, digits = 2): string {
 }
 
 /**
- * S.3.1 — Normal Bell Curve, Z-Score Standardization & Q-Q Plot Diagnostic Lab.
+ * S.4.3 — Normal Bell Curve, Z-Score Standardization & Q-Q Plot Diagnostic Lab.
  */
 export function NormalZScoreQQPlotLab() {
   const [curvePreset, setCurvePreset] = useState<CurvePresetId>("heights");
@@ -264,7 +264,7 @@ export function NormalZScoreQQPlotLab() {
       <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3 border-b border-[var(--border-subtle)] pb-2.5">
         <div>
           <span className="text-[11px] font-tabular-mono uppercase tracking-wider text-[var(--math-ink-x)] block">
-            Interactive Laboratory S.3.1 • Unitless Ruler &amp; Normality Diagnostics
+            Interactive Laboratory S.4.3 • Unitless Ruler &amp; Normality Diagnostics
           </span>
           <h2 className="font-math-serif text-lg sm:text-xl font-semibold text-[var(--text-primary)]">
             Normal Curve (<KaTeXMath math="\mu, \sigma" />), Z-Scores &amp; Q-Q Plots
@@ -375,19 +375,28 @@ export function NormalZScoreQQPlotLab() {
                   { label: "±2σ (95.4%)", a: -2, b: 2 },
                   { label: "±3σ (99.7%)", a: -3, b: 3 },
                   { label: "Z ≥ 1.96 (2.5%)", a: 1.96, b: 3.6 },
-                ].map((btn) => (
-                  <button
-                    key={btn.label}
-                    type="button"
-                    onClick={() => {
-                      setZLeft(btn.a);
-                      setZRight(btn.b);
-                    }}
-                    className="px-2 py-0.5 border border-[var(--border-subtle)] bg-[var(--bg-panel)] hover:border-[var(--math-ink-z)] text-[11px] font-tabular-mono text-[var(--text-primary)] cursor-pointer"
-                  >
-                    {btn.label}
-                  </button>
-                ))}
+                ].map((btn) => {
+                  const activeRule =
+                    Math.abs(zLeft - btn.a) < 1e-3 && Math.abs(zRight - btn.b) < 1e-3;
+                  return (
+                    <button
+                      key={btn.label}
+                      type="button"
+                      aria-pressed={activeRule}
+                      onClick={() => {
+                        setZLeft(btn.a);
+                        setZRight(btn.b);
+                      }}
+                      className={`px-2 py-0.5 border text-[11px] font-tabular-mono cursor-pointer ${
+                        activeRule
+                          ? "border-[var(--math-ink-z)] bg-[#029091]/20 text-[var(--text-primary)] font-semibold"
+                          : "border-[var(--border-subtle)] bg-[var(--bg-panel)] hover:border-[var(--math-ink-z)] text-[var(--text-primary)]"
+                      }`}
+                    >
+                      {btn.label}
+                    </button>
+                  );
+                })}
               </div>
               <span className="text-xs font-tabular-mono tabular-nums font-semibold text-[var(--math-ink-z)]">
                 Shaded = {(probMass * 100).toFixed(2)}%

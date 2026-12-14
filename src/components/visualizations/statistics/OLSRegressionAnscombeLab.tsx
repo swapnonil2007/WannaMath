@@ -111,7 +111,7 @@ function fmt(n: number, digits = 2): string {
 }
 
 /**
- * S.6.1 — Interactive OLS Linear Regression, Squared Residuals,
+ * S.11.1 — Interactive OLS Linear Regression, Squared Residuals,
  * Confidence vs. Prediction Bands, Residual Plot, and Anscombe's Quartet.
  */
 export function OLSRegressionAnscombeLab() {

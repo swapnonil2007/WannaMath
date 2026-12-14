@@ -215,3 +215,19 @@ export function getPrerequisiteChapters(
     )
     .filter((item): item is ResolvedChapterContext => Boolean(item));
 }
+
+export function getRelatedChapters(
+  chapterIdOrSlug: string
+): ResolvedChapterContext[] {
+  const current = getChapterById(chapterIdOrSlug);
+  if (!current || !current.chapter.relatedChapters?.length) return [];
+  const all = getAllResolvedChapters();
+  return current.chapter.relatedChapters
+    .map((relatedId) =>
+      all.find(
+        (item) =>
+          item.chapter.id === relatedId || item.chapter.slug === relatedId
+      )
+    )
+    .filter((item): item is ResolvedChapterContext => Boolean(item));
+}

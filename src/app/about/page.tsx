@@ -16,6 +16,7 @@ import {
 import { JsonLd } from "@/components/seo/JsonLd";
 import { buildAboutJsonLd } from "@/lib/seo/structuredData";
 import { buildPageMetadata } from "@/lib/seo/siteConfig";
+import { Doodle } from "@/components/doodles/Doodle";
 
 export const metadata: Metadata = buildPageMetadata({
   title: "About",
@@ -42,22 +43,32 @@ export default function AboutPage() {
 
       {/* Hero / Project Mission */}
       <section className="space-y-6">
-        <div className="max-w-3xl space-y-3">
-          <span className="px-2.5 py-1 border border-[var(--border-strong)] bg-[var(--bg-panel)] text-xs font-tabular-mono text-[var(--math-ink-grid)] inline-block">
-            INTERACTIVE TEXTBOOK • VOLUMES I–VI &amp; STATISTICS
-          </span>
-          <h1 className="font-math-serif text-4xl sm:text-5xl font-semibold text-[var(--text-primary)]">
-            About wanna math
-          </h1>
-          <p className="font-math-serif text-lg text-[var(--text-secondary)] leading-relaxed">
-            <strong>wanna math</strong> is an interactive engineering
-            mathematics and statistics learning platform organized across six
-            core volumes — spanning 85 chapters and 104 synchronized 2D/3D
-            laboratories (plus 20 verified formula reference sheets and an
-            18-chapter Statistics Volume) from single-variable calculus through
-            multivariable vector calculus, linear algebra, differential
-            equations, complex transforms, and numerical methods.
-          </p>
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-6">
+          <div className="max-w-3xl space-y-3">
+            <span className="px-2.5 py-1 border border-[var(--border-strong)] bg-[var(--bg-panel)] text-xs font-tabular-mono text-[var(--math-ink-grid)] inline-block">
+              INTERACTIVE TEXTBOOK • VOLUMES I–VI &amp; STATISTICS
+            </span>
+            <h1 className="font-math-serif text-4xl sm:text-5xl font-semibold text-[var(--text-primary)]">
+              About wanna math
+            </h1>
+            <p className="font-math-serif text-lg text-[var(--text-secondary)] leading-relaxed">
+              <strong>wanna math</strong> is an interactive engineering
+              mathematics and statistics learning platform organized across six
+              core volumes — spanning 85 chapters and 104 synchronized 2D/3D
+              laboratories (plus 22 verified formula reference sheets and a
+              31-chapter Statistics Volume) from single-variable calculus through
+              multivariable vector calculus, linear algebra, differential
+              equations, complex transforms, and numerical methods.
+            </p>
+          </div>
+          <Doodle
+            id="hello"
+            maxWidth={220}
+            maxHeight={160}
+            eager
+            whisperAlign="right"
+            className="hidden sm:inline-flex sm:max-w-[135px] md:max-w-[175px] lg:max-w-none"
+          />
         </div>
 
         {/* Mission & Pedagogy */}
@@ -110,14 +121,24 @@ export default function AboutPage() {
 
         {/* Explore Curriculum Bar */}
         <div className="border border-[var(--border-subtle)] bg-[var(--bg-panel)] p-5 flex flex-wrap items-center justify-between gap-4">
-          <div className="space-y-1 max-w-2xl">
-            <h2 className="font-math-serif text-lg font-semibold text-[var(--text-primary)]">
-              Explore the Complete Curriculum &amp; Formula Library
-            </h2>
-            <p className="font-math-serif text-sm text-[var(--text-secondary)]">
-              Jump directly to verified reference sheets or browse every
-              volume, module, and interactive playground across the full syllabus.
-            </p>
+          <div className="flex items-center gap-4 max-w-2xl">
+            <Doodle
+              id="hand-offering-biscuit"
+              maxWidth={96}
+              maxHeight={96}
+              whisper="Have a biscuit while you study!"
+              whisperAlign="left"
+              className="hidden md:inline-flex"
+            />
+            <div className="space-y-1">
+              <h2 className="font-math-serif text-lg font-semibold text-[var(--text-primary)]">
+                Explore the Complete Curriculum &amp; Formula Library
+              </h2>
+              <p className="font-math-serif text-sm text-[var(--text-secondary)]">
+                Jump directly to verified reference sheets or browse every
+                volume, module, and interactive playground across the full syllabus.
+              </p>
+            </div>
           </div>
           <div className="flex flex-wrap items-center gap-3">
             <Link
@@ -140,13 +161,23 @@ export default function AboutPage() {
 
       {/* Creator & Developer Section */}
       <section className="space-y-4">
-        <div className="border-b border-[var(--border-subtle)] pb-3">
-          <span className="text-xs font-tabular-mono uppercase tracking-wider text-[var(--math-ink-y)] block">
-            Creator &amp; Developer
-          </span>
-          <h2 className="font-math-serif text-2xl sm:text-3xl font-semibold text-[var(--text-primary)] mt-1">
-            About the Creator
-          </h2>
+        <div className="flex items-center gap-4 border-b border-[var(--border-subtle)] pb-3">
+          <Doodle
+            id="sailing-ship"
+            maxWidth={108}
+            maxHeight={86}
+            whisper="I'm Captain Davy Jones btw, and I sail the seas of math! (yay!)"
+            whisperAlign="left"
+            className="hidden sm:inline-flex"
+          />
+          <div>
+            <span className="text-xs font-tabular-mono uppercase tracking-wider text-[var(--math-ink-y)] block">
+              Creator &amp; Developer
+            </span>
+            <h2 className="font-math-serif text-2xl sm:text-3xl font-semibold text-[var(--text-primary)] mt-1">
+              About the Creator
+            </h2>
+          </div>
         </div>
 
         <div className="border border-[var(--border-strong)] bg-[var(--bg-panel)] p-6 sm:p-8">

@@ -114,7 +114,7 @@ function fmt(n: number, digits = 2): string {
 }
 
 /**
- * S.6.2 — 3D Multiple Regression Plane (ThreeOrbitViewport) synchronized
+ * S.11.2 — 3D Multiple Regression Plane (ThreeOrbitViewport) synchronized
  * with 2D (β₁, β₂) Ridge L₂ Circle vs. Lasso L₁ Diamond Constraint Geometry.
  */
 export function MultipleRegression3DRegularizationLab() {

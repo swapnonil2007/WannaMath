@@ -12,6 +12,8 @@ import { JsonLd } from "@/components/seo/JsonLd";
 import { buildFormulasIndexJsonLd } from "@/lib/seo/structuredData";
 import { buildPageMetadata } from "@/lib/seo/siteConfig";
 import { getAdaptiveAccentInk } from "@/lib/accentInk";
+import { Doodle } from "@/components/doodles/Doodle";
+import { getVolumeMascot } from "@/lib/doodles/placements";
 
 export const metadata: Metadata = buildPageMetadata({
   title: "Calculus & Engineering Math Formula Reference Sheets",
@@ -23,36 +25,49 @@ export const metadata: Metadata = buildPageMetadata({
 function FormulaSheetGroup({
   heading,
   volumeRoute,
+  volumeSlug,
   volumeAccentHex,
   subtitle,
   sheets,
 }: {
   heading: string;
   volumeRoute: string;
+  volumeSlug: string;
   volumeAccentHex: string;
   subtitle: string;
   sheets: FormulaSheetDefinition[];
 }) {
   const volumeInk =
     getAdaptiveAccentInk(volumeAccentHex) ?? "var(--math-ink-x)";
+  const mascot = getVolumeMascot(volumeSlug);
   if (sheets.length === 0) return null;
 
   return (
     <section aria-label={heading} className="space-y-4">
       <div className="flex flex-wrap items-end justify-between gap-3 border-b border-[var(--border-subtle)] pb-3">
-        <div>
-          <span
-            className="text-xs font-tabular-mono uppercase tracking-wider font-semibold block"
-            style={{ color: volumeInk }}
-          >
-            {sheets.length === 1 ? "1 Verified Sheet" : `${sheets.length} Verified Sheets`}
-          </span>
-          <h2 className="font-math-serif text-2xl sm:text-3xl font-semibold text-[var(--text-primary)] mt-0.5">
-            {heading}
-          </h2>
-          <p className="font-math-serif text-sm text-[var(--text-secondary)] mt-1">
-            {subtitle}
-          </p>
+        <div className="flex items-center gap-3.5 min-w-0 flex-1">
+          <Doodle
+            id={mascot.id}
+            maxWidth={72}
+            maxHeight={68}
+            whisper={mascot.whisper}
+            whisperAlign="left"
+            className="hidden sm:inline-flex"
+          />
+          <div className="min-w-0">
+            <span
+              className="text-xs font-tabular-mono uppercase tracking-wider font-semibold block"
+              style={{ color: volumeInk }}
+            >
+              {sheets.length === 1 ? "1 Verified Sheet" : `${sheets.length} Verified Sheets`}
+            </span>
+            <h2 className="font-math-serif text-2xl sm:text-3xl font-semibold text-[var(--text-primary)] mt-0.5">
+              {heading}
+            </h2>
+            <p className="font-math-serif text-sm text-[var(--text-secondary)] mt-1">
+              {subtitle}
+            </p>
+          </div>
         </div>
 
         <Link
@@ -164,24 +179,35 @@ export default function FormulasIndexPage() {
       </nav>
 
       {/* Header */}
-      <header className="space-y-3 max-w-4xl">
-        <span className="px-2.5 py-0.5 border border-[var(--border-strong)] bg-[var(--bg-panel)] text-xs font-tabular-mono text-[var(--math-ink-x)] inline-block">
-          FORMULA REFERENCE LIBRARY • {allSheets.length} VERIFIED SHEETS
-        </span>
-        <h1 className="font-math-serif text-4xl sm:text-5xl font-semibold text-[var(--text-primary)] tracking-tight leading-tight">
-          Calculus &amp; Engineering Math Formula Sheets
-        </h1>
-        <p className="font-math-serif text-lg text-[var(--text-secondary)] leading-relaxed">
-          Clean, domain-checked reference sheets organized by textbook volume—with
-          explicit convergence intervals, hypothesis caveats, and direct links
-          back to the interactive 2D and 3D labs.
-        </p>
+      <header className="flex flex-col sm:flex-row sm:items-center justify-between gap-6">
+        <div className="space-y-3 max-w-4xl">
+          <span className="px-2.5 py-0.5 border border-[var(--border-strong)] bg-[var(--bg-panel)] text-xs font-tabular-mono text-[var(--math-ink-x)] inline-block">
+            FORMULA REFERENCE LIBRARY • {allSheets.length} VERIFIED SHEETS
+          </span>
+          <h1 className="font-math-serif text-4xl sm:text-5xl font-semibold text-[var(--text-primary)] tracking-tight leading-tight">
+            Calculus &amp; Engineering Math Formula Sheets
+          </h1>
+          <p className="font-math-serif text-lg text-[var(--text-secondary)] leading-relaxed">
+            Clean, domain-checked reference sheets organized by textbook volume—with
+            explicit convergence intervals, hypothesis caveats, and direct links
+            back to the interactive 2D and 3D labs.
+          </p>
+        </div>
+        <Doodle
+          id="exam-paper"
+          maxWidth={195}
+          maxHeight={172}
+          eager
+          whisperAlign="right"
+          className="hidden sm:inline-flex sm:max-w-[130px] md:max-w-[165px] lg:max-w-none"
+        />
       </header>
 
       <div className="space-y-12">
         <FormulaSheetGroup
           heading="Volume I: Single-Variable Calculus"
           volumeRoute="/single-variable-calculus"
+          volumeSlug="single-variable-calculus"
           volumeAccentHex="#8D9FCE"
           subtitle="Limits, differentiation rules, Taylor & Maclaurin series expansions, and single-variable integration."
           sheets={vol1Sheets}
@@ -190,6 +216,7 @@ export default function FormulasIndexPage() {
         <FormulaSheetGroup
           heading="Volume II: Linear Algebra & Space Geometry"
           volumeRoute="/linear-algebra"
+          volumeSlug="linear-algebra"
           volumeAccentHex="#96B898"
           subtitle="Vector spaces over ℝ and ℂ, basis & dimension, rank–nullity, matrix representations, Gauss elimination, inner products, Cauchy–Schwarz, Hermitian/Unitary spectra, Cayley–Hamilton, and SVD."
           sheets={vol2Sheets}
@@ -198,6 +225,7 @@ export default function FormulasIndexPage() {
         <FormulaSheetGroup
           heading="Volume III: Multivariable & Vector Calculus"
           volumeRoute="/multivariable-calculus"
+          volumeSlug="multivariable-calculus"
           volumeAccentHex="#029091"
           subtitle="Partial derivatives, Euler's theorem, Hessian extrema, ODE operator methods, multiple integrals, Jacobians, convergence tests, Gamma/Beta functions, Del, and integral theorems."
           sheets={vol3Sheets}
@@ -206,6 +234,7 @@ export default function FormulasIndexPage() {
         <FormulaSheetGroup
           heading="Volume IV: Differential Equations & Dynamical Systems"
           volumeRoute="/differential-equations"
+          volumeSlug="differential-equations"
           volumeAccentHex="#D35323"
           subtitle="First-order exact ODEs & integrating factors, general constant-coefficient linear ODEs, Variation of Parameters, Cauchy–Euler equations, Power Series & Frobenius solutions, damped/forced resonance, Poincaré trace–determinant portraits, and Heat/Wave PDEs."
           sheets={vol4Sheets}
@@ -214,6 +243,7 @@ export default function FormulasIndexPage() {
         <FormulaSheetGroup
           heading="Volume V: Transforms & Complex Analysis"
           volumeRoute="/transforms-complex-analysis"
+          volumeSlug="transforms-complex-analysis"
           volumeAccentHex="#D5658B"
           subtitle="Complex limits, Cauchy–Riemann equations, harmonic conjugates, line integrals, Cauchy's Integral Formulas, Laurent series, Residue Calculus, Laplace s-plane ROC/convolution, and Fourier series/transform uncertainty."
           sheets={vol5Sheets}
@@ -222,6 +252,7 @@ export default function FormulasIndexPage() {
         <FormulaSheetGroup
           heading="Volume VI: Probability, Statistics & Numerical Methods"
           volumeRoute="/probability-numerical-methods"
+          volumeSlug="probability-numerical-methods"
           volumeAccentHex="#AAA36D"
           subtitle="Continuous PDFs, CDFs, moments, hazard rates, bivariate joint marginalization & Gaussian covariance slices, plus Jacobi/Gauss–Seidel iterations, Bisection/Regula Falsi/Fixed-Point/Newton roots, Newton & Lagrange interpolation, and numerical quadrature/RK4."
           sheets={vol6Sheets}
@@ -230,8 +261,9 @@ export default function FormulasIndexPage() {
         <FormulaSheetGroup
           heading="Volume S: Interactive Statistics"
           volumeRoute="/statistics"
+          volumeSlug="statistics"
           volumeAccentHex="#8D9FCE"
-          subtitle="Descriptive EDA, Bessel's variance, probability axioms, Bayes' theorem, discrete laws, Central Limit Theorem, exact t/χ²/F sampling, inference, ANOVA, regression, regularization, and Bayesian updating."
+          subtitle="Modules S.1–S.11 (5 verified sheets): EDA, Bessel's variance, probability definitions & Bayes' theorem, discrete/continuous/mixed RVs & MGFs, special discrete & continuous laws, system reliability, Y=g(X) & PIT, joint & Bivariate Normal laws, 2D Jacobians & convolution, LLN/CLT, Cochran X̄ ⊥ S² & t/χ²/F, MoM/MLE estimation, 1-/2-sample CIs, Neyman–Pearson power, variance/proportion/GoF tests, ANOVA, regression, regularization, and Bayesian updating."
           sheets={volSSheets}
         />
       </div>

@@ -4,13 +4,17 @@ import React, { useMemo, useState } from "react";
 import { KaTeXMath } from "@/components/math/KaTeXMath";
 import {
   createSeededRng,
+  logGamma,
   normalPdf,
+  sampleGammaMarsaglia,
   sampleMean,
   sampleNormal,
   sampleStdDev,
+  sampleVariance,
 } from "./statMath";
 
-type ModelFamily = "normal" | "bernoulli";
+type ModelFamily = "normal" | "bernoulli" | "mom_mle_consistency";
+type MomModel = "uniform" | "gamma";
 type DartRegime = "optimal" | "unbiased_noisy" | "biased_tight";
 
 const INITIAL_NORMAL_POINTS = [3.6, 4.3, 4.7, 5.1, 5.3, 5.8, 6.2, 6.7];
@@ -44,7 +48,8 @@ function fmt(n: number, digits = 2): string {
 }
 
 /**
- * S.4.1 — Maximum Likelihood Climber (Normal & Bernoulli) + Bias–Variance Dartboard.
+ * S.9.1 — Maximum Likelihood Climber (Normal & Bernoulli),
+ * Method of Moments vs. MLE & Consistency (n → ∞), and Bias–Variance Dartboard.
  */
 export function MaximumLikelihoodBiasVarianceLab() {
   const [family, setFamily] = useState<ModelFamily>("normal");
@@ -55,6 +60,14 @@ export function MaximumLikelihoodBiasVarianceLab() {
   const [coinFlipsN, setCoinFlipsN] = useState<number>(12);
   const [coinHeadsK, setCoinHeadsK] = useState<number>(8);
   const [candP, setCandP] = useState<number>(0.42);
+
+  // MoM vs. MLE & Consistency state
+  const [momModel, setMomModel] = useState<MomModel>("uniform");
+  const [trueTheta, setTrueTheta] = useState<number>(6.0);
+  const [trueGammaAlpha, setTrueGammaAlpha] = useState<number>(3.0);
+  const [trueGammaBeta, setTrueGammaBeta] = useState<number>(1.2);
+  const [momSampleN, setMomSampleN] = useState<number>(25);
+  const [momSeed, setMomSeed] = useState<number>(1);
 
   const [dartBias, setDartBias] = useState<number>(0.65);
   const [dartSpread, setDartSpread] = useState<number>(0.58);
@@ -178,6 +191,139 @@ export function MaximumLikelihoodBiasVarianceLab() {
     setNormalPts((prev) => [...prev.slice(-17), rounded]);
   };
 
+  // Exact Gamma profile log-likelihood MLE for alpha via golden-section search
+  const estimateGammaMle = (xs: readonly number[]) => {
+    const xbar = Math.max(1e-6, sampleMean(xs));
+    const meanLogX = xs.reduce((s, x) => s + Math.log(Math.max(1e-8, x)), 0) / xs.length;
+    const profileLl = (alpha: number) =>
+      xs.length * (alpha * Math.log(alpha / xbar) - logGamma(alpha) - alpha) +
+      (alpha - 1) * xs.length * meanLogX;
+    let a = 0.2;
+    let b = 20;
+    const phi = (Math.sqrt(5) - 1) / 2;
+    let c = b - phi * (b - a);
+    let d = a + phi * (b - a);
+    let fc = profileLl(c);
+    let fd = profileLl(d);
+    for (let i = 0; i < 34; i++) {
+      if (fc < fd) {
+        a = c;
+        c = d;
+        fc = fd;
+        d = a + phi * (b - a);
+        fd = profileLl(d);
+      } else {
+        b = d;
+        d = c;
+        fd = fc;
+        c = b - phi * (b - a);
+        fc = profileLl(c);
+      }
+    }
+    const alphaHat = 0.5 * (a + b);
+    const betaHat = alphaHat / xbar;
+    return { alphaHat, betaHat };
+  };
+
+  // MoM vs MLE live sample + Consistency trajectory n = 5 -> 200
+  const momConsistency = useMemo(() => {
+    const rng = createSeededRng(20260901 + momSeed * 733);
+    const maxN = 200;
+    const stream = Array.from({ length: maxN }, () =>
+      momModel === "uniform"
+        ? trueTheta * rng()
+        : sampleGammaMarsaglia(rng, trueGammaAlpha, trueGammaBeta)
+    );
+
+    const sampleAtN = stream.slice(0, momSampleN);
+    const xbarN = sampleMean(sampleAtN);
+    const var0N = Math.max(1e-6, sampleVariance(sampleAtN, 0));
+
+    let curMom = 0;
+    let curMle = 0;
+    let curUnbiased = 0;
+    let curMomBeta = 0;
+    let curMleBeta = 0;
+
+    if (momModel === "uniform") {
+      const xMax = Math.max(...sampleAtN);
+      curMom = 2 * xbarN;
+      curMle = xMax;
+      curUnbiased = ((momSampleN + 1) / momSampleN) * xMax;
+    } else {
+      curMom = (xbarN * xbarN) / var0N;
+      curMomBeta = xbarN / var0N;
+      const gMle = estimateGammaMle(sampleAtN);
+      curMle = gMle.alphaHat;
+      curMleBeta = gMle.betaHat;
+    }
+
+    const ns = [5, 10, 15, 25, 40, 60, 90, 125, 160, 200];
+    const trajectory = ns.map((k) => {
+      const sub = stream.slice(0, k);
+      const xb = sampleMean(sub);
+      if (momModel === "uniform") {
+        const xm = Math.max(...sub);
+        return {
+          n: k,
+          estMom: 2 * xb,
+          estMle: xm,
+          estUnbiased: ((k + 1) / k) * xm,
+        };
+      }
+      const v0 = Math.max(1e-6, sampleVariance(sub, 0));
+      const g = estimateGammaMle(sub);
+      return {
+        n: k,
+        estMom: (xb * xb) / v0,
+        estMle: g.alphaHat,
+        estUnbiased: g.alphaHat,
+      };
+    });
+
+    // Monte Carlo MSE curve across 45 replicates for each n in ns
+    const mseRng = createSeededRng(20260902 + momSeed * 211);
+    const mseCurve = ns.map((k) => {
+      let errMom = 0;
+      let errMle = 0;
+      const reps = 45;
+      const target = momModel === "uniform" ? trueTheta : trueGammaAlpha;
+      for (let r = 0; r < reps; r++) {
+        const draws = Array.from({ length: k }, () =>
+          momModel === "uniform"
+            ? trueTheta * mseRng()
+            : sampleGammaMarsaglia(mseRng, trueGammaAlpha, trueGammaBeta)
+        );
+        const xb = sampleMean(draws);
+        if (momModel === "uniform") {
+          const xm = Math.max(...draws);
+          errMom += (2 * xb - target) ** 2;
+          errMle += (xm - target) ** 2;
+        } else {
+          const v0 = Math.max(1e-6, sampleVariance(draws, 0));
+          const g = estimateGammaMle(draws);
+          errMom += ((xb * xb) / v0 - target) ** 2;
+          errMle += (g.alphaHat - target) ** 2;
+        }
+      }
+      return {
+        n: k,
+        mseMom: errMom / reps,
+        mseMle: errMle / reps,
+      };
+    });
+
+    return {
+      curMom,
+      curMle,
+      curUnbiased,
+      curMomBeta,
+      curMleBeta,
+      trajectory,
+      mseCurve,
+    };
+  }, [momModel, trueTheta, trueGammaAlpha, trueGammaBeta, momSampleN, momSeed]);
+
   // Bias-Variance Dartboard simulation
   const darts = useMemo(() => {
     const rng = createSeededRng(20260401 + dartSeed * 1013);
@@ -200,10 +346,10 @@ export function MaximumLikelihoodBiasVarianceLab() {
       <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3 border-b border-[var(--border-subtle)] pb-2.5">
         <div>
           <span className="text-[11px] font-tabular-mono uppercase tracking-wider text-[var(--math-ink-x)] block">
-            Interactive Laboratory S.4.1 • Hold Data Fixed, Slide Model Parameters
+            Interactive Laboratory S.9.1 • Hold Data Fixed, Slide Model Parameters
           </span>
           <h2 className="font-math-serif text-lg sm:text-xl font-semibold text-[var(--text-primary)]">
-            Maximum Likelihood (<KaTeXMath math="\ell(\theta)" />) &amp; Bias–Variance Dartboard
+            Point Estimation: MoM, MLE (<KaTeXMath math="\ell(\theta)" />), Consistency &amp; Bias–Variance
           </h2>
         </div>
 
@@ -232,14 +378,234 @@ export function MaximumLikelihoodBiasVarianceLab() {
           >
             Coin Flips: Bernoulli(p)
           </button>
+          <button
+            type="button"
+            aria-pressed={family === "mom_mle_consistency"}
+            onClick={() => setFamily("mom_mle_consistency")}
+            className={`px-2.5 py-1 border text-xs font-tabular-mono cursor-pointer ${
+              family === "mom_mle_consistency"
+                ? "border-[var(--math-ink-z)] bg-[#029091]/20 text-[var(--text-primary)] font-semibold"
+                : "border-[var(--border-subtle)] bg-[var(--bg-canvas)] text-[var(--text-secondary)]"
+            }`}
+          >
+            MoM vs. MLE &amp; Consistency
+          </button>
         </div>
       </div>
 
       {/* Main Split: Left (MLE Climber) + Right (Bias-Variance Dartboard) */}
       <div className="grid grid-cols-1 xl:grid-cols-12 gap-3.5">
-        {/* Left 7 Cols: Likelihood Climber */}
+        {/* Left 7 Cols: Likelihood Climber OR MoM vs MLE & Consistency */}
         <div className="xl:col-span-7 space-y-2.5">
-          {family === "normal" ? (
+          {family === "mom_mle_consistency" ? (
+            <div className="space-y-2.5">
+              <div className="p-2.5 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] space-y-2">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <div className="flex flex-wrap gap-1.5">
+                    <button
+                      type="button"
+                      aria-pressed={momModel === "uniform"}
+                      onClick={() => setMomModel("uniform")}
+                      className={`px-2.5 py-1 border text-xs font-tabular-mono cursor-pointer ${
+                        momModel === "uniform"
+                          ? "border-[var(--math-ink-z)] bg-[#029091]/18 text-[var(--text-primary)] font-semibold"
+                          : "border-[var(--border-subtle)] bg-[var(--bg-panel)] text-[var(--text-secondary)]"
+                      }`}
+                    >
+                      Uniform(0, θ)
+                    </button>
+                    <button
+                      type="button"
+                      aria-pressed={momModel === "gamma"}
+                      onClick={() => setMomModel("gamma")}
+                      className={`px-2.5 py-1 border text-xs font-tabular-mono cursor-pointer ${
+                        momModel === "gamma"
+                          ? "border-[var(--math-ink-z)] bg-[#029091]/18 text-[var(--text-primary)] font-semibold"
+                          : "border-[var(--border-subtle)] bg-[var(--bg-panel)] text-[var(--text-secondary)]"
+                      }`}
+                    >
+                      Gamma(α, β)
+                    </button>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => setMomSeed((s) => s + 1)}
+                    className="px-2 py-0.5 border border-[var(--border-subtle)] bg-[var(--bg-panel)] hover:border-[var(--math-ink-z)] text-[11px] font-tabular-mono cursor-pointer"
+                  >
+                    New Sample
+                  </button>
+                </div>
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                  {momModel === "uniform" ? (
+                    <label className="p-2 border border-[var(--border-subtle)] bg-[var(--bg-panel)] space-y-1 block">
+                      <div className="flex justify-between text-xs font-tabular-mono tabular-nums">
+                        <span className="text-[var(--math-ink-sweep)] font-semibold">True Upper Bound θ</span>
+                        <span>θ = {fmt(trueTheta, 1)}</span>
+                      </div>
+                      <input
+                        type="range"
+                        min={2}
+                        max={10}
+                        step={0.5}
+                        value={trueTheta}
+                        onChange={(e) => setTrueTheta(Number(e.target.value))}
+                        aria-label="True Uniform upper bound theta"
+                        className="w-full accent-[#D35323] cursor-pointer"
+                      />
+                    </label>
+                  ) : (
+                    <label className="p-2 border border-[var(--border-subtle)] bg-[var(--bg-panel)] space-y-1 block">
+                      <div className="flex justify-between text-xs font-tabular-mono tabular-nums">
+                        <span className="text-[var(--math-ink-sweep)] font-semibold">True Gamma Shape α</span>
+                        <span>α={fmt(trueGammaAlpha, 1)} (β={fmt(trueGammaBeta, 1)})</span>
+                      </div>
+                      <input
+                        type="range"
+                        min={1.5}
+                        max={6.5}
+                        step={0.5}
+                        value={trueGammaAlpha}
+                        onChange={(e) => setTrueGammaAlpha(Number(e.target.value))}
+                        aria-label="True Gamma shape alpha"
+                        className="w-full accent-[#D35323] cursor-pointer"
+                      />
+                    </label>
+                  )}
+
+                  <label className="p-2 border border-[var(--border-subtle)] bg-[var(--bg-panel)] space-y-1 block">
+                    <div className="flex justify-between text-xs font-tabular-mono tabular-nums">
+                      <span className="text-[var(--math-ink-x)] font-semibold">Active Sample Size n</span>
+                      <span>n = {momSampleN}</span>
+                    </div>
+                    <input
+                      type="range"
+                      min={5}
+                      max={200}
+                      step={5}
+                      value={momSampleN}
+                      onChange={(e) => setMomSampleN(Number(e.target.value))}
+                      aria-label="Sample size n for MoM vs MLE consistency"
+                      className="w-full accent-[#8D9FCE] cursor-pointer"
+                    />
+                  </label>
+                </div>
+
+                {/* Live Estimator Readout */}
+                <div className="grid grid-cols-3 gap-2 text-xs font-tabular-mono tabular-nums">
+                  <div className="p-2 border border-[var(--border-subtle)] bg-[var(--bg-panel)]">
+                    <span className="text-[10px] text-[var(--math-ink-x)] block">
+                      {momModel === "uniform" ? "MoM: 2X̄" : "MoM α̂ = X̄²/S₀²"}
+                    </span>
+                    <span className="font-semibold text-[var(--text-primary)]">
+                      {fmt(momConsistency.curMom, 3)}
+                    </span>
+                  </div>
+                  <div className="p-2 border border-[var(--border-subtle)] bg-[var(--bg-panel)]">
+                    <span className="text-[10px] text-[var(--math-ink-z)] block">
+                      {momModel === "uniform" ? "MLE: X₍ₙ₎ (Biased!)" : "MLE α̂ (Score Root)"}
+                    </span>
+                    <span className="font-semibold text-[var(--text-primary)]">
+                      {fmt(momConsistency.curMle, 3)}
+                    </span>
+                  </div>
+                  <div className="p-2 border border-[var(--border-subtle)] bg-[var(--bg-panel)]">
+                    <span className="text-[10px] text-[var(--math-ink-y)] block">
+                      {momModel === "uniform" ? "Unbiased (n+1)X₍ₙ₎/n" : "Rate β̂_MLE vs MoM"}
+                    </span>
+                    <span className="font-semibold text-[var(--text-primary)]">
+                      {momModel === "uniform"
+                        ? fmt(momConsistency.curUnbiased, 3)
+                        : `${fmt(momConsistency.curMleBeta, 2)} / ${fmt(momConsistency.curMomBeta, 2)}`}
+                    </span>
+                  </div>
+                </div>
+              </div>
+
+              {/* Plot 1: Consistency Trajectory n = 5 -> 200 */}
+              <div className="border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-2.5 space-y-1.5">
+                <div className="flex items-center justify-between text-[11px] font-tabular-mono tabular-nums">
+                  <span className="text-[var(--math-ink-z)] font-semibold">
+                    1. Consistency Path as n → 200 (True = {fmt(momModel === "uniform" ? trueTheta : trueGammaAlpha, 1)})
+                  </span>
+                  <span className="text-[var(--text-muted)]">Periwinkle=MoM • Teal=MLE</span>
+                </div>
+                <svg
+                  viewBox="0 0 520 135"
+                  role="img"
+                  aria-label={`Consistency convergence path of Method of Moments and MLE estimators toward true parameter as n increases from 5 to 200.`}
+                  className="w-full h-[132px] block border border-[var(--border-subtle)] bg-[var(--bg-panel)]"
+                >
+                  {(() => {
+                    const target = momModel === "uniform" ? trueTheta : trueGammaAlpha;
+                    const allVals = momConsistency.trajectory.flatMap((d) => [d.estMom, d.estMle, d.estUnbiased]);
+                    const yMin = Math.max(0, Math.min(target * 0.55, ...allVals) * 0.9);
+                    const yMax = Math.max(target * 1.45, ...allVals) * 1.05;
+                    const toTX = (nv: number) => 42 + ((nv - 5) / 195) * 458;
+                    const toTY = (v: number) => 112 - ((v - yMin) / Math.max(0.2, yMax - yMin)) * 92;
+                    const pathMom = momConsistency.trajectory.map((d, i) => `${i === 0 ? "M" : "L"} ${toTX(d.n).toFixed(1)} ${toTY(d.estMom).toFixed(1)}`).join(" ");
+                    const pathMle = momConsistency.trajectory.map((d, i) => `${i === 0 ? "M" : "L"} ${toTX(d.n).toFixed(1)} ${toTY(d.estMle).toFixed(1)}`).join(" ");
+                    const pathUnb = momConsistency.trajectory.map((d, i) => `${i === 0 ? "M" : "L"} ${toTX(d.n).toFixed(1)} ${toTY(d.estUnbiased).toFixed(1)}`).join(" ");
+                    return (
+                      <>
+                        <line x1={42} x2={500} y1={112} y2={112} stroke="var(--border-strong)" strokeWidth={1} />
+                        <line x1={42} x2={500} y1={toTY(target)} y2={toTY(target)} stroke="#AAA36D" strokeDasharray="4 3" strokeWidth={1.4} />
+                        <path d={pathMom} fill="none" stroke="#8D9FCE" strokeWidth={2} />
+                        {momModel === "uniform" && (
+                          <path d={pathUnb} fill="none" stroke="#96B898" strokeWidth={1.6} strokeDasharray="3 2" />
+                        )}
+                        <path d={pathMle} fill="none" stroke="#029091" strokeWidth={2.2} />
+                        <line x1={toTX(momSampleN)} x2={toTX(momSampleN)} y1={16} y2={112} stroke="#D35323" strokeWidth={1.3} strokeDasharray="3 2" />
+                        {[5, 50, 100, 150, 200].map((nv) => (
+                          <text key={nv} x={toTX(nv)} y={126} textAnchor="middle" fontSize={9.5} fontFamily="JetBrains Mono, monospace" fill="var(--text-muted)">
+                            n={nv}
+                          </text>
+                        ))}
+                      </>
+                    );
+                  })()}
+                </svg>
+
+                {/* Plot 2: MSE -> 0 */}
+                <div className="flex items-center justify-between text-[11px] font-tabular-mono tabular-nums pt-0.5">
+                  <span className="text-[var(--math-ink-sweep)] font-semibold">
+                    2. Monte Carlo MSE(θ̂) Shrinking → 0 (Consistency)
+                  </span>
+                  <span className="text-[var(--text-muted)]">
+                    At n=200: MoM={fmt(momConsistency.mseCurve[momConsistency.mseCurve.length - 1].mseMom, 3)}, MLE={fmt(momConsistency.mseCurve[momConsistency.mseCurve.length - 1].mseMle, 3)}
+                  </span>
+                </div>
+                <svg
+                  viewBox="0 0 520 120"
+                  role="img"
+                  aria-label="Mean squared error shrinking toward zero as sample size n grows from 5 to 200 for MoM and MLE."
+                  className="w-full h-[118px] block border border-[var(--border-subtle)] bg-[var(--bg-panel)]"
+                >
+                  {(() => {
+                    const maxMse = Math.max(0.2, ...momConsistency.mseCurve.flatMap((d) => [d.mseMom, d.mseMle])) * 1.08;
+                    const toMX = (nv: number) => 42 + ((nv - 5) / 195) * 458;
+                    const toMY = (v: number) => 98 - (Math.min(maxMse, v) / maxMse) * 80;
+                    const pMom = momConsistency.mseCurve.map((d, i) => `${i === 0 ? "M" : "L"} ${toMX(d.n).toFixed(1)} ${toMY(d.mseMom).toFixed(1)}`).join(" ");
+                    const pMle = momConsistency.mseCurve.map((d, i) => `${i === 0 ? "M" : "L"} ${toMX(d.n).toFixed(1)} ${toMY(d.mseMle).toFixed(1)}`).join(" ");
+                    return (
+                      <>
+                        <line x1={42} x2={500} y1={98} y2={98} stroke="var(--border-strong)" strokeWidth={1} />
+                        <path d={pMom} fill="none" stroke="#8D9FCE" strokeWidth={2} />
+                        <path d={pMle} fill="none" stroke="#029091" strokeWidth={2.2} />
+                        {[5, 50, 100, 150, 200].map((nv) => (
+                          <text key={nv} x={toMX(nv)} y={112} textAnchor="middle" fontSize={9.5} fontFamily="JetBrains Mono, monospace" fill="var(--text-muted)">
+                            {nv}
+                          </text>
+                        ))}
+                      </>
+                    );
+                  })()}
+                </svg>
+              </div>
+            </div>
+          ) : (
+            <>
+              {family === "normal" ? (
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
               <label className="p-2 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] space-y-1 block">
                 <div className="flex justify-between text-xs font-tabular-mono tabular-nums">
@@ -510,6 +876,8 @@ export function MaximumLikelihoodBiasVarianceLab() {
               />
             </svg>
           </div>
+            </>
+          )}
         </div>
 
         {/* Right 5 Cols: Bias² + Variance = MSE Dartboard */}
@@ -529,19 +897,29 @@ export function MaximumLikelihoodBiasVarianceLab() {
             </div>
 
             <div className="flex flex-wrap gap-1">
-              {(Object.keys(DART_PRESETS) as DartRegime[]).map((id) => (
-                <button
-                  key={id}
-                  type="button"
-                  onClick={() => {
-                    setDartBias(DART_PRESETS[id].bias);
-                    setDartSpread(DART_PRESETS[id].spread);
-                  }}
-                  className="px-1.5 py-0.5 border border-[var(--border-subtle)] bg-[var(--bg-panel)] hover:border-[var(--math-ink-sweep)] text-[10px] font-tabular-mono cursor-pointer"
-                >
-                  {DART_PRESETS[id].label}
-                </button>
-              ))}
+              {(Object.keys(DART_PRESETS) as DartRegime[]).map((id) => {
+                const isActive =
+                  Math.abs(dartBias - DART_PRESETS[id].bias) < 0.01 &&
+                  Math.abs(dartSpread - DART_PRESETS[id].spread) < 0.01;
+                return (
+                  <button
+                    key={id}
+                    type="button"
+                    aria-pressed={isActive}
+                    onClick={() => {
+                      setDartBias(DART_PRESETS[id].bias);
+                      setDartSpread(DART_PRESETS[id].spread);
+                    }}
+                    className={`px-1.5 py-0.5 border text-[10px] font-tabular-mono cursor-pointer ${
+                      isActive
+                        ? "border-[var(--math-ink-sweep)] bg-[#D35323]/15 text-[var(--text-primary)] font-semibold"
+                        : "border-[var(--border-subtle)] bg-[var(--bg-panel)] hover:border-[var(--math-ink-sweep)]"
+                    }`}
+                  >
+                    {DART_PRESETS[id].label}
+                  </button>
+                );
+              })}
             </div>
 
             <div className="grid grid-cols-2 gap-2">

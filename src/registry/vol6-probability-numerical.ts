@@ -35,6 +35,7 @@ export const VOL6_PROBABILITY_NUMERICAL: VolumeMetadata = {
           status: "published",
           estimatedMinutes: 25,
           prerequisites: ["1.3.2"],
+          relatedChapters: ["S.3.1", "S.4.2", "S.4.3", "S.5.1"],
           dimensionBadge: "2D",
           accentHex: "#AAA36D",
           heroIntro: {
@@ -89,6 +90,7 @@ export const VOL6_PROBABILITY_NUMERICAL: VolumeMetadata = {
           status: "published",
           estimatedMinutes: 30,
           prerequisites: ["2.3.2", "3.2.1", "6.1.1"],
+          relatedChapters: ["S.6.1", "S.6.2", "S.6.3"],
           dimensionBadge: "2D + 3D",
           accentHex: "#96B898",
           heroIntro: {
