@@ -1,6 +1,6 @@
 # wanna math (`WannaMath`)
 
-> **Math ain't scary (not anymore)** — Interactive Engineering Mathematics Playground (`v2.0`)
+> **Math ain't scary (not anymore)** - Interactive Engineering Mathematics Playground (`v2.0`)
 
 An open-source, interactive **6-Volume Engineering Mathematics Textbook & Visualization Platform** built to make university-level mathematics intuitive, visual, and fast to grasp for students and engineers. Every chapter pairs traditional $\KaTeX$ symbolic notation with synchronized 2D SVG plots and 3D WebGL viewports inside a structured **Volume → Module → Chapter → Lab** architecture across **`113` statically generated routes**.
 
@@ -38,7 +38,7 @@ An open-source, interactive **6-Volume Engineering Mathematics Textbook & Visual
 
 ## Key Platform Capabilities
 
-- **Synchronized 2D + 3D Interactive Laboratories:** Manipulate bounds, sliders, 2D clickable SVG coordinate planes (`SvgCoordinatePlane2D`), and orbitable Three.js WebGL viewports (`ThreeOrbitViewport`) powered by demand-driven rendering (`createDemandDrivenRenderLoop` — zero idle animation loop burn).
+- **Synchronized 2D + 3D Interactive Laboratories:** Manipulate bounds, sliders, 2D clickable SVG coordinate planes (`SvgCoordinatePlane2D`), and orbitable Three.js WebGL viewports (`ThreeOrbitViewport`) powered by demand-driven rendering (`createDemandDrivenRenderLoop` - zero idle animation loop burn).
 - **Live Symbolic Expression Parsing:** Custom equation inputs (`MathExpressionInput`) powered by a tree-shaken `mathjs/number` compiler (`compileMathExpression`) validate domains cleanly and typeset into adaptive-contrast `KaTeXMath` (`role="math"`).
 - **4-Step Pedagogical Chapter Rhythm:** Every chapter flows through *(1) Core Geometric Question → (2) Interactive Discovery → (3) Symbolic Formalization → (4) Edge Cases & Next-Chapter Bridge*, paired with prerequisite chips and adjacent-chapter navigation (`TopicPageShell`).
 - **Academic Typography & Accessible Light/Dark Themes:** Combines `Newsreader` prose, `KaTeX` equations, `IBM Plex Sans` controls, and `JetBrains Mono` (`tabular-nums`) readouts across **Drafting Dark Mode** (`#1E1F22`) and **Warm Textbook Paper Light Mode** (`#FFFBE4`), enforcing flat solid surfaces (zero decorative gradients) and WCAG-tuned `--math-ink-*` variable remapping.
@@ -139,7 +139,7 @@ Contributions, bug fixes, visual polish, and new interactive laboratories are we
 
 ## Creator
 
-Developed by **Swapnonil Nath** — 1st-year UG B.Tech in Ocean Engineering and Naval Architecture at IIT Kharagpur.
+Developed by **Swapnonil Nath** - 1st-year UG B.Tech in Ocean Engineering and Naval Architecture at IIT Kharagpur.
 
 - Website: [spotmybusiness.in](https://spotmybusiness.in)
 - GitHub: [@swapnonil2007](https://github.com/swapnonil2007)
