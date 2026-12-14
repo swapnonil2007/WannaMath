@@ -1098,8 +1098,8 @@ export const VOL3_MULTIVARIABLE: VolumeMetadata = {
           engineeringContext:
             "Probability & statistics (Gamma, Chi-squared, Student-t, and Beta Bayesian priors), fractional calculus, asymptotic Stirling expansions, and quantum statistical partition integrals.",
           keyEquationsLatex: [
-            "\\Gamma(z) = \\int_{0}^{\\infty} t^{z-1} e^{-t}\\,dt \\quad (z > 0), \\qquad \\Gamma(z+1) = z\\,\\Gamma(z), \\qquad \\Gamma\\!\\left(\\tfrac{1}{2}\\right) = \\sqrt{\\pi}",
-            "\\mathrm{B}(p,q) = \\int_{0}^{1} t^{p-1}(1-t)^{q-1}\\,dt = 2\\int_{0}^{\\pi/2} \\sin^{2p-1}\\theta\\cos^{2q-1}\\theta\\,d\\theta = \\frac{\\Gamma(p)\\Gamma(q)}{\\Gamma(p+q)}",
+            "\\begin{aligned} \\Gamma(z) &= \\int_{0}^{\\infty} t^{z-1} e^{-t}\\,dt \\quad (z > 0) \\\\ \\Gamma(z+1) &= z\\,\\Gamma(z), \\quad \\Gamma\\!\\left(\\tfrac{1}{2}\\right) = \\sqrt{\\pi} \\end{aligned}",
+            "\\begin{aligned} \\mathrm{B}(p,q) &= \\int_{0}^{1} t^{p-1}(1-t)^{q-1}\\,dt = \\frac{\\Gamma(p)\\Gamma(q)}{\\Gamma(p+q)} \\\\ &= 2\\int_{0}^{\\pi/2} \\sin^{2p-1}\\theta\\cos^{2q-1}\\theta\\,d\\theta \\end{aligned}",
           ],
           heroActionLinks: [
             {
@@ -1122,7 +1122,7 @@ export const VOL3_MULTIVARIABLE: VolumeMetadata = {
             labInteraction:
               "Scrub parameter $z$ to reshape the Gamma kernel $t^{z-1}e^{-t}$ and trace poles across the $\\Gamma(x)$ curve, then adjust $(p,q)$ to inspect the algebraic & trigonometric Beta curves alongside the 3D polar-coordinate proof.",
             symbolicFormalizationLatex:
-              "\\Gamma(p)\\Gamma(q) = 4\\int_0^\\infty\\int_0^\\infty x^{2p-1}y^{2q-1}e^{-(x^2+y^2)}\\,dx\\,dy = \\left(2\\int_0^\\infty r^{2(p+q)-1}e^{-r^2}\\,dr\\right)\\left(2\\int_0^{\\pi/2}\\cos^{2p-1}\\theta\\sin^{2q-1}\\theta\\,d\\theta\\right) = \\Gamma(p+q)\\mathrm{B}(p,q)",
+              "\\begin{aligned} \\Gamma(p)\\Gamma(q) &= \\Bigl(2\\!\\int_0^\\infty r^{2(p+q)-1}e^{-r^2}\\,dr\\Bigr) \\\\ &\\quad \\times \\Bigl(2\\!\\int_0^{\\pi/2}\\cos^{2p-1}\\theta\\sin^{2q-1}\\theta\\,d\\theta\\Bigr) \\\\ &= \\Gamma(p+q)\\,\\mathrm{B}(p,q) \\end{aligned}",
             edgeCasesAndBridge:
               "Γ(z) has simple poles at zero and negative integers z = 0, -1, -2, ... where Γ(z)Γ(1-z) = π/sin(πz) blows up—tying improper convergence directly to the Complex Plane & Residue Calculus in Volume V.",
           },

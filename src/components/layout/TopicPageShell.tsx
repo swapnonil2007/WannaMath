@@ -1,6 +1,7 @@
 import React from "react";
 import Link from "next/link";
 import {
+  ArrowDown,
   ArrowLeft,
   ArrowRight,
   ChevronRight,
@@ -261,9 +262,19 @@ export function TopicPageShell({
             <MathRichText text={chapter.subtitle} />
           </p>
 
-          {chapter.heroActionLinks && chapter.heroActionLinks.length > 0 && (
+          {(chapter.labs.length > 0 ||
+            (chapter.heroActionLinks && chapter.heroActionLinks.length > 0)) && (
             <div className="flex flex-wrap items-center gap-3 pt-1">
-              {chapter.heroActionLinks.map((action) => (
+              {chapter.labs.length > 0 && (
+                <a
+                  href="#chapter-labs"
+                  className="inline-flex items-center gap-2 px-4 py-2.5 border border-[var(--border-strong)] bg-[#8D9FCE] text-[#1E1F22] hover:opacity-95 text-sm font-sans font-semibold transition-opacity"
+                >
+                  <span>Jump straight to lab</span>
+                  <ArrowDown className="w-4 h-4 shrink-0" aria-hidden="true" />
+                </a>
+              )}
+              {chapter.heroActionLinks?.map((action) => (
                 <Link
                   key={action.href}
                   href={action.href}
@@ -317,7 +328,7 @@ export function TopicPageShell({
           {chapter.keyEquationsLatex.map((eq, idx) => (
             <div
               key={idx}
-              className="p-3 min-h-[88px] flex items-center bg-[var(--bg-canvas)] border border-[var(--border-subtle)] text-[var(--text-primary)] overflow-x-auto"
+              className="p-3 min-h-[88px] flex items-center bg-[var(--bg-canvas)] border border-[var(--border-subtle)] text-[var(--text-primary)] overflow-x-auto chapter-key-eq"
             >
               <KaTeXMath math={eq} block className="w-full" />
             </div>
@@ -432,11 +443,11 @@ export function TopicPageShell({
               </p>
             </div>
 
-            <div className="p-3.5 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] space-y-1.5 overflow-x-auto">
+            <div className="p-3.5 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] space-y-1.5 min-w-0">
               <span className="text-[11px] font-tabular-mono font-semibold text-[var(--math-ink-diff)] block">
                 STEP 3 • SYMBOLIC FORMALIZATION
               </span>
-              <div className="text-xs pt-1">
+              <div className="text-xs pt-1 overflow-x-auto chapter-step3-eq">
                 <KaTeXMath
                   math={chapter.pedagogicalRhythm.symbolicFormalizationLatex}
                 />
@@ -502,7 +513,9 @@ export function TopicPageShell({
       )}
 
       {/* Main Interactive Workspace Slot */}
-      {children}
+      <div id="chapter-labs" className="scroll-mt-20">
+        {children}
+      </div>
 
       {/* Quiet Chapter Closing Companion (Strictly Below All Labs) */}
       <div className="flex items-center justify-center gap-4 pt-4">

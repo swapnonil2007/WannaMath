@@ -152,10 +152,10 @@ export function GammaFunctionLab() {
     });
 
     const factorialPts: { n: number; val: number; label: string }[] = [
-      { n: 1, val: 1, label: "0!=1" },
-      { n: 2, val: 1, label: "1!=1" },
-      { n: 3, val: 2, label: "2!=2" },
-      { n: 4, val: 6, label: "3!=6" },
+      { n: 1, val: 1, label: "0! = 1" },
+      { n: 2, val: 1, label: "1! = 1" },
+      { n: 3, val: 2, label: "2! = 2" },
+      { n: 4, val: 6, label: "3! = 6" },
     ];
 
     const completionPct =
@@ -338,8 +338,8 @@ export function GammaFunctionLab() {
             height={290}
             xLabel="t"
             yLabel="t^(z-1)e^(-t)"
-            xColor="#8D9FCE"
-            yColor="#029091"
+            xColor="var(--math-ink-x)"
+            yColor="var(--math-ink-z)"
             ariaLabel="Euler Gamma integrand plot"
             className="w-full h-[290px] border border-[var(--border-subtle)] bg-[var(--bg-canvas)] select-none"
           >
@@ -378,7 +378,7 @@ export function GammaFunctionLab() {
                     <polyline
                       points={lineStr}
                       fill="none"
-                      stroke={computed.integralConverges ? "#FBEAA4" : "#B95869"}
+                      stroke={computed.integralConverges ? "var(--math-ink-diff)" : "var(--math-ink-upper)"}
                       strokeWidth={2.2}
                     />
                   )}
@@ -465,8 +465,8 @@ export function GammaFunctionLab() {
             height={290}
             xLabel="x"
             yLabel="Γ(x)"
-            xColor="#8D9FCE"
-            yColor="#D35323"
+            xColor="var(--math-ink-x)"
+            yColor="var(--math-ink-sweep)"
             ariaLabel="Gamma function analytic continuation plot"
             className="w-full h-[290px] border border-[var(--border-subtle)] bg-[var(--bg-canvas)] select-none"
           >
@@ -520,7 +520,11 @@ export function GammaFunctionLab() {
                       y={toSvgY(pt.val) - 5}
                       fill="var(--math-ink-y)"
                       fontSize={10}
-                      fontFamily="JetBrains Mono, monospace"
+                      fontFamily="var(--font-mono), ui-monospace, monospace"
+                      style={{
+                        fontVariantLigatures: "none",
+                        fontFeatureSettings: '"liga" 0, "clig" 0, "calt" 0',
+                      }}
                     >
                       {pt.label}
                     </text>

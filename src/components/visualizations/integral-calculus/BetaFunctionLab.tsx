@@ -457,8 +457,8 @@ export function BetaFunctionLab() {
               padding={24}
               xLabel="t"
               yLabel="t^(p-1)(1-t)^(q-1)"
-              xColor="#8D9FCE"
-              yColor="#FBEAA4"
+              xColor="var(--math-ink-x)"
+              yColor="var(--math-ink-diff)"
               ariaLabel="Algebraic Beta integrand plot"
               className="w-full h-[170px] border border-[var(--border-subtle)] bg-[var(--bg-canvas)] select-none"
             >
@@ -492,7 +492,7 @@ export function BetaFunctionLab() {
                       <polyline
                         points={lineStr}
                         fill="none"
-                        stroke="#FBEAA4"
+                        stroke="var(--math-ink-diff)"
                         strokeWidth={2.2}
                       />
                     )}
@@ -514,7 +514,7 @@ export function BetaFunctionLab() {
           </div>
 
           <div className="space-y-1">
-            <div className="flex items-center justify-between">
+            <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-0.5">
               <span className="text-xs font-sans font-semibold text-[var(--text-primary)]">
                 2. Trigonometric (<KaTeXMath math="t = \sin^2\theta" />):{" "}
                 <KaTeXMath math="2\int_0^{\pi/2}\sin^{2p-1}\theta\cos^{2q-1}\theta\,d\theta" />
@@ -532,8 +532,8 @@ export function BetaFunctionLab() {
               padding={24}
               xLabel="θ"
               yLabel="2sin^(2p-1)cos^(2q-1)"
-              xColor="#96B898"
-              yColor="#D35323"
+              xColor="var(--math-ink-y)"
+              yColor="var(--math-ink-sweep)"
               ariaLabel="Trigonometric Beta integrand plot"
               className="w-full h-[170px] border border-[var(--border-subtle)] bg-[var(--bg-canvas)] select-none"
             >

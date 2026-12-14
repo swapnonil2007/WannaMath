@@ -300,6 +300,25 @@
   }
 }
 
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+/* Disable programming ligatures (e.g., != becoming ≠) across plots and labels */
+svg,
+svg text,
+svg tspan,
+canvas,
+code,
+pre,
+.font-mono,
+.font-tabular-mono {
+  font-variant-ligatures: none;
+  font-feature-settings: "liga" 0, "clig" 0, "calt" 0;
+}
+
 /* High-contrast keyboard focus ring across interactive controls */
 :where(a:any-link, button, summary, input, select, textarea):focus-visible {
   outline: 2px solid var(--accent-color);
@@ -365,6 +384,24 @@ body {
   overflow-y: hidden;
   padding: 0.35rem 0;
   margin: 0.5rem 0;
+}
+
+.chapter-key-eq .katex {
+  font-size: 0.94em;
+}
+
+.chapter-key-eq .katex-display {
+  margin: 0.15rem 0;
+  padding: 0.15rem 0;
+}
+
+.chapter-step3-eq .katex {
+  font-size: 0.88em;
+}
+
+.chapter-step3-eq .katex-display {
+  margin: 0.1rem 0;
+  padding: 0.15rem 0;
 }
 
 /* Native <details> & <summary> disclosure styling (modern-web-guidance accordion) */
