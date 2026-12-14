@@ -140,7 +140,7 @@ npm run lint
 npm run build
 ```
 
-Optional environment variable (for custom production domains outside `https://wannamath.vercel.app`):
+Optional environment variable (for custom production domains outside `https://wannamath.app`):
 ```env
 NEXT_PUBLIC_SITE_URL=https://your-domain.com
 ```
