@@ -54,6 +54,22 @@ export const metadata: Metadata = {
   creator: CREATOR.name,
   publisher: SITE_NAME,
   category: "Education",
+  icons: {
+    icon: [
+      { url: "/images/favicon_io/favicon.ico", sizes: "any" },
+      { url: "/images/favicon_io/favicon-16x16.png", sizes: "16x16", type: "image/png" },
+      { url: "/images/favicon_io/favicon-32x32.png", sizes: "32x32", type: "image/png" },
+      { url: "/images/favicon_io/android-chrome-192x192.png", sizes: "192x192", type: "image/png" },
+    ],
+    shortcut: "/images/favicon_io/favicon.ico",
+    apple: [
+      {
+        url: "/images/favicon_io/apple-touch-icon.png",
+        sizes: "180x180",
+        type: "image/png",
+      },
+    ],
+  },
   alternates: {
     types: {
       "text/plain": [
