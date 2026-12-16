@@ -50,7 +50,7 @@ function getOrganizationNode() {
     url: SITE_URL,
     logo: {
       "@type": "ImageObject",
-      url: absoluteUrl("/pwa-icon/512"),
+      url: absoluteUrl("/images/favicon_io/android-chrome-512x512.png"),
       width: 512,
       height: 512,
     },

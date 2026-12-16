@@ -48,7 +48,16 @@ const nextConfig: NextConfig = {
         ],
       },
       {
-        source: "/pwa-icon/:path*",
+        source: "/images/favicon_io/:path*",
+        headers: [
+          {
+            key: "Cache-Control",
+            value: "public, max-age=86400, stale-while-revalidate=604800",
+          },
+        ],
+      },
+      {
+        source: "/favicon.ico",
         headers: [
           {
             key: "Cache-Control",
