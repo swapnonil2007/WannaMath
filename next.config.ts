@@ -29,7 +29,17 @@ const nextConfig: NextConfig = {
         ],
       },
       {
-        source: "/(llms\\.txt|llms-full\\.txt|sitemap\\.xml|robots\\.txt)",
+        source: "/(llms\\.txt|llms-full\\.txt|sitemap\\.xml|robots\\.txt|search-index\\.json)",
+        headers: [
+          {
+            key: "Cache-Control",
+            value: "public, max-age=3600, s-maxage=86400, stale-while-revalidate=86400",
+          },
+          { key: "X-Robots-Tag", value: "all" },
+        ],
+      },
+      {
+        source: "/llms/:path*",
         headers: [
           {
             key: "Cache-Control",
@@ -69,6 +79,11 @@ const nextConfig: NextConfig = {
   },
   async redirects() {
     return [
+      {
+        source: "/visualization",
+        destination: "/visualizations",
+        permanent: true,
+      },
       {
         source: "/calculus",
         destination: "/multivariable-calculus",

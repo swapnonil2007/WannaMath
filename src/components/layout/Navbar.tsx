@@ -6,6 +6,7 @@ import { usePathname } from "next/navigation";
 import { Sun, Moon, Map, BookOpen, FileText, Info, Menu, X } from "lucide-react";
 import { TextbookSidebar } from "@/components/layout/TextbookSidebar";
 import { StatisticsSidebar } from "@/components/layout/StatisticsSidebar";
+import { NavbarSearch } from "@/components/layout/NavbarSearch";
 import { BRAND_DISPLAY_NAME, BRAND_TAGLINE } from "@/lib/seo/siteConfig";
 import type { TocVolumeItem } from "@/registry/types";
 
@@ -236,8 +237,12 @@ export function Navbar({
           </nav>
         </div>
 
-        {/* Right Cluster: Dark/Light Mode Toggle & Mobile Drawer */}
+        {/* Right Cluster: Quick Search, Dark/Light Mode Toggle & Mobile Drawer */}
         <div className="flex items-center gap-2 sm:gap-2.5 shrink-0">
+          <NavbarSearch
+            tocVolumes={tocVolumes}
+            statisticsVolume={statisticsVolume}
+          />
 
           <button
             type="button"

@@ -15,6 +15,7 @@ import { MathRichText } from "@/components/math/MathRichText";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { buildVolumeJsonLd } from "@/lib/seo/structuredData";
 import { buildPageMetadata } from "@/lib/seo/siteConfig";
+import { getVolumeSeo } from "@/lib/seo/topicSeoRegistry";
 import { getAdaptiveAccentInk } from "@/lib/accentInk";
 import { stripMathDelimiters } from "@/lib/mathText";
 import { Doodle } from "@/components/doodles/Doodle";
@@ -39,16 +40,14 @@ export async function generateMetadata({
       robots: { index: false, follow: false },
     };
   }
-  const totalChapters = volume.modules.reduce(
-    (acc, m) => acc + m.chapters.length,
-    0
-  );
+  const seo = getVolumeSeo(volume);
   return buildPageMetadata({
-    title: `Vol. ${volume.volumeNumber}: ${stripMathDelimiters(volume.title)}`,
-    description: stripMathDelimiters(
-      `${volume.description} Explore ${volume.modules.length} modules and ${totalChapters} interactive chapters with 2D/3D visualizations.`
-    ),
+    title: seo.seoTitle,
+    description: seo.seoDescription,
     path: `/${volume.slug}`,
+    keywords: seo.keywords,
+    useSegmentOgImage: true,
+    llmsAlternatePath: `/llms/${volume.slug}.txt`,
   });
 }
 
@@ -266,9 +265,12 @@ export default async function VolumePage({
                               <Layers className="w-3 h-3 shrink-0" aria-hidden="true" />
                               <span className="truncate">
                                 {chapter.labs.length > 0
-                                  ? chapter.labs
-                                      .map((l) => stripMathDelimiters(l.title))
-                                      .join(" • ")
+                                  ? chapter.labs.map((l, idx) => (
+                                      <React.Fragment key={l.id}>
+                                        {idx > 0 && " • "}
+                                        <MathRichText text={l.title} />
+                                      </React.Fragment>
+                                    ))
                                   : "Overview Hub (Rolle, Lagrange, Cauchy)"}
                               </span>
                             </span>

@@ -90,6 +90,7 @@ export const VOL3_MULTIVARIABLE: VolumeMetadata = {
           status: "published",
           estimatedMinutes: 35,
           prerequisites: ["1.1.1", "1.1.2", "3.1.1"],
+          relatedChapters: ["1.1.1"],
           dimensionBadge: "2D + 3D",
           accentHex: "#8D9FCE",
           keyEquationsLatex: [
@@ -160,6 +161,7 @@ export const VOL3_MULTIVARIABLE: VolumeMetadata = {
           status: "published",
           estimatedMinutes: 40,
           prerequisites: ["1.2.1", "1.2.2", "3.1.1", "3.1.2"],
+          relatedChapters: ["1.2.1", "1.2.3"],
           dimensionBadge: "2D + 3D",
           accentHex: "#96B898",
           keyEquationsLatex: [
@@ -225,6 +227,7 @@ export const VOL3_MULTIVARIABLE: VolumeMetadata = {
           status: "published",
           estimatedMinutes: 40,
           prerequisites: ["2.1.1", "3.1.3"],
+          relatedChapters: ["3.3.1", "3.3.2"],
           dimensionBadge: "2D + 3D",
           accentHex: "#D35323",
           keyEquationsLatex: [
@@ -295,6 +298,7 @@ export const VOL3_MULTIVARIABLE: VolumeMetadata = {
           status: "published",
           estimatedMinutes: 35,
           prerequisites: ["3.1.2", "3.1.3"],
+          relatedChapters: ["1.2.4", "5.2.3"],
           dimensionBadge: "2D + 3D",
           accentHex: "#FBEAA4",
           keyEquationsLatex: [
@@ -426,6 +430,7 @@ export const VOL3_MULTIVARIABLE: VolumeMetadata = {
           status: "published",
           estimatedMinutes: 35,
           prerequisites: ["3.1.3", "3.1.5"],
+          relatedChapters: ["2.3.2"],
           dimensionBadge: "2D + 3D",
           accentHex: "#B95869",
           keyEquationsLatex: [
@@ -543,6 +548,7 @@ export const VOL3_MULTIVARIABLE: VolumeMetadata = {
           status: "published",
           estimatedMinutes: 35,
           prerequisites: ["3.1.3", "3.2.1"],
+          relatedChapters: ["4.1.2", "4.1.3"],
           dimensionBadge: "Dual 2D",
           accentHex: "#D35323",
           subParent: {
@@ -611,6 +617,7 @@ export const VOL3_MULTIVARIABLE: VolumeMetadata = {
           status: "published",
           estimatedMinutes: 40,
           prerequisites: ["3.1.9"],
+          relatedChapters: ["4.2.1", "4.2.3"],
           dimensionBadge: "2D",
           accentHex: "#96B898",
           subParent: {
@@ -679,6 +686,7 @@ export const VOL3_MULTIVARIABLE: VolumeMetadata = {
           status: "published",
           estimatedMinutes: 45,
           prerequisites: ["3.1.10"],
+          relatedChapters: ["4.2.4", "4.2.5"],
           dimensionBadge: "2D",
           accentHex: "#D5658B",
           subParent: {
@@ -758,6 +766,7 @@ export const VOL3_MULTIVARIABLE: VolumeMetadata = {
           status: "published",
           estimatedMinutes: 35,
           prerequisites: ["1.3.1", "1.3.2", "3.1.1"],
+          relatedChapters: ["1.3.1", "S.6.1"],
           dimensionBadge: "2D + 3D",
           accentHex: "#8D9FCE",
           engineeringContext:
@@ -961,6 +970,7 @@ export const VOL3_MULTIVARIABLE: VolumeMetadata = {
           status: "published",
           estimatedMinutes: 40,
           prerequisites: ["2.2.2", "3.1.3", "3.2.1", "3.2.3"],
+          relatedChapters: ["2.2.2", "S.7.1"],
           dimensionBadge: "Dual 2D & 3D",
           accentHex: "#D35323",
           engineeringContext:
@@ -1028,6 +1038,7 @@ export const VOL3_MULTIVARIABLE: VolumeMetadata = {
           status: "published",
           estimatedMinutes: 45,
           prerequisites: ["1.3.1", "1.4.1", "3.2.1"],
+          relatedChapters: ["1.4.1"],
           dimensionBadge: "2D",
           accentHex: "#D5658B",
           engineeringContext:
@@ -1093,6 +1104,7 @@ export const VOL3_MULTIVARIABLE: VolumeMetadata = {
           status: "published",
           estimatedMinutes: 40,
           prerequisites: ["3.2.3", "3.2.5"],
+          relatedChapters: ["S.4.2"],
           dimensionBadge: "2D + 3D",
           accentHex: "#FBEAA4",
           engineeringContext:
@@ -1169,6 +1181,7 @@ export const VOL3_MULTIVARIABLE: VolumeMetadata = {
           status: "published",
           estimatedMinutes: 35,
           prerequisites: ["3.1.3", "3.1.4"],
+          relatedChapters: ["3.1.4"],
           dimensionBadge: "2D + 3D",
           accentHex: "#D35323",
           keyEquationsLatex: [
@@ -1224,6 +1237,7 @@ export const VOL3_MULTIVARIABLE: VolumeMetadata = {
           status: "published",
           estimatedMinutes: 35,
           prerequisites: ["3.3.1"],
+          relatedChapters: ["3.1.4"],
           dimensionBadge: "2D + 3D",
           accentHex: "#8D9FCE",
           keyEquationsLatex: [
@@ -1354,6 +1368,7 @@ export const VOL3_MULTIVARIABLE: VolumeMetadata = {
           status: "published",
           estimatedMinutes: 30,
           prerequisites: ["3.3.1", "3.3.3"],
+          relatedChapters: ["1.3.2", "5.2.1"],
           dimensionBadge: "2D + 3D",
           accentHex: "#8D9FCE",
           keyEquationsLatex: [
@@ -1409,6 +1424,7 @@ export const VOL3_MULTIVARIABLE: VolumeMetadata = {
           status: "published",
           estimatedMinutes: 30,
           prerequisites: ["3.2.1", "3.3.3", "3.3.4"],
+          relatedChapters: ["1.3.2", "5.2.2"],
           dimensionBadge: "2D",
           accentHex: "#96B898",
           keyEquationsLatex: [

@@ -108,7 +108,10 @@ export function TopicPageShell({
         </nav>
 
         {/* Sibling Chapters Quick Pill Switcher within Current Module */}
-        <div className="flex flex-wrap items-center gap-1.5 shrink-0">
+        <div
+          data-nosnippet=""
+          className="flex flex-wrap items-center gap-1.5 shrink-0"
+        >
           {mod.chapters.map((sibling) => {
             const active = sibling.id === chapter.id;
             const siblingRoute = `/${volume.slug}/${mod.slug}/${sibling.slug}`;
@@ -208,7 +211,8 @@ export function TopicPageShell({
         </div>
       )}
 
-      {/* Academic Chapter Header */}
+      {/* Academic Chapter Core Content */}
+      <article className="space-y-7">
       <section className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
         <div className="lg:col-span-7 space-y-4">
           <div className="flex items-center justify-between gap-3">
@@ -236,7 +240,10 @@ export function TopicPageShell({
                   ? `${chapter.labs.length} ${chapter.labs.length === 1 ? "Lab" : "Labs"}`
                   : "Overview"}
               </span>
-              <span className="px-2.5 py-0.5 text-xs font-tabular-mono border border-[var(--border-subtle)] bg-[var(--bg-panel)] text-[var(--text-muted)]">
+              <span
+                data-nosnippet=""
+                className="px-2.5 py-0.5 text-xs font-tabular-mono border border-[var(--border-subtle)] bg-[var(--bg-panel)] text-[var(--text-muted)]"
+              >
                 ~{chapter.estimatedMinutes} min study
               </span>
             </div>
@@ -516,9 +523,10 @@ export function TopicPageShell({
       <div id="chapter-labs" className="scroll-mt-20">
         {children}
       </div>
+      </article>
 
       {/* Quiet Chapter Closing Companion (Strictly Below All Labs) */}
-      <div className="flex items-center justify-center gap-4 pt-4">
+      <div data-nosnippet="" className="flex items-center justify-center gap-4 pt-4">
         {closingPlaceLeft && (
           <Doodle id={closingDoodleId} maxWidth={98} maxHeight={76} />
         )}

@@ -18,10 +18,15 @@ import { buildPageMetadata } from "@/lib/seo/siteConfig";
 import { Doodle } from "@/components/doodles/Doodle";
 
 export const metadata: Metadata = buildPageMetadata({
-  title: "About",
+  title: "About Wanna Math — Open-Source Math Visualizations",
   description:
-    "About wanna math — an open-source interactive 6-volume engineering mathematics resource created by Swapnonil Nath (IIT Kharagpur) to make math intuitive and time-efficient.",
+    "About Wanna Math — a free open-source interactive textbook with 116 chapters, 135 2D/3D labs & 22 formula sheets created by Swapnonil Nath (IIT Kharagpur).",
   path: "/about",
+  keywords: [
+    "about wanna math",
+    "Swapnonil Nath IIT Kharagpur",
+    "open source math visualization textbook",
+  ],
 });
 
 export default function AboutPage() {

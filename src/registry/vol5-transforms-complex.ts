@@ -271,6 +271,7 @@ export const VOL5_TRANSFORMS_COMPLEX: VolumeMetadata = {
           status: "published",
           estimatedMinutes: 35,
           prerequisites: ["1.4.2", "5.2.2"],
+          relatedChapters: ["1.2.4", "3.1.5"],
           dimensionBadge: "2D",
           accentHex: "#029091",
           heroIntro: {
@@ -441,6 +442,7 @@ export const VOL5_TRANSFORMS_COMPLEX: VolumeMetadata = {
           status: "published",
           estimatedMinutes: 30,
           prerequisites: ["5.3.1"],
+          relatedChapters: ["S.7.2"],
           dimensionBadge: "2D",
           accentHex: "#8D9FCE",
           heroIntro: {
@@ -505,6 +507,7 @@ export const VOL5_TRANSFORMS_COMPLEX: VolumeMetadata = {
           status: "published",
           estimatedMinutes: 30,
           prerequisites: ["1.3.1", "5.1.1"],
+          relatedChapters: ["4.4.1", "4.4.2"],
           dimensionBadge: "2D",
           accentHex: "#96B898",
           heroIntro: {
@@ -558,6 +561,7 @@ export const VOL5_TRANSFORMS_COMPLEX: VolumeMetadata = {
           status: "published",
           estimatedMinutes: 30,
           prerequisites: ["5.4.1"],
+          relatedChapters: ["S.3.2"],
           dimensionBadge: "Dual 2D",
           accentHex: "#96B898",
           heroIntro: {

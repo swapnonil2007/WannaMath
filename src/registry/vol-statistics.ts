@@ -382,6 +382,7 @@ export const VOL_STATISTICS: VolumeMetadata = {
           status: "published",
           estimatedMinutes: 35,
           prerequisites: ["S.3.1", "S.1.3"],
+          relatedChapters: ["5.4.2"],
           dimensionBadge: "2D",
           accentHex: "#8D9FCE",
           heroIntro: {
@@ -501,7 +502,7 @@ export const VOL_STATISTICS: VolumeMetadata = {
           status: "published",
           estimatedMinutes: 35,
           prerequisites: ["S.3.1", "3.2.6"],
-          relatedChapters: ["6.1.1"],
+          relatedChapters: ["6.1.1", "3.2.6"],
           dimensionBadge: "2D",
           accentHex: "#D35323",
           heroIntro: {
@@ -794,7 +795,7 @@ export const VOL_STATISTICS: VolumeMetadata = {
           status: "published",
           estimatedMinutes: 35,
           prerequisites: ["S.3.1", "3.2.1"],
-          relatedChapters: ["6.1.2"],
+          relatedChapters: ["6.1.2", "3.2.1"],
           dimensionBadge: "2D",
           accentHex: "#AAA36D",
           heroIntro: {
@@ -904,7 +905,7 @@ export const VOL_STATISTICS: VolumeMetadata = {
           status: "published",
           estimatedMinutes: 30,
           prerequisites: ["S.4.3", "S.6.2"],
-          relatedChapters: ["6.1.2"],
+          relatedChapters: ["6.1.2", "2.3.2"],
           dimensionBadge: "2D",
           accentHex: "#8D9FCE",
           heroIntro: {
@@ -970,6 +971,7 @@ export const VOL_STATISTICS: VolumeMetadata = {
           status: "published",
           estimatedMinutes: 30,
           prerequisites: ["3.2.4", "S.6.1"],
+          relatedChapters: ["3.2.4", "2.2.2"],
           dimensionBadge: "Dual 2D",
           accentHex: "#8D9FCE",
           heroIntro: {
@@ -1023,6 +1025,7 @@ export const VOL_STATISTICS: VolumeMetadata = {
           status: "published",
           estimatedMinutes: 30,
           prerequisites: ["S.3.2", "S.7.1"],
+          relatedChapters: ["5.3.2"],
           dimensionBadge: "2D",
           accentHex: "#D35323",
           heroIntro: {
@@ -1659,6 +1662,7 @@ export const VOL_STATISTICS: VolumeMetadata = {
           status: "published",
           estimatedMinutes: 30,
           prerequisites: ["S.1.3", "S.10.5"],
+          relatedChapters: ["2.2.3"],
           dimensionBadge: "2D",
           accentHex: "#029091",
           heroIntro: {
@@ -1712,6 +1716,7 @@ export const VOL_STATISTICS: VolumeMetadata = {
           status: "published",
           estimatedMinutes: 35,
           prerequisites: ["2.2.3", "S.11.1"],
+          relatedChapters: ["2.2.3"],
           dimensionBadge: "2D + 3D",
           accentHex: "#D35323",
           heroIntro: {

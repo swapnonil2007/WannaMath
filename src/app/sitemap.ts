@@ -1,12 +1,12 @@
 import type { MetadataRoute } from "next";
 import { getAllVolumes } from "@/registry/index";
 import { getAllFormulaSheets } from "@/lib/formulas";
-import { absoluteUrl } from "@/lib/seo/siteConfig";
+import { CONTENT_LAST_MODIFIED, absoluteUrl } from "@/lib/seo/siteConfig";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const volumes = getAllVolumes();
   const formulaSheets = getAllFormulaSheets();
-  const lastModified = new Date();
+  const lastModified = new Date(CONTENT_LAST_MODIFIED);
 
   const entries: MetadataRoute.Sitemap = [
     {
@@ -16,10 +16,22 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 1.0,
     },
     {
+      url: absoluteUrl("/visualizations"),
+      lastModified,
+      changeFrequency: "weekly",
+      priority: 0.95,
+    },
+    {
       url: absoluteUrl("/roadmap"),
       lastModified,
       changeFrequency: "weekly",
       priority: 0.9,
+    },
+    {
+      url: absoluteUrl("/glossary"),
+      lastModified,
+      changeFrequency: "monthly",
+      priority: 0.85,
     },
     {
       url: absoluteUrl("/formulas"),

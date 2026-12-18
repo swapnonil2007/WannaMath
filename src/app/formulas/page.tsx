@@ -16,10 +16,19 @@ import { Doodle } from "@/components/doodles/Doodle";
 import { getVolumeMascot } from "@/lib/doodles/placements";
 
 export const metadata: Metadata = buildPageMetadata({
-  title: "Calculus & Engineering Math Formula Reference Sheets",
+  title: "Math & Statistics Formula Sheets (22 Verified Guides)",
   description:
-    "Verified reference formula sheets across Single-Variable Calculus (Volume I), Linear Algebra (Volume II), Multivariable & Vector Calculus (Volume III), Differential Equations & PDEs (Volume IV), Complex & Transform Analysis (Volume V), Probability & Numerical Analysis (Volume VI), and Interactive Statistics (Volume S).",
+    "22 verified math formula reference sheets across Calculus, Linear Algebra, Multivariable & Vector Calculus, ODEs/PDEs, Laplace/Fourier, Numerical Analysis & Statistics.",
   path: "/formulas",
+  keywords: [
+    "math formula sheet",
+    "calculus formula sheet",
+    "linear algebra formula sheet",
+    "vector calculus identities",
+    "statistics formula sheet",
+    "laplace fourier transform table",
+  ],
+  llmsAlternatePath: "/llms/formulas.txt",
 });
 
 function FormulaSheetGroup({

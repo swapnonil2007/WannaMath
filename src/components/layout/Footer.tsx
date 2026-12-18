@@ -14,19 +14,13 @@ import {
 
 const INTERNAL_EXPLORE_LINKS = [
   { href: "/", label: "Home Overview" },
+  { href: "/visualizations", label: "Visualizations (135 Labs)" },
+  { href: "/glossary", label: "Visual Math Glossary" },
   { href: "/formulas", label: "Formula Sheets (22 Guides)" },
   { href: "/statistics", label: "Statistics Volume (31 Chapters)" },
   { href: "/roadmap", label: "All Topics (116 Chapters)" },
   { href: "/how-to-use", label: "How to Use Wanna Math" },
   { href: "/about", label: "About & Open Source" },
-  {
-    href: "/multivariable-calculus/integral-calculus/double-integrals",
-    label: "Double Integrals Lab",
-  },
-  {
-    href: "/multivariable-calculus/integral-calculus/jacobians",
-    label: "Jacobian Determinants",
-  },
 ] as const;
 
 const EXTERNAL_RESOURCE_LINKS = [

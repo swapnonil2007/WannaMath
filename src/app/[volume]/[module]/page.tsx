@@ -14,6 +14,7 @@ import { MathRichText } from "@/components/math/MathRichText";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { buildModuleJsonLd } from "@/lib/seo/structuredData";
 import { buildPageMetadata } from "@/lib/seo/siteConfig";
+import { getModuleSeo } from "@/lib/seo/topicSeoRegistry";
 import { getAdaptiveAccentInk } from "@/lib/accentInk";
 import { stripMathDelimiters } from "@/lib/mathText";
 import { DoodleGazeRow } from "@/components/doodles/Doodle";
@@ -43,12 +44,13 @@ export async function generateMetadata({
     };
   }
   const { volume, module: mod } = resolved;
+  const seo = getModuleSeo(volume, mod);
   return buildPageMetadata({
-    title: `${stripMathDelimiters(mod.title)} (Module ${mod.numberLabel})`,
-    description: stripMathDelimiters(
-      `${mod.description} Explore ${mod.chapters.length} interactive chapters in Volume ${volume.volumeNumber}: ${volume.title}.`
-    ),
+    title: seo.seoTitle,
+    description: seo.seoDescription,
     path: `/${volume.slug}/${mod.slug}`,
+    keywords: seo.keywords,
+    llmsAlternatePath: `/llms/${volume.slug}.txt`,
   });
 }
 

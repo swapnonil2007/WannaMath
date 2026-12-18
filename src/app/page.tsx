@@ -27,6 +27,7 @@ import { JsonLd } from "@/components/seo/JsonLd";
 import { buildHomeJsonLd } from "@/lib/seo/structuredData";
 import {
   SITE_DESCRIPTION,
+  SITE_KEYWORDS,
   SITE_TITLE_DEFAULT,
   buildPageMetadata,
 } from "@/lib/seo/siteConfig";
@@ -38,6 +39,7 @@ export const metadata: Metadata = buildPageMetadata({
   absoluteTitle: SITE_TITLE_DEFAULT,
   description: SITE_DESCRIPTION,
   path: "/",
+  keywords: SITE_KEYWORDS,
 });
 
 const ADVENTURE_MAP_STOPS = [
@@ -227,6 +229,10 @@ export default function HomePage() {
   const allVolumes = getAllVolumes();
   const formulaSheets = getAllFormulaSheets();
 
+  const totalModules = allVolumes.reduce(
+    (sum, vol) => sum + vol.modules.length,
+    0
+  );
   const totalChapters = allVolumes.reduce(
     (sum, vol) =>
       sum + vol.modules.reduce((mSum, m) => mSum + m.chapters.length, 0),
@@ -249,7 +255,14 @@ export default function HomePage() {
 
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10 space-y-14">
-      <JsonLd data={buildHomeJsonLd(volumes)} />
+      <JsonLd
+        data={buildHomeJsonLd(allVolumes, {
+          totalModules,
+          totalChapters,
+          totalLabs,
+          totalFormulaSheets: formulaSheets.length,
+        })}
+      />
 
       {/* ================================================================== */}
       {/* ACT 1: WELCOME HERO + 60-SECOND ADVENTURE ITINERARY                */}
@@ -265,7 +278,7 @@ export default function HomePage() {
                   aria-hidden="true"
                 />
                 <span>
-                  100% Free Interactive Mathematics &amp; Statistics Textbook
+                  100% Free Interactive Math &amp; Statistics Visualizations
                 </span>
               </div>
               <Doodle
@@ -280,14 +293,16 @@ export default function HomePage() {
             </div>
 
             <h1 className="font-math-serif text-4xl sm:text-5xl font-semibold text-[var(--text-primary)] tracking-tight leading-[1.08]">
-              Don&apos;t just memorize math. Pull a slider and watch it click.
+              Don&apos;t just memorize math. Visualize it, pull a slider, and watch it click.
             </h1>
 
             <p className="font-math-serif text-lg text-[var(--text-secondary)] leading-relaxed max-w-2xl">
               Static pages hide why formulas work. <strong>wanna math</strong>{" "}
-              turns every theorem into a tactile playground pairing traditional{" "}
-              <KaTeXMath math="\TeX" /> typesetting with live 2D graphs, 3D
-              surfaces, and random experiments you control yourself.
+              turns calculus, linear algebra, multivariable 3D geometry,
+              differential equations, transforms, and statistics into interactive
+              2D and 3D math visualizations pairing traditional{" "}
+              <KaTeXMath math="\TeX" /> derivations with live playgrounds you
+              control yourself.
             </p>
 
             {/* Primary CTAs */}
@@ -301,14 +316,22 @@ export default function HomePage() {
               </a>
 
               <Link
-                href="/roadmap"
+                href="/visualizations"
                 className="px-5 py-3 border border-[var(--border-strong)] bg-[var(--bg-panel)] hover:bg-[var(--bg-panel-elevated)] text-[var(--text-primary)] font-sans font-medium text-sm inline-flex items-center gap-2 transition-colors"
               >
-                <Map
+                <Compass
                   className="w-4 h-4 text-[var(--math-ink-z)]"
                   aria-hidden="true"
                 />
-                <span>Browse All {totalChapters} Topics</span>
+                <span>Browse {totalLabs} Visualizations</span>
+              </Link>
+
+              <Link
+                href="/roadmap"
+                className="px-4 py-3 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] hover:bg-[var(--bg-panel)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] font-sans text-sm inline-flex items-center gap-1.5 transition-colors"
+              >
+                <Map className="w-4 h-4" aria-hidden="true" />
+                <span>All {totalChapters} Topics</span>
               </Link>
 
               <Link
@@ -806,7 +829,37 @@ export default function HomePage() {
         </div>
 
         {/* Bottom Resource Interlink Strip */}
-        <div className="border border-[var(--border-subtle)] bg-[var(--bg-panel)] p-4 sm:p-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+        <div className="border border-[var(--border-subtle)] bg-[var(--bg-panel)] p-4 sm:p-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
+          <Link
+            href="/visualizations"
+            className="border border-[var(--border-subtle)] bg-[var(--bg-canvas)] hover:bg-[var(--bg-panel-elevated)] p-3 flex items-center justify-between gap-2 transition-colors"
+          >
+            <div>
+              <span className="text-xs font-sans font-semibold text-[var(--text-primary)] block">
+                Visualizations ({totalLabs})
+              </span>
+              <span className="text-[11px] font-math-serif text-[var(--text-secondary)]">
+                Filter all 2D/3D labs
+              </span>
+            </div>
+            <Compass className="w-4 h-4 text-[var(--math-ink-sweep)] shrink-0" aria-hidden="true" />
+          </Link>
+
+          <Link
+            href="/glossary"
+            className="border border-[var(--border-subtle)] bg-[var(--bg-canvas)] hover:bg-[var(--bg-panel-elevated)] p-3 flex items-center justify-between gap-2 transition-colors"
+          >
+            <div>
+              <span className="text-xs font-sans font-semibold text-[var(--text-primary)] block">
+                Visual Math Glossary
+              </span>
+              <span className="text-[11px] font-math-serif text-[var(--text-secondary)]">
+                A–Z intuitive definitions
+              </span>
+            </div>
+            <BookOpen className="w-4 h-4 text-[var(--math-ink-y)] shrink-0" aria-hidden="true" />
+          </Link>
+
           <Link
             href="/formulas"
             className="border border-[var(--border-subtle)] bg-[var(--bg-canvas)] hover:bg-[var(--bg-panel-elevated)] p-3 flex items-center justify-between gap-2 transition-colors"
@@ -820,21 +873,6 @@ export default function HomePage() {
               </span>
             </div>
             <Sigma className="w-4 h-4 text-[var(--math-ink-x)] shrink-0" aria-hidden="true" />
-          </Link>
-
-          <Link
-            href="/how-to-use"
-            className="border border-[var(--border-subtle)] bg-[var(--bg-canvas)] hover:bg-[var(--bg-panel-elevated)] p-3 flex items-center justify-between gap-2 transition-colors"
-          >
-            <div>
-              <span className="text-xs font-sans font-semibold text-[var(--text-primary)] block">
-                How to Use Wanna Math
-              </span>
-              <span className="text-[11px] font-math-serif text-[var(--text-secondary)]">
-                Controls &amp; syntax guide
-              </span>
-            </div>
-            <BookOpen className="w-4 h-4 text-[var(--math-ink-y)] shrink-0" aria-hidden="true" />
           </Link>
 
           <Link
@@ -853,15 +891,15 @@ export default function HomePage() {
           </Link>
 
           <Link
-            href="/about"
+            href="/how-to-use"
             className="border border-[var(--border-subtle)] bg-[var(--bg-canvas)] hover:bg-[var(--bg-panel-elevated)] p-3 flex items-center justify-between gap-2 transition-colors"
           >
             <div>
               <span className="text-xs font-sans font-semibold text-[var(--text-primary)] block">
-                About Wanna Math
+                How to Use &amp; About
               </span>
               <span className="text-[11px] font-math-serif text-[var(--text-secondary)]">
-                Author &amp; mission
+                Controls &amp; syntax guide
               </span>
             </div>
             <ArrowRight className="w-4 h-4 text-[var(--text-muted)] shrink-0" aria-hidden="true" />

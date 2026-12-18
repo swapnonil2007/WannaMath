@@ -5,19 +5,20 @@ const rawSiteUrl =
   process.env.SITE_URL ||
   (process.env.VERCEL_PROJECT_PRODUCTION_URL
     ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
-    : "https://wannamath.vercel.app");
+    : "https://wannamath.app");
 
 export const SITE_URL = rawSiteUrl.replace(/\/+$/, "");
+export const CONTENT_LAST_MODIFIED = "2026-12-18";
 
 export const SITE_NAME = "Wanna Math";
 export const BRAND_DISPLAY_NAME = "wanna math";
 export const BRAND_TAGLINE = "Math ain't scary (not anymore)";
 
 export const SITE_TITLE_DEFAULT =
-  "Wanna Math - Interactive Engineering Mathematics Playground";
+  "Wanna Math — Interactive Math Visualizations & Textbook";
 
 export const SITE_DESCRIPTION =
-  "Explore single-variable calculus, linear algebra, multivariable and vector calculus, differential equations, complex transforms, and numerical methods through synchronized 2D and 3D interactive visualizations.";
+  "Free interactive math visualizations & textbook: explore calculus, linear algebra, multivariable 3D, ODEs, transforms, numerical methods & statistics visually.";
 
 export const REPO_URL = "https://github.com/swapnonil2007/WannaMath";
 export const REPO_ISSUES_URL =
@@ -35,18 +36,26 @@ export const CREATOR = {
 
 export const SITE_KEYWORDS = [
   "Wanna Math",
-  "engineering mathematics",
+  "math visualization",
+  "interactive math visualizations",
+  "math explained visually",
   "interactive mathematics textbook",
-  "multivariable calculus",
+  "single variable calculus",
+  "linear algebra visualization",
+  "eigenvalues and eigenvectors explained visually",
+  "multivariable calculus 3D",
   "double integrals visualization",
   "triple integrals visualization",
   "Jacobian determinant",
   "vector calculus",
-  "linear algebra",
   "differential equations",
   "Laplace and Fourier transforms",
-  "single variable calculus",
   "numerical methods",
+  "statistics visualization",
+  "linear regression explained visually",
+  "Bayes theorem visual",
+  "Central Limit Theorem simulation",
+  "engineering math formula sheets",
 ];
 
 export function absoluteUrl(path: string = "/"): string {
@@ -77,6 +86,9 @@ interface BuildPageMetadataInput {
   description: string;
   path: string;
   type?: "website" | "article";
+  keywords?: string[];
+  useSegmentOgImage?: boolean;
+  llmsAlternatePath?: string;
   robots?: Metadata["robots"];
 }
 
@@ -86,29 +98,45 @@ export function buildPageMetadata({
   description,
   path,
   type = "website",
+  keywords,
+  useSegmentOgImage = false,
+  llmsAlternatePath,
   robots,
 }: BuildPageMetadataInput): Metadata {
-  const cleanDescription = cleanMetadataText(description, 220);
+  const cleanDescription = cleanMetadataText(description, 160);
   const canonicalUrl = absoluteUrl(path);
   const resolvedOgTitle = absoluteTitle ?? `${title} | ${SITE_NAME}`;
   const isHome = path === "/";
+  const omitFallbackOgImages = isHome || useSegmentOgImage;
+  const mergedKeywords = keywords?.length
+    ? Array.from(new Set([...keywords, "Wanna Math", "interactive math visualization"]))
+    : undefined;
+
+  const textPlainAlternates: Array<{ url: string; title: string }> = [
+    {
+      url: "/llms.txt",
+      title: "Wanna Math LLMs Summary",
+    },
+    {
+      url: "/llms-full.txt",
+      title: "Wanna Math Full Textbook Catalog (LLMs)",
+    },
+  ];
+  if (llmsAlternatePath) {
+    textPlainAlternates.push({
+      url: llmsAlternatePath,
+      title: "Wanna Math Volume Markdown (LLMs)",
+    });
+  }
 
   return {
     title: absoluteTitle ? { absolute: absoluteTitle } : title,
     description: cleanDescription,
+    ...(mergedKeywords ? { keywords: mergedKeywords } : {}),
     alternates: {
       canonical: path,
       types: {
-        "text/plain": [
-          {
-            url: "/llms.txt",
-            title: "Wanna Math LLMs Summary",
-          },
-          {
-            url: "/llms-full.txt",
-            title: "Wanna Math Full Textbook Catalog (LLMs)",
-          },
-        ],
+        "text/plain": textPlainAlternates,
       },
     },
     openGraph: {
@@ -118,7 +146,7 @@ export function buildPageMetadata({
       url: canonicalUrl,
       title: resolvedOgTitle,
       description: cleanDescription,
-      ...(isHome
+      ...(omitFallbackOgImages
         ? {}
         : {
             images: [
@@ -135,7 +163,7 @@ export function buildPageMetadata({
       card: "summary_large_image",
       title: resolvedOgTitle,
       description: cleanDescription,
-      ...(isHome
+      ...(omitFallbackOgImages
         ? {}
         : {
             images: [

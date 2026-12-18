@@ -9,6 +9,7 @@ import { FormulaSheetPageView } from "@/components/formulas/FormulaSheetPageView
 import { JsonLd } from "@/components/seo/JsonLd";
 import { buildFormulaSheetJsonLd } from "@/lib/seo/structuredData";
 import { buildPageMetadata } from "@/lib/seo/siteConfig";
+import { getFormulaSheetSeo } from "@/lib/seo/topicSeoRegistry";
 
 export function generateStaticParams() {
   return getAllFormulaSheets().map((sheet) => ({
@@ -30,11 +31,15 @@ export async function generateMetadata({
     };
   }
 
+  const seo = getFormulaSheetSeo(sheet);
   return buildPageMetadata({
-    title: sheet.title,
-    description: `${sheet.subtitle} Includes ${sheet.sections.length} verified reference sections with conditions and worked steps.`,
+    title: seo.seoTitle,
+    description: seo.seoDescription,
     path: `/formulas/${sheet.slug}`,
     type: "article",
+    keywords: seo.keywords,
+    useSegmentOgImage: true,
+    llmsAlternatePath: "/llms/formulas.txt",
   });
 }
 

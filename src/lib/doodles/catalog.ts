@@ -345,7 +345,7 @@ export const DOODLE_CATALOG = {
     height: 400,
     facing: "right",
     tone: "color",
-    defaultWhisper: "PRs welcome — have a biscuit!",
+    defaultWhisper: "Have a biscuit while you study!",
   },
   hello: {
     file: "hello.png",

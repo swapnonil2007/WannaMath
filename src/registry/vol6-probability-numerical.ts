@@ -155,6 +155,7 @@ export const VOL6_PROBABILITY_NUMERICAL: VolumeMetadata = {
           status: "published",
           estimatedMinutes: 25,
           prerequisites: ["2.1.4"],
+          relatedChapters: ["2.1.4"],
           dimensionBadge: "2D",
           accentHex: "#D35323",
           heroIntro: {
@@ -209,6 +210,7 @@ export const VOL6_PROBABILITY_NUMERICAL: VolumeMetadata = {
           status: "published",
           estimatedMinutes: 35,
           prerequisites: ["1.1.3", "1.2.2"],
+          relatedChapters: ["1.2.2"],
           dimensionBadge: "2D",
           accentHex: "#8D9FCE",
           heroIntro: {
@@ -337,6 +339,7 @@ export const VOL6_PROBABILITY_NUMERICAL: VolumeMetadata = {
           status: "published",
           estimatedMinutes: 30,
           prerequisites: ["1.2.4", "1.3.1", "6.2.3"],
+          relatedChapters: ["1.3.1"],
           dimensionBadge: "2D",
           accentHex: "#8D9FCE",
           heroIntro: {
@@ -390,6 +393,7 @@ export const VOL6_PROBABILITY_NUMERICAL: VolumeMetadata = {
           status: "published",
           estimatedMinutes: 30,
           prerequisites: ["4.1.1", "6.2.4"],
+          relatedChapters: ["4.1.1"],
           dimensionBadge: "2D",
           accentHex: "#D35323",
           heroIntro: {

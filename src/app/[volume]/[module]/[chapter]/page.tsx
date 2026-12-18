@@ -137,6 +137,7 @@ import {
 } from "@/components/lessons/Vol1WrittenLessons";
 import { buildChapterJsonLd } from "@/lib/seo/structuredData";
 import { buildPageMetadata } from "@/lib/seo/siteConfig";
+import { getChapterSeo } from "@/lib/seo/topicSeoRegistry";
 import { getAdaptiveAccentInk } from "@/lib/accentInk";
 import { stripMathDelimiters } from "@/lib/mathText";
 
@@ -168,26 +169,16 @@ export async function generateMetadata({
   }
 
   const { chapter, volume, module: mod } = resolved;
-  const labSummary =
-    chapter.labs.length > 0
-      ? `Includes ${chapter.labs.length} interactive 2D/3D visualization${chapter.labs.length > 1 ? "s" : ""}.`
-      : "";
-  const description = stripMathDelimiters(
-    [
-      chapter.subtitle,
-      chapter.engineeringContext,
-      labSummary,
-      `From ${volume.title} (${mod.title}).`,
-    ]
-      .filter(Boolean)
-      .join(" ")
-  );
+  const seo = getChapterSeo(resolved);
 
   return buildPageMetadata({
-    title: `${stripMathDelimiters(chapter.title)} (${chapter.id})`,
-    description,
+    title: seo.seoTitle,
+    description: seo.seoDescription,
     path: `/${volume.slug}/${mod.slug}/${chapter.slug}`,
     type: "article",
+    keywords: seo.keywords,
+    useSegmentOgImage: true,
+    llmsAlternatePath: `/llms/${volume.slug}.txt`,
   });
 }
 

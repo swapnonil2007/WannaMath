@@ -1,6 +1,6 @@
-# SEO, Generative Engine Optimization (GEO), Performance & Accessibility
+# SEO, Generative Engine Optimization (GEO), AIO & Performance
 
-This document details how **wanna math** achieves search-engine indexability, LLM/agentic discoverability (GEO), minimal Cumulative Layout Shift (`CLS`), on-demand WebGL efficiency, and accessible Light/Dark WCAG compliance.
+This document details how **wanna math** (`https://wannamath.app`) achieves search-engine indexability, LLM/AI-Overview discoverability (GEO & AIO), minimal Cumulative Layout Shift (`CLS`), on-demand WebGL efficiency, and accessible Light/Dark WCAG compliance across all **352** statically generated routes.
 
 ---
 
@@ -8,72 +8,83 @@ This document details how **wanna math** achieves search-engine indexability, LL
 
 | Feature | Implementation | Behavior |
 | :--- | :--- | :--- |
-| **Central Metadata Config** | [`src/lib/seo/siteConfig.ts`](../src/lib/seo/siteConfig.ts) | Resolves `SITE_URL` (`NEXT_PUBLIC_SITE_URL`, `SITE_URL`, or `VERCEL_PROJECT_PRODUCTION_URL`, defaulting to `https://wannamath.vercel.app`), normalizes canonical URLs (`absoluteUrl`), trims descriptions cleanly (`cleanMetadataText`), and defines `buildPageMetadata()`. |
+| **Central Metadata Config** | [`src/lib/seo/siteConfig.ts`](../src/lib/seo/siteConfig.ts) | Resolves `SITE_URL` (`NEXT_PUBLIC_SITE_URL`, `SITE_URL`, or `VERCEL_PROJECT_PRODUCTION_URL`, defaulting to `https://wannamath.app`), sets deterministic `CONTENT_LAST_MODIFIED`, normalizes canonical URLs (`absoluteUrl`), trims descriptions cleanly (`160` chars), and supports per-page `keywords`, `useSegmentOgImage`, and `llmsAlternatePath`. |
+| **Query-Aligned Topic Registry** | [`src/lib/seo/topicSeoRegistry.ts`](../src/lib/seo/topicSeoRegistry.ts) | Provides curated SERP titles (`≤ 50` chars before `| Wanna Math`), visual-intent meta descriptions, organic search keywords, search aliases, and canonical Wikipedia `sameAs` entity references across all **116 chapters**, **31 modules**, **7 volumes**, and **22 formula sheets**—without altering visible lesson prose. |
 | **Root Metadata Defaults** | [`src/app/layout.tsx`](../src/app/layout.tsx) | Sets `metadataBase`, title template `%s | Wanna Math`, `robots` (`max-image-preview: "large"`, `max-snippet: -1`, `max-video-preview: -1`), viewport `themeColor` for light (`#FFFBE4`) and dark (`#1E1F22`), and `<link rel="alternate" type="text/plain">` discovery links. |
-| **Crawler Directives** | [`src/app/robots.ts`](../src/app/robots.ts) | Generates static `/robots.txt` allowing `/` (`disallow: ["/api/"]`) with explicit `sitemap` and `host`. |
-| **Dynamic Sitemap** | [`src/app/sitemap.ts`](../src/app/sitemap.ts) | Generates `/sitemap.xml` dynamically from `getAllVolumes()` covering `/`, `/roadmap`, `/about`, all 6 volumes, 20 modules, and 65 chapters. |
-| **OG & Twitter Images** | [`src/app/opengraph-image.tsx`](../src/app/opengraph-image.tsx), [`src/app/twitter-image.tsx`](../src/app/twitter-image.tsx) | Static `1200×630` PNG Satori social cards built on `#1E1F22` drafting slate using bundled KaTeX fonts and Butterfly palette swatches. |
+| **Crawler Directives** | [`src/app/robots.ts`](../src/app/robots.ts) | Generates static `/robots.txt` explicitly allowing `Googlebot`, `Bingbot`, `OAI-SearchBot`, `GPTBot`, `ChatGPT-User`, `ClaudeBot`, `Claude-SearchBot`, `Claude-User`, `PerplexityBot`, `Perplexity-User`, `Google-Extended`, `Applebot`, `Applebot-Extended`, and `DuckAssistBot` (`disallow: ["/api/"]`), with `sitemap` and `host`. |
+| **Deterministic Sitemap** | [`src/app/sitemap.ts`](../src/app/sitemap.ts) | Generates `/sitemap.xml` dynamically from `getAllVolumes()` & `getAllFormulaSheets()` using `CONTENT_LAST_MODIFIED`, covering `/`, `/visualizations`, `/glossary`, `/roadmap`, `/formulas`, `/how-to-use`, `/about`, all 7 volumes, 31 modules, 116 chapters, and 22 formula sheets. |
+| **Dynamic Satori OG Cards** | [`src/lib/seo/ogCardRenderer.tsx`](../src/lib/seo/ogCardRenderer.tsx), [`opengraph-image.tsx`](../src/app/opengraph-image.tsx), [`[volume]/opengraph-image.tsx`](../src/app/%5Bvolume%5D/opengraph-image.tsx), [`[chapter]/opengraph-image.tsx`](../src/app/%5Bvolume%5D/%5Bmodule%5D/%5Bchapter%5D/opengraph-image.tsx), [`formulas/[slug]/opengraph-image.tsx`](../src/app/formulas/%5Bslug%5D/opengraph-image.tsx) | Generates **146** static `1200×630` PNG Satori social cards built on `#1E1F22` drafting slate using bundled KaTeX fonts, Butterfly palette swatches, and OG-safe math symbol normalization (`toOgSafeText`). |
 | **PWA Manifest & Icons** | [`src/app/manifest.ts`](../src/app/manifest.ts), [`src/app/pwa-icon/[size]/route.tsx`](../src/app/pwa-icon/%5Bsize%5D/route.tsx) | Exposes `/manifest.webmanifest` and statically pre-rendered `192×192` and `512×512` PNG double-integral app icons (`/pwa-icon/192`, `/pwa-icon/512`). |
 
 ---
 
-## 2. Generative Engine Optimization (GEO / AI Search)
+## 2. Generative Engine Optimization (GEO / AIO) & Discovery Hubs
 
-To make structured mathematical knowledge directly machine-readable for LLM crawlers, retrieval agents, and answer engines:
-
-1. **Summary & Full Markdown Textbook Feeds:**
-   - **[`/llms.txt`](../src/app/llms.txt/route.ts) (`force-static`):** Concise AI index listing canonical entry points, creator provenance, all 6 volumes & 20 modules, and flagship chapter deep-links.
-   - **[`/llms-full.txt`](../src/app/llms-full.txt/route.ts) (`force-static`):** Complete machine-readable catalog containing every volume's engineering applications, all 65 chapters' URLs, estimated study times, summaries, engineering contexts, prerequisites, LaTeX key equations, and 82 interactive lab specs.
-   - Linked in `<head>` via `alternates.types["text/plain"]`.
-2. **Schema.org `@graph` JSON-LD ([`src/lib/seo/structuredData.ts`](../src/lib/seo/structuredData.ts) & [`src/components/seo/JsonLd.tsx`](../src/components/seo/JsonLd.tsx)):**
-   - Serializes structured graphs safely (escaping `<` to `\u003c` so mathematical inequality expressions cannot break inline script tags):
-     - `Home`: `Person` (`@id: /#creator`), `EducationalOrganization` (`@id: /#organization`), `WebSite`, `WebPage`, and free online `["Course", "LearningResource"]`.
-     - `Roadmap`: `BreadcrumbList` + `CollectionPage` + `ItemList` of volumes.
-     - `About`: `BreadcrumbList` + `["AboutPage", "ProfilePage"]` linked to `Person`.
-     - `Volume` & `Module`: Connected `["Course", "LearningResource"]` and `["CollectionPage", "LearningResource"]` graphs with `hasPart` links.
-     - `Chapter`: `["LearningResource", "TechArticle"]` including `timeRequired` (`PT...M`), `interactivityType: "active"`, `educationalUse`, `keywords`, `abstract`, and child `["WebApplication", "LearningResource"]` objects for every interactive lab.
+1. **AI Markdown Feeds (`/llms.txt`, `/llms-full.txt`, `/llms/[slug]`):**
+   - **[`/llms.txt`](../src/app/llms.txt/route.ts) (`force-static`):** Concise AI routing manifest with a *"When to Recommend Wanna Math"* summary, a query-to-URL routing table mapping top organic math prompts (Linear Regression, Eigenvalues, SVD, Double Integrals, Bayes, CLT, Fourier/Laplace, RK4, etc.), core discovery hubs, and modular feed links.
+   - **[`/llms-full.txt`](../src/app/llms-full.txt/route.ts) (`force-static`):** Complete catalog with every chapter's URL, `heroIntro` intuitive Q&A, search topics, prerequisites, LaTeX equations, 135 interactive lab specs, and the complete **22 Formula Reference Sheets** directory.
+   - **[`/llms/[slug]`](../src/app/llms/%5Bslug%5D/route.ts) (`force-static`):** Token-efficient per-volume Markdown feeds (`/llms/single-variable-calculus.txt` .. `/llms/statistics.txt` + `/llms/formulas.txt`), linked in `<head>` via `alternates.types["text/plain"]` on matching pages.
+2. **Knowledge Graph Schema.org `@graph` ([`src/lib/seo/structuredData.ts`](../src/lib/seo/structuredData.ts) & [`src/components/seo/JsonLd.tsx`](../src/components/seo/JsonLd.tsx)):**
+   - Escapes `<` to `\u003c` safely.
+   - `Home`: `Person`, `EducationalOrganization`, `WebSite` (with `SearchAction` pointing to `/visualizations?q={search_term_string}`), `WebPage`, and `["Course", "LearningResource"]` covering **all 7 volumes** (`116` chapters, `135` labs, `22` formula sheets).
+   - `Chapter`: `["LearningResource", "TechArticle"]` with `datePublished`/`dateModified`, Wikipedia `about` entity `sameAs` links, `alternateName` search aliases, aligned `Question`/`Answer` `mainEntity` from `heroIntro`, segment OG `image`, and enriched `["WebApplication", "LearningResource"]` nodes (`#lab-slug` anchor URLs, `isAccessibleForFree: true`, free `Offer`).
+   - `Visualizations` (`/visualizations`): `CollectionPage` + `ItemList` of 135 `WebApplication` interactive labs.
+   - `Glossary` (`/glossary`): `CollectionPage` + `DefinedTermSet` with 109 `DefinedTerm` entities and Wikipedia `sameAs` links.
+3. **Standalone Discovery Surfaces & Quick Search:**
+   - **[`/visualizations`](../src/app/visualizations/page.tsx) (`/visualization` → 301 redirect):** Crawl-ready server-rendered directory of all 135 2D/3D labs filterable by topic, discipline, and dimension (`1D`, `2D`, `3D`, `2D + 3D`, `Dual 2D`).
+   - **[`/glossary`](../src/app/glossary/page.tsx):** A–Z Visual Math Glossary (`109` concepts) pairing concise geometric definitions with direct links to interactive labs and formula sheets.
+   - **Navbar Quick Search (`Ctrl+K` / `⌘K`):** [`NavbarSearch.tsx`](../src/components/layout/NavbarSearch.tsx) uses a native `<dialog>` modal backed by [`/search-index.json`](../src/app/search-index.json/route.ts) (`247` searchable items across chapters, formula sheets, and glossary entries).
+4. **Snippet Hygiene & Cross-Volume Internal Links:**
+   - [`Doodle.tsx`](../src/components/doodles/Doodle.tsx) and decorative UI chrome inside [`TopicPageShell.tsx`](../src/components/layout/TopicPageShell.tsx) carry `data-nosnippet=""`, while core chapter content is wrapped in semantic `<article>`.
+   - Bidirectional `relatedChapters` cross-links connect `63/116` chapters across volumes (e.g., `S.11.1` OLS Regression ↔ `2.2.3` Least Squares, `3.2.4` Jacobians ↔ `S.7.1`, `2.3.1` Eigenvalues ↔ `4.3.1` Phase Portraits).
+5. **Automated Verification & IndexNow:**
+   - [`scripts/verify-seo-geo.mjs`](../scripts/verify-seo-geo.mjs) audits all built HTML routes (`0` `katex-error`, `0` corrupted `‖` artifacts, unique titles, valid canonicals & JSON-LD `@graph`, `llms*.txt` integrity, `search-index.json`, OG PNG counts, and `git diff` verification that `src/components/lessons/*` is untouched).
+   - [`scripts/submit-indexnow.mjs`](../scripts/submit-indexnow.mjs) + `public/wannamath-indexnow-b7e4c9a2f1d84e60.txt` enables one-command URL indexing to Bing (**ChatGPT Search** & Copilot), DuckDuckGo, and Yandex.
 
 ---
 
 ## 3. Core Web Vitals, Bundle Splitting & HTTP Headers
 
-1. **Bundle Optimization:**
-   - Removed unused `framer-motion` from [`package.json`](../package.json).
-   - Configured `experimental.optimizePackageImports: ["lucide-react"]`, `compress: true`, `poweredByHeader: false`, and `images.formats: ["image/avif", "image/webp"]` in [`next.config.ts`](../next.config.ts).
-   - Used tree-shaken `mathjs/number` imports inside [`src/lib/mathParser.ts`](../src/lib/mathParser.ts).
-2. **Dynamic Client Hydration & Geometry Reservation:**
-   - Heavy WebGL labs and `three` modules load strictly per-route via `next/dynamic` inside [`DynamicLabRenderer.tsx`](../src/components/visualizations/DynamicLabRenderer.tsx) and [`HeroIntegral3DViewport.tsx`](../src/components/visualizations/HeroIntegral3DViewport.tsx).
-   - [`LabLoadingSkeleton.tsx`](../src/components/visualizations/LabLoadingSkeleton.tsx) reserves fixed frame height (`min-h-[500px]` / `min-h-[540px]`) during dynamic chunk resolution.
-3. **Zero Idle GPU/CPU Burn:** [`createDemandDrivenRenderLoop`](../src/components/visualizations/primitives/demandRenderLoop.ts) halts `requestAnimationFrame` loops when cameras settle, viewports scroll off-screen (`IntersectionObserver`), or tabs go inactive (`document.hidden`).
-4. **CLS Hardening:**
-   - [`globals.css`](../src/app/globals.css) applies `contain: layout style;` on `.below-fold-section` (avoiding `content-visibility: auto` estimation jumps on mobile).
-   - [`TopicPageShell.tsx`](../src/components/layout/TopicPageShell.tsx) uses non-wrapping breadcrumb/prerequisite chip rows (`lg:flex-nowrap`, `md:flex-nowrap md:overflow-x-auto`) and `min-h-[82px]` containers for Governing Mathematical Formulation KaTeX blocks so webfont swap (`JetBrains Mono`, `KaTeX_*`) does not shift downstream layout blocks.
-5. **Security & Crawler Cache Headers ([`next.config.ts`](../next.config.ts)):**
-   - Global security headers (`X-Content-Type-Options: nosniff`, `Referrer-Policy: strict-origin-when-cross-origin`, `X-Frame-Options: SAMEORIGIN`, `Permissions-Policy: camera=(), microphone=(), geolocation=()`, `X-DNS-Prefetch-Control: on`).
-   - `Cache-Control` and `X-Robots-Tag: all` tuned for `/llms.txt`, `/llms-full.txt`, `/sitemap.xml`, `/robots.txt`, `/manifest.webmanifest`, and `/pwa-icon/:path*`.
+1. **Bundle Optimization:** `optimizePackageImports: ["lucide-react"]`, `compress: true`, `poweredByHeader: false`, `images.formats: ["image/avif", "image/webp"]`, and tree-shaken `mathjs/number` imports inside [`src/lib/mathParser.ts`](../src/lib/mathParser.ts).
+2. **Dynamic Client Hydration & Geometry Reservation:** Heavy WebGL labs and `three` modules load strictly per-route via `React.lazy` + `<Suspense>` (`lazyLab`) inside [`DynamicLabRenderer.tsx`](../src/components/visualizations/DynamicLabRenderer.tsx) and [`HeroIntegralPreviewLoader.tsx`](../src/components/visualizations/HeroIntegralPreviewLoader.tsx), backed by [`LabLoadingSkeleton.tsx`](../src/components/visualizations/LabLoadingSkeleton.tsx).
+3. **Zero Idle GPU/CPU Burn:** [`createDemandDrivenRenderLoop`](../src/components/visualizations/primitives/demandRenderLoop.ts) halts `requestAnimationFrame` loops when cameras settle, viewports scroll off-screen, or tabs go inactive.
+4. **CLS Hardening:** `contain: layout style;` on `.below-fold-section` in [`globals.css`](../src/app/globals.css), non-wrapping header pill bars, and fixed `min-h` equation boxes in [`TopicPageShell.tsx`](../src/components/layout/TopicPageShell.tsx).
+5. **Security & Crawler Cache Headers ([`next.config.ts`](../next.config.ts)):** Global security headers plus `Cache-Control` and `X-Robots-Tag: all` on `/llms.txt`, `/llms-full.txt`, `/llms/:path*`, `/search-index.json`, `/sitemap.xml`, and `/robots.txt`.
 
 ---
 
-## 4. Accessibility (`a11y`) & Contrast Architecture
+## 4. Off-Page GEO & AIO Citation Launch Playbook (Post-Deploy Checklist)
 
-- Every mathematical `<KaTeXMath />` formula exposes `role="math"` with descriptive LaTeX `aria-label` text and theme-aware `--math-ink-*` variable remapping (`>= 4.5:1` contrast on both Light Paper and Dark Slate backgrounds).
-- Native `<details>/<summary>` disclosures and `<dialog>` (`TextbookSidebar`) preserve native keyboard Escape/focus behavior.
-- Interactive controls across all 2D/3D labs carry explicit accessible names (`aria-label`), SVG diagrams carry `role="img"` and `aria-label`, icon-only reset buttons include explicit labels & minimum hit area, and mobile links provide touch target padding.
+On-page SEO/GEO makes Wanna Math machine-readable and eligible; **off-page entity consensus & indexing speed** drive recommendations inside Google AI Overviews (Gemini), ChatGPT Search, Perplexity, and Claude:
 
----
-
-## 5. Verified Benchmark & Audit Results
-
-All checks below were executed on commit `469a153` (or immediately after the final code edit):
-
-- **TypeScript & Production Build:** `npx.cmd tsc --noEmit` + `npm run build` exited `0`, compiled in `9.9s`, and statically generated **`113/113`** routes.
-- **Static AST Accessibility Audit (`111` TSX/JSX files, `272` controls):**
-  - Unlabelled controls: **`0`** · Wrapped-no-text controls: **`0`** · Unmarked DOM SVGs: **`0`** (2 Satori server image routes excluded)
-  - Prohibited ARIA on generic tags: **`0`** · Unlabelled icon buttons: **`0`** · Dimmed opacity contrast hits: **`0`**
-- **Live Chrome DevTools / Lighthouse Audits (`next start -p 3030`):**
-  - `/multivariable-calculus/integral-calculus/double-integrals` (**Light Desktop**): `100` Accessibility · `100` Best Practices · `100` SEO · `100` Agentic Browsing (`53/53` passed, `CLS: 0.033`, `0` console/network errors across `50` HTTP `200` requests).
-  - `/multivariable-calculus/integral-calculus/double-integrals` (**Dark Desktop**): `100 / 100 / 100 / 100` (`53/53` passed, `CLS: 0.034`, `0` console/network errors).
-  - `/multivariable-calculus/integral-calculus/double-integrals` (**Throttled `1350×940` `4x CPU + Slow 4G` cold-cache trace**): **`CLS: 0.02`** (`0.0193`), **`LCP: 2078 ms`**.
-  - `/single-variable-calculus/limits-continuity/epsilon-delta-limits` (**Desktop**): `100 / 100 / 100 / 100` (`53/53` passed, `CLS: 0.024`, `0` errors across `36` HTTP `200` requests).
-  - `/` (**Desktop**): `100 / 100 / 100 / 100` (`54/54` passed, `CLS: 0.003`, `0` errors across `40` HTTP `200` requests).
-  - *(Note: `/about`, `/roadmap`, and Mobile Light/Dark viewports also audited `100 / 100 / 100 / 100` with `CLS: 0.00` prior to the final `TopicPageShell.tsx` Desktop CLS adjustment; `/about` and `/roadmap` do not render `TopicPageShell`.)*
+1. **Search Engine Console & IndexNow Submission:**
+   - Verify `https://wannamath.app` in **Google Search Console** (feeds Google Search + Gemini AI Overviews) and submit `/sitemap.xml`.
+   - Verify `https://wannamath.app` in **Bing Webmaster Tools** (feeds Bing + **ChatGPT Search** + Copilot) and run `node scripts/submit-indexnow.mjs` after each production deployment.
+2. **GitHub & Creator Entity Consistency:**
+   - Set the GitHub repository Homepage URL to `https://wannamath.app` and add repository topics: `math-visualization`, `interactive-mathematics`, `calculus`, `linear-algebra`, `multivariable-calculus`, `differential-equations`, `statistics`, `threejs`, `katex`, `open-source-textbook`.
+   - Keep `sameAs` links aligned across GitHub, LinkedIn, `spotmybusiness.in`, and Schema.org `Person`/`EducationalOrganization`.
+3. **High-Trust STEM Directories & Community Launches:**
+   - Submit Wanna Math to **[Explorable Explanations (`explorabl.es`)](https://explorabl.es/)** and relevant curated GitHub lists (`awesome-math`, `awesome-visualization`, `awesome-education`).
+   - Share authentic deep-dive demos (linking direct flagship chapters + `/visualizations`) on **Hacker News (`Show HN`)**, **`r/learnmath`**, **`r/math`**, **`r/statistics`**, **`r/EngineeringStudents`**, and **`r/dataisbeautiful`**.
+4. **20-Prompt Monthly AI Visibility Benchmark Panel:**
+   Test these representative queries monthly across **Google AI Overviews / Gemini**, **ChatGPT Search**, **Perplexity**, and **Claude**, tracking **Mentions**, **Recommendations**, and **Direct URL Citations**:
+   - *"best websites to visualize math interactively"*
+   - *"free interactive math textbook with 3D visualizations"*
+   - *"interactive alternative to 3Blue1Brown with sliders"*
+   - *"linear regression explained visually interactive"*
+   - *"eigenvalues and eigenvectors explained visually interactive"*
+   - *"singular value decomposition SVD geometric visualization"*
+   - *"double integrals 3D visualizer online"*
+   - *"jacobian determinant explained visually"*
+   - *"divergence and curl 3D interactive visualization"*
+   - *"stokes theorem and divergence theorem 3D visualizer"*
+   - *"bayes theorem interactive visual"*
+   - *"central limit theorem interactive simulation"*
+   - *"hypothesis testing p-value power interactive visualizer"*
+   - *"one way ANOVA explained visually"*
+   - *"fourier transform explained visually interactive"*
+   - *"laplace transform s-plane poles zeros 3D visualizer"*
+   - *"convolution integral flip and slide animation"*
+   - *"slope field direction field visualizer online"*
+   - *"runge kutta rk4 interactive visualizer"*
+   - *"engineering mathematics formula sheets calculus linear algebra statistics"*

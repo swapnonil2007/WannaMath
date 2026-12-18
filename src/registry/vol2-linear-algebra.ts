@@ -196,6 +196,7 @@ export const VOL2_LINEAR_ALGEBRA: VolumeMetadata = {
           status: "published",
           estimatedMinutes: 30,
           prerequisites: ["2.1.2", "2.1.3"],
+          relatedChapters: ["6.2.1"],
           dimensionBadge: "2D + 3D",
           accentHex: "#96B898",
           heroIntro: {
@@ -315,6 +316,7 @@ export const VOL2_LINEAR_ALGEBRA: VolumeMetadata = {
           status: "published",
           estimatedMinutes: 25,
           prerequisites: ["2.2.1"],
+          relatedChapters: ["3.2.4", "S.7.1"],
           dimensionBadge: "2D + 3D",
           accentHex: "#D35323",
           heroIntro: {
@@ -369,6 +371,7 @@ export const VOL2_LINEAR_ALGEBRA: VolumeMetadata = {
           status: "published",
           estimatedMinutes: 30,
           prerequisites: ["2.1.3"],
+          relatedChapters: ["S.11.1", "S.11.2"],
           dimensionBadge: "2D + 3D",
           accentHex: "#8D9FCE",
           heroIntro: {
@@ -488,6 +491,7 @@ export const VOL2_LINEAR_ALGEBRA: VolumeMetadata = {
           status: "published",
           estimatedMinutes: 30,
           prerequisites: ["2.2.1", "2.2.2"],
+          relatedChapters: ["4.3.1"],
           dimensionBadge: "2D",
           accentHex: "#029091",
           heroIntro: {
@@ -542,6 +546,7 @@ export const VOL2_LINEAR_ALGEBRA: VolumeMetadata = {
           status: "published",
           estimatedMinutes: 25,
           prerequisites: ["2.3.1"],
+          relatedChapters: ["3.1.7", "S.6.3"],
           dimensionBadge: "2D + 3D",
           accentHex: "#029091",
           heroIntro: {

@@ -22,10 +22,15 @@ import { getChapterById } from "@/registry/index";
 import { Doodle } from "@/components/doodles/Doodle";
 
 export const metadata: Metadata = buildPageMetadata({
-  title: "How to Use Wanna Math",
+  title: "How to Use Wanna Math — Interactive Guide",
   description:
-    "Quick-start orientation for wanna math: browse Engineering Math, Statistics, and Formula Sheets, type live math expressions, orbit 3D surfaces, and pick your starting track.",
+    "Learn how to use Wanna Math's 135 interactive 2D/3D math visualizations, equation parser, formula reference sheets, and starter learning tracks.",
   path: "/how-to-use",
+  keywords: [
+    "how to use wanna math",
+    "interactive math visualizations guide",
+    "3D math playground controls",
+  ],
 });
 
 const FORMULA_SYNTAX_ROWS = [

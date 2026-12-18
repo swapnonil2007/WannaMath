@@ -6,7 +6,8 @@ import {
   ArrowRight,
   Layers,
 } from "lucide-react";
-import { getTextbookVolumes } from "@/registry/index";
+import { getAllVolumes } from "@/registry/index";
+import { getAllFormulaSheets } from "@/lib/formulas";
 import { KaTeXMath } from "@/components/math/KaTeXMath";
 import { MathRichText } from "@/components/math/MathRichText";
 import { JsonLd } from "@/components/seo/JsonLd";
@@ -17,14 +18,35 @@ import { Doodle } from "@/components/doodles/Doodle";
 import { getVolumeMascot } from "@/lib/doodles/placements";
 
 export const metadata: Metadata = buildPageMetadata({
-  title: "All Topics — Full Curriculum Guide",
+  title: "All 116 Math & Statistics Topics — Complete Syllabus",
   description:
-    "Browse all 6 Engineering Mathematics volumes (85 chapters) plus the dedicated Statistics volume (31 chapters) and 22 Formula Sheets across Wanna Math.",
+    "Browse all 7 volumes, 31 modules, 116 interactive chapters, 135 2D/3D visualizations, and 22 formula sheets across Engineering Math and Statistics.",
   path: "/roadmap",
+  keywords: [
+    "engineering mathematics syllabus",
+    "interactive math curriculum",
+    "all 116 math and statistics chapters",
+    "calculus linear algebra statistics topics",
+  ],
 });
 
 export default function RoadmapPage() {
-  const volumes = getTextbookVolumes();
+  const volumes = getAllVolumes();
+  const formulaSheets = getAllFormulaSheets();
+  const totalModules = volumes.reduce((acc, v) => acc + v.modules.length, 0);
+  const totalChapters = volumes.reduce(
+    (acc, v) => acc + v.modules.reduce((m, mod) => m + mod.chapters.length, 0),
+    0
+  );
+  const totalLabs = volumes.reduce(
+    (acc, v) =>
+      acc +
+      v.modules.reduce(
+        (m, mod) => m + mod.chapters.reduce((c, ch) => c + ch.labs.length, 0),
+        0
+      ),
+    0
+  );
 
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-14">
@@ -47,20 +69,26 @@ export default function RoadmapPage() {
       <section className="flex flex-col sm:flex-row sm:items-center justify-between gap-6">
         <div className="max-w-3xl space-y-3">
           <span className="px-2.5 py-1 border border-[var(--border-strong)] bg-[var(--bg-panel)] text-xs font-tabular-mono text-[var(--math-ink-grid)] inline-block">
-            6 ENGINEERING MATH VOLUMES • 85 CHAPTERS
+            {volumes.length} COMPLETE VOLUMES • {totalModules} MODULES • {totalChapters} CHAPTERS
           </span>
           <h1 className="font-math-serif text-4xl sm:text-5xl font-semibold text-[var(--text-primary)]">
-            All Engineering Mathematics Topics
+            All Engineering Math &amp; Statistics Topics
           </h1>
           <p className="font-math-serif text-lg text-[var(--text-secondary)] leading-relaxed">
             Browse every volume, module, and interactive chapter across{" "}
-            <strong>wanna math</strong>. Looking for data analysis, probability, and inference? Open the{" "}
-            <Link href="/statistics" className="underline underline-offset-4 text-[var(--math-ink-lower)]">
-              Statistics Volume
-            </Link>{" "}
-            or jump straight to the{" "}
+            <strong>wanna math</strong>—spanning all 6 Engineering Mathematics
+            volumes and the full Statistics volume. Want to filter by lab type
+            or check concise terms? Open{" "}
+            <Link href="/visualizations" className="underline underline-offset-4 text-[var(--math-ink-sweep)]">
+              {totalLabs} Visualizations
+            </Link>
+            ,{" "}
+            <Link href="/glossary" className="underline underline-offset-4 text-[var(--math-ink-x)]">
+              Visual Glossary
+            </Link>
+            , or{" "}
             <Link href="/formulas" className="underline underline-offset-4 text-[var(--math-ink-z)]">
-              22 Formula Sheets
+              {formulaSheets.length} Formula Sheets
             </Link>
             .
           </p>
@@ -214,24 +242,42 @@ export default function RoadmapPage() {
         })}
       </section>
 
-      {/* Statistics Volume & Formula Sheets Quick Links */}
-      <section className="grid grid-cols-1 md:grid-cols-2 gap-4">
+      {/* Visualizations, Glossary & Formula Sheets Quick Links */}
+      <section className="grid grid-cols-1 md:grid-cols-3 gap-4">
         <Link
-          href="/statistics"
+          href="/visualizations"
           className="border border-[var(--border-subtle)] hover:border-[var(--border-strong)] bg-[var(--bg-panel)] p-5 flex items-center justify-between gap-4 transition-colors"
         >
           <div className="space-y-1">
-            <span className="text-xs font-tabular-mono uppercase tracking-wider text-[var(--math-ink-lower)] block">
-              Dedicated Companion Volume
+            <span className="text-xs font-tabular-mono uppercase tracking-wider text-[var(--math-ink-sweep)] block">
+              Interactive Visual Atlas
             </span>
             <h2 className="font-math-serif text-xl font-semibold text-[var(--text-primary)]">
-              Statistics Volume (31 Chapters &amp; Interactive Labs)
+              All {totalLabs} 2D &amp; 3D Labs
             </h2>
             <p className="text-sm font-math-serif text-[var(--text-secondary)]">
-              Descriptive statistics, probability, CLT, inference, ANOVA, regression, and Bayes.
+              Search and filter every interactive graph, 3D surface, and statistical simulator.
             </p>
           </div>
-          <ArrowRight className="w-5 h-5 shrink-0 text-[var(--math-ink-lower)]" aria-hidden="true" />
+          <ArrowRight className="w-5 h-5 shrink-0 text-[var(--math-ink-sweep)]" aria-hidden="true" />
+        </Link>
+
+        <Link
+          href="/glossary"
+          className="border border-[var(--border-subtle)] hover:border-[var(--border-strong)] bg-[var(--bg-panel)] p-5 flex items-center justify-between gap-4 transition-colors"
+        >
+          <div className="space-y-1">
+            <span className="text-xs font-tabular-mono uppercase tracking-wider text-[var(--math-ink-x)] block">
+              A–Z Visual Definitions
+            </span>
+            <h2 className="font-math-serif text-xl font-semibold text-[var(--text-primary)]">
+              Visual Math Glossary
+            </h2>
+            <p className="text-sm font-math-serif text-[var(--text-secondary)]">
+              Plain-English geometric definitions linking directly into live interactive labs.
+            </p>
+          </div>
+          <ArrowRight className="w-5 h-5 shrink-0 text-[var(--math-ink-x)]" aria-hidden="true" />
         </Link>
 
         <Link
@@ -243,7 +289,7 @@ export default function RoadmapPage() {
               Quick Study Reference
             </span>
             <h2 className="font-math-serif text-xl font-semibold text-[var(--text-primary)]">
-              All 22 Verified Formula Reference Sheets
+              All {formulaSheets.length} Formula Sheets
             </h2>
             <p className="text-sm font-math-serif text-[var(--text-secondary)]">
               Standard derivatives, integrals, series tests, vector theorems, ODEs, and statistics tables.

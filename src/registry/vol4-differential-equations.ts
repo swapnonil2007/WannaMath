@@ -35,6 +35,7 @@ export const VOL4_DIFFERENTIAL_EQUATIONS: VolumeMetadata = {
           status: "published",
           estimatedMinutes: 30,
           prerequisites: ["1.2.1", "1.3.2"],
+          relatedChapters: ["6.2.5"],
           dimensionBadge: "2D",
           accentHex: "#D35323",
           heroIntro: {
@@ -89,6 +90,7 @@ export const VOL4_DIFFERENTIAL_EQUATIONS: VolumeMetadata = {
           status: "published",
           estimatedMinutes: 30,
           prerequisites: ["3.1.9", "4.1.1"],
+          relatedChapters: ["3.1.9"],
           dimensionBadge: "2D",
           accentHex: "#96B898",
           heroIntro: {
@@ -143,6 +145,7 @@ export const VOL4_DIFFERENTIAL_EQUATIONS: VolumeMetadata = {
           status: "published",
           estimatedMinutes: 35,
           prerequisites: ["3.1.3", "4.1.2"],
+          relatedChapters: ["3.1.9"],
           dimensionBadge: "2D",
           accentHex: "#029091",
           heroIntro: {
@@ -208,6 +211,7 @@ export const VOL4_DIFFERENTIAL_EQUATIONS: VolumeMetadata = {
           status: "published",
           estimatedMinutes: 35,
           prerequisites: ["3.1.10", "4.1.2"],
+          relatedChapters: ["3.1.10", "5.3.1"],
           dimensionBadge: "2D",
           accentHex: "#8D9FCE",
           heroIntro: {
@@ -316,6 +320,7 @@ export const VOL4_DIFFERENTIAL_EQUATIONS: VolumeMetadata = {
           status: "published",
           estimatedMinutes: 35,
           prerequisites: ["3.1.10", "4.2.1"],
+          relatedChapters: ["3.1.10"],
           dimensionBadge: "2D",
           accentHex: "#AAA36D",
           heroIntro: {
@@ -370,6 +375,7 @@ export const VOL4_DIFFERENTIAL_EQUATIONS: VolumeMetadata = {
           status: "published",
           estimatedMinutes: 35,
           prerequisites: ["4.2.3"],
+          relatedChapters: ["3.1.11"],
           dimensionBadge: "2D",
           accentHex: "#D5658B",
           heroIntro: {
@@ -424,6 +430,7 @@ export const VOL4_DIFFERENTIAL_EQUATIONS: VolumeMetadata = {
           status: "published",
           estimatedMinutes: 35,
           prerequisites: ["4.2.1", "4.2.3"],
+          relatedChapters: ["3.1.11"],
           dimensionBadge: "Dual 2D",
           accentHex: "#029091",
           heroIntro: {
@@ -478,6 +485,7 @@ export const VOL4_DIFFERENTIAL_EQUATIONS: VolumeMetadata = {
           status: "published",
           estimatedMinutes: 40,
           prerequisites: ["1.4.2", "4.2.5"],
+          relatedChapters: ["1.4.2"],
           dimensionBadge: "2D",
           accentHex: "#D35323",
           heroIntro: {
@@ -543,6 +551,7 @@ export const VOL4_DIFFERENTIAL_EQUATIONS: VolumeMetadata = {
           status: "published",
           estimatedMinutes: 35,
           prerequisites: ["2.3.1", "4.2.1"],
+          relatedChapters: ["2.3.1"],
           dimensionBadge: "Dual 2D",
           accentHex: "#029091",
           heroIntro: {
@@ -662,6 +671,7 @@ export const VOL4_DIFFERENTIAL_EQUATIONS: VolumeMetadata = {
           status: "published",
           estimatedMinutes: 35,
           prerequisites: ["3.1.3", "4.2.1"],
+          relatedChapters: ["5.4.1"],
           dimensionBadge: "2D + 3D",
           accentHex: "#B95869",
           heroIntro: {
@@ -716,6 +726,7 @@ export const VOL4_DIFFERENTIAL_EQUATIONS: VolumeMetadata = {
           status: "published",
           estimatedMinutes: 35,
           prerequisites: ["4.4.1"],
+          relatedChapters: ["5.4.1"],
           dimensionBadge: "2D + 3D",
           accentHex: "#029091",
           heroIntro: {

@@ -49,6 +49,7 @@ export function Doodle({
   return (
     <span
       aria-hidden="true"
+      data-nosnippet=""
       data-doodle-id={id}
       data-doodle-tone={entry.tone}
       data-doodle-facing={entry.facing}

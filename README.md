@@ -2,7 +2,7 @@
 
 > **Math ain't scary (not anymore)** - Interactive Engineering Mathematics & Statistics Playground (`v2.0`)
 
-An open-source, interactive **7-Volume Engineering Mathematics & Statistics Textbook Platform** (6 Core Engineering Math Volumes + 1 Companion Statistics Volume) built to make university-level mathematics intuitive, visual, and fast to grasp for students and engineers. Every chapter pairs box-free intuitive prose and traditional $\KaTeX$ symbolic notation with pure Server-Component written lessons, synchronized 2D SVG plots, 3D WebGL viewports, and verified formula reference sheets inside a structured **Volume → Module → Chapter → Lab** architecture across **`200` statically generated routes**.
+An open-source, interactive **7-Volume Engineering Mathematics & Statistics Textbook Platform** (6 Core Engineering Math Volumes + 1 Companion Statistics Volume) built to make university-level mathematics intuitive, visual, and fast to grasp for students and engineers. Every chapter pairs box-free intuitive prose and traditional $\KaTeX$ symbolic notation with pure Server-Component written lessons, synchronized 2D SVG plots, 3D WebGL viewports, and verified formula reference sheets inside a structured **Volume → Module → Chapter → Lab** architecture across **`352` statically generated routes** (`https://wannamath.app`).
 
 ---
 
@@ -41,13 +41,13 @@ An open-source, interactive **7-Volume Engineering Mathematics & Statistics Text
 ## Key Platform Capabilities
 
 - **Synchronized 2D + 3D Interactive Laboratories:** Manipulate bounds, sliders, 2D clickable SVG coordinate planes (`SvgCoordinatePlane2D`), and orbitable Three.js WebGL viewports (`ThreeOrbitViewport`) powered by demand-driven rendering (`createDemandDrivenRenderLoop` - zero idle animation loop burn).
-- **Interactive Onboarding & Formula Library:** Start directly on the Home Page's **4-Stop Interactive Demo** (`MathAdventureDemo`), test syntax & controls inside **`/how-to-use`**, or browse **`/formulas`** (`22` verified domain-checked reference sheets linked directly from chapter heroes).
+- **Interactive Onboarding, Hubs & Quick Search:** Start directly on the Home Page's **4-Stop Interactive Demo** (`MathAdventureDemo`), filter all 135 labs inside **`/visualizations`**, browse 109 plain-English concepts in **`/glossary`**, press **`Ctrl+K` / `⌘K`** for instant Navbar search, test syntax inside **`/how-to-use`**, or open **`/formulas`** (`22` verified reference sheets).
 - **4-Step Chapter Rhythm & Direct Lab Jump:** Every chapter pairs box-free `heroIntro` prose, a **"Jump straight to lab"** (`#chapter-labs`) quick-scroll CTA, prerequisite/cross-volume chips, and pure Server-Component written lessons (`Vol1WrittenLessons`–`VolSWrittenLessons`, `0 B` client JS) with `React.lazy` + `<Suspense>` (`lazyLab`) lab splitting (`TopicPageShell`).
 - **Dual-Drawer Curriculum Navigation:** Browse Volumes I–VI via **`Engineering Math`** (`TextbookSidebar`) and Modules `S.1`–`S.11` via **`Statistics`** (`StatisticsSidebar`), plus a custom **`404`** experience (`not-found.tsx`).
 - **Editorial Doodle System (`0 B` Client JS):** `82` verified transparent doodles from `public/images/doodles/` placed with strict gaze alignment (`<DoodleGazeRow />`), pure-CSS hover whispers, and automatic dark-mode chalk inversion (`--doodle-ink-filter`) without ever overlapping labs.
 - **Live Symbolic Expression Parsing & Ligature-Free Plots:** Custom equation inputs (`MathExpressionInput`) powered by a tree-shaken `mathjs/number` compiler (`compileMathExpression`) validate domains cleanly and typeset into adaptive-contrast `KaTeXMath` (`role="math"`), with `font-variant-ligatures: none` enforced across SVG/canvas/mono math labels (preventing `!=` from rendering as `≠`).
 - **Academic Typography & Accessible Light/Dark Themes:** Combines `Newsreader` prose, `KaTeX` equations, `IBM Plex Sans` controls, and `JetBrains Mono` (`tabular-nums`) readouts across **Drafting Dark Mode** (`#1E1F22`) and **Warm Textbook Paper Light Mode** (`#FFFBE4`), enforcing flat solid surfaces (zero decorative gradients) and WCAG-tuned `--math-ink-*` variable remapping.
-- **SEO, GEO & Agentic Discovery Ready:** Emits Schema.org `@graph` JSON-LD across every route, auto-generated `/sitemap.xml` & `/robots.txt`, static `/llms.txt` & `/llms-full.txt` Markdown feeds, dynamic Satori `/opengraph-image` & `/twitter-image` previews, and `/manifest.webmanifest` + `/pwa-icon/[size]`.
+- **SEO, GEO & AIO Discovery Ready:** Emits Schema.org `@graph` JSON-LD (with Wikipedia `sameAs` entities, aligned `heroIntro` Q&A, `SearchAction`, and `DefinedTermSet`) across every route, auto-generated `/sitemap.xml` & AI-welcoming `/robots.txt`, static `/llms.txt`, `/llms-full.txt`, and per-volume `/llms/[slug]` Markdown feeds, 146 dynamic Satori `opengraph-image` cards, `/search-index.json`, IndexNow (`scripts/submit-indexnow.mjs`), and `/manifest.webmanifest`.
 
 ---
 

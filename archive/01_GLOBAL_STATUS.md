@@ -1,6 +1,6 @@
 # 01 — Global 6-Volume Curriculum & Build Status (`wanna math` v2.0)
 
-> **Last Updated:** 2026-12-13 — All 6 Core Volumes 100% Published (`85` Chapters, `104` Labs) + `22` Formula Reference Sheets (`/formulas` across all 7 Volumes I–VI & S) + **Statistics Volume (`Volume S`, `/statistics`) 100% Published (`11` Modules, `31/31` Chapters, `31` Labs; `116` Chapters & `135` Labs Textbook-Wide) + MA20104 Probability & Statistics Reorganization & Expansion Complete**
+> **Last Updated:** 2026-12-18 — All 6 Core Volumes (`85` Chapters, `104` Labs) + `22` Formula Reference Sheets + **Statistics Volume (`Volume S`, `11` Modules, `31/31` Chapters, `31` Labs)** + **Full SEO, GEO & AIO Upgrade (`https://wannamath.app`, `/visualizations`, `/glossary`, `Ctrl+K` Search, `146` dynamic OG cards, `/llms/*` modular feeds, IndexNow — `352` static pages)**
 > **Active Branch:** `main` (`https://github.com/swapnonil2007/WannaMath.git`)
 > **Master Architecture Plan:** [`archive/00_MASTER_TEXTBOOK_PLAN.md`](./00_MASTER_TEXTBOOK_PLAN.md)
 
@@ -128,4 +128,4 @@
 6. **All Core Volumes I–VI & Statistics Volume S Published (100% Textbook-Wide Completion):**
    - **Core Volumes I–VI:** **`20` Modules, `85/85` Chapters, `104/104` Interactive Labs, `17` Formula Reference Sheets.**
    - **Statistics Volume (`Volume S`, `/statistics`):** **`11` Modules (`S.1`–`S.11`), `31/31` Chapters (`S.1.1`–`S.11.3`), `31/31` Interactive Labs, `5` Formula Reference Sheets.**
-   - **Textbook-Wide Totals:** **`7` Volumes, `31` Modules, `116/116` Chapters, `135/135` Interactive Labs, `22` Formula Reference Sheets, `200` static pages.**
+   - **Textbook-Wide Totals:** **`7` Volumes, `31` Modules, `116/116` Chapters, `135/135` Interactive Labs, `22` Formula Reference Sheets, `109` Glossary Terms, `352` static routes (`189` HTML pages, `146` dynamic OG PNGs, `17` XML/JSON/Markdown/PWA routes).**
