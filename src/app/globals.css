@@ -510,18 +510,20 @@ details:not([open])::details-content {
   transform: translate(-50%, 4px);
   opacity: 0;
   pointer-events: none;
-  z-index: 20;
-  white-space: nowrap;
-  max-width: 15rem;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  padding: 0.25rem 0.5rem;
+  z-index: 30;
+  width: max-content;
+  max-width: min(24rem, calc(100vw - 2rem));
+  white-space: normal;
+  overflow-wrap: break-word;
+  text-wrap: pretty;
+  text-align: center;
+  padding: 0.3rem 0.55rem;
   border: 1px solid var(--border-strong);
   background-color: var(--bg-panel);
   color: var(--text-primary);
   font-family: var(--font-mono), ui-monospace, SFMono-Regular, monospace;
   font-size: 11px;
-  line-height: 1.25;
+  line-height: 1.35;
   transition: opacity 160ms ease-out;
 }
 
@@ -533,12 +535,14 @@ details:not([open])::details-content {
 
 .doodle-whisper--left {
   left: 0;
+  text-align: left;
   transform: translate(0, 4px);
 }
 
 .doodle-whisper--right {
   left: auto;
   right: 0;
+  text-align: left;
   transform: translate(0, 4px);
 }
 
@@ -548,6 +552,10 @@ details:not([open])::details-content {
 }
 
 @media (hover: hover) and (pointer: fine) {
+  .doodle-frame:hover {
+    z-index: 30;
+  }
+
   .doodle-frame:hover .doodle-whisper {
     opacity: 1;
     transform: translate(-50%, 0);
