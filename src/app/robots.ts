@@ -3,6 +3,7 @@ import { SITE_URL } from "@/lib/seo/siteConfig";
 
 const AI_AND_SEARCH_AGENTS = [
   "Googlebot",
+  "Googlebot-Image",
   "Google-Extended",
   "Bingbot",
   "OAI-SearchBot",
