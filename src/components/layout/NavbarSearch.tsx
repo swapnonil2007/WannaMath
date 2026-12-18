@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useId, useMemo, useRef, useState } from "react";
+import React, { useCallback, useEffect, useId, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { ArrowRight, BookOpen, FileText, Search, Sigma, X } from "lucide-react";
@@ -53,11 +53,14 @@ export function NavbarSearch({
 }) {
   const router = useRouter();
   const pathname = usePathname();
-  const dialogId = useId();
+  const popoverId = useId();
   const titleId = useId();
   const inputId = useId();
   const dialogRef = useRef<HTMLDialogElement | null>(null);
+  const triggerRef = useRef<HTMLButtonElement | null>(null);
   const inputRef = useRef<HTMLInputElement | null>(null);
+  const closeTimerRef = useRef<number | null>(null);
+  const pinnedRef = useRef(false);
 
   const [isOpen, setIsOpen] = useState(false);
   const [query, setQuery] = useState("");
@@ -70,27 +73,112 @@ export function NavbarSearch({
   );
   const searchPool = loadedItems ?? fallbackItems;
 
-  const openModal = () => {
-    const dlg = dialogRef.current;
-    if (!dlg) return;
-    if (!dlg.open) {
-      dlg.showModal();
+  const clearCloseTimer = useCallback(() => {
+    if (closeTimerRef.current !== null) {
+      window.clearTimeout(closeTimerRef.current);
+      closeTimerRef.current = null;
     }
-    setIsOpen(true);
-    setActiveIndex(0);
-    window.setTimeout(() => {
-      inputRef.current?.focus();
-    }, 0);
-  };
+  }, []);
 
-  const closeModal = () => {
+  const openPopover = useCallback(
+    (focusInput: boolean, pin: boolean) => {
+      clearCloseTimer();
+      if (pin) {
+        pinnedRef.current = true;
+      }
+      const dlg = dialogRef.current;
+      if (!dlg) return;
+
+      if (typeof dlg.showPopover === "function") {
+        if (!dlg.matches(":popover-open")) {
+          dlg.showPopover();
+        }
+      } else if (!dlg.open) {
+        dlg.show();
+      }
+
+      setIsOpen(true);
+      setActiveIndex(0);
+
+      if (focusInput) {
+        window.setTimeout(() => {
+          inputRef.current?.focus();
+        }, 0);
+      }
+    },
+    [clearCloseTimer]
+  );
+
+  const closePopover = useCallback(() => {
+    clearCloseTimer();
+    pinnedRef.current = false;
     const dlg = dialogRef.current;
     if (!dlg) return;
-    if (dlg.open) {
+
+    if (typeof dlg.hidePopover === "function") {
+      if (dlg.matches(":popover-open")) {
+        dlg.hidePopover();
+      }
+    } else if (dlg.open) {
       dlg.close();
     }
     setIsOpen(false);
-  };
+  }, [clearCloseTimer]);
+
+  const scheduleHoverClose = useCallback(() => {
+    clearCloseTimer();
+    closeTimerRef.current = window.setTimeout(() => {
+      const dlg = dialogRef.current;
+      const focusInside = Boolean(dlg && dlg.contains(document.activeElement));
+      if (!pinnedRef.current && !focusInside) {
+        closePopover();
+      }
+    }, 180);
+  }, [clearCloseTimer, closePopover]);
+
+  // Sync open/pinned state from native Popover toggle events
+  useEffect(() => {
+    const dlg = dialogRef.current;
+    if (!dlg) return;
+    const onToggle = (e: Event) => {
+      const toggleEvent = e as ToggleEvent;
+      const nextOpen = toggleEvent.newState === "open";
+      setIsOpen(nextOpen);
+      if (!nextOpen) {
+        pinnedRef.current = false;
+        clearCloseTimer();
+      }
+    };
+    dlg.addEventListener("toggle", onToggle);
+    return () => dlg.removeEventListener("toggle", onToggle);
+  }, [clearCloseTimer]);
+
+  // Fallback outside-click & Escape dismiss only if native Popover API is unavailable
+  useEffect(() => {
+    const dlg = dialogRef.current;
+    if (!dlg || typeof dlg.showPopover === "function") return;
+    const onDocPointerDown = (e: PointerEvent) => {
+      if (!dlg.open) return;
+      const target = e.target as Node;
+      if (!dlg.contains(target) && !triggerRef.current?.contains(target)) {
+        closePopover();
+      }
+    };
+    const onDocKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape" && dlg.open) {
+        closePopover();
+      }
+    };
+    document.addEventListener("pointerdown", onDocPointerDown);
+    document.addEventListener("keydown", onDocKeyDown);
+    return () => {
+      document.removeEventListener("pointerdown", onDocPointerDown);
+      document.removeEventListener("keydown", onDocKeyDown);
+    };
+  }, [closePopover]);
+
+  // Cleanup timer on unmount
+  useEffect(() => clearCloseTimer, [clearCloseTimer]);
 
   // Lazy-fetch full static search index on first open
   useEffect(() => {
@@ -111,57 +199,34 @@ export function NavbarSearch({
     };
   }, [isOpen, loadedItems]);
 
-  // Close search modal on route change
+  // Close search popover on route change
   useEffect(() => {
-    closeModal();
-  }, [pathname]);
+    closePopover();
+  }, [pathname, closePopover]);
 
   // Global Ctrl+K / Cmd+K shortcut
   useEffect(() => {
     const onGlobalKeyDown = (e: KeyboardEvent) => {
       if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
         e.preventDefault();
-        const dlg = dialogRef.current;
-        if (dlg?.open) {
-          closeModal();
+        if (isOpen && pinnedRef.current) {
+          closePopover();
         } else {
-          openModal();
+          openPopover(true, true);
         }
       }
     };
     window.addEventListener("keydown", onGlobalKeyDown);
     return () => window.removeEventListener("keydown", onGlobalKeyDown);
-  }, []);
+  }, [isOpen, openPopover, closePopover]);
 
-  // Safari fallback for <dialog closedby="any"> light-dismiss
-  useEffect(() => {
-    const dlg = dialogRef.current;
-    if (!dlg || "closedBy" in HTMLDialogElement.prototype) return;
-    let pressedOutside = false;
-    const isOutside = (e: PointerEvent) => {
-      const r = dlg.getBoundingClientRect();
-      return (
-        e.clientX < r.left ||
-        e.clientX > r.right ||
-        e.clientY < r.top ||
-        e.clientY > r.bottom
-      );
-    };
-    const onPointerDown = (e: PointerEvent) => {
-      pressedOutside = isOutside(e);
-    };
-    const onPointerUp = (e: PointerEvent) => {
-      if (pressedOutside && isOutside(e)) {
-        dlg.close();
-      }
-    };
-    dlg.addEventListener("pointerdown", onPointerDown);
-    dlg.addEventListener("pointerup", onPointerUp);
-    return () => {
-      dlg.removeEventListener("pointerdown", onPointerDown);
-      dlg.removeEventListener("pointerup", onPointerUp);
-    };
-  }, []);
+  const handleTriggerClick = () => {
+    if (isOpen && pinnedRef.current) {
+      closePopover();
+    } else {
+      openPopover(true, true);
+    }
+  };
 
   const results = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -216,11 +281,11 @@ export function NavbarSearch({
       if (results.length > 0) {
         e.preventDefault();
         const target = results[Math.min(activeIndex, results.length - 1)];
-        closeModal();
+        closePopover();
         router.push(target.href);
       } else if (query.trim()) {
         e.preventDefault();
-        closeModal();
+        closePopover();
         router.push(`/visualizations?q=${encodeURIComponent(query.trim())}`);
       }
     }
@@ -229,54 +294,57 @@ export function NavbarSearch({
   return (
     <>
       <button
+        ref={triggerRef}
         type="button"
-        onClick={openModal}
+        onClick={handleTriggerClick}
+        onMouseEnter={() => openPopover(false, false)}
+        onMouseLeave={scheduleHoverClose}
         aria-expanded={isOpen}
-        aria-controls={dialogId}
-        aria-label="Search chapters, visualizations, and formula sheets"
-        className="min-h-[36px] px-2.5 sm:px-3 py-1.5 border border-[var(--border-strong)] bg-[var(--bg-canvas)] hover:bg-[var(--bg-panel-elevated)] text-xs font-medium text-[var(--text-primary)] flex items-center gap-2 cursor-pointer transition-colors whitespace-nowrap"
+        aria-controls={popoverId}
+        aria-label="Search chapters, visualizations, and formula sheets (Ctrl+K)"
+        title="Search (Ctrl+K)"
+        style={{ anchorName: "--navbar-search-trigger" } as React.CSSProperties}
+        className="w-9 h-9 min-h-[36px] min-w-[36px] p-0 border border-[var(--border-strong)] bg-[var(--bg-canvas)] hover:bg-[var(--bg-panel-elevated)] text-[var(--text-primary)] flex items-center justify-center cursor-pointer transition-colors shrink-0"
       >
-        <Search className="w-3.5 h-3.5 text-[var(--math-ink-z)] shrink-0" aria-hidden="true" />
-        <span className="sr-only sm:not-sr-only">Search</span>
-        <kbd className="hidden xl:inline-block px-1.5 py-0.5 border border-[var(--border-subtle)] bg-[var(--bg-panel)] font-tabular-mono text-[10px] text-[var(--text-muted)]">
-          Ctrl K
-        </kbd>
+        <Search className="w-4 h-4 text-[var(--math-ink-z)] shrink-0" aria-hidden="true" />
       </button>
 
       <dialog
         ref={dialogRef}
-        id={dialogId}
+        id={popoverId}
+        popover="auto"
         aria-labelledby={titleId}
-        onClose={() => setIsOpen(false)}
-        {...({ closedby: "any" } as Record<string, string>)}
-        className="m-auto p-0 w-[min(42rem,94vw)] max-h-[82dvh] bg-[var(--bg-panel)] text-[var(--text-primary)] border border-[var(--border-strong)] backdrop:bg-black/65 open:flex flex-col overflow-hidden"
+        onMouseEnter={clearCloseTimer}
+        onMouseLeave={scheduleHoverClose}
+        style={{ positionAnchor: "--navbar-search-trigger" } as React.CSSProperties}
+        className="navbar-search-popover w-[min(28rem,calc(100vw-1.5rem))] max-h-[72dvh] bg-[var(--bg-panel)] text-[var(--text-primary)] border border-[var(--border-strong)] shadow-lg open:flex flex-col overflow-hidden"
       >
         {/* Header */}
-        <div className="px-4 py-3 border-b border-[var(--border-subtle)] bg-[var(--bg-canvas)] flex items-center justify-between gap-3">
+        <div className="px-3.5 py-2.5 border-b border-[var(--border-subtle)] bg-[var(--bg-canvas)] flex items-center justify-between gap-2">
           <div className="min-w-0">
-            <span className="text-[10px] font-tabular-mono uppercase tracking-wider text-[var(--math-ink-z)] block">
-              Quick Topic Jump · 116 Chapters · 22 Formula Sheets · 109 Glossary Terms
+            <span className="text-[10px] font-tabular-mono uppercase tracking-wider text-[var(--math-ink-z)] block truncate">
+              116 Chapters · 22 Formula Sheets · Ctrl K
             </span>
-            <h1
+            <h2
               id={titleId}
-              className="font-math-serif text-base font-semibold text-[var(--text-primary)]"
+              className="font-math-serif text-sm font-semibold text-[var(--text-primary)]"
             >
               Search Wanna Math
-            </h1>
+            </h2>
           </div>
 
           <button
             type="button"
-            onClick={closeModal}
+            onClick={closePopover}
             aria-label="Close search"
-            className="p-2 border border-[var(--border-strong)] bg-[var(--bg-panel)] hover:bg-[var(--bg-panel-elevated)] text-[var(--text-primary)] cursor-pointer shrink-0"
+            className="p-1.5 border border-[var(--border-strong)] bg-[var(--bg-panel)] hover:bg-[var(--bg-panel-elevated)] text-[var(--text-primary)] cursor-pointer shrink-0"
           >
-            <X className="w-4 h-4" aria-hidden="true" />
+            <X className="w-3.5 h-3.5" aria-hidden="true" />
           </button>
         </div>
 
         {/* Search Input */}
-        <div className="p-4 border-b border-[var(--border-subtle)] bg-[var(--bg-panel)]">
+        <div className="p-3 border-b border-[var(--border-subtle)] bg-[var(--bg-panel)]">
           <label htmlFor={inputId} className="sr-only">
             Search chapters, visualizations, formula sheets, and glossary terms
           </label>
@@ -289,85 +357,86 @@ export function NavbarSearch({
               ref={inputRef}
               id={inputId}
               type="search"
-              autoFocus
               value={query}
+              onFocus={() => {
+                pinnedRef.current = true;
+                clearCloseTimer();
+              }}
               onChange={(e) => {
+                pinnedRef.current = true;
                 setQuery(e.target.value);
                 setActiveIndex(0);
               }}
               onKeyDown={handleInputKeyDown}
-              placeholder="Type any topic: linear regression, eigenvalues, curl, Laplace, Bayes, RK4..."
-              className="w-full min-h-[42px] pl-9 pr-3 py-2 border border-[var(--border-strong)] bg-[var(--bg-canvas)] text-sm font-sans text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:outline-2 focus:outline-[var(--math-ink-x)]"
+              placeholder="Type a topic: linear regression, eigenvalues, curl, Bayes..."
+              className="w-full min-h-[38px] pl-9 pr-3 py-1.5 border border-[var(--border-strong)] bg-[var(--bg-canvas)] text-sm font-sans text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:outline-2 focus:outline-[var(--math-ink-x)]"
             />
           </div>
         </div>
 
         {/* Results / Quick Picks */}
-        <div className="flex-1 overflow-y-auto p-4 space-y-4">
+        <div className="flex-1 overflow-y-auto p-3 space-y-3">
           {!query.trim() ? (
-            <div className="space-y-4">
-              <div className="space-y-2">
-                <span className="text-[11px] font-tabular-mono uppercase tracking-wider text-[var(--text-muted)] block">
-                  Popular Interactive Visualizations
+            <div className="space-y-3">
+              <div className="space-y-1.5">
+                <span className="text-[10px] font-tabular-mono uppercase tracking-wider text-[var(--text-muted)] block">
+                  Popular Visualizations
                 </span>
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                <div className="grid grid-cols-1 gap-1.5">
                   {QUICK_PICKS.map((pick) => (
                     <Link
                       key={pick.href}
                       href={pick.href}
-                      onClick={closeModal}
-                      className="px-3 py-2 border border-[var(--border-subtle)] hover:border-[var(--border-strong)] bg-[var(--bg-canvas)] hover:bg-[var(--bg-panel-elevated)] text-xs font-sans font-medium text-[var(--text-primary)] flex items-center justify-between gap-2 transition-colors"
+                      onClick={closePopover}
+                      className="px-2.5 py-1.5 border border-[var(--border-subtle)] hover:border-[var(--border-strong)] bg-[var(--bg-canvas)] hover:bg-[var(--bg-panel-elevated)] text-xs font-sans font-medium text-[var(--text-primary)] flex items-center justify-between gap-2 transition-colors"
                     >
                       <span className="truncate">{pick.label}</span>
-                      <ArrowRight className="w-3.5 h-3.5 text-[var(--text-muted)] shrink-0" aria-hidden="true" />
+                      <ArrowRight className="w-3 h-3 text-[var(--text-muted)] shrink-0" aria-hidden="true" />
                     </Link>
                   ))}
                 </div>
               </div>
 
-              <div className="pt-2 border-t border-[var(--border-subtle)] grid grid-cols-1 sm:grid-cols-3 gap-2">
+              <div className="pt-2 border-t border-[var(--border-subtle)] grid grid-cols-3 gap-1.5">
                 <Link
                   href="/visualizations"
-                  onClick={closeModal}
-                  className="px-3 py-2 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] hover:border-[var(--border-strong)] text-xs font-tabular-mono text-[var(--math-ink-z)] flex items-center justify-between"
+                  onClick={closePopover}
+                  className="px-2 py-1.5 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] hover:border-[var(--border-strong)] text-[11px] font-tabular-mono text-[var(--math-ink-z)] text-center truncate"
                 >
-                  <span>All 135 Labs</span>
-                  <ArrowRight className="w-3 h-3" aria-hidden="true" />
+                  135 Labs
                 </Link>
                 <Link
                   href="/glossary"
-                  onClick={closeModal}
-                  className="px-3 py-2 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] hover:border-[var(--border-strong)] text-xs font-tabular-mono text-[var(--math-ink-x)] flex items-center justify-between"
+                  onClick={closePopover}
+                  className="px-2 py-1.5 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] hover:border-[var(--border-strong)] text-[11px] font-tabular-mono text-[var(--math-ink-x)] text-center truncate"
                 >
-                  <span>Visual Glossary</span>
-                  <ArrowRight className="w-3 h-3" aria-hidden="true" />
+                  Glossary
                 </Link>
                 <Link
                   href="/formulas"
-                  onClick={closeModal}
-                  className="px-3 py-2 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] hover:border-[var(--border-strong)] text-xs font-tabular-mono text-[var(--math-ink-y)] flex items-center justify-between"
+                  onClick={closePopover}
+                  className="px-2 py-1.5 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] hover:border-[var(--border-strong)] text-[11px] font-tabular-mono text-[var(--math-ink-y)] text-center truncate"
                 >
-                  <span>22 Formula Sheets</span>
-                  <ArrowRight className="w-3 h-3" aria-hidden="true" />
+                  Formulas
                 </Link>
               </div>
             </div>
           ) : results.length === 0 ? (
-            <div className="py-6 text-center space-y-3">
-              <p className="font-math-serif text-base text-[var(--text-secondary)]">
+            <div className="py-4 text-center space-y-2.5">
+              <p className="font-math-serif text-sm text-[var(--text-secondary)]">
                 No direct matches for &ldquo;{query}&rdquo;.
               </p>
               <Link
                 href={`/visualizations?q=${encodeURIComponent(query.trim())}`}
-                onClick={closeModal}
-                className="inline-flex items-center gap-1.5 px-3.5 py-2 border border-[var(--border-strong)] bg-[var(--bg-canvas)] text-xs font-tabular-mono text-[var(--text-primary)]"
+                onClick={closePopover}
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 border border-[var(--border-strong)] bg-[var(--bg-canvas)] text-xs font-tabular-mono text-[var(--text-primary)]"
               >
                 <span>Browse All Visualizations</span>
                 <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
               </Link>
             </div>
           ) : (
-            <ul className="space-y-2" aria-label="Search results">
+            <ul className="space-y-1.5" aria-label="Search results">
               {results.map((item, idx) => {
                 const ink = getAdaptiveAccentInk(item.accentHex);
                 const isSelected = idx === activeIndex;
@@ -375,15 +444,15 @@ export function NavbarSearch({
                   <li key={item.id}>
                     <Link
                       href={item.href}
-                      onClick={closeModal}
-                      className={`block p-3 border transition-colors ${
+                      onClick={closePopover}
+                      className={`block p-2.5 border transition-colors ${
                         isSelected
                           ? "border-[var(--border-strong)] bg-[var(--bg-panel-elevated)]"
                           : "border-[var(--border-subtle)] bg-[var(--bg-canvas)] hover:border-[var(--border-strong)]"
                       }`}
                     >
-                      <div className="flex items-center justify-between gap-2 text-[11px] font-tabular-mono mb-1">
-                        <span className="inline-flex items-center gap-1.5 font-semibold" style={{ color: ink }}>
+                      <div className="flex items-center justify-between gap-2 text-[10px] font-tabular-mono mb-0.5">
+                        <span className="inline-flex items-center gap-1.5 font-semibold truncate" style={{ color: ink }}>
                           {item.kind === "chapter" && (
                             <Sigma className="w-3 h-3 shrink-0" aria-hidden="true" />
                           )}
@@ -393,14 +462,14 @@ export function NavbarSearch({
                           {item.kind === "glossary" && (
                             <BookOpen className="w-3 h-3 shrink-0" aria-hidden="true" />
                           )}
-                          <span>{item.badge}</span>
+                          <span className="truncate">{item.badge}</span>
                         </span>
-                        <ArrowRight className="w-3.5 h-3.5 text-[var(--text-muted)] shrink-0" aria-hidden="true" />
+                        <ArrowRight className="w-3 h-3 text-[var(--text-muted)] shrink-0" aria-hidden="true" />
                       </div>
-                      <div className="font-math-serif text-base font-semibold text-[var(--text-primary)]">
+                      <div className="font-math-serif text-sm font-semibold text-[var(--text-primary)]">
                         {item.title}
                       </div>
-                      <div className="font-math-serif text-xs text-[var(--text-secondary)] line-clamp-2 mt-0.5">
+                      <div className="font-math-serif text-xs text-[var(--text-secondary)] line-clamp-1 mt-0.5">
                         {item.subtitle}
                       </div>
                     </Link>

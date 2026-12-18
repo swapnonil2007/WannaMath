@@ -206,9 +206,9 @@ export function Navbar({
 
           <nav
             aria-label="Primary"
-            className="hidden md:flex items-center gap-1.5 pl-2.5 lg:pl-3 border-l border-[var(--border-subtle)]"
+            className="hidden md:flex items-center gap-1 pl-2.5 lg:pl-3 border-l border-[var(--border-subtle)]"
           >
-            <ul className="flex items-center gap-1.5">
+            <ul className="flex items-center gap-1">
               {navLinks.map((item) => {
                 const isActive = pathname === item.href;
                 return (
@@ -216,7 +216,7 @@ export function Navbar({
                     <Link
                       href={item.href}
                       aria-current={isActive ? "page" : undefined}
-                      className={`min-h-[36px] px-3 py-1.5 text-xs font-medium transition-colors flex items-center gap-2 border whitespace-nowrap ${
+                      className={`min-h-[36px] px-2.5 lg:px-3 py-1.5 text-xs font-medium transition-colors flex items-center gap-1.5 border whitespace-nowrap ${
                         isActive
                           ? "bg-[var(--bg-canvas)] text-[var(--text-primary)] border-[var(--border-strong)] font-semibold"
                           : "border-transparent text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-panel-elevated)] hover:border-[var(--border-subtle)]"
@@ -247,24 +247,28 @@ export function Navbar({
           <button
             type="button"
             onClick={handleToggleColorScheme}
-            className="min-h-[36px] px-2.5 sm:px-3 py-1.5 border border-[var(--border-strong)] bg-[var(--bg-canvas)] hover:bg-[var(--bg-panel-elevated)] text-xs font-medium text-[var(--text-primary)] flex items-center gap-2 cursor-pointer transition-colors whitespace-nowrap"
+            aria-label={
+              renderedScheme === "dark"
+                ? "Switch to Paper Light mode"
+                : "Switch to Drafting Dark mode"
+            }
+            title={
+              renderedScheme === "dark"
+                ? "Switch to Paper Light mode"
+                : "Switch to Drafting Dark mode"
+            }
+            className="w-9 h-9 min-h-[36px] min-w-[36px] p-0 border border-[var(--border-strong)] bg-[var(--bg-canvas)] hover:bg-[var(--bg-panel-elevated)] text-[var(--text-primary)] flex items-center justify-center cursor-pointer transition-colors shrink-0"
           >
             {renderedScheme === "dark" ? (
-              <>
-                <Sun
-                  className="w-3.5 h-3.5 text-[var(--math-ink-diff)] shrink-0"
-                  aria-hidden="true"
-                />
-                <span className="sr-only sm:not-sr-only">Paper Light</span>
-              </>
+              <Sun
+                className="w-4 h-4 text-[var(--math-ink-diff)] shrink-0"
+                aria-hidden="true"
+              />
             ) : (
-              <>
-                <Moon
-                  className="w-3.5 h-3.5 text-[var(--math-ink-x)] shrink-0"
-                  aria-hidden="true"
-                />
-                <span className="sr-only sm:not-sr-only">Drafting Dark</span>
-              </>
+              <Moon
+                className="w-4 h-4 text-[var(--math-ink-x)] shrink-0"
+                aria-hidden="true"
+              />
             )}
           </button>
 
