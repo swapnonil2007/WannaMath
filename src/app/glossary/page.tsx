@@ -87,7 +87,6 @@ export default function GlossaryPage() {
           id="books"
           maxWidth={195}
           maxHeight={145}
-          eager
           whisper="109 visual definitions"
           whisperAlign="right"
           className="hidden sm:inline-flex sm:max-w-[130px] md:max-w-[165px] lg:max-w-none"

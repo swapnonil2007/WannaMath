@@ -1,8 +1,14 @@
 "use client";
 
-import React, { useMemo, useState } from "react";
+import React, { useEffect, useMemo, useRef, useState } from "react";
 import { KaTeXMath } from "@/components/math/KaTeXMath";
 import { SvgCoordinatePlane2D, gammaReal } from "@/components/visualizations/primitives/core2d";
+import {
+  LabShareExportBar,
+  parseParamEnum,
+  parseParamNumber,
+  readLabUrlParams,
+} from "@/components/visualizations/primitives";
 
 type DistId = "gaussian" | "exponential" | "weibull" | "beta";
 
@@ -72,11 +78,36 @@ function normCdf(z: number): number {
  * vertical difference F_X(b) - F_X(a), mean fulcrum E[X], and spread brackets.
  */
 export function PDFCDFMomentLab() {
+  const labContainerRef = useRef<HTMLDivElement | null>(null);
   const [distId, setDistId] = useState<DistId>("gaussian");
   const [p1, setP1] = useState<number>(0.0); // mu | lambda | k | alpha
   const [p2, setP2] = useState<number>(1.0); // sigma | unused | lambda | beta
   const [boundA, setBoundA] = useState<number>(-1.0);
   const [boundB, setBoundB] = useState<number>(1.0);
+
+  useEffect(() => {
+    const params = readLabUrlParams("pdf-cdf-moment");
+    if (!params) return;
+    const dist = parseParamEnum(
+      params,
+      "dist",
+      ["gaussian", "exponential", "weibull", "beta"] as const,
+      "gaussian"
+    );
+    setDistId(dist);
+    const defaults =
+      dist === "gaussian"
+        ? { p1: 0, p2: 1, a: -1, b: 1, minX: -4.5, maxX: 4.5 }
+        : dist === "exponential"
+        ? { p1: 1.1, p2: 1, a: 0.4, b: 2.2, minX: 0, maxX: 5.5 }
+        : dist === "weibull"
+        ? { p1: 2.2, p2: 1.5, a: 0.7, b: 2.1, minX: 0, maxX: 4.5 }
+        : { p1: 2.5, p2: 3.2, a: 0.2, b: 0.65, minX: 0, maxX: 1 };
+    setP1(parseParamNumber(params, "p1", -2, 5, defaults.p1));
+    setP2(parseParamNumber(params, "p2", 0.25, 5, defaults.p2));
+    setBoundA(parseParamNumber(params, "a", defaults.minX, defaults.maxX, defaults.a));
+    setBoundB(parseParamNumber(params, "b", defaults.minX, defaults.maxX, defaults.b));
+  }, []);
 
   const meta = useMemo(() => DISTS.find((d) => d.id === distId) ?? DISTS[0], [distId]);
 
@@ -189,7 +220,7 @@ export function PDFCDFMomentLab() {
   }, [distId, p1, p2, aVal, bVal, meta]);
 
   return (
-    <div className="space-y-5">
+    <div ref={labContainerRef} className="space-y-5">
       {/* Control Ribbon */}
       <div className="rounded-xl border border-[#35383F] bg-[#26282C] p-4">
         <div className="flex flex-wrap items-center justify-between gap-3">
@@ -199,7 +230,20 @@ export function PDFCDFMomentLab() {
             </p>
             <p className="mt-1 font-serif text-sm text-[#D6DAE2]">{meta.description}</p>
           </div>
-          <div className="flex flex-wrap gap-2">
+          <div className="flex flex-col items-start lg:items-end gap-2">
+            <LabShareExportBar
+              labId="pdf-cdf-moment"
+              exportBaseName="pdf-cdf-moments"
+              containerRef={labContainerRef}
+              getShareParams={() => ({
+                dist: distId,
+                p1,
+                p2,
+                a: boundA,
+                b: boundB,
+              })}
+            />
+            <div className="flex flex-wrap gap-2">
             {DISTS.map((d) => (
               <button
                 key={d.id}
@@ -215,6 +259,7 @@ export function PDFCDFMomentLab() {
                 {d.label}
               </button>
             ))}
+            </div>
           </div>
         </div>
 

@@ -82,7 +82,7 @@ export function CauchyEulerEquidimensionalLab() {
 
     let m1 = 0;
     let m2 = 0;
-    let alpha = -bm1 / 2;
+    const alpha = -bm1 / 2;
     let beta = 0;
 
     if (regime === "distinct") {

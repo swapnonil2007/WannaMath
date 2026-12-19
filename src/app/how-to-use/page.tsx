@@ -173,7 +173,6 @@ export default function HowToUsePage() {
             id="in-love-with-laptop"
             maxWidth={205}
             maxHeight={220}
-            eager
             whisperAlign="right"
             className="hidden sm:inline-flex sm:max-w-[130px] md:max-w-[170px] lg:max-w-none"
           />

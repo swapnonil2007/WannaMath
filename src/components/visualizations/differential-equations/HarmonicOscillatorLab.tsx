@@ -1,9 +1,14 @@
 "use client";
 
-import React, { useState, useMemo } from "react";
+import React, { useEffect, useMemo, useRef, useState } from "react";
 import { Activity, Compass, Waves } from "lucide-react";
 import { KaTeXMath } from "@/components/math/KaTeXMath";
 import { SvgCoordinatePlane2D } from "@/components/visualizations/primitives/core2d";
+import {
+  LabShareExportBar,
+  parseParamNumber,
+  readLabUrlParams,
+} from "@/components/visualizations/primitives";
 
 interface OscillatorPreset {
   id: string;
@@ -65,6 +70,7 @@ const OSC_PRESETS: OscillatorPreset[] = [
 ];
 
 export function HarmonicOscillatorLab() {
+  const labContainerRef = useRef<HTMLElement | null>(null);
   const [presetId, setPresetId] = useState<string>("underdamped");
   const [mass, setMass] = useState<number>(OSC_PRESETS[1].m);
   const [dampingC, setDampingC] = useState<number>(OSC_PRESETS[1].c);
@@ -72,6 +78,23 @@ export function HarmonicOscillatorLab() {
   const [x0, setX0] = useState<number>(OSC_PRESETS[1].x0);
   const [v0, setV0] = useState<number>(OSC_PRESETS[1].v0);
   const [probeT, setProbeT] = useState<number>(1.8);
+
+  useEffect(() => {
+    const params = readLabUrlParams("harmonic-oscillator");
+    if (!params) return;
+    const rawPreset = params.get("preset");
+    const matched = rawPreset
+      ? OSC_PRESETS.find((p) => p.id === rawPreset)
+      : undefined;
+    const base = matched ?? OSC_PRESETS[1];
+    setPresetId(base.id);
+    setMass(parseParamNumber(params, "m", 0.2, 5, base.m));
+    setDampingC(parseParamNumber(params, "c", 0, 12, base.c));
+    setStiffnessK(parseParamNumber(params, "k", 0.5, 16, base.k));
+    setX0(parseParamNumber(params, "x0", -3, 3, base.x0));
+    setV0(parseParamNumber(params, "v0", -5, 5, base.v0));
+    setProbeT(parseParamNumber(params, "t", 0, 10, 1.8));
+  }, []);
 
   const activePreset = useMemo(
     () => OSC_PRESETS.find((p) => p.id === presetId) ?? OSC_PRESETS[1],
@@ -177,6 +200,7 @@ export function HarmonicOscillatorLab() {
 
   return (
     <section
+      ref={labContainerRef}
       id="damping-ratio-root-locus"
       className="border border-[var(--border-strong)] bg-[var(--bg-panel)] p-4 space-y-3.5"
     >
@@ -191,21 +215,37 @@ export function HarmonicOscillatorLab() {
           </h2>
         </div>
 
-        <span
-          className="px-3 py-1 border border-[var(--border-strong)] bg-[var(--bg-canvas)] text-xs font-tabular-mono font-semibold shrink-0"
-          style={{
-            color:
-              sim.regime === "Undamped"
-                ? "#FBEAA4"
-                : sim.regime === "Underdamped"
-                ? "#8D9FCE"
-                : sim.regime === "Critically Damped"
-                ? "#96B898"
-                : "#D5658B",
-          }}
-        >
-          Regime: {sim.regime.toUpperCase()} (ζ = {sim.zeta.toFixed(2)})
-        </span>
+        <div className="flex flex-wrap items-center gap-2 shrink-0">
+          <LabShareExportBar
+            labId="harmonic-oscillator"
+            exportBaseName="harmonic-oscillator"
+            containerRef={labContainerRef}
+            getShareParams={() => ({
+              preset: presetId,
+              m: mass,
+              c: dampingC,
+              k: stiffnessK,
+              x0,
+              v0,
+              t: probeT,
+            })}
+          />
+          <span
+            className="px-3 py-1 border border-[var(--border-strong)] bg-[var(--bg-canvas)] text-xs font-tabular-mono font-semibold shrink-0"
+            style={{
+              color:
+                sim.regime === "Undamped"
+                  ? "#FBEAA4"
+                  : sim.regime === "Underdamped"
+                  ? "#8D9FCE"
+                  : sim.regime === "Critically Damped"
+                  ? "#96B898"
+                  : "#D5658B",
+            }}
+          >
+            Regime: {sim.regime.toUpperCase()} (ζ = {sim.zeta.toFixed(2)})
+          </span>
+        </div>
       </div>
 
       {/* Presets */}

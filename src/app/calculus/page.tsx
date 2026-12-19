@@ -61,7 +61,6 @@ export default function CalculusDomainPage() {
               id="chilling-planet"
               maxWidth={78}
               maxHeight={70}
-              eager
               whisperPlacement="bottom"
               whisperAlign="right"
               className="hidden sm:inline-flex"

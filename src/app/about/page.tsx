@@ -69,7 +69,6 @@ export default function AboutPage() {
             id="hello"
             maxWidth={220}
             maxHeight={160}
-            eager
             whisperAlign="right"
             className="hidden sm:inline-flex sm:max-w-[135px] md:max-w-[175px] lg:max-w-none"
           />

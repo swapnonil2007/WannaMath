@@ -1,7 +1,13 @@
 "use client";
 
-import React, { useMemo, useState } from "react";
+import React, { useEffect, useMemo, useRef, useState } from "react";
 import { KaTeXMath } from "@/components/math/KaTeXMath";
+import {
+  LabShareExportBar,
+  parseParamEnum,
+  parseParamNumber,
+  readLabUrlParams,
+} from "@/components/visualizations/primitives";
 
 type ScenarioId = "medical" | "spam" | "sensor" | "prosecutor";
 type ViewMode = "grid1000" | "mosaic";
@@ -125,6 +131,7 @@ function fmtCount(n: number): string {
  * and forward probability tree to cure base-rate neglect visually.
  */
 export function BayesMosaicTreeLab() {
+  const labContainerRef = useRef<HTMLElement | null>(null);
   const [partitionMode, setPartitionMode] = useState<PartitionMode>("two_event");
   const [threePresetId, setThreePresetId] = useState<ThreePartPreset["id"]>("suppliers");
   const [weights3, setWeights3] = useState<[number, number, number]>([50, 30, 20]);
@@ -137,6 +144,43 @@ export function BayesMosaicTreeLab() {
   const [zoomConditioned, setZoomConditioned] = useState<boolean>(false);
   const [viewMode, setViewMode] = useState<ViewMode>("grid1000");
   const [applySecondTest, setApplySecondTest] = useState<boolean>(false);
+
+  useEffect(() => {
+    const params = readLabUrlParams("bayes-mosaic");
+    if (!params) return;
+    const mode = parseParamEnum(
+      params,
+      "mode",
+      ["two_event", "three_partition"] as const,
+      "two_event"
+    );
+    setPartitionMode(mode);
+    if (mode === "two_event") {
+      const pId = parseParamEnum(
+        params,
+        "preset",
+        ["medical", "spam", "sensor", "prosecutor"] as const,
+        "medical"
+      );
+      const matched = PRESETS.find((p) => p.id === pId) ?? PRESETS[0];
+      setPresetId(matched.id);
+      setPriorPct(parseParamNumber(params, "prior", 0.1, 99, matched.priorPct));
+      setSensitivityPct(parseParamNumber(params, "sens", 1, 99.9, matched.sensitivityPct));
+      setFprPct(parseParamNumber(params, "fpr", 0.1, 99, matched.fprPct));
+    } else {
+      const p3 = parseParamEnum(
+        params,
+        "preset",
+        ["suppliers", "servers", "risk_tiers"] as const,
+        "suppliers"
+      );
+      const matched = THREE_PRESETS.find((p) => p.id === p3) ?? THREE_PRESETS[0];
+      setThreePresetId(matched.id);
+      setWeights3(matched.weights);
+      setRatesPct3(matched.ratesPct);
+    }
+    setViewMode(parseParamEnum(params, "view", ["grid1000", "mosaic"] as const, "grid1000"));
+  }, []);
 
   const threePreset = useMemo(
     () => THREE_PRESETS.find((p) => p.id === threePresetId) ?? THREE_PRESETS[0],
@@ -240,6 +284,7 @@ export function BayesMosaicTreeLab() {
 
   return (
     <section
+      ref={labContainerRef}
       aria-label="Bayes Theorem Frequency Mosaic and Probability Tree Laboratory"
       className="border border-[var(--border-strong)] bg-[var(--bg-panel)] p-4 space-y-3.5"
     >
@@ -254,7 +299,21 @@ export function BayesMosaicTreeLab() {
           </h2>
         </div>
 
-        <div className="flex flex-wrap gap-1.5">
+        <div className="flex flex-col items-start lg:items-end gap-2">
+          <LabShareExportBar
+            labId="bayes-mosaic"
+            exportBaseName="bayes-theorem-mosaic"
+            containerRef={labContainerRef}
+            getShareParams={() => ({
+              mode: partitionMode,
+              preset: partitionMode === "two_event" ? presetId : threePresetId,
+              prior: partitionMode === "two_event" ? priorPct : undefined,
+              sens: partitionMode === "two_event" ? sensitivityPct : undefined,
+              fpr: partitionMode === "two_event" ? fprPct : undefined,
+              view: viewMode,
+            })}
+          />
+          <div className="flex flex-wrap gap-1.5">
           {partitionMode === "two_event"
             ? PRESETS.map((p) => (
                 <button
@@ -290,6 +349,7 @@ export function BayesMosaicTreeLab() {
                   {p.label}
                 </button>
               ))}
+          </div>
         </div>
       </div>
 

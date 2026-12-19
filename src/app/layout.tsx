@@ -3,6 +3,8 @@ import { Newsreader, IBM_Plex_Sans, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
+import { Analytics } from "@vercel/analytics/next";
+import { SpeedInsights } from "@vercel/speed-insights/next";
 import { getStatisticsTocVolume, getTocVolumes } from "@/registry/index";
 import {
   CREATOR,
@@ -131,6 +133,8 @@ export default function RootLayout({
         <Navbar tocVolumes={tocVolumes} statisticsVolume={statisticsVolume} />
         <main className="flex-1">{children}</main>
         <Footer />
+        <Analytics />
+        <SpeedInsights />
       </body>
     </html>
   );

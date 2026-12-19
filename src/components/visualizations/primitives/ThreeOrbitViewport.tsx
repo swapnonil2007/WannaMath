@@ -3,7 +3,7 @@
 import React, { useEffect, useRef } from "react";
 import * as THREE from "three";
 import { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js";
-import { RotateCcw } from "lucide-react";
+import { Download, RotateCcw } from "lucide-react";
 import {
   createCoordinateAxesAndGrid,
   disposeThreeObject,
@@ -13,6 +13,7 @@ import {
   createDemandDrivenRenderLoop,
   type DemandDrivenRenderLoopHandle,
 } from "./demandRenderLoop";
+import { downloadWebglDataUrlWithAttribution } from "./plotExport";
 
 export interface ThreeOrbitViewportProps {
   /** Height className, e.g., "h-[380px] sm:h-[430px]" */
@@ -29,6 +30,8 @@ export interface ThreeOrbitViewportProps {
   headerRightSlot?: React.ReactNode;
   /** Bottom telemetry bar slot */
   footerSlot?: React.ReactNode;
+  /** Optional filename stem for PNG export */
+  exportFilename?: string;
   /** Callback invoked to populate the dynamic scene group whenever dependencies change */
   onBuildScene: (
     dynamicGroup: THREE.Group,
@@ -50,6 +53,7 @@ export function ThreeOrbitViewport({
   titleBadge = "3D Viewport (Drag to Orbit • Scroll to Zoom)",
   headerRightSlot,
   footerSlot,
+  exportFilename,
   onBuildScene,
   sceneDeps,
 }: ThreeOrbitViewportProps) {
@@ -174,6 +178,13 @@ export function ThreeOrbitViewport({
     renderLoopRef.current?.requestRender(4);
   };
 
+  const handleExportPng = () => {
+    const rawDataUrl = renderLoopRef.current?.captureDataUrl("image/png");
+    if (!rawDataUrl) return;
+    const stem = exportFilename ?? titleBadge.replace(/\(.*?\)/g, "").trim();
+    void downloadWebglDataUrlWithAttribution(rawDataUrl, stem || "3d-plot");
+  };
+
   return (
     <div className="border border-[var(--border-subtle)] bg-[#18191C] relative overflow-hidden">
       {/* Top Overlay Header */}
@@ -189,8 +200,18 @@ export function ThreeOrbitViewport({
           {headerRightSlot}
           <button
             type="button"
+            onClick={handleExportPng}
+            aria-label="Export 3D plot as PNG"
+            className="print-hide px-2.5 py-1 bg-[#1E1F22]/90 border border-[#383B43] hover:border-[#28B7B8] text-xs font-tabular-mono text-[#C9C5B5] hover:text-[#FFFBE4] flex items-center gap-1 cursor-pointer"
+            title="Export 3D viewport as PNG"
+          >
+            <Download className="w-3 h-3 text-[#28B7B8]" aria-hidden="true" />
+            <span>PNG</span>
+          </button>
+          <button
+            type="button"
             onClick={handleResetCamera}
-            className="px-2.5 py-1 bg-[#1E1F22]/90 border border-[#383B43] hover:border-[#8D9FCE] text-xs font-tabular-mono text-[#C9C5B5] hover:text-[#FFFBE4] flex items-center gap-1 cursor-pointer"
+            className="print-hide px-2.5 py-1 bg-[#1E1F22]/90 border border-[#383B43] hover:border-[#8D9FCE] text-xs font-tabular-mono text-[#C9C5B5] hover:text-[#FFFBE4] flex items-center gap-1 cursor-pointer"
             title="Reset 3D camera orientation"
           >
             <RotateCcw className="w-3 h-3" aria-hidden="true" />

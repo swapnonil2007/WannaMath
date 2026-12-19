@@ -1,11 +1,17 @@
 "use client";
 
-import React, { useState, useMemo } from "react";
+import React, { useEffect, useMemo, useRef, useState } from "react";
 import { Play, Pause, RotateCcw } from "lucide-react";
 import { KaTeXMath } from "@/components/math/KaTeXMath";
 import { MathExpressionInput } from "@/components/math/MathExpressionInput";
 import { compileMathExpression } from "@/lib/mathParser";
 import { SvgCoordinatePlane2D } from "@/components/visualizations/primitives/core2d";
+import {
+  LabShareExportBar,
+  parseParamNumber,
+  parseParamString,
+  readLabUrlParams,
+} from "@/components/visualizations/primitives";
 
 interface SecantPreset {
   id: string;
@@ -67,6 +73,7 @@ const SECANT_PRESETS: SecantPreset[] = [
 ];
 
 export function SecantTangentLab() {
+  const labContainerRef = useRef<HTMLElement | null>(null);
   const [presetId, setPresetId] = useState<string>("cubic");
   const preset = useMemo(
     () => SECANT_PRESETS.find((p) => p.id === presetId) ?? SECANT_PRESETS[0],
@@ -79,6 +86,31 @@ export function SecantTangentLab() {
   const [stepH, setStepH] = useState<number>(preset.defaultH);
   const [zoomFactor, setZoomFactor] = useState<number>(4);
   const [isAnimating, setIsAnimating] = useState<boolean>(false);
+
+  useEffect(() => {
+    const params = readLabUrlParams("secant-tangent");
+    if (!params) return;
+    const rawPreset = params.get("preset");
+    const matched = rawPreset
+      ? SECANT_PRESETS.find((p) => p.id === rawPreset)
+      : undefined;
+    if (matched) {
+      setPresetId(matched.id);
+      setExpr(matched.expr);
+      setX0(parseParamNumber(params, "x0", -3, 3, matched.defaultX0));
+      setStepH(parseParamNumber(params, "h", -2, 2, matched.defaultH));
+      setIsCustom(false);
+    } else {
+      const customExpr = parseParamString(params, "expr", 120, "");
+      if (customExpr) {
+        setExpr(customExpr);
+        setIsCustom(true);
+      }
+      setX0(parseParamNumber(params, "x0", -3, 3, SECANT_PRESETS[0].defaultX0));
+      setStepH(parseParamNumber(params, "h", -2, 2, SECANT_PRESETS[0].defaultH));
+    }
+    setZoomFactor(parseParamNumber(params, "zoom", 1, 20, 4));
+  }, []);
 
   React.useEffect(() => {
     if (!isAnimating) return;
@@ -191,10 +223,13 @@ export function SecantTangentLab() {
   const zoomYRange: [number, number] = [centerY - halfSpanY, centerY + halfSpanY];
 
   return (
-    <section className="border border-[var(--border-strong)] bg-[var(--bg-panel)] p-4 space-y-3.5">
+    <section
+      ref={labContainerRef}
+      className="border border-[var(--border-strong)] bg-[var(--bg-panel)] p-4 space-y-3.5"
+    >
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--border-subtle)] pb-2.5">
         <div className="space-y-0.5 max-w-2xl">
-          <div className="flex items-center gap-2 text-xs font-tabular-mono uppercase tracking-wider text-[var(--math-ink-sweep)]">
+          <div className="flex flex-wrap items-center gap-2 text-xs font-tabular-mono uppercase tracking-wider text-[var(--math-ink-sweep)]">
             <span>Lab 1.2.1A</span>
             <span>•</span>
             <span>Secant-to-Tangent Homotopy</span>
@@ -209,8 +244,21 @@ export function SecantTangentLab() {
           </p>
         </div>
 
-        {/* Presets */}
-        <div className="flex flex-wrap gap-1.5">
+        {/* Share/Export + Presets */}
+        <div className="flex flex-col items-start lg:items-end gap-2">
+          <LabShareExportBar
+            labId="secant-tangent"
+            exportBaseName="secant-tangent"
+            containerRef={labContainerRef}
+            getShareParams={() => ({
+              preset: isCustom ? undefined : presetId,
+              expr: isCustom ? expr : undefined,
+              x0,
+              h: stepH,
+              zoom: zoomFactor,
+            })}
+          />
+          <div className="flex flex-wrap gap-1.5">
           {SECANT_PRESETS.map((p) => {
             const active = !isCustom && p.id === preset.id;
             return (
@@ -229,6 +277,7 @@ export function SecantTangentLab() {
               </button>
             );
           })}
+          </div>
         </div>
       </div>
 

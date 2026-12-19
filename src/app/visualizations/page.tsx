@@ -109,7 +109,6 @@ export default function VisualizationsPage() {
           id="scientist"
           maxWidth={195}
           maxHeight={185}
-          eager
           whisper="135 interactive math labs"
           whisperAlign="right"
           className="hidden sm:inline-flex sm:max-w-[130px] md:max-w-[165px] lg:max-w-none"

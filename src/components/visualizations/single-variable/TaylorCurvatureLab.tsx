@@ -135,7 +135,7 @@ export function TaylorCurvatureLab() {
     const radius = kappa > 1e-4 ? 1 / kappa : Infinity;
 
     // Osculating circle center: P + R * unit_normal where unit normal points in sign(y'') * (-y', 1)/sqrt(1 + y'^2)
-    let oscPts: [number, number][] = [];
+    const oscPts: [number, number][] = [];
     let oscCenter: [number, number] | null = null;
     if (Number.isFinite(radius) && radius < 20) {
       const normScale = (ypp >= 0 ? 1 : -1) * (radius / Math.sqrt(speedSq));

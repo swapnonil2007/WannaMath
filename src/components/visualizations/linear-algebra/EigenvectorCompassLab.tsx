@@ -1,8 +1,15 @@
 "use client";
 
-import React, { useEffect, useMemo, useState } from "react";
+import React, { useEffect, useMemo, useRef, useState } from "react";
 import { KaTeXMath } from "@/components/math/KaTeXMath";
 import { SvgCoordinatePlane2D } from "@/components/visualizations/primitives/core2d";
+import {
+  LabShareExportBar,
+  formatParamNum,
+  parseParamMatrix2x2,
+  parseParamNumber,
+  readLabUrlParams,
+} from "@/components/visualizations/primitives";
 
 type Mat2 = [number, number, number, number]; // [a11, a12, a21, a22]
 
@@ -133,10 +140,28 @@ function solveEigen2x2(m: Mat2): EigenAnalysis {
  * Sweep unit vector v(θ) to align Av collinearly with v alongside live det(A - λI) curve.
  */
 export function EigenvectorCompassLab() {
+  const labContainerRef = useRef<HTMLDivElement | null>(null);
   const [matrix, setMatrix] = useState<Mat2>(PRESETS[0].matrix);
   const [activePresetId, setActivePresetId] = useState<string>(PRESETS[0].id);
   const [thetaDeg, setThetaDeg] = useState<number>(20);
   const [isSweeping, setIsSweeping] = useState<boolean>(false);
+
+  useEffect(() => {
+    const params = readLabUrlParams("eigenvector-compass");
+    if (!params) return;
+    const rawPreset = params.get("preset");
+    const matched = rawPreset
+      ? PRESETS.find((p) => p.id === rawPreset)
+      : undefined;
+    if (matched) {
+      setActivePresetId(matched.id);
+      setMatrix(matched.matrix);
+    } else if (params.has("m")) {
+      setActivePresetId("custom");
+      setMatrix(parseParamMatrix2x2(params, "m", PRESETS[0].matrix, -5, 5));
+    }
+    setThetaDeg(parseParamNumber(params, "theta", 0, 360, 20));
+  }, []);
 
   useEffect(() => {
     if (!isSweeping) return;
@@ -217,7 +242,7 @@ export function EigenvectorCompassLab() {
   }, [eigen]);
 
   return (
-    <div className="space-y-5">
+    <div ref={labContainerRef} className="space-y-5">
       {/* Control Header */}
       <div className="rounded-xl border border-[#35383F] bg-[#26282C] p-4">
         <div className="flex flex-wrap items-center justify-between gap-3">
@@ -230,7 +255,21 @@ export function EigenvectorCompassLab() {
               <KaTeXMath math="A\mathbf{v}" /> points cleanly along the same line as <KaTeXMath math="\mathbf{v}" />.
             </p>
           </div>
-          <div className="flex flex-wrap gap-2">
+          <div className="flex flex-col items-start lg:items-end gap-2">
+            <LabShareExportBar
+              labId="eigenvector-compass"
+              exportBaseName="eigenvector-compass"
+              containerRef={labContainerRef}
+              getShareParams={() => ({
+                preset: activePresetId === "custom" ? undefined : activePresetId,
+                m:
+                  activePresetId === "custom"
+                    ? matrix.map((v) => formatParamNum(v, 3)).join(",")
+                    : undefined,
+                theta: thetaDeg,
+              })}
+            />
+            <div className="flex flex-wrap gap-2">
             {PRESETS.map((p) => (
               <button
                 key={p.id}
@@ -249,6 +288,7 @@ export function EigenvectorCompassLab() {
                 {p.label}
               </button>
             ))}
+            </div>
           </div>
         </div>
 

@@ -10,6 +10,13 @@ import {
   sampleNormal,
   sampleStdDev,
 } from "./statMath";
+import {
+  LabShareExportBar,
+  parseParamBool,
+  parseParamEnum,
+  parseParamInt,
+  readLabUrlParams,
+} from "@/components/visualizations/primitives";
 
 type ParentId = "right_skew" | "u_shaped" | "bimodal" | "uniform";
 
@@ -81,6 +88,7 @@ function fmt(n: number, digits = 3): string {
  * S.8.1 — Law of Large Numbers (LLN) & Central Limit Theorem (CLT) Animator.
  */
 export function CentralLimitTheoremAnimatorLab() {
+  const labContainerRef = useRef<HTMLElement | null>(null);
   const [popId, setPopId] = useState<ParentId>("right_skew");
   const [sampleSize, setSampleSize] = useState<number>(15);
   const [showTheoryBell, setShowTheoryBell] = useState<boolean>(true);
@@ -89,6 +97,21 @@ export function CentralLimitTheoremAnimatorLab() {
   const [llnPath, setLlnPath] = useState<Array<{ step: number; runningMean: number }>>([]);
   const [totalRawDraws, setTotalRawDraws] = useState<number>(0);
   const [isStreaming, setIsStreaming] = useState<boolean>(false);
+
+  useEffect(() => {
+    const params = readLabUrlParams("clt-animator");
+    if (!params) return;
+    setPopId(
+      parseParamEnum(
+        params,
+        "pop",
+        ["right_skew", "u_shaped", "bimodal", "uniform"] as const,
+        "right_skew"
+      )
+    );
+    setSampleSize(parseParamInt(params, "n", 1, 50, 15));
+    setShowTheoryBell(parseParamBool(params, "bell", true));
+  }, []);
 
   const rngRef = useRef<() => number>(createSeededRng(20260302));
   const llnSumRef = useRef<{ total: number; count: number }>({ total: 0, count: 0 });
@@ -230,6 +253,7 @@ export function CentralLimitTheoremAnimatorLab() {
 
   return (
     <section
+      ref={labContainerRef}
       aria-label="Law of Large Numbers and Central Limit Theorem Animator"
       className="border border-[var(--border-strong)] bg-[var(--bg-panel)] p-4 space-y-3.5"
     >
@@ -244,7 +268,18 @@ export function CentralLimitTheoremAnimatorLab() {
           </h2>
         </div>
 
-        <div className="flex flex-wrap gap-1.5">
+        <div className="flex flex-col items-start lg:items-end gap-2">
+          <LabShareExportBar
+            labId="clt-animator"
+            exportBaseName="central-limit-theorem"
+            containerRef={labContainerRef}
+            getShareParams={() => ({
+              pop: popId,
+              n: sampleSize,
+              bell: showTheoryBell,
+            })}
+          />
+          <div className="flex flex-wrap gap-1.5">
           {(Object.keys(POPULATIONS) as ParentId[]).map((id) => (
             <button
               key={id}
@@ -263,6 +298,7 @@ export function CentralLimitTheoremAnimatorLab() {
               {POPULATIONS[id].label}
             </button>
           ))}
+          </div>
         </div>
       </div>
 

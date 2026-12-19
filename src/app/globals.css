@@ -618,3 +618,220 @@ dialog::backdrop {
     margin: 0;
   }
 }
+
+/* ==========================================================================
+   Formula Sheet Copy LaTeX Button (Modern Web Guidance `copy-button` pattern)
+   ========================================================================== */
+
+.copy-latex-wrap {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+
+.copy-latex-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.25rem;
+  min-inline-size: 28px;
+  min-block-size: 28px;
+  padding: 0.15rem 0.45rem;
+  border: 1px solid var(--border-subtle);
+  background-color: var(--bg-canvas);
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition:
+    border-color 150ms ease,
+    color 150ms ease,
+    background-color 150ms ease;
+}
+
+.copy-latex-btn:hover {
+  border-color: var(--border-strong);
+  background-color: var(--bg-panel-elevated);
+  color: var(--text-primary);
+}
+
+.copy-latex-btn .copy-latex-icon-check {
+  display: none;
+  color: var(--math-ink-y);
+}
+
+.copy-latex-btn[data-copied] {
+  border-color: var(--math-ink-y);
+  color: var(--math-ink-y);
+}
+
+.copy-latex-btn[data-copied] .copy-latex-icon-copy {
+  display: none;
+}
+
+.copy-latex-btn[data-copied] .copy-latex-icon-check {
+  display: inline-block;
+}
+
+.copy-latex-btn[data-failed] {
+  border-color: var(--math-ink-upper);
+  color: var(--math-ink-upper);
+}
+
+.copy-latex-tip {
+  position: absolute;
+  bottom: calc(100% + 5px);
+  right: 0;
+  z-index: 30;
+  pointer-events: none;
+  white-space: nowrap;
+  padding: 0.18rem 0.45rem;
+  border: 1px solid var(--border-strong);
+  background-color: var(--bg-panel);
+  color: var(--text-primary);
+  font-family: var(--font-mono), ui-monospace, SFMono-Regular, monospace;
+  font-size: 10px;
+  line-height: 1.25;
+  opacity: 0;
+  transition: opacity 150ms ease;
+}
+
+.copy-latex-btn[data-copied] + .copy-latex-tip,
+.copy-latex-btn[data-failed] + .copy-latex-tip {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .copy-latex-btn,
+  .copy-latex-tip {
+    transition: opacity 120ms linear;
+  }
+}
+
+/* ==========================================================================
+   Formula Sheets Print / Save-as-PDF Stylesheet (Compact 2-Column Cheat Sheet)
+   ========================================================================== */
+
+.print-only-block,
+.print-footer {
+  display: none;
+}
+
+@media print {
+  @page {
+    margin: 1.0cm 1.0cm 1.55cm 1.0cm;
+  }
+
+  :root,
+  html,
+  body {
+    color-scheme: light !important;
+    --bg-canvas: #ffffff !important;
+    --bg-panel: #ffffff !important;
+    --bg-panel-elevated: #f6f6f6 !important;
+    --border-subtle: #c8c8c8 !important;
+    --border-strong: #555555 !important;
+    --text-primary: #111111 !important;
+    --text-secondary: #262626 !important;
+    --text-muted: #4a4a4a !important;
+    --math-ink-x: #2d3e66 !important;
+    --math-ink-y: #244a28 !important;
+    --math-ink-z: #015859 !important;
+    --math-ink-upper: #7d2534 !important;
+    --math-ink-lower: #7f2244 !important;
+    --math-ink-sweep: #8c2e09 !important;
+    --math-ink-diff: #574508 !important;
+    --math-ink-grid: #4c4620 !important;
+    background: #ffffff !important;
+    background-image: none !important;
+    color: #111111 !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  header.sticky,
+  footer,
+  .print-hide,
+  .doodle-frame,
+  .doodle-whisper {
+    display: none !important;
+  }
+
+  .print-only-block {
+    display: flex !important;
+  }
+
+  .print-footer {
+    display: flex !important;
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    padding: 0.35rem 0 0 0;
+    background: #ffffff !important;
+  }
+
+  .print-footer a,
+  .print-only-block a {
+    color: #015859 !important;
+    text-decoration: underline !important;
+  }
+
+  .formula-sheet-root {
+    max-width: 100% !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    padding-bottom: 0.8cm !important;
+  }
+
+  .formula-sheet-root > * + * {
+    margin-top: 0.9rem !important;
+  }
+
+  .formula-sheet-root h1 {
+    font-size: 1.55rem !important;
+    line-height: 1.15 !important;
+  }
+
+  .formula-sheet-root h2 {
+    font-size: 1.1rem !important;
+    line-height: 1.2 !important;
+  }
+
+  .formula-sheet-root h1,
+  .formula-sheet-root h2,
+  .formula-sheet-root h3 {
+    break-after: avoid;
+    page-break-after: avoid;
+  }
+
+  .formula-sheet-grid {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 0.5rem !important;
+  }
+
+  .formula-print-card {
+    break-inside: avoid;
+    page-break-inside: avoid;
+    padding: 0.55rem !important;
+    background: #ffffff !important;
+  }
+
+  .formula-print-card .katex {
+    font-size: 0.9em !important;
+  }
+
+  .katex-display {
+    overflow: visible !important;
+    margin: 0.25rem 0 !important;
+    padding: 0.1rem 0 !important;
+  }
+
+  table {
+    font-size: 11px !important;
+  }
+
+  tr {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+}

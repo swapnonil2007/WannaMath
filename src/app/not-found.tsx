@@ -13,7 +13,6 @@ export default function NotFound() {
             id="ufo-stop"
             maxWidth={230}
             maxHeight={148}
-            eager
             whisper="Coordinate out of domain!"
           />
         </div>

@@ -100,7 +100,6 @@ export default async function ModulePage({
           doodleId={moduleDoodle.id}
           maxWidth={205}
           maxHeight={188}
-          eager
           whisper={moduleDoodle.whisper}
           contentClassName="space-y-3 max-w-4xl min-w-0 flex-1"
           doodleClassName="hidden sm:inline-flex sm:max-w-[130px] md:max-w-[170px] lg:max-w-none"

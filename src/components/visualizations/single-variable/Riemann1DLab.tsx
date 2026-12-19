@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useMemo } from "react";
+import React, { useEffect, useMemo, useRef, useState } from "react";
 import { RotateCcw } from "lucide-react";
 import { KaTeXMath } from "@/components/math/KaTeXMath";
 import { MathExpressionInput } from "@/components/math/MathExpressionInput";
@@ -9,6 +9,14 @@ import {
   SvgCoordinatePlane2D,
   integrate1DGaussLegendre,
 } from "@/components/visualizations/primitives/core2d";
+import {
+  LabShareExportBar,
+  parseParamEnum,
+  parseParamInt,
+  parseParamNumber,
+  parseParamString,
+  readLabUrlParams,
+} from "@/components/visualizations/primitives";
 
 type RiemannMethod = "left" | "right" | "midpoint" | "trapezoid" | "darboux";
 
@@ -53,6 +61,7 @@ const RIEMANN_PRESETS: RiemannPreset[] = [
 ];
 
 export function Riemann1DLab() {
+  const labContainerRef = useRef<HTMLElement | null>(null);
   const [presetId, setPresetId] = useState<string>("signed-wave");
   const preset = useMemo(
     () => RIEMANN_PRESETS.find((p) => p.id === presetId) ?? RIEMANN_PRESETS[0],
@@ -65,6 +74,39 @@ export function Riemann1DLab() {
   const [boundB, setBoundB] = useState<number>(preset.b);
   const [numPartitions, setNumPartitions] = useState<number>(10);
   const [method, setMethod] = useState<RiemannMethod>("midpoint");
+
+  useEffect(() => {
+    const params = readLabUrlParams("riemann-1d");
+    if (!params) return;
+    const rawPreset = params.get("preset");
+    const matched = rawPreset
+      ? RIEMANN_PRESETS.find((p) => p.id === rawPreset)
+      : undefined;
+    if (matched) {
+      setPresetId(matched.id);
+      setExpr(matched.expr);
+      setBoundA(parseParamNumber(params, "a", -10, 10, matched.a));
+      setBoundB(parseParamNumber(params, "b", -10, 10, matched.b));
+      setIsCustom(false);
+    } else {
+      const customExpr = parseParamString(params, "expr", 120, "");
+      if (customExpr) {
+        setExpr(customExpr);
+        setIsCustom(true);
+      }
+      setBoundA(parseParamNumber(params, "a", -10, 10, RIEMANN_PRESETS[0].a));
+      setBoundB(parseParamNumber(params, "b", -10, 10, RIEMANN_PRESETS[0].b));
+    }
+    setNumPartitions(parseParamInt(params, "n", 1, 80, 10));
+    setMethod(
+      parseParamEnum(
+        params,
+        "method",
+        ["left", "right", "midpoint", "trapezoid", "darboux"] as const,
+        "midpoint"
+      )
+    );
+  }, []);
 
   const handleSelectPreset = (p: RiemannPreset) => {
     setPresetId(p.id);
@@ -181,7 +223,10 @@ export function Riemann1DLab() {
       .join(" ");
 
   return (
-    <section className="border border-[var(--border-strong)] bg-[var(--bg-panel)] p-4 space-y-3.5">
+    <section
+      ref={labContainerRef}
+      className="border border-[var(--border-strong)] bg-[var(--bg-panel)] p-4 space-y-3.5"
+    >
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--border-subtle)] pb-2.5">
         <div className="space-y-0.5 max-w-2xl">
           <div className="flex items-center gap-2 text-xs font-tabular-mono uppercase tracking-wider text-[var(--math-ink-z)]">
@@ -199,8 +244,22 @@ export function Riemann1DLab() {
           </p>
         </div>
 
-        {/* Presets */}
-        <div className="flex flex-wrap gap-1.5">
+        {/* Share/Export + Presets */}
+        <div className="flex flex-col items-start lg:items-end gap-2">
+          <LabShareExportBar
+            labId="riemann-1d"
+            exportBaseName="riemann-sums-1d"
+            containerRef={labContainerRef}
+            getShareParams={() => ({
+              preset: isCustom ? undefined : presetId,
+              expr: isCustom ? expr : undefined,
+              a: boundA,
+              b: boundB,
+              n: numPartitions,
+              method,
+            })}
+          />
+          <div className="flex flex-wrap gap-1.5">
           {RIEMANN_PRESETS.map((p) => {
             const active = !isCustom && p.id === preset.id;
             return (
@@ -219,6 +278,7 @@ export function Riemann1DLab() {
               </button>
             );
           })}
+          </div>
         </div>
       </div>
 

@@ -285,7 +285,6 @@ export default function HomePage() {
                 id="butterfly"
                 maxWidth={64}
                 maxHeight={58}
-                eager
                 whisperPlacement="bottom"
                 whisperAlign="right"
                 className="hidden sm:inline-flex"
@@ -398,7 +397,6 @@ export default function HomePage() {
                 id="compass"
                 maxWidth={54}
                 maxHeight={54}
-                eager
                 whisperPlacement="bottom"
                 whisperAlign="right"
               />

@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useMemo, useState } from "react";
+import React, { useEffect, useMemo, useRef, useState } from "react";
 import * as THREE from "three";
 import { Compass, Layers, Sparkles, RotateCcw } from "lucide-react";
 import { KaTeXMath } from "@/components/math/KaTeXMath";
@@ -19,6 +19,11 @@ import {
   computePartialDerivatives2D,
   computePartialDerivatives3D,
   extractLevelCurveSegments,
+  LabShareExportBar,
+  parseParamEnum,
+  parseParamNumber,
+  parseParamString,
+  readLabUrlParams,
 } from "@/components/visualizations/primitives";
 
 type DimensionMode = "2d" | "3d";
@@ -173,6 +178,7 @@ function buildPerpTangentBasis(nx: number, ny: number, nz: number): {
 }
 
 export function VectorGradientCalculatorLab() {
+  const labContainerRef = useRef<HTMLElement | null>(null);
   const [dimMode, setDimMode] = useState<DimensionMode>("2d");
 
   // 2D state
@@ -191,6 +197,58 @@ export function VectorGradientCalculatorLab() {
   const [y0_3d, setY0_3d] = useState<string>(String(PRESETS_3D[0].y0));
   const [z0_3d, setZ0_3d] = useState<string>(String(PRESETS_3D[0].z0));
   const [radius3d, setRadius3d] = useState<number>(PRESETS_3D[0].radius);
+
+  useEffect(() => {
+    const params = readLabUrlParams("vector-gradient");
+    if (!params) return;
+    const dim = parseParamEnum(params, "dim", ["2d", "3d"] as const, "2d");
+    setDimMode(dim);
+    const rawPreset = params.get("preset");
+    const customExpr = parseParamString(params, "expr", 140, "");
+    if (dim === "2d") {
+      const matched = rawPreset
+        ? PRESETS_2D.find((p) => p.id === rawPreset)
+        : undefined;
+      if (matched) {
+        setPreset2dId(matched.id);
+        setExpr2d(matched.expr);
+        setIsCustom2d(false);
+        setX0_2d(String(parseParamNumber(params, "x0", -10, 10, matched.x0)));
+        setY0_2d(String(parseParamNumber(params, "y0", -10, 10, matched.y0)));
+        setRadius2d(parseParamNumber(params, "r", 1, 10, matched.radius));
+      } else {
+        if (customExpr) {
+          setExpr2d(customExpr);
+          setIsCustom2d(true);
+        }
+        if (params.has("x0")) setX0_2d(String(parseParamNumber(params, "x0", -10, 10, PRESETS_2D[0].x0)));
+        if (params.has("y0")) setY0_2d(String(parseParamNumber(params, "y0", -10, 10, PRESETS_2D[0].y0)));
+        if (params.has("r")) setRadius2d(parseParamNumber(params, "r", 1, 10, PRESETS_2D[0].radius));
+      }
+    } else {
+      const matched = rawPreset
+        ? PRESETS_3D.find((p) => p.id === rawPreset)
+        : undefined;
+      if (matched) {
+        setPreset3dId(matched.id);
+        setExpr3d(matched.expr);
+        setIsCustom3d(false);
+        setX0_3d(String(parseParamNumber(params, "x0", -10, 10, matched.x0)));
+        setY0_3d(String(parseParamNumber(params, "y0", -10, 10, matched.y0)));
+        setZ0_3d(String(parseParamNumber(params, "z0", -10, 10, matched.z0)));
+        setRadius3d(parseParamNumber(params, "r", 1, 10, matched.radius));
+      } else {
+        if (customExpr) {
+          setExpr3d(customExpr);
+          setIsCustom3d(true);
+        }
+        if (params.has("x0")) setX0_3d(String(parseParamNumber(params, "x0", -10, 10, PRESETS_3D[0].x0)));
+        if (params.has("y0")) setY0_3d(String(parseParamNumber(params, "y0", -10, 10, PRESETS_3D[0].y0)));
+        if (params.has("z0")) setZ0_3d(String(parseParamNumber(params, "z0", -10, 10, PRESETS_3D[0].z0)));
+        if (params.has("r")) setRadius3d(parseParamNumber(params, "r", 1, 10, PRESETS_3D[0].radius));
+      }
+    }
+  }, []);
 
   const compiled2d = useMemo(() => compileMathExpression(expr2d, ["x", "y"]), [expr2d]);
   const compiled3d = useMemo(() => compileMathExpression(expr3d, ["x", "y", "z"]), [expr3d]);
@@ -418,6 +476,7 @@ export function VectorGradientCalculatorLab() {
 
   return (
     <section
+      ref={labContainerRef}
       aria-label="Gradient Operator Calculator and 2D/3D Visualizer"
       className="border border-[var(--border-strong)] bg-[var(--bg-panel)]"
     >
@@ -443,8 +502,34 @@ export function VectorGradientCalculatorLab() {
           </h2>
         </div>
 
-        {/* 2D vs 3D Toggle */}
-        <div className="flex border border-[var(--border-strong)] bg-[var(--bg-canvas)]">
+        {/* Share/Export + 2D vs 3D Toggle */}
+        <div className="flex flex-wrap items-center gap-2">
+          <LabShareExportBar
+            labId="vector-gradient"
+            exportBaseName="gradient-calculator"
+            containerRef={labContainerRef}
+            getShareParams={() =>
+              dimMode === "2d"
+                ? {
+                    dim: "2d",
+                    preset: isCustom2d ? undefined : preset2dId,
+                    expr: isCustom2d ? expr2d : undefined,
+                    x0: parsedP2.x,
+                    y0: parsedP2.y,
+                    r: radius2d,
+                  }
+                : {
+                    dim: "3d",
+                    preset: isCustom3d ? undefined : preset3dId,
+                    expr: isCustom3d ? expr3d : undefined,
+                    x0: parsedP3.x,
+                    y0: parsedP3.y,
+                    z0: parsedP3.z,
+                    r: radius3d,
+                  }
+            }
+          />
+          <div className="flex border border-[var(--border-strong)] bg-[var(--bg-canvas)]">
           <button
             type="button"
             aria-pressed={dimMode === "2d"}
@@ -469,6 +554,7 @@ export function VectorGradientCalculatorLab() {
           >
             3D Field φ(x, y, z)
           </button>
+          </div>
         </div>
       </div>
 

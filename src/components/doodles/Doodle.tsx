@@ -67,7 +67,7 @@ export function Doodle({
         height={displayHeight}
         sizes={`${displayWidth}px`}
         loading={eager ? "eager" : "lazy"}
-        fetchPriority={lowPriority ? "low" : undefined}
+        fetchPriority={lowPriority ? "low" : eager ? undefined : "low"}
         draggable={false}
         className="doodle-img"
       />

@@ -206,7 +206,6 @@ export default function FormulasIndexPage() {
           id="exam-paper"
           maxWidth={195}
           maxHeight={172}
-          eager
           whisperAlign="right"
           className="hidden sm:inline-flex sm:max-w-[130px] md:max-w-[165px] lg:max-w-none"
         />

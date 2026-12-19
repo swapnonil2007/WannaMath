@@ -221,7 +221,6 @@ export function TopicPageShell({
                 id={heroBadgeDoodle.id}
                 maxWidth={78}
                 maxHeight={68}
-                eager
                 whisper={heroBadgeDoodle.whisper}
                 whisperPlacement="bottom"
                 whisperAlign="left"
@@ -252,7 +251,6 @@ export function TopicPageShell({
                 id={heroBadgeDoodle.id}
                 maxWidth={78}
                 maxHeight={68}
-                eager
                 whisper={heroBadgeDoodle.whisper}
                 whisperPlacement="bottom"
                 whisperAlign="right"

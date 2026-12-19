@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useMemo } from "react";
+import React, { useEffect, useMemo, useRef, useState } from "react";
 import * as THREE from "three";
 import { Target, Sparkles } from "lucide-react";
 import { KaTeXMath } from "@/components/math/KaTeXMath";
@@ -14,6 +14,10 @@ import {
   createVectorArrow3D,
   computePartialDerivatives2D,
   extractLevelCurveSegments,
+  LabShareExportBar,
+  parseParamNumber,
+  parseParamString,
+  readLabUrlParams,
 } from "@/components/visualizations/primitives";
 
 interface LagrangePreset {
@@ -96,6 +100,7 @@ const LAGRANGE_PRESETS: LagrangePreset[] = [
 ];
 
 export function LagrangeMultipliersLab() {
+  const labContainerRef = useRef<HTMLElement | null>(null);
   const [presetId, setPresetId] = useState<string>("linear-on-circle");
   const [fExpr, setFExpr] = useState<string>(LAGRANGE_PRESETS[0].fExpr);
   const [xParamExpr, setXParamExpr] = useState<string>(
@@ -106,6 +111,32 @@ export function LagrangeMultipliersLab() {
   );
   const [paramT, setParamT] = useState<number>(LAGRANGE_PRESETS[0].defaultT);
   const [isCustom, setIsCustom] = useState<boolean>(false);
+
+  useEffect(() => {
+    const params = readLabUrlParams("lagrange-multipliers");
+    if (!params) return;
+    const rawPreset = params.get("preset");
+    const matched = rawPreset
+      ? LAGRANGE_PRESETS.find((p) => p.id === rawPreset)
+      : undefined;
+    const base = matched ?? LAGRANGE_PRESETS[0];
+    setPresetId(base.id);
+    const customF = parseParamString(params, "f", 140, "");
+    const customX = parseParamString(params, "xp", 100, "");
+    const customY = parseParamString(params, "yp", 100, "");
+    if (customF || customX || customY) {
+      if (customF) setFExpr(customF);
+      if (customX) setXParamExpr(customX);
+      if (customY) setYParamExpr(customY);
+      setIsCustom(true);
+    } else if (matched) {
+      setFExpr(matched.fExpr);
+      setXParamExpr(matched.xParamExpr);
+      setYParamExpr(matched.yParamExpr);
+      setIsCustom(false);
+    }
+    setParamT(parseParamNumber(params, "t", base.tMin - 2, base.tMax + 2, base.defaultT));
+  }, []);
 
   const activePreset = useMemo(
     () => LAGRANGE_PRESETS.find((p) => p.id === presetId) ?? LAGRANGE_PRESETS[0],
@@ -268,6 +299,7 @@ export function LagrangeMultipliersLab() {
 
   return (
     <section
+      ref={labContainerRef}
       aria-label="Lagrange Multipliers and Constrained Optimization Laboratory"
       className="border border-[var(--border-strong)] bg-[var(--bg-panel)]"
     >
@@ -289,7 +321,20 @@ export function LagrangeMultipliersLab() {
           </h2>
         </div>
 
-        <div className="flex flex-wrap gap-1.5">
+        <div className="flex flex-col items-start lg:items-end gap-2">
+          <LabShareExportBar
+            labId="lagrange-multipliers"
+            exportBaseName="lagrange-multipliers"
+            containerRef={labContainerRef}
+            getShareParams={() => ({
+              preset: presetId,
+              f: isCustom ? fExpr : undefined,
+              xp: isCustom ? xParamExpr : undefined,
+              yp: isCustom ? yParamExpr : undefined,
+              t: safeT,
+            })}
+          />
+          <div className="flex flex-wrap gap-1.5">
           {LAGRANGE_PRESETS.map((p) => {
             const active = !isCustom && p.id === presetId;
             return (
@@ -308,6 +353,7 @@ export function LagrangeMultipliersLab() {
               </button>
             );
           })}
+          </div>
         </div>
       </div>
 

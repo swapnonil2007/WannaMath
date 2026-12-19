@@ -114,7 +114,6 @@ export default async function VolumePage({
             id={volumeMascot.id}
             maxWidth={176}
             maxHeight={168}
-            eager
             whisper={volumeMascot.whisper}
             whisperAlign="right"
             className="hidden sm:inline-flex sm:max-w-[125px] md:max-w-[155px] lg:max-w-none"

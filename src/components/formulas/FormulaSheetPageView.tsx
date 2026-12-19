@@ -5,7 +5,9 @@ import {
   ArrowRight,
   AlertCircle,
   BookOpen,
+  Check,
   ChevronRight,
+  Copy,
   FileText,
   Hash,
 } from "lucide-react";
@@ -16,6 +18,11 @@ import { getFormulaSheetBySlug } from "@/lib/formulas";
 import type { FormulaSheetDefinition } from "@/lib/formulas/types";
 import { Doodle, DoodleGazeRow } from "@/components/doodles/Doodle";
 import { getFormulaSheetDoodle } from "@/lib/doodles/placements";
+import {
+  FormulaLatexCopyController,
+  FormulaPrintButton,
+} from "@/components/formulas/FormulaSheetActionsClient";
+import { SITE_URL } from "@/lib/seo/siteConfig";
 
 interface FormulaSheetPageViewProps {
   sheet: FormulaSheetDefinition;
@@ -27,11 +34,27 @@ export function FormulaSheetPageView({ sheet }: FormulaSheetPageViewProps) {
     .map((slug) => getFormulaSheetBySlug(slug))
     .filter((s): s is FormulaSheetDefinition => Boolean(s));
   const sheetDoodle = getFormulaSheetDoodle(sheet.slug);
+  const canonicalUrl = `${SITE_URL}/formulas/${sheet.slug}`;
 
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-10">
-      {/* Breadcrumb + Back to Chapter Bar */}
-      <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[var(--border-subtle)] pb-4">
+    <div className="formula-sheet-root max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-10">
+      <FormulaLatexCopyController />
+
+      {/* Print-only Branding Header with Clickable Hyperlink */}
+      <div className="print-only-block items-center justify-between gap-4 border-b border-[#333333] pb-2 mb-3 text-[11px] font-tabular-mono text-[#222222]">
+        <span className="font-semibold tracking-tight">
+          Wanna Math — Formula Reference Sheet
+        </span>
+        <a
+          href={canonicalUrl}
+          className="underline text-[#016869]"
+        >
+          {canonicalUrl}
+        </a>
+      </div>
+
+      {/* Breadcrumb + Print / Back to Chapter Bar */}
+      <div className="print-hide flex flex-wrap items-center justify-between gap-4 border-b border-[var(--border-subtle)] pb-4">
         <nav
           aria-label="Breadcrumb"
           className="flex flex-wrap items-center gap-1.5 text-xs font-tabular-mono text-[var(--text-muted)]"
@@ -49,17 +72,20 @@ export function FormulaSheetPageView({ sheet }: FormulaSheetPageViewProps) {
           </span>
         </nav>
 
-        <Link
-          href={sheet.backChapterRoute}
-          className="inline-flex items-center gap-2 px-3.5 py-2 border border-[var(--border-strong)] bg-[var(--bg-panel)] hover:bg-[var(--bg-panel-elevated)] text-xs font-tabular-mono font-medium text-[var(--text-primary)] transition-colors shrink-0"
-        >
-          <ArrowLeft
-            className="w-3.5 h-3.5 shrink-0"
-            style={{ color: accentInk }}
-            aria-hidden="true"
-          />
-          <span>{sheet.backChapterLabel}</span>
-        </Link>
+        <div className="flex flex-wrap items-center gap-2">
+          <FormulaPrintButton sheetTitle={sheet.shortTitle} />
+          <Link
+            href={sheet.backChapterRoute}
+            className="inline-flex items-center gap-2 px-3.5 py-2 border border-[var(--border-strong)] bg-[var(--bg-panel)] hover:bg-[var(--bg-panel-elevated)] text-xs font-tabular-mono font-medium text-[var(--text-primary)] transition-colors shrink-0"
+          >
+            <ArrowLeft
+              className="w-3.5 h-3.5 shrink-0"
+              style={{ color: accentInk }}
+              aria-hidden="true"
+            />
+            <span>{sheet.backChapterLabel}</span>
+          </Link>
+        </div>
       </div>
 
       {/* Header */}
@@ -68,7 +94,6 @@ export function FormulaSheetPageView({ sheet }: FormulaSheetPageViewProps) {
           doodleId={sheetDoodle.id}
           maxWidth={195}
           maxHeight={178}
-          eager
           whisper={sheetDoodle.whisper}
           contentClassName="space-y-4 max-w-4xl min-w-0 flex-1"
           doodleClassName="hidden sm:inline-flex sm:max-w-[130px] md:max-w-[165px] lg:max-w-none"
@@ -99,7 +124,7 @@ export function FormulaSheetPageView({ sheet }: FormulaSheetPageViewProps) {
       {sheet.accuracyNotes && sheet.accuracyNotes.length > 0 && (
         <section
           aria-label="Mathematical Rigor and Verification Notes"
-          className="border border-[var(--border-strong)] bg-[var(--bg-panel)] p-5 space-y-3"
+          className="formula-print-card border border-[var(--border-strong)] bg-[var(--bg-panel)] p-5 space-y-3"
         >
           <div className="flex items-center gap-2 text-xs font-tabular-mono uppercase tracking-wider text-[var(--math-ink-sweep)]">
             <AlertCircle className="w-4 h-4 shrink-0" aria-hidden="true" />
@@ -127,7 +152,7 @@ export function FormulaSheetPageView({ sheet }: FormulaSheetPageViewProps) {
       {/* Quick Section Jump Bar */}
       <nav
         aria-label="Formula sections"
-        className="border border-[var(--border-subtle)] bg-[var(--bg-panel)] p-4 space-y-2.5"
+        className="print-hide border border-[var(--border-subtle)] bg-[var(--bg-panel)] p-4 space-y-2.5"
       >
         <div className="flex items-center gap-2 text-xs font-tabular-mono uppercase tracking-wider text-[var(--text-muted)]">
           <Hash className="w-3.5 h-3.5" style={{ color: accentInk }} aria-hidden="true" />
@@ -180,47 +205,73 @@ export function FormulaSheetPageView({ sheet }: FormulaSheetPageViewProps) {
 
               {/* Formulas Grid */}
               {section.formulas && section.formulas.length > 0 && (
-                <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
-                  {section.formulas.map((entry, idx) => (
-                    <article
-                      key={idx}
-                      className="border border-[var(--border-subtle)] bg-[var(--bg-panel)] p-4 flex flex-col justify-between gap-3"
-                    >
-                      <div className="space-y-2.5">
-                        {entry.label && (
+                <div className="formula-sheet-grid grid grid-cols-1 lg:grid-cols-2 gap-4">
+                  {section.formulas.map((entry, idx) => {
+                    const copyId = `latex-${section.id}-f-${idx}`;
+                    const copyLabel = entry.label
+                      ? `${entry.label} (${section.title})`
+                      : `${section.title} formula ${idx + 1}`;
+                    return (
+                      <article
+                        key={idx}
+                        className="formula-print-card border border-[var(--border-subtle)] bg-[var(--bg-panel)] p-4 flex flex-col justify-between gap-3"
+                      >
+                        <div className="space-y-2.5">
                           <div className="flex flex-wrap items-center justify-between gap-2">
-                            <span
-                              className="text-xs font-tabular-mono font-semibold uppercase tracking-wider"
-                              style={{ color: secInk }}
-                            >
-                              {entry.label}
+                            {entry.label ? (
+                              <span
+                                className="text-xs font-tabular-mono font-semibold uppercase tracking-wider"
+                                style={{ color: secInk }}
+                              >
+                                {entry.label}
+                              </span>
+                            ) : (
+                              <span />
+                            )}
+                            <span className="copy-latex-wrap print-hide">
+                              <data id={copyId} value={entry.latex} hidden />
+                              <button
+                                type="button"
+                                className="copy-latex-btn"
+                                aria-label={`Copy LaTeX for ${copyLabel}`}
+                                title="Copy raw LaTeX"
+                                {...({
+                                  command: "--copy-latex",
+                                  commandfor: copyId,
+                                } as Record<string, string>)}
+                              >
+                                <Copy className="copy-latex-icon-copy w-3 h-3" aria-hidden="true" />
+                                <Check className="copy-latex-icon-check w-3 h-3" aria-hidden="true" />
+                                <span className="text-[11px] font-tabular-mono">LaTeX</span>
+                              </button>
+                              <span role="status" className="copy-latex-tip" />
                             </span>
                           </div>
-                        )}
-                        <div className="p-3 bg-[var(--bg-canvas)] border border-[var(--border-subtle)] text-[var(--text-primary)] overflow-x-auto">
-                          <KaTeXMath math={entry.latex} block />
+                          <div className="p-3 bg-[var(--bg-canvas)] border border-[var(--border-subtle)] text-[var(--text-primary)] overflow-x-auto">
+                            <KaTeXMath math={entry.latex} block />
+                          </div>
                         </div>
-                      </div>
 
-                      {(entry.condition || entry.note) && (
-                        <div className="space-y-1 text-xs font-math-serif text-[var(--text-secondary)] leading-relaxed pt-1 border-t border-[var(--border-subtle)]">
-                          {entry.condition && (
-                            <p>
-                              <span className="font-tabular-mono uppercase text-[11px] text-[var(--text-muted)] mr-1.5">
-                                Condition:
-                              </span>
-                              <MathRichText text={entry.condition} />
-                            </p>
-                          )}
-                          {entry.note && (
-                            <p className="text-[var(--text-secondary)]">
-                              <MathRichText text={entry.note} />
-                            </p>
-                          )}
-                        </div>
-                      )}
-                    </article>
-                  ))}
+                        {(entry.condition || entry.note) && (
+                          <div className="space-y-1 text-xs font-math-serif text-[var(--text-secondary)] leading-relaxed pt-1 border-t border-[var(--border-subtle)]">
+                            {entry.condition && (
+                              <p>
+                                <span className="font-tabular-mono uppercase text-[11px] text-[var(--text-muted)] mr-1.5">
+                                  Condition:
+                                </span>
+                                <MathRichText text={entry.condition} />
+                              </p>
+                            )}
+                            {entry.note && (
+                              <p className="text-[var(--text-secondary)]">
+                                <MathRichText text={entry.note} />
+                              </p>
+                            )}
+                          </div>
+                        )}
+                      </article>
+                    );
+                  })}
                 </div>
               )}
 
@@ -230,7 +281,7 @@ export function FormulaSheetPageView({ sheet }: FormulaSheetPageViewProps) {
                   {section.examples.map((ex, idx) => (
                     <article
                       key={idx}
-                      className="border border-[var(--border-strong)] bg-[var(--bg-panel)] p-5 space-y-3"
+                      className="formula-print-card border border-[var(--border-strong)] bg-[var(--bg-panel)] p-5 space-y-3"
                     >
                       <h3
                         className="font-math-serif text-lg font-semibold"
@@ -239,14 +290,36 @@ export function FormulaSheetPageView({ sheet }: FormulaSheetPageViewProps) {
                         Worked Example: {ex.title}
                       </h3>
                       <div className="space-y-2">
-                        {ex.stepsLatex.map((step, sIdx) => (
-                          <div
-                            key={sIdx}
-                            className="p-3 bg-[var(--bg-canvas)] border border-[var(--border-subtle)] text-[var(--text-primary)] overflow-x-auto"
-                          >
-                            <KaTeXMath math={step} block />
-                          </div>
-                        ))}
+                        {ex.stepsLatex.map((step, sIdx) => {
+                          const stepCopyId = `latex-${section.id}-ex-${idx}-s-${sIdx}`;
+                          return (
+                            <div
+                              key={sIdx}
+                              className="relative flex items-start justify-between gap-2 p-3 bg-[var(--bg-canvas)] border border-[var(--border-subtle)] text-[var(--text-primary)] overflow-x-auto"
+                            >
+                              <div className="min-w-0 flex-1 overflow-x-auto">
+                                <KaTeXMath math={step} block />
+                              </div>
+                              <span className="copy-latex-wrap print-hide shrink-0 mt-0.5">
+                                <data id={stepCopyId} value={step} hidden />
+                                <button
+                                  type="button"
+                                  className="copy-latex-btn"
+                                  aria-label={`Copy LaTeX for ${ex.title} step ${sIdx + 1}`}
+                                  title="Copy raw LaTeX"
+                                  {...({
+                                    command: "--copy-latex",
+                                    commandfor: stepCopyId,
+                                  } as Record<string, string>)}
+                                >
+                                  <Copy className="copy-latex-icon-copy w-3 h-3" aria-hidden="true" />
+                                  <Check className="copy-latex-icon-check w-3 h-3" aria-hidden="true" />
+                                </button>
+                                <span role="status" className="copy-latex-tip" />
+                              </span>
+                            </div>
+                          );
+                        })}
                       </div>
                       {ex.takeaway && (
                         <p className="text-sm font-math-serif text-[var(--text-secondary)] leading-relaxed">
@@ -260,7 +333,7 @@ export function FormulaSheetPageView({ sheet }: FormulaSheetPageViewProps) {
 
               {/* Reference Table */}
               {section.table && (
-                <div className="border border-[var(--border-strong)] bg-[var(--bg-panel)] p-4 space-y-3">
+                <div className="formula-print-card border border-[var(--border-strong)] bg-[var(--bg-panel)] p-4 space-y-3">
                   <h3 className="font-math-serif text-base font-semibold text-[var(--text-primary)]">
                     {section.table.title}
                   </h3>
@@ -330,7 +403,7 @@ export function FormulaSheetPageView({ sheet }: FormulaSheetPageViewProps) {
       {/* Sibling Formula Sheets Footer Navigation */}
       <section
         aria-label="Other Formula Sheets"
-        className="pt-8 border-t border-[var(--border-subtle)] space-y-4"
+        className="print-hide pt-8 border-t border-[var(--border-subtle)] space-y-4"
       >
         <div className="flex flex-wrap items-center justify-between gap-3">
           <h2 className="font-math-serif text-xl font-semibold text-[var(--text-primary)] flex items-center gap-2">
@@ -390,6 +463,16 @@ export function FormulaSheetPageView({ sheet }: FormulaSheetPageViewProps) {
           })}
         </div>
       </section>
+
+      {/* Print-only Repeating Bottom Footer with Clickable Wanna Math Link */}
+      <div className="print-footer items-center justify-between gap-4 border-t border-[#333333] bg-white pt-1.5 text-[10px] font-tabular-mono text-[#333333]">
+        <span>
+          <strong>Wanna Math</strong> — Free Interactive Math &amp; Statistics Visualizations
+        </span>
+        <a href={canonicalUrl} className="underline text-[#016869]">
+          {canonicalUrl}
+        </a>
+      </div>
     </div>
   );
 }

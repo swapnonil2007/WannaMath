@@ -1,8 +1,16 @@
 "use client";
 
-import React, { useMemo, useState } from "react";
+import React, { useEffect, useMemo, useRef, useState } from "react";
 import { KaTeXMath } from "@/components/math/KaTeXMath";
 import { SvgCoordinatePlane2D } from "@/components/visualizations/primitives/core2d";
+import {
+  LabShareExportBar,
+  formatParamNum,
+  parseParamBool,
+  parseParamMatrix2x2,
+  parseParamNumber,
+  readLabUrlParams,
+} from "@/components/visualizations/primitives";
 
 type Mat2 = [number, number, number, number]; // [a11, a12, a21, a22]
 
@@ -145,10 +153,29 @@ function evalStagePoint(x: [number, number], svd: SVD2Result, stage: number): [n
  * Step through x -> Vᵀx -> ΣVᵀx -> UΣVᵀx with rank-1 outer-product overlay.
  */
 export function SVDThreeStageLab() {
+  const labContainerRef = useRef<HTMLDivElement | null>(null);
   const [matrix, setMatrix] = useState<Mat2>(PRESETS[0].matrix);
   const [activePresetId, setActivePresetId] = useState<string>(PRESETS[0].id);
   const [stage, setStage] = useState<number>(3);
   const [showRank1, setShowRank1] = useState<boolean>(true);
+
+  useEffect(() => {
+    const params = readLabUrlParams("svd-three-stage");
+    if (!params) return;
+    const rawPreset = params.get("preset");
+    const matched = rawPreset
+      ? PRESETS.find((p) => p.id === rawPreset)
+      : undefined;
+    if (matched) {
+      setActivePresetId(matched.id);
+      setMatrix(matched.matrix);
+    } else if (params.has("m")) {
+      setActivePresetId("custom");
+      setMatrix(parseParamMatrix2x2(params, "m", PRESETS[0].matrix, -5, 5));
+    }
+    setStage(parseParamNumber(params, "stage", 0, 3, 3));
+    setShowRank1(parseParamBool(params, "rank1", true));
+  }, []);
 
   const svd = useMemo(() => solveSVD2x2(matrix), [matrix]);
 
@@ -188,7 +215,7 @@ export function SVDThreeStageLab() {
       : "Stage 3: Rotate Output Frame (U Σ Vᵀx = Ax)";
 
   return (
-    <div className="space-y-5">
+    <div ref={labContainerRef} className="space-y-5">
       {/* Control Ribbon */}
       <div className="rounded-xl border border-[#35383F] bg-[#26282C] p-4">
         <div className="flex flex-wrap items-center justify-between gap-3">
@@ -201,7 +228,22 @@ export function SVDThreeStageLab() {
               orthogonal axis stretch (<KaTeXMath math="\Sigma" />), and output rotation (<KaTeXMath math="U" />).
             </p>
           </div>
-          <div className="flex flex-wrap gap-2">
+          <div className="flex flex-col items-start lg:items-end gap-2">
+            <LabShareExportBar
+              labId="svd-three-stage"
+              exportBaseName="svd-three-stage"
+              containerRef={labContainerRef}
+              getShareParams={() => ({
+                preset: activePresetId === "custom" ? undefined : activePresetId,
+                m:
+                  activePresetId === "custom"
+                    ? matrix.map((v) => formatParamNum(v, 3)).join(",")
+                    : undefined,
+                stage,
+                rank1: showRank1,
+              })}
+            />
+            <div className="flex flex-wrap gap-2">
             {PRESETS.map((p) => (
               <button
                 key={p.id}
@@ -220,6 +262,7 @@ export function SVDThreeStageLab() {
                 {p.label}
               </button>
             ))}
+            </div>
           </div>
         </div>
 

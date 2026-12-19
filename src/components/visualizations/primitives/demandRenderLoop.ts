@@ -2,6 +2,7 @@ import * as THREE from "three";
 
 export interface DemandDrivenRenderLoopHandle {
   requestRender: (frames?: number) => void;
+  captureDataUrl: (mimeType?: string) => string;
   dispose: () => void;
 }
 
@@ -152,8 +153,18 @@ export function createDemandDrivenRenderLoop({
 
   requestRender(3);
 
+  const captureDataUrl = (mimeType = "image/png"): string => {
+    if (disposed) return "";
+    if (controls) {
+      controls.update();
+    }
+    renderer.render(scene, camera);
+    return renderer.domElement.toDataURL(mimeType);
+  };
+
   return {
     requestRender,
+    captureDataUrl,
     dispose: () => {
       disposed = true;
       if (rafId !== null) {

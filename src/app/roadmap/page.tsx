@@ -97,7 +97,6 @@ export default function RoadmapPage() {
           id="man-on-a-cycle"
           maxWidth={205}
           maxHeight={215}
-          eager
           whisper="116 chapters across 7 volumes"
           whisperAlign="right"
           className="hidden sm:inline-flex sm:max-w-[130px] md:max-w-[170px] lg:max-w-none"

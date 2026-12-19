@@ -1,8 +1,14 @@
 "use client";
 
-import React, { useEffect, useMemo, useState } from "react";
+import React, { useEffect, useMemo, useRef, useState } from "react";
 import { KaTeXMath } from "@/components/math/KaTeXMath";
 import { SvgCoordinatePlane2D } from "@/components/visualizations/primitives/core2d";
+import {
+  LabShareExportBar,
+  parseParamInt,
+  parseParamNumber,
+  readLabUrlParams,
+} from "@/components/visualizations/primitives";
 
 interface WavePreset {
   id: string;
@@ -89,10 +95,23 @@ function fmt(n: number, digits = 2): string {
  * to observe L² convergence, rotating epicycles, discrete spectrum |c_n|, and Gibbs ringing.
  */
 export function FourierSeriesGibbsLab() {
+  const labContainerRef = useRef<HTMLDivElement | null>(null);
   const [presetId, setPresetId] = useState<string>(PRESETS[0].id);
   const [numHarmonics, setNumHarmonics] = useState<number>(7);
   const [phaseT, setPhaseT] = useState<number>(0.85);
   const [isPlaying, setIsPlaying] = useState<boolean>(false);
+
+  useEffect(() => {
+    const params = readLabUrlParams("fourier-gibbs");
+    if (!params) return;
+    const rawPreset = params.get("preset");
+    const matched = rawPreset
+      ? PRESETS.find((p) => p.id === rawPreset)
+      : undefined;
+    if (matched) setPresetId(matched.id);
+    setNumHarmonics(parseParamInt(params, "n", 1, 45, 7));
+    setPhaseT(parseParamNumber(params, "t", 0, 2 * Math.PI, 0.85));
+  }, []);
 
   const preset = useMemo(
     () => PRESETS.find((p) => p.id === presetId) ?? PRESETS[0],
@@ -193,7 +212,7 @@ export function FourierSeriesGibbsLab() {
   }, [preset, numHarmonics, phaseT]);
 
   return (
-    <div className="space-y-5">
+    <div ref={labContainerRef} className="space-y-5">
       {/* Control Header */}
       <div className="rounded-xl border border-[#35383F] bg-[#26282C] p-4">
         <div className="flex flex-wrap items-center justify-between gap-3">
@@ -203,7 +222,18 @@ export function FourierSeriesGibbsLab() {
             </p>
             <p className="mt-1 font-serif text-sm text-[#D6DAE2]">{preset.description}</p>
           </div>
-          <div className="flex flex-wrap gap-2">
+          <div className="flex flex-col items-start lg:items-end gap-2">
+            <LabShareExportBar
+              labId="fourier-gibbs"
+              exportBaseName="fourier-series-gibbs"
+              containerRef={labContainerRef}
+              getShareParams={() => ({
+                preset: presetId,
+                n: numHarmonics,
+                t: phaseT,
+              })}
+            />
+            <div className="flex flex-wrap gap-2">
             {PRESETS.map((p) => (
               <button
                 key={p.id}
@@ -219,6 +249,7 @@ export function FourierSeriesGibbsLab() {
                 {p.label}
               </button>
             ))}
+            </div>
           </div>
         </div>
 

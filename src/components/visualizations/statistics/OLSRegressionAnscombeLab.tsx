@@ -1,8 +1,15 @@
 "use client";
 
-import React, { useMemo, useRef, useState } from "react";
+import React, { useEffect, useMemo, useRef, useState } from "react";
 import { KaTeXMath } from "@/components/math/KaTeXMath";
 import { sampleMean, studentTInvCdf } from "./statMath";
+import {
+  LabShareExportBar,
+  parseParamBool,
+  parseParamEnum,
+  parseParamNumber,
+  readLabUrlParams,
+} from "@/components/visualizations/primitives";
 
 interface Point2D {
   x: number;
@@ -115,6 +122,7 @@ function fmt(n: number, digits = 2): string {
  * Confidence vs. Prediction Bands, Residual Plot, and Anscombe's Quartet.
  */
 export function OLSRegressionAnscombeLab() {
+  const labContainerRef = useRef<HTMLDivElement | null>(null);
   const [preset, setPreset] = useState<DatasetPreset>("sandbox");
   const [points, setPoints] = useState<Point2D[]>(SANDBOX_DEFAULT);
   const [showSquares, setShowSquares] = useState<boolean>(true);
@@ -125,6 +133,26 @@ export function OLSRegressionAnscombeLab() {
   const [draggingIdx, setDraggingIdx] = useState<number | null>(null);
   const dragMovedRef = useRef<boolean>(false);
   const svgRef = useRef<SVGSVGElement | null>(null);
+
+  useEffect(() => {
+    const params = readLabUrlParams("ols-regression");
+    if (!params) return;
+    const p = parseParamEnum(
+      params,
+      "preset",
+      ["sandbox", "anscombe-1", "anscombe-2", "anscombe-3", "anscombe-4"] as const,
+      "sandbox"
+    );
+    setPreset(p);
+    if (p !== "sandbox") {
+      setPoints(ANSCOMBE_PRESETS[p].points.map((pt) => ({ ...pt })));
+    }
+    setShowSquares(parseParamBool(params, "sq", true));
+    setShowConfBand(parseParamBool(params, "ci", true));
+    setShowPredBand(parseParamBool(params, "pi", false));
+    setManualSlopeEnabled(parseParamBool(params, "ms", false));
+    setManualSlope(parseParamNumber(params, "slope", -2, 2, 0.15));
+  }, []);
 
   const stats = useMemo(() => {
     const n = points.length;
@@ -280,7 +308,10 @@ export function OLSRegressionAnscombeLab() {
   const yHatSpan = Math.max(2, yHatMax - yHatMin);
 
   return (
-    <div className="border border-[var(--border-subtle)] bg-[var(--bg-panel)] p-4 space-y-3.5">
+    <div
+      ref={labContainerRef}
+      className="border border-[var(--border-subtle)] bg-[var(--bg-panel)] p-4 space-y-3.5"
+    >
       {/* Preset Bar */}
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--border-subtle)] pb-2.5">
         <div className="space-y-0.5">
@@ -294,7 +325,21 @@ export function OLSRegressionAnscombeLab() {
           </p>
         </div>
 
-        <div className="flex flex-wrap gap-1.5">
+        <div className="flex flex-col items-start lg:items-end gap-2">
+          <LabShareExportBar
+            labId="ols-regression"
+            exportBaseName="ols-regression-anscombe"
+            containerRef={labContainerRef}
+            getShareParams={() => ({
+              preset,
+              sq: showSquares,
+              ci: showConfBand,
+              pi: showPredBand,
+              ms: manualSlopeEnabled,
+              slope: manualSlopeEnabled ? manualSlope : undefined,
+            })}
+          />
+          <div className="flex flex-wrap gap-1.5">
           <button
             type="button"
             aria-pressed={preset === "sandbox"}
@@ -324,6 +369,7 @@ export function OLSRegressionAnscombeLab() {
               Anscombe {["I", "II", "III", "IV"][idx]}
             </button>
           ))}
+          </div>
         </div>
       </div>
 

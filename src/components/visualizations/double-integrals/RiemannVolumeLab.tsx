@@ -14,6 +14,13 @@ import {
   createDemandDrivenRenderLoop,
   type DemandDrivenRenderLoopHandle,
 } from "@/components/visualizations/primitives/demandRenderLoop";
+import {
+  LabShareExportBar,
+  parseParamEnum,
+  parseParamInt,
+  parseParamString,
+  readLabUrlParams,
+} from "@/components/visualizations/primitives";
 
 type SurfaceId = "paraboloid" | "saddle" | "wave" | "plane" | "custom";
 type DomainShapeId = "rectangle" | "triangle" | "sector" | "spandrel" | "custom";
@@ -144,6 +151,7 @@ function computeExactVolume(
 }
 
 export function RiemannVolumeLab() {
+  const labContainerRef = useRef<HTMLElement | null>(null);
   const mountRef = useRef<HTMLDivElement | null>(null);
   const prismGroupRef = useRef<THREE.Group | null>(null);
   const surfaceGroupRef = useRef<THREE.Group | null>(null);
@@ -165,6 +173,55 @@ export function RiemannVolumeLab() {
   const [sampleRule, setSampleRule] = useState<SampleRule>("midpoint");
   const [showSmoothSurface, setShowSmoothSurface] = useState<boolean>(true);
   const [selectedCell, setSelectedCell] = useState<[number, number]>([3, 2]);
+
+  useEffect(() => {
+    const params = readLabUrlParams("riemann-volume");
+    if (!params) return;
+    const surf = parseParamEnum(
+      params,
+      "surf",
+      ["paraboloid", "saddle", "wave", "plane", "custom"] as const,
+      "paraboloid"
+    );
+    const surfPreset = SURFACE_PRESETS.find((p) => p.id === surf);
+    if (surfPreset) {
+      setSurfaceId(surfPreset.id);
+      setSurfaceExpr(surfPreset.expr);
+    } else {
+      const expr = parseParamString(params, "expr", 140, "");
+      if (expr) {
+        setSurfaceId("custom");
+        setSurfaceExpr(expr);
+      }
+    }
+
+    const dom = parseParamEnum(
+      params,
+      "dom",
+      ["rectangle", "triangle", "sector", "spandrel", "custom"] as const,
+      "rectangle"
+    );
+    const domPreset = DOMAIN_PRESETS.find((d) => d.id === dom);
+    if (domPreset) {
+      setDomainShape(domPreset.id);
+      setXMinExpr(domPreset.xMinExpr);
+      setXMaxExpr(domPreset.xMaxExpr);
+      setYMinExpr(domPreset.yMinExpr);
+      setYMaxExpr(domPreset.yMaxExpr);
+    } else {
+      setDomainShape("custom");
+      setXMinExpr(parseParamString(params, "x0", 60, "0"));
+      setXMaxExpr(parseParamString(params, "x1", 60, "1.4"));
+      setYMinExpr(parseParamString(params, "y0", 80, "0"));
+      setYMaxExpr(parseParamString(params, "y1", 80, "1.4"));
+    }
+
+    setNx(parseParamInt(params, "nx", 2, 24, 8));
+    setNy(parseParamInt(params, "ny", 2, 24, 8));
+    setSampleRule(
+      parseParamEnum(params, "rule", ["midpoint", "lower", "upper"] as const, "midpoint")
+    );
+  }, []);
 
   const compiledSurface = useMemo(
     () => compileMathExpression(surfaceExpr, ["x", "y"], 0),
@@ -670,6 +727,7 @@ export function RiemannVolumeLab() {
 
   return (
     <section
+      ref={labContainerRef}
       id="riemann-volume"
       className="border border-[var(--border-strong)] bg-[var(--bg-panel)] p-4 space-y-3.5 scroll-mt-24"
     >
@@ -691,8 +749,29 @@ export function RiemannVolumeLab() {
           </p>
         </div>
 
-        {/* Live Convergence Readout Pill */}
-        <div className="grid grid-cols-3 gap-2 border border-[var(--border-strong)] bg-[var(--bg-canvas)] p-2.5 text-center font-tabular-mono">
+        {/* Share/Export + Live Convergence Readout Pill */}
+        <div className="flex flex-col items-start lg:items-end gap-2">
+          <LabShareExportBar
+            labId="riemann-volume"
+            exportBaseName="riemann-volume-3d"
+            containerRef={labContainerRef}
+            onCaptureCanvas={() =>
+              renderLoopRef.current?.captureDataUrl("image/png") ?? null
+            }
+            getShareParams={() => ({
+              surf: surfaceId,
+              expr: surfaceId === "custom" ? surfaceExpr : undefined,
+              dom: domainShape,
+              x0: domainShape === "custom" ? xMinExpr : undefined,
+              x1: domainShape === "custom" ? xMaxExpr : undefined,
+              y0: domainShape === "custom" ? yMinExpr : undefined,
+              y1: domainShape === "custom" ? yMaxExpr : undefined,
+              nx,
+              ny,
+              rule: sampleRule,
+            })}
+          />
+          <div className="grid grid-cols-3 gap-2 border border-[var(--border-strong)] bg-[var(--bg-canvas)] p-2.5 text-center font-tabular-mono">
           <div className="px-2">
             <span className="text-[10px] uppercase text-[var(--text-muted)] block">
               Riemann Sum S
@@ -716,6 +795,7 @@ export function RiemannVolumeLab() {
             <span className="text-sm font-semibold text-[var(--math-ink-sweep)]">
               {partitionData.relErrorPct.toFixed(2)}%
             </span>
+          </div>
           </div>
         </div>
       </div>
