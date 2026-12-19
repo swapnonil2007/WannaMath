@@ -12,7 +12,7 @@ export interface DoodleEntry {
 
 export const DOODLE_CATALOG = {
   "a-guy-looking-right": {
-    file: "a-guy-looking-right.png",
+    file: "a-guy-looking-right.webp",
     width: 356,
     height: 400,
     facing: "right",
@@ -20,7 +20,7 @@ export const DOODLE_CATALOG = {
     defaultWhisper: "Peeking closer to the limit",
   },
   "alarm-clock": {
-    file: "alarm-clock.png",
+    file: "alarm-clock.webp",
     width: 400,
     height: 341,
     facing: "center",
@@ -28,7 +28,7 @@ export const DOODLE_CATALOG = {
     defaultWhisper: "Iterate fast, bound the error",
   },
   "another-coffee-mug": {
-    file: "another-coffee-mug.png",
+    file: "another-coffee-mug.webp",
     width: 348,
     height: 400,
     facing: "center",
@@ -36,7 +36,7 @@ export const DOODLE_CATALOG = {
     defaultWhisper: "Warm drink, clear mind",
   },
   baloon: {
-    file: "baloon.png",
+    file: "baloon.webp",
     width: 182,
     height: 400,
     facing: "center",
@@ -44,7 +44,7 @@ export const DOODLE_CATALOG = {
     defaultWhisper: "Keep intuition light",
   },
   "bear-catching-fish": {
-    file: "bear-catching-fish.png",
+    file: "bear-catching-fish.webp",
     width: 243,
     height: 400,
     facing: "right",
@@ -52,7 +52,7 @@ export const DOODLE_CATALOG = {
     defaultWhisper: "Approaching without touching",
   },
   "bird-singing": {
-    file: "bird-singing.png",
+    file: "bird-singing.webp",
     width: 400,
     height: 234,
     facing: "left",
@@ -60,7 +60,7 @@ export const DOODLE_CATALOG = {
     defaultWhisper: "Pure harmonic frequencies",
   },
   birds: {
-    file: "birds.png",
+    file: "birds.webp",
     width: 400,
     height: 201,
     facing: "center",
@@ -68,7 +68,7 @@ export const DOODLE_CATALOG = {
     defaultWhisper: "Smooth paths ahead",
   },
   "black-n-white-cat": {
-    file: "black-n-white-cat.png",
+    file: "black-n-white-cat.webp",
     width: 400,
     height: 226,
     facing: "left",
@@ -76,7 +76,7 @@ export const DOODLE_CATALOG = {
     defaultWhisper: "Quietly watching your proof",
   },
   "blue-flower": {
-    file: "blue-flower.png",
+    file: "blue-flower.webp",
     width: 361,
     height: 400,
     facing: "center",
@@ -84,7 +84,7 @@ export const DOODLE_CATALOG = {
     defaultWhisper: "Periwinkle calm",
   },
   books: {
-    file: "books.png",
+    file: "books.webp",
     width: 400,
     height: 275,
     facing: "center",
@@ -92,7 +92,7 @@ export const DOODLE_CATALOG = {
     defaultWhisper: "7 complete volumes",
   },
   butterfly: {
-    file: "butterfly.png",
+    file: "butterfly.webp",
     width: 400,
     height: 374,
     facing: "center",
@@ -100,7 +100,7 @@ export const DOODLE_CATALOG = {
     defaultWhisper: "Our Engineer Butterfly yoo hooooo!!!",
   },
   "cat-confused": {
-    file: "cat-confused.png",
+    file: "cat-confused.webp",
     width: 380,
     height: 400,
     facing: "right",
@@ -108,7 +108,7 @@ export const DOODLE_CATALOG = {
     defaultWhisper: "Wait — let's check the hypothesis!",
   },
   "cat-drawing-a-rat": {
-    file: "cat-drawing-a-rat.png",
+    file: "cat-drawing-a-rat.webp",
     width: 400,
     height: 344,
     facing: "right",
@@ -116,7 +116,7 @@ export const DOODLE_CATALOG = {
     defaultWhisper: "Mapping shapes to new canvases",
   },
   "chess-pawn": {
-    file: "chess-Pawn.png",
+    file: "chess-Pawn.webp",
     width: 284,
     height: 400,
     facing: "center",
@@ -124,7 +124,7 @@ export const DOODLE_CATALOG = {
     defaultWhisper: "Invariant axes hold their line",
   },
   "chick-on-a-giraffe": {
-    file: "chick-on-a-giraffe.png",
+    file: "chick-on-a-giraffe.webp",
     width: 278,
     height: 400,
     facing: "right",
@@ -132,7 +132,7 @@ export const DOODLE_CATALOG = {
     defaultWhisper: "Spot your starting trail!",
   },
   "chilling-planet": {
-    file: "chilling-planet.png",
+    file: "chilling-planet.webp",
     width: 400,
     height: 358,
     facing: "center",
@@ -140,7 +140,7 @@ export const DOODLE_CATALOG = {
     defaultWhisper: "Contour lines wrap every surface",
   },
   chilling: {
-    file: "chilling.png",
+    file: "chilling.webp",
     width: 400,
     height: 246,
     facing: "center",
@@ -148,7 +148,7 @@ export const DOODLE_CATALOG = {
     defaultWhisper: "Study at your own pace",
   },
   click: {
-    file: "click.png",
+    file: "click.webp",
     width: 382,
     height: 400,
     facing: "left",
@@ -156,7 +156,7 @@ export const DOODLE_CATALOG = {
     defaultWhisper: "Pull a slider below!",
   },
   "coffee-cup": {
-    file: "coffee-cup.png",
+    file: "coffee-cup.webp",
     width: 244,
     height: 400,
     facing: "center",
@@ -164,7 +164,7 @@ export const DOODLE_CATALOG = {
     defaultWhisper: "Refill break anytime",
   },
   compass: {
-    file: "compass.png",
+    file: "compass.webp",
     width: 400,
     height: 400,
     facing: "center",
@@ -172,7 +172,7 @@ export const DOODLE_CATALOG = {
     defaultWhisper: "Pick any stop!",
   },
   confused: {
-    file: "confused.png",
+    file: "confused.webp",
     width: 400,
     height: 343,
     facing: "left",
@@ -180,7 +180,7 @@ export const DOODLE_CATALOG = {
     defaultWhisper: "Pause and test a counterexample",
   },
   "construction-sign": {
-    file: "construction-sign.png",
+    file: "construction-sign.webp",
     width: 184,
     height: 400,
     facing: "center",
@@ -188,7 +188,7 @@ export const DOODLE_CATALOG = {
     defaultWhisper: "Mind the domain boundary!",
   },
   dice: {
-    file: "dice.png",
+    file: "dice.webp",
     width: 400,
     height: 253,
     facing: "center",
@@ -196,7 +196,7 @@ export const DOODLE_CATALOG = {
     defaultWhisper: "Order emerges from random rolls",
   },
   "dog-with-a-ball": {
-    file: "dog-with-a-ball.png",
+    file: "dog-with-a-ball.webp",
     width: 400,
     height: 369,
     facing: "right",
@@ -204,7 +204,7 @@ export const DOODLE_CATALOG = {
     defaultWhisper: "Ready for the next bounce?",
   },
   "dog-with-birthday-cap": {
-    file: "dog-with-birthday-cap.png",
+    file: "dog-with-birthday-cap.webp",
     width: 246,
     height: 400,
     facing: "left",
@@ -212,7 +212,7 @@ export const DOODLE_CATALOG = {
     defaultWhisper: "Every sum celebrates a bell curve!",
   },
   dog: {
-    file: "dog.png",
+    file: "dog.webp",
     width: 400,
     height: 274,
     facing: "right",
@@ -220,7 +220,7 @@ export const DOODLE_CATALOG = {
     defaultWhisper: "Good job sticking with it!",
   },
   drums: {
-    file: "drums.png",
+    file: "drums.webp",
     width: 400,
     height: 380,
     facing: "right",
@@ -228,7 +228,7 @@ export const DOODLE_CATALOG = {
     defaultWhisper: "Rhythm, damping & resonance",
   },
   envelop: {
-    file: "envelop.png",
+    file: "envelop.webp",
     width: 400,
     height: 400,
     facing: "center",
@@ -236,7 +236,7 @@ export const DOODLE_CATALOG = {
     defaultWhisper: "Theorem delivered cleanly",
   },
   "exam-paper": {
-    file: "exam-paper.png",
+    file: "exam-paper.webp",
     width: 400,
     height: 345,
     facing: "center",
@@ -244,7 +244,7 @@ export const DOODLE_CATALOG = {
     defaultWhisper: "Domain-checked for exam night",
   },
   "exclamation-mark": {
-    file: "exclamation-mark.png",
+    file: "exclamation-mark.webp",
     width: 400,
     height: 353,
     facing: "center",
@@ -252,7 +252,7 @@ export const DOODLE_CATALOG = {
     defaultWhisper: "Watch the edge case!",
   },
   exercise: {
-    file: "exercise.png",
+    file: "exercise.webp",
     width: 400,
     height: 193,
     facing: "center",
@@ -260,7 +260,7 @@ export const DOODLE_CATALOG = {
     defaultWhisper: "Stretch between chapters",
   },
   "feather-quill": {
-    file: "feather-quill.png",
+    file: "feather-quill.webp",
     width: 300,
     height: 400,
     facing: "left",
@@ -268,7 +268,7 @@ export const DOODLE_CATALOG = {
     defaultWhisper: "Hand-verified formulas",
   },
   "fish-in-fish-jar": {
-    file: "fish-in-fish-jar.png",
+    file: "fish-in-fish-jar.webp",
     width: 350,
     height: 400,
     facing: "left",
@@ -276,7 +276,7 @@ export const DOODLE_CATALOG = {
     defaultWhisper: "Angle-preserving complex maps",
   },
   fish: {
-    file: "fish.png",
+    file: "fish.webp",
     width: 400,
     height: 276,
     facing: "left",
@@ -284,7 +284,7 @@ export const DOODLE_CATALOG = {
     defaultWhisper: "Two variables moving together",
   },
   "fox-with-headphones": {
-    file: "fox-with-headphones.png",
+    file: "fox-with-headphones.webp",
     width: 400,
     height: 371,
     facing: "right",
@@ -292,7 +292,7 @@ export const DOODLE_CATALOG = {
     defaultWhisper: "Hearing every harmonic frequency",
   },
   "girl-on-a-sketboard": {
-    file: "girl-on-a-sketboard.png",
+    file: "girl-on-a-sketboard.webp",
     width: 304,
     height: 400,
     facing: "right",
@@ -300,7 +300,7 @@ export const DOODLE_CATALOG = {
     defaultWhisper: "Instantaneous velocity along the slope",
   },
   graph: {
-    file: "graph.png",
+    file: "graph.webp",
     width: 400,
     height: 296,
     facing: "center",
@@ -308,7 +308,7 @@ export const DOODLE_CATALOG = {
     defaultWhisper: "Zoom in until curves look straight",
   },
   "green-bush": {
-    file: "green-bush.png",
+    file: "green-bush.webp",
     width: 400,
     height: 317,
     facing: "center",
@@ -316,7 +316,7 @@ export const DOODLE_CATALOG = {
     defaultWhisper: "Deep teal calm",
   },
   guitar: {
-    file: "guitar.png",
+    file: "guitar.webp",
     width: 247,
     height: 400,
     facing: "right",
@@ -324,7 +324,7 @@ export const DOODLE_CATALOG = {
     defaultWhisper: "Pluck a string, see standing modes",
   },
   "halp-battery": {
-    file: "halp-battery.png",
+    file: "halp-battery.webp",
     width: 400,
     height: 267,
     facing: "right",
@@ -332,7 +332,7 @@ export const DOODLE_CATALOG = {
     defaultWhisper: "Lifetimes, hazards & system uptime",
   },
   "hand-holding-pencil": {
-    file: "hand-holding-pencil.png",
+    file: "hand-holding-pencil.webp",
     width: 400,
     height: 199,
     facing: "right",
@@ -340,7 +340,7 @@ export const DOODLE_CATALOG = {
     defaultWhisper: "Type math naturally",
   },
   "hand-offering-biscuit": {
-    file: "hand-offering-biscuit.png",
+    file: "hand-offering-biscuit.webp",
     width: 400,
     height: 400,
     facing: "right",
@@ -348,7 +348,7 @@ export const DOODLE_CATALOG = {
     defaultWhisper: "Have a biscuit while you study!",
   },
   hello: {
-    file: "hello.png",
+    file: "hello.webp",
     width: 400,
     height: 278,
     facing: "center",
@@ -356,7 +356,7 @@ export const DOODLE_CATALOG = {
     defaultWhisper: "Welcome to wanna math!",
   },
   "honey-bee": {
-    file: "honey-bee.png",
+    file: "honey-bee.webp",
     width: 400,
     height: 308,
     facing: "left",
@@ -364,7 +364,7 @@ export const DOODLE_CATALOG = {
     defaultWhisper: "Looping cleanly around poles",
   },
   ideaaaa: {
-    file: "ideaaaa.png",
+    file: "ideaaaa.webp",
     width: 395,
     height: 400,
     facing: "center",
@@ -372,7 +372,7 @@ export const DOODLE_CATALOG = {
     defaultWhisper: "Intuition before symbols",
   },
   "in-love-with-laptop": {
-    file: "in-love-with-laptop.png",
+    file: "in-love-with-laptop.webp",
     width: 337,
     height: 400,
     facing: "center",
@@ -380,7 +380,7 @@ export const DOODLE_CATALOG = {
     defaultWhisper: "Poke every curve & slider",
   },
   "key-opens-lock": {
-    file: "key-opens-lock.png",
+    file: "key-opens-lock.webp",
     width: 400,
     height: 400,
     facing: "right",
@@ -388,7 +388,7 @@ export const DOODLE_CATALOG = {
     defaultWhisper: "Evidence unlocks posterior odds",
   },
   "koala-with-a-ballon": {
-    file: "koala-with-a-ballon.png",
+    file: "koala-with-a-ballon.webp",
     width: 350,
     height: 400,
     facing: "right",
@@ -396,7 +396,7 @@ export const DOODLE_CATALOG = {
     defaultWhisper: "Center of mass & spread",
   },
   ladybug: {
-    file: "Ladybug.png",
+    file: "Ladybug.webp",
     width: 348,
     height: 400,
     facing: "right",
@@ -404,7 +404,7 @@ export const DOODLE_CATALOG = {
     defaultWhisper: "Tiny step toward the next chapter",
   },
   "laptop-1": {
-    file: "laptop-1.png",
+    file: "laptop-1.webp",
     width: 400,
     height: 286,
     facing: "left",
@@ -412,7 +412,7 @@ export const DOODLE_CATALOG = {
     defaultWhisper: "Orbit 3D & click 2D plots",
   },
   leaf: {
-    file: "leaf.png",
+    file: "leaf.webp",
     width: 400,
     height: 339,
     facing: "center",
@@ -420,7 +420,7 @@ export const DOODLE_CATALOG = {
     defaultWhisper: "Sage balance",
   },
   "little-elephant": {
-    file: "Little-Elephant.png",
+    file: "Little-Elephant.webp",
     width: 400,
     height: 358,
     facing: "right",
@@ -428,7 +428,7 @@ export const DOODLE_CATALOG = {
     defaultWhisper: "March onto a track!",
   },
   llama: {
-    file: "llama.png",
+    file: "llama.webp",
     width: 354,
     height: 400,
     facing: "left",
@@ -436,7 +436,7 @@ export const DOODLE_CATALOG = {
     defaultWhisper: "Fit the line, update your prior",
   },
   "man-demonstrating-facing-right": {
-    file: "man-demonstrating-facing-right.png",
+    file: "man-demonstrating-facing-right.webp",
     width: 400,
     height: 352,
     facing: "right",
@@ -444,7 +444,7 @@ export const DOODLE_CATALOG = {
     defaultWhisper: "Four steps, zero cold axioms",
   },
   "man-giving-flowers-from-a-smartphone": {
-    file: "man-giving-flowers-from-a-smartphone.png",
+    file: "man-giving-flowers-from-a-smartphone.webp",
     width: 400,
     height: 293,
     facing: "right",
@@ -452,7 +452,7 @@ export const DOODLE_CATALOG = {
     defaultWhisper: "Sending good vibes for your exam",
   },
   "man-listening-to-music": {
-    file: "man-listening-to-music.png",
+    file: "man-listening-to-music.webp",
     width: 214,
     height: 400,
     facing: "center",
@@ -460,7 +460,7 @@ export const DOODLE_CATALOG = {
     defaultWhisper: "Find your study rhythm",
   },
   "man-on-a-cycle": {
-    file: "man-on-a-cycle.png",
+    file: "man-on-a-cycle.webp",
     width: 371,
     height: 400,
     facing: "left",
@@ -468,7 +468,7 @@ export const DOODLE_CATALOG = {
     defaultWhisper: "Following every tangent arrow",
   },
   "mr-rabbit": {
-    file: "mr-rabbit.png",
+    file: "mr-rabbit.webp",
     width: 197,
     height: 400,
     facing: "right",
@@ -476,7 +476,7 @@ export const DOODLE_CATALOG = {
     defaultWhisper: "Pinning down the true parameter",
   },
   "music-note-stand": {
-    file: "music-note-stand.png",
+    file: "music-note-stand.webp",
     width: 156,
     height: 400,
     facing: "center",
@@ -484,7 +484,7 @@ export const DOODLE_CATALOG = {
     defaultWhisper: "Standing waves & normal modes",
   },
   pencil: {
-    file: "pencil.png",
+    file: "pencil.webp",
     width: 400,
     height: 132,
     facing: "right",
@@ -492,7 +492,7 @@ export const DOODLE_CATALOG = {
     defaultWhisper: "Scratch-paper checked",
   },
   "percel-box": {
-    file: "percel-box.png",
+    file: "percel-box.webp",
     width: 373,
     height: 400,
     facing: "center",
@@ -500,7 +500,7 @@ export const DOODLE_CATALOG = {
     defaultWhisper: "Matrices & volume elements",
   },
   "pickup-truck": {
-    file: "pickup-truck.png",
+    file: "pickup-truck.webp",
     width: 400,
     height: 279,
     facing: "left",
@@ -508,7 +508,7 @@ export const DOODLE_CATALOG = {
     defaultWhisper: "Combining loads & Jacobians",
   },
   "plant-vase": {
-    file: "plant-vase.png",
+    file: "plant-vase.webp",
     width: 252,
     height: 400,
     facing: "center",
@@ -516,7 +516,7 @@ export const DOODLE_CATALOG = {
     defaultWhisper: "Calm focus",
   },
   plant: {
-    file: "plant.png",
+    file: "plant.webp",
     width: 296,
     height: 400,
     facing: "right",
@@ -524,7 +524,7 @@ export const DOODLE_CATALOG = {
     defaultWhisper: "Growing intuition daily",
   },
   "random-uncle": {
-    file: "random uncle.png",
+    file: "random uncle.webp",
     width: 400,
     height: 400,
     facing: "right",
@@ -532,7 +532,7 @@ export const DOODLE_CATALOG = {
     defaultWhisper: "Double-check your sign!",
   },
   "roller-skating": {
-    file: "roller-skating.png",
+    file: "roller-skating.webp",
     width: 400,
     height: 280,
     facing: "center",
@@ -540,7 +540,7 @@ export const DOODLE_CATALOG = {
     defaultWhisper: "Push distributions through g(X)",
   },
   "sailing-ship": {
-    file: "sailing-ship.png",
+    file: "sailing-ship.webp",
     width: 400,
     height: 321,
     facing: "right",
@@ -548,7 +548,7 @@ export const DOODLE_CATALOG = {
     defaultWhisper: "Circulation, wind fields & flux",
   },
   scientist: {
-    file: "scientist.png",
+    file: "scientist.webp",
     width: 309,
     height: 400,
     facing: "right",
@@ -556,7 +556,7 @@ export const DOODLE_CATALOG = {
     defaultWhisper: "Testing signal against noise",
   },
   sketch: {
-    file: "sketch.png",
+    file: "sketch.webp",
     width: 377,
     height: 400,
     facing: "center",
@@ -564,7 +564,7 @@ export const DOODLE_CATALOG = {
     defaultWhisper: "Local polynomial sketch",
   },
   "sleeping-cat": {
-    file: "sleeping-cat.png",
+    file: "sleeping-cat.webp",
     width: 400,
     height: 209,
     facing: "right",
@@ -572,7 +572,7 @@ export const DOODLE_CATALOG = {
     defaultWhisper: "Rest your eyes — math waits for you",
   },
   "small-flower": {
-    file: "small_flower.png",
+    file: "small_flower.webp",
     width: 256,
     height: 400,
     facing: "center",
@@ -580,7 +580,7 @@ export const DOODLE_CATALOG = {
     defaultWhisper: "Persimmon bloom",
   },
   "spilled-coffee": {
-    file: "spilled coffee.png",
+    file: "spilled coffee.webp",
     width: 400,
     height: 238,
     facing: "center",
@@ -588,7 +588,7 @@ export const DOODLE_CATALOG = {
     defaultWhisper: "Oops — page spilled out of domain!",
   },
   stat: {
-    file: "stat.png",
+    file: "stat.webp",
     width: 378,
     height: 400,
     facing: "center",
@@ -596,7 +596,7 @@ export const DOODLE_CATALOG = {
     defaultWhisper: "Plot the data before averaging",
   },
   "stressed-bird": {
-    file: "stressed-bird.png",
+    file: "stressed-bird.webp",
     width: 400,
     height: 400,
     facing: "left",
@@ -604,7 +604,7 @@ export const DOODLE_CATALOG = {
     defaultWhisper: "Check your p-value!",
   },
   "sun-clouds-birds": {
-    file: "sun-clouds-birds.png",
+    file: "sun-clouds-birds.webp",
     width: 400,
     height: 233,
     facing: "center",
@@ -612,7 +612,7 @@ export const DOODLE_CATALOG = {
     defaultWhisper: "Clear skies ahead",
   },
   "tall-vase-plant": {
-    file: "Tall-Vase-Plant 6.png",
+    file: "Tall-Vase-Plant 6.webp",
     width: 308,
     height: 400,
     facing: "center",
@@ -620,7 +620,7 @@ export const DOODLE_CATALOG = {
     defaultWhisper: "Fresh perspective",
   },
   thrumpet: {
-    file: "Thrumpet.png",
+    file: "Thrumpet.webp",
     width: 400,
     height: 285,
     facing: "right",
@@ -628,7 +628,7 @@ export const DOODLE_CATALOG = {
     defaultWhisper: "Resonance & harmonic waves",
   },
   truck: {
-    file: "truck.png",
+    file: "truck.webp",
     width: 400,
     height: 267,
     facing: "left",
@@ -636,7 +636,7 @@ export const DOODLE_CATALOG = {
     defaultWhisper: "Hauling theorems onward",
   },
   turtoise: {
-    file: "turtoise.png",
+    file: "turtoise.webp",
     width: 239,
     height: 400,
     facing: "right",
@@ -644,7 +644,7 @@ export const DOODLE_CATALOG = {
     defaultWhisper: "Zeno's tortoise still reaches the limit!",
   },
   "ufo-stop": {
-    file: "ufo-stop.png",
+    file: "ufo-stop.webp",
     width: 400,
     height: 256,
     facing: "center",
@@ -652,7 +652,7 @@ export const DOODLE_CATALOG = {
     defaultWhisper: "Coordinate out of domain!",
   },
   ufo: {
-    file: "ufo.png",
+    file: "ufo.webp",
     width: 400,
     height: 248,
     facing: "center",
@@ -660,7 +660,7 @@ export const DOODLE_CATALOG = {
     defaultWhisper: "Beam ODEs into the s-plane",
   },
   "whistiling-music": {
-    file: "whistiling-music.png",
+    file: "whistiling-music.webp",
     width: 391,
     height: 400,
     facing: "left",
