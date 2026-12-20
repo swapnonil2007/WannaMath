@@ -1,6 +1,6 @@
 import React from "react";
 import type { Metadata } from "next";
-import Link from "next/link";
+import { SafeLink } from "@/components/navigation/SafeLink";
 import { notFound } from "next/navigation";
 import { getAllResolvedChapters, getChapterBySlugs } from "@/registry/index";
 import { TopicPageShell } from "@/components/layout/TopicPageShell";
@@ -218,7 +218,7 @@ function MvtFamilyNav({ activeSlug }: { activeSlug: string }) {
         {MVT_FAMILY_TABS.map((tab) => {
           const active = tab.slug === activeSlug;
           return (
-            <Link
+            <SafeLink
               key={tab.slug}
               href={`/single-variable-calculus/differential-calculus/${tab.slug}`}
               aria-current={active ? "page" : undefined}
@@ -229,7 +229,7 @@ function MvtFamilyNav({ activeSlug }: { activeSlug: string }) {
               }`}
             >
               {tab.label}
-            </Link>
+            </SafeLink>
           );
         })}
       </div>
@@ -275,12 +275,12 @@ export default async function ChapterPage({
                   Limit (<KaTeXMath math="\text{RHL}" />) &amp; Existence Rules
                 </h2>
               </div>
-              <Link
+              <SafeLink
                 href="/formulas/limits"
                 className="px-3.5 py-2 border border-[var(--border-strong)] bg-[var(--bg-canvas)] hover:bg-[var(--bg-panel-elevated)] text-xs font-tabular-mono text-[var(--math-ink-x)] transition-colors shrink-0"
               >
                 See Common Limit Formulas →
-              </Link>
+              </SafeLink>
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
@@ -411,18 +411,18 @@ export default async function ChapterPage({
                 </h2>
               </div>
               <div className="flex flex-wrap gap-2">
-                <Link
+                <SafeLink
                   href="/formulas/limits"
                   className="px-3 py-1.5 border border-[var(--border-strong)] bg-[var(--bg-canvas)] hover:bg-[var(--bg-panel-elevated)] text-xs font-tabular-mono text-[var(--math-ink-x)] transition-colors"
                 >
                   Open Full Limit Formula Sheet →
-                </Link>
-                <Link
+                </SafeLink>
+                <SafeLink
                   href="/single-variable-calculus/limits-continuity/epsilon-delta-limits"
                   className="px-3 py-1.5 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] hover:border-[var(--border-strong)] text-xs font-tabular-mono text-[var(--math-ink-y)] transition-colors"
                 >
                   Next: Ch. 1.1.2 Formal ε–δ →
-                </Link>
+                </SafeLink>
               </div>
             </div>
 
@@ -743,7 +743,7 @@ export default async function ChapterPage({
               Explore Each Dedicated Mean Value Theorem Page &amp; Graphical Lab
             </h2>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
-              <Link
+              <SafeLink
                 href="/single-variable-calculus/differential-calculus/rolles-theorem"
                 className="border border-[var(--border-strong)] bg-[var(--bg-panel)] hover:bg-[var(--bg-panel-elevated)] p-5 flex flex-col justify-between gap-4 transition-colors"
               >
@@ -762,9 +762,9 @@ export default async function ChapterPage({
                 <span className="text-xs font-tabular-mono text-[var(--math-ink-sweep)]">
                   Open Rolle&apos;s Theorem &amp; Lab →
                 </span>
-              </Link>
+              </SafeLink>
 
-              <Link
+              <SafeLink
                 href="/single-variable-calculus/differential-calculus/lagrange-mean-value-theorem"
                 className="border border-[var(--border-strong)] bg-[var(--bg-panel)] hover:bg-[var(--bg-panel-elevated)] p-5 flex flex-col justify-between gap-4 transition-colors"
               >
@@ -783,9 +783,9 @@ export default async function ChapterPage({
                 <span className="text-xs font-tabular-mono text-[var(--math-ink-z)]">
                   Open Lagrange&apos;s MVT &amp; Lab →
                 </span>
-              </Link>
+              </SafeLink>
 
-              <Link
+              <SafeLink
                 href="/single-variable-calculus/differential-calculus/cauchy-mean-value-theorem"
                 className="border border-[var(--border-strong)] bg-[var(--bg-panel)] hover:bg-[var(--bg-panel-elevated)] p-5 flex flex-col justify-between gap-4 transition-colors"
               >
@@ -805,7 +805,7 @@ export default async function ChapterPage({
                 <span className="text-xs font-tabular-mono text-[var(--math-ink-x)]">
                   Open Cauchy&apos;s MVT &amp; Lab →
                 </span>
-              </Link>
+              </SafeLink>
             </div>
           </section>
         </div>
@@ -827,12 +827,12 @@ export default async function ChapterPage({
                   Why Every One of Rolle&apos;s Three Hypotheses Is Essential
                 </h2>
               </div>
-              <Link
+              <SafeLink
                 href="/single-variable-calculus/differential-calculus/lagrange-mean-value-theorem"
                 className="px-3.5 py-2 border border-[var(--border-strong)] bg-[var(--bg-canvas)] hover:bg-[var(--bg-panel-elevated)] text-xs font-tabular-mono text-[var(--math-ink-z)] transition-colors shrink-0"
               >
                 Next: Ch. 1.2.5b Lagrange&apos;s MVT →
-              </Link>
+              </SafeLink>
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -928,12 +928,12 @@ export default async function ChapterPage({
                   Monotonicity &amp; Error Bounds
                 </h2>
               </div>
-              <Link
+              <SafeLink
                 href="/single-variable-calculus/differential-calculus/cauchy-mean-value-theorem"
                 className="px-3.5 py-2 border border-[var(--border-strong)] bg-[var(--bg-canvas)] hover:bg-[var(--bg-panel-elevated)] text-xs font-tabular-mono text-[var(--math-ink-x)] transition-colors shrink-0"
               >
                 Next: Ch. 1.2.5c Cauchy&apos;s MVT →
-              </Link>
+              </SafeLink>
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -1037,18 +1037,18 @@ export default async function ChapterPage({
                 </h2>
               </div>
               <div className="flex flex-wrap gap-2">
-                <Link
+                <SafeLink
                   href="/formulas/limits#evaluation-techniques"
                   className="px-3 py-1.5 border border-[var(--border-strong)] bg-[var(--bg-canvas)] hover:bg-[var(--bg-panel-elevated)] text-xs font-tabular-mono text-[var(--math-ink-x)] transition-colors"
                 >
                   See L&apos;Hôpital in Limit Formulas →
-                </Link>
-                <Link
+                </SafeLink>
+                <SafeLink
                   href="/single-variable-calculus/integral-calculus/riemann-sums-1d"
                   className="px-3 py-1.5 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] hover:border-[var(--border-strong)] text-xs font-tabular-mono text-[var(--math-ink-z)] transition-colors"
                 >
                   Continue to Module 1.3: Integration →
-                </Link>
+                </SafeLink>
               </div>
             </div>
 
@@ -1202,12 +1202,12 @@ export default async function ChapterPage({
                   Why the Gradient <KaTeXMath math="\nabla f" /> Governs Directional Slope, Contours &amp; Surface Normals
                 </h2>
               </div>
-              <Link
+              <SafeLink
                 href="/multivariable-calculus/vector-calculus/vector-fields-divergence-curl"
                 className="px-3 py-1.5 border border-[var(--border-subtle)] hover:border-[var(--math-ink-z)] bg-[var(--bg-canvas)] text-xs font-tabular-mono text-[var(--math-ink-z)] transition-colors shrink-0"
               >
                 Continue to Vector Fields &amp; Del Quartet (3.3.3) →
-              </Link>
+              </SafeLink>
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
@@ -1927,12 +1927,12 @@ export default async function ChapterPage({
                   The Gradient Operator <KaTeXMath math="\nabla \phi" />, Level Surfaces &amp; Surface Normals
                 </h2>
               </div>
-              <Link
+              <SafeLink
                 href="/multivariable-calculus/vector-calculus/directional-derivatives"
                 className="px-3 py-1.5 border border-[var(--border-subtle)] hover:border-[var(--math-ink-x)] bg-[var(--bg-canvas)] text-xs font-tabular-mono text-[var(--math-ink-x)] transition-colors shrink-0"
               >
                 Continue to Directional Derivatives (3.3.2) →
-              </Link>
+              </SafeLink>
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
@@ -2007,12 +2007,12 @@ export default async function ChapterPage({
                   Directional Derivatives <KaTeXMath math="D_{\hat{\mathbf{u}}}\phi" />, Normalization &amp; Steepest Bounds
                 </h2>
               </div>
-              <Link
+              <SafeLink
                 href="/multivariable-calculus/vector-calculus/vector-fields-divergence-curl"
                 className="px-3 py-1.5 border border-[var(--border-subtle)] hover:border-[var(--math-ink-z)] bg-[var(--bg-canvas)] text-xs font-tabular-mono text-[var(--math-ink-z)] transition-colors shrink-0"
               >
                 Continue to Vector Fields, Div &amp; Curl (3.3.3) →
-              </Link>
+              </SafeLink>
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
@@ -2092,18 +2092,18 @@ export default async function ChapterPage({
                 </h2>
               </div>
               <div className="flex flex-wrap gap-2 shrink-0">
-                <Link
+                <SafeLink
                   href="/multivariable-calculus/vector-calculus/gradient-of-scalar-fields"
                   className="px-3 py-1.5 border border-[var(--border-subtle)] hover:border-[var(--math-ink-sweep)] bg-[var(--bg-canvas)] text-xs font-tabular-mono text-[var(--math-ink-sweep)] transition-colors"
                 >
                   ← Gradient ∇φ (3.3.1)
-                </Link>
-                <Link
+                </SafeLink>
+                <SafeLink
                   href="/multivariable-calculus/vector-calculus/directional-derivatives"
                   className="px-3 py-1.5 border border-[var(--border-subtle)] hover:border-[var(--math-ink-x)] bg-[var(--bg-canvas)] text-xs font-tabular-mono text-[var(--math-ink-x)] transition-colors"
                 >
                   ← Directional D_û f (3.3.2)
-                </Link>
+                </SafeLink>
               </div>
             </div>
 
@@ -2553,12 +2553,12 @@ export default async function ChapterPage({
                 <p className="text-xs text-[var(--text-secondary)] font-math-serif">
                   Autonomous flows <KaTeXMath math="\dot{y}=f(y)" /> are always separable by
                   quadrature away from equilibria; see Chapter{" "}
-                  <Link
+                  <SafeLink
                     href="/multivariable-calculus/differential-calculus/first-order-lde-bernoulli"
                     className="text-[var(--math-ink-x)] underline"
                   >
                     3.1.9 (Integrating Factors &amp; Bernoulli)
-                  </Link>{" "}
+                  </SafeLink>{" "}
                   for exact linear integration.
                 </p>
               </div>

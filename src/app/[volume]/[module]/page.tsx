@@ -1,6 +1,6 @@
 import React from "react";
 import type { Metadata } from "next";
-import Link from "next/link";
+import { SafeLink } from "@/components/navigation/SafeLink";
 import { notFound } from "next/navigation";
 import {
   ArrowLeft,
@@ -78,16 +78,16 @@ export default async function ModulePage({
         aria-label="Breadcrumb"
         className="flex flex-wrap items-center gap-2 text-xs font-tabular-mono text-[var(--text-muted)] border-b border-[var(--border-subtle)] pb-4"
       >
-        <Link href="/" className="hover:text-[var(--text-primary)]">
+        <SafeLink href="/" className="hover:text-[var(--text-primary)]">
           wanna math
-        </Link>
+        </SafeLink>
         <ChevronRight className="w-3.5 h-3.5" aria-hidden="true" />
-        <Link
+        <SafeLink
           href={`/${volume.slug}`}
           className="hover:text-[var(--text-primary)]"
         >
           Volume {volume.volumeNumber}: {volume.title}
-        </Link>
+        </SafeLink>
         <ChevronRight className="w-3.5 h-3.5" aria-hidden="true" />
         <span className="text-[var(--text-primary)] font-medium">
           Module {mod.numberLabel}: {mod.title}
@@ -176,12 +176,12 @@ export default async function ModulePage({
                 </div>
 
                 <h2 className="font-math-serif text-2xl font-semibold text-[var(--text-primary)]">
-                  <Link
+                  <SafeLink
                     href={chRoute}
                     className="hover:underline underline-offset-4"
                   >
                     <MathRichText text={chapter.title} />
-                  </Link>
+                  </SafeLink>
                 </h2>
 
                 <p className="font-math-serif text-sm text-[var(--text-secondary)] leading-relaxed">
@@ -227,7 +227,7 @@ export default async function ModulePage({
                     : "None"}
                 </span>
 
-                <Link
+                <SafeLink
                   href={chRoute}
                   className="px-3.5 py-1.5 border border-[var(--border-strong)] bg-[var(--bg-canvas)] hover:bg-[var(--bg-panel-elevated)] text-xs font-tabular-mono font-medium text-[var(--text-primary)] flex items-center gap-1.5"
                 >
@@ -237,7 +237,7 @@ export default async function ModulePage({
                       : "Open Overview"}
                   </span>
                   <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
-                </Link>
+                </SafeLink>
               </div>
             </article>
           );
@@ -280,7 +280,7 @@ export default async function ModulePage({
 
       {/* Back to Volume Link */}
       <div className="pt-4 border-t border-[var(--border-subtle)]">
-        <Link
+        <SafeLink
           href={`/${volume.slug}`}
           className="inline-flex items-center gap-2 text-xs font-tabular-mono text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
         >
@@ -288,7 +288,7 @@ export default async function ModulePage({
           <span>
             Back to Volume {volume.volumeNumber}: {volume.title}
           </span>
-        </Link>
+        </SafeLink>
       </div>
     </div>
   );

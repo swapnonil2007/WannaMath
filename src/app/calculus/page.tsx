@@ -1,6 +1,6 @@
 import React from "react";
 import type { Metadata } from "next";
-import Link from "next/link";
+import { SafeLink } from "@/components/navigation/SafeLink";
 import {
   ArrowRight,
   ChevronRight,
@@ -41,9 +41,9 @@ export default function CalculusDomainPage() {
         aria-label="Breadcrumb"
         className="flex items-center gap-2 text-xs font-tabular-mono text-[var(--text-muted)] border-b border-[var(--border-subtle)] pb-4"
       >
-        <Link href="/" className="hover:text-[var(--text-primary)]">
+        <SafeLink href="/" className="hover:text-[var(--text-primary)]">
           wanna math
-        </Link>
+        </SafeLink>
         <ChevronRight className="w-3.5 h-3.5" aria-hidden="true" />
         <span className="text-[var(--text-primary)] font-medium">
           MATH-01: Multivariable &amp; Integral Calculus
@@ -162,7 +162,7 @@ export default function CalculusDomainPage() {
                   <KaTeXMath math={topic.keyFormulaLatex} block />
                 </div>
 
-                <Link
+                <SafeLink
                   href={topic.route}
                   className="w-full px-4 py-3 border border-[var(--border-strong)] bg-[var(--bg-canvas)] hover:bg-[var(--bg-panel-elevated)] text-sm font-tabular-mono font-medium text-[var(--text-primary)] flex items-center justify-between transition-colors"
                 >
@@ -172,7 +172,7 @@ export default function CalculusDomainPage() {
                     style={{ color: getAdaptiveAccentInk(topic.accentHex) }}
                     aria-hidden="true"
                   />
-                </Link>
+                </SafeLink>
               </div>
             </article>
           ))}

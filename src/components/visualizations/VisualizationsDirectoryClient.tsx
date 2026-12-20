@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useMemo, useState } from "react";
-import Link from "next/link";
+import { SafeLink } from "@/components/navigation/SafeLink";
 import { useSearchParams } from "next/navigation";
 import { ArrowRight, Layers, Search, X } from "lucide-react";
 import { getAdaptiveAccentInk } from "@/lib/accentInk";
@@ -201,12 +201,12 @@ export function VisualizationsDirectoryClient({
                   </div>
 
                   <h2 className="font-math-serif text-lg font-semibold text-[var(--text-primary)] leading-snug">
-                    <Link
+                    <SafeLink
                       href={`${item.chapterHref}#${item.labSlug}`}
                       className="hover:underline underline-offset-4"
                     >
                       {item.labTitle}
-                    </Link>
+                    </SafeLink>
                   </h2>
 
                   <p className="font-math-serif text-xs text-[var(--text-secondary)] leading-relaxed">
@@ -216,25 +216,25 @@ export function VisualizationsDirectoryClient({
 
                 <div className="pt-2.5 border-t border-[var(--border-subtle)] flex items-center justify-between gap-2 text-xs">
                   {item.formulaHref ? (
-                    <Link
+                    <SafeLink
                       href={item.formulaHref}
                       className="font-tabular-mono text-[11px] text-[var(--text-muted)] hover:text-[var(--text-primary)] hover:underline underline-offset-4 truncate"
                     >
                       Formula Sheet
-                    </Link>
+                    </SafeLink>
                   ) : (
                     <span className="text-[11px] font-tabular-mono text-[var(--text-muted)] truncate">
                       {item.chapterTitle}
                     </span>
                   )}
 
-                  <Link
+                  <SafeLink
                     href={`${item.chapterHref}#${item.labSlug}`}
                     className="px-2.5 py-1 border border-[var(--border-strong)] bg-[var(--bg-canvas)] hover:bg-[var(--bg-panel-elevated)] font-tabular-mono text-[11px] font-medium text-[var(--text-primary)] inline-flex items-center gap-1 shrink-0"
                   >
                     <span>Open Lab</span>
                     <ArrowRight className="w-3 h-3" aria-hidden="true" />
-                  </Link>
+                  </SafeLink>
                 </div>
               </article>
             );

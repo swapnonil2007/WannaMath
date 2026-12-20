@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useCallback, useEffect, useId, useMemo, useRef, useState } from "react";
-import Link from "next/link";
+import { SafeLink } from "@/components/navigation/SafeLink";
 import { usePathname, useRouter } from "next/navigation";
 import { ArrowRight, BookOpen, FileText, Search, Sigma, X } from "lucide-react";
 import { getAdaptiveAccentInk } from "@/lib/accentInk";
@@ -384,7 +384,7 @@ export function NavbarSearch({
                 </span>
                 <div className="grid grid-cols-1 gap-1.5">
                   {QUICK_PICKS.map((pick) => (
-                    <Link
+                    <SafeLink
                       key={pick.href}
                       href={pick.href}
                       onClick={closePopover}
@@ -392,33 +392,33 @@ export function NavbarSearch({
                     >
                       <span className="truncate">{pick.label}</span>
                       <ArrowRight className="w-3 h-3 text-[var(--text-muted)] shrink-0" aria-hidden="true" />
-                    </Link>
+                    </SafeLink>
                   ))}
                 </div>
               </div>
 
               <div className="pt-2 border-t border-[var(--border-subtle)] grid grid-cols-3 gap-1.5">
-                <Link
+                <SafeLink
                   href="/visualizations"
                   onClick={closePopover}
                   className="px-2 py-1.5 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] hover:border-[var(--border-strong)] text-[11px] font-tabular-mono text-[var(--math-ink-z)] text-center truncate"
                 >
                   135 Labs
-                </Link>
-                <Link
+                </SafeLink>
+                <SafeLink
                   href="/glossary"
                   onClick={closePopover}
                   className="px-2 py-1.5 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] hover:border-[var(--border-strong)] text-[11px] font-tabular-mono text-[var(--math-ink-x)] text-center truncate"
                 >
                   Glossary
-                </Link>
-                <Link
+                </SafeLink>
+                <SafeLink
                   href="/formulas"
                   onClick={closePopover}
                   className="px-2 py-1.5 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] hover:border-[var(--border-strong)] text-[11px] font-tabular-mono text-[var(--math-ink-y)] text-center truncate"
                 >
                   Formulas
-                </Link>
+                </SafeLink>
               </div>
             </div>
           ) : results.length === 0 ? (
@@ -426,14 +426,14 @@ export function NavbarSearch({
               <p className="font-math-serif text-sm text-[var(--text-secondary)]">
                 No direct matches for &ldquo;{query}&rdquo;.
               </p>
-              <Link
+              <SafeLink
                 href={`/visualizations?q=${encodeURIComponent(query.trim())}`}
                 onClick={closePopover}
                 className="inline-flex items-center gap-1.5 px-3 py-1.5 border border-[var(--border-strong)] bg-[var(--bg-canvas)] text-xs font-tabular-mono text-[var(--text-primary)]"
               >
                 <span>Browse All Visualizations</span>
                 <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
-              </Link>
+              </SafeLink>
             </div>
           ) : (
             <ul className="space-y-1.5" aria-label="Search results">
@@ -442,7 +442,7 @@ export function NavbarSearch({
                 const isSelected = idx === activeIndex;
                 return (
                   <li key={item.id}>
-                    <Link
+                    <SafeLink
                       href={item.href}
                       onClick={closePopover}
                       className={`block p-2.5 border transition-colors ${
@@ -472,7 +472,7 @@ export function NavbarSearch({
                       <div className="font-math-serif text-xs text-[var(--text-secondary)] line-clamp-1 mt-0.5">
                         {item.subtitle}
                       </div>
-                    </Link>
+                    </SafeLink>
                   </li>
                 );
               })}

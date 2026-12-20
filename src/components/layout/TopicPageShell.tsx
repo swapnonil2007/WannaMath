@@ -1,5 +1,5 @@
 import React from "react";
-import Link from "next/link";
+import { SafeLink } from "@/components/navigation/SafeLink";
 import {
   ArrowDown,
   ArrowLeft,
@@ -81,26 +81,26 @@ export function TopicPageShell({
           aria-label="Breadcrumb"
           className="flex flex-wrap items-center gap-1.5 text-xs font-sans font-medium text-[var(--text-muted)]"
         >
-          <Link
+          <SafeLink
             href="/"
             className="hover:text-[var(--text-primary)] transition-colors"
           >
             wanna math
-          </Link>
+          </SafeLink>
           <ChevronRight className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-          <Link
+          <SafeLink
             href={`/${volume.slug}`}
             className="hover:text-[var(--text-primary)] transition-colors"
           >
             Vol. {volume.volumeNumber}: {volume.shortTitle ?? volume.title}
-          </Link>
+          </SafeLink>
           <ChevronRight className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-          <Link
+          <SafeLink
             href={`/${volume.slug}/${mod.slug}`}
             className="hover:text-[var(--text-primary)] transition-colors"
           >
             Mod. {mod.numberLabel}: <MathRichText text={mod.title} />
-          </Link>
+          </SafeLink>
           <ChevronRight className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
           <span className="text-[var(--text-primary)] font-semibold">
             Ch. {chapter.id}: <MathRichText text={chapter.title} />
@@ -117,7 +117,7 @@ export function TopicPageShell({
             const siblingRoute = `/${volume.slug}/${mod.slug}/${sibling.slug}`;
             const siblingAccent = sibling.accentHex ?? accentHex;
             return (
-              <Link
+              <SafeLink
                 key={sibling.id}
                 href={siblingRoute}
                 aria-current={active ? "page" : undefined}
@@ -133,7 +133,7 @@ export function TopicPageShell({
                   aria-hidden="true"
                 />
                 {sibling.id}
-              </Link>
+              </SafeLink>
             );
           })}
         </div>
@@ -154,7 +154,7 @@ export function TopicPageShell({
           </span>
         ) : (
           prereqs.map((p) => (
-            <Link
+            <SafeLink
               key={p.chapter.id}
               href={p.route}
               className="px-2.5 py-1 border border-[var(--border-subtle)] hover:border-[var(--border-strong)] bg-[var(--bg-canvas)] text-xs font-sans font-medium text-[var(--text-primary)] flex items-center gap-1.5 transition-colors whitespace-nowrap shrink-0"
@@ -171,7 +171,7 @@ export function TopicPageShell({
               <span>
                 <MathRichText text={p.chapter.title} />
               </span>
-            </Link>
+            </SafeLink>
           ))
         )}
       </div>
@@ -187,7 +187,7 @@ export function TopicPageShell({
             <span>Cross-Volume Connections:</span>
           </span>
           {related.map((r) => (
-            <Link
+            <SafeLink
               key={r.chapter.id}
               href={r.route}
               className="px-2.5 py-1 border border-[var(--border-subtle)] hover:border-[var(--border-strong)] bg-[var(--bg-canvas)] text-xs font-sans font-medium text-[var(--text-primary)] flex items-center gap-1.5 transition-colors whitespace-nowrap shrink-0"
@@ -206,7 +206,7 @@ export function TopicPageShell({
               <span>
                 <MathRichText text={r.chapter.title} />
               </span>
-            </Link>
+            </SafeLink>
           ))}
         </div>
       )}
@@ -280,7 +280,7 @@ export function TopicPageShell({
                 </a>
               )}
               {chapter.heroActionLinks?.map((action) => (
-                <Link
+                <SafeLink
                   key={action.href}
                   href={action.href}
                   className="inline-flex items-center gap-2.5 px-4 py-2.5 border border-[var(--border-strong)] bg-[var(--bg-panel)] hover:bg-[var(--bg-panel-elevated)] text-sm font-sans font-medium text-[var(--text-primary)] transition-colors"
@@ -296,7 +296,7 @@ export function TopicPageShell({
                     style={{ color: accentInk }}
                     aria-hidden="true"
                   />
-                </Link>
+                </SafeLink>
               ))}
             </div>
           )}
@@ -544,8 +544,9 @@ export function TopicPageShell({
         className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-6 border-t border-[var(--border-subtle)]"
       >
         {prev ? (
-          <Link
+          <SafeLink
             href={prev.route}
+            prefetch={true}
             className="p-4 border border-[var(--border-subtle)] bg-[var(--bg-panel)] hover:border-[var(--border-strong)] transition-colors flex items-center gap-3"
           >
             <ArrowLeft
@@ -566,9 +567,9 @@ export function TopicPageShell({
                 <MathRichText text={prev.chapter.title} />
               </span>
             </div>
-          </Link>
+          </SafeLink>
         ) : (
-          <Link
+          <SafeLink
             href={`/${volume.slug}`}
             className="p-4 border border-[var(--border-subtle)] bg-[var(--bg-panel)] hover:border-[var(--border-strong)] transition-colors flex items-center gap-3"
           >
@@ -584,12 +585,13 @@ export function TopicPageShell({
                 Volume {volume.volumeNumber}: {volume.title}
               </span>
             </div>
-          </Link>
+          </SafeLink>
         )}
 
         {next ? (
-          <Link
+          <SafeLink
             href={next.route}
+            prefetch={true}
             className="p-4 border border-[var(--border-subtle)] bg-[var(--bg-panel)] hover:border-[var(--border-strong)] transition-colors flex items-center justify-end gap-3 text-right"
           >
             <div>
@@ -610,9 +612,9 @@ export function TopicPageShell({
               }}
               aria-hidden="true"
             />
-          </Link>
+          </SafeLink>
         ) : (
-          <Link
+          <SafeLink
             href={volume.slug === "statistics" ? "/statistics" : "/roadmap"}
             className="p-4 border border-[var(--border-subtle)] bg-[var(--bg-panel)] hover:border-[var(--border-strong)] transition-colors flex items-center justify-end gap-3 text-right"
           >
@@ -632,7 +634,7 @@ export function TopicPageShell({
               className="w-5 h-5 shrink-0 text-[var(--math-ink-grid)]"
               aria-hidden="true"
             />
-          </Link>
+          </SafeLink>
         )}
       </nav>
     </div>

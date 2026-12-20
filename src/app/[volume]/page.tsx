@@ -1,6 +1,6 @@
 import React from "react";
 import type { Metadata } from "next";
-import Link from "next/link";
+import { SafeLink } from "@/components/navigation/SafeLink";
 import { notFound } from "next/navigation";
 import {
   ArrowRight,
@@ -78,9 +78,9 @@ export default async function VolumePage({
         aria-label="Breadcrumb"
         className="flex flex-wrap items-center gap-2 text-xs font-tabular-mono text-[var(--text-muted)] border-b border-[var(--border-subtle)] pb-4"
       >
-        <Link href="/" className="hover:text-[var(--text-primary)]">
+        <SafeLink href="/" className="hover:text-[var(--text-primary)]">
           wanna math
-        </Link>
+        </SafeLink>
         <ChevronRight className="w-3.5 h-3.5" aria-hidden="true" />
         <span className="text-[var(--text-primary)] font-medium">
           Volume {volume.volumeNumber}: {volume.title}
@@ -152,13 +152,13 @@ export default async function VolumePage({
             />
             <span>Modules &amp; Chapters in Volume {volume.volumeNumber}</span>
           </h2>
-          <Link
+          <SafeLink
             href={volume.slug === "statistics" ? "/" : "/roadmap"}
             className="text-xs font-tabular-mono text-[var(--text-secondary)] hover:text-[var(--text-primary)] flex items-center gap-1"
           >
             <span>{volume.slug === "statistics" ? "Home Overview" : "All 6 Volumes"}</span>
             <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
-          </Link>
+          </SafeLink>
         </div>
 
         <div className="space-y-8">
@@ -187,25 +187,25 @@ export default async function VolumePage({
                       </span>
                     </div>
                     <h3 className="font-math-serif text-2xl font-semibold text-[var(--text-primary)]">
-                      <Link
+                      <SafeLink
                         href={modRoute}
                         className="hover:underline underline-offset-4"
                       >
                         <MathRichText text={mod.title} />
-                      </Link>
+                      </SafeLink>
                     </h3>
                     <p className="font-math-serif text-sm text-[var(--text-secondary)] leading-relaxed">
                       <MathRichText text={mod.description} />
                     </p>
                   </div>
 
-                  <Link
+                  <SafeLink
                     href={modRoute}
                     className="px-3.5 py-2 border border-[var(--border-strong)] bg-[var(--bg-canvas)] hover:bg-[var(--bg-panel-elevated)] text-xs font-tabular-mono text-[var(--text-primary)] flex items-center gap-1.5 shrink-0"
                   >
                     <span>Open Module {mod.numberLabel}</span>
                     <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
-                  </Link>
+                  </SafeLink>
                 </div>
 
                 {/* Chapters Grid */}
@@ -236,12 +236,12 @@ export default async function VolumePage({
                           </div>
 
                           <h4 className="font-math-serif text-lg font-semibold text-[var(--text-primary)]">
-                            <Link
+                            <SafeLink
                               href={chRoute}
                               className="hover:underline underline-offset-4"
                             >
                               <MathRichText text={chapter.title} />
-                            </Link>
+                            </SafeLink>
                           </h4>
 
                           <p className="text-xs font-math-serif text-[var(--text-secondary)] leading-relaxed">
@@ -274,7 +274,7 @@ export default async function VolumePage({
                               </span>
                             </span>
 
-                            <Link
+                            <SafeLink
                               href={chRoute}
                               className="px-2.5 py-1 border border-[var(--border-strong)] bg-[var(--bg-panel)] hover:bg-[var(--bg-panel-elevated)] text-xs font-tabular-mono text-[var(--text-primary)] flex items-center gap-1 shrink-0"
                             >
@@ -287,7 +287,7 @@ export default async function VolumePage({
                                 className="w-3 h-3"
                                 aria-hidden="true"
                               />
-                            </Link>
+                            </SafeLink>
                           </div>
                         </div>
                       </article>
@@ -313,12 +313,12 @@ export default async function VolumePage({
             Volume {volume.volumeNumber} • Every module opens directly into synchronized 2D/3D labs.
           </span>
         </div>
-        <Link
+        <SafeLink
           href="/formulas"
           className="font-tabular-mono text-[var(--text-secondary)] hover:text-[var(--text-primary)] underline underline-offset-4 shrink-0"
         >
           Formula Sheets →
-        </Link>
+        </SafeLink>
       </div>
     </div>
   );

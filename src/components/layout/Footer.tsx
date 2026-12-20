@@ -1,5 +1,5 @@
 import React from "react";
-import Link from "next/link";
+import { SafeLink } from "@/components/navigation/SafeLink";
 import { ExternalLink, GitBranch, Globe, Linkedin } from "lucide-react";
 import { Doodle } from "@/components/doodles/Doodle";
 import { SEMANTIC_MATH_PALETTE } from "@/registry/curriculum";
@@ -50,7 +50,7 @@ export function Footer() {
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-8 lg:gap-10">
           {/* Col 1: Brand Lockup & Developed By */}
           <div className="sm:col-span-2 lg:col-span-4 space-y-4">
-            <Link href="/" className="inline-flex items-center gap-3 group">
+            <SafeLink href="/" className="inline-flex items-center gap-3 group">
               <span
                 className="w-9 h-9 shrink-0 flex items-center justify-center border border-[var(--border-strong)] bg-[var(--bg-canvas)] font-math-serif text-lg font-semibold tracking-tight text-[var(--math-ink-x)]"
                 aria-hidden="true"
@@ -65,7 +65,7 @@ export function Footer() {
                   {BRAND_TAGLINE}
                 </span>
               </span>
-            </Link>
+            </SafeLink>
 
             <p className="font-math-serif text-sm text-[var(--text-secondary)] leading-relaxed max-w-md">
               Free interactive Engineering Math &amp; Statistics textbook—bridging
@@ -136,7 +136,7 @@ export function Footer() {
             <ul className="space-y-1 text-sm">
               {volumes.map((v) => (
                 <li key={v.id}>
-                  <Link
+                  <SafeLink
                     href={`/${v.slug}`}
                     className="min-h-[26px] py-0.5 text-[var(--text-secondary)] hover:text-[var(--text-primary)] inline-flex items-center gap-2 transition-colors"
                   >
@@ -149,7 +149,7 @@ export function Footer() {
                       Vol. {v.volumeNumber}
                     </span>
                     <span>{v.title}</span>
-                  </Link>
+                  </SafeLink>
                 </li>
               ))}
             </ul>
@@ -166,12 +166,12 @@ export function Footer() {
             <ul className="space-y-1 text-sm">
               {INTERNAL_EXPLORE_LINKS.map((item) => (
                 <li key={item.href}>
-                  <Link
+                  <SafeLink
                     href={item.href}
                     className="min-h-[26px] py-0.5 inline-flex items-center text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors"
                   >
                     {item.label}
-                  </Link>
+                  </SafeLink>
                 </li>
               ))}
             </ul>

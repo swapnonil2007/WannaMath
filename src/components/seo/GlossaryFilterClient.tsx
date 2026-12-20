@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useMemo, useState } from "react";
-import Link from "next/link";
+import { SafeLink } from "@/components/navigation/SafeLink";
 import { ArrowRight, FileText, Search, X } from "lucide-react";
 import { getAdaptiveAccentInk } from "@/lib/accentInk";
 
@@ -207,23 +207,23 @@ export function GlossaryFilterClient({
                 </div>
 
                 <div className="pt-3 border-t border-[var(--border-subtle)] flex flex-wrap items-center justify-between gap-2 text-xs">
-                  <Link
+                  <SafeLink
                     href={item.chapterRoute}
                     className="font-tabular-mono font-medium text-[var(--text-primary)] hover:underline underline-offset-4 inline-flex items-center gap-1"
                     style={{ color: ink }}
                   >
                     <span>Explore Interactive Lab</span>
                     <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
-                  </Link>
+                  </SafeLink>
 
                   {item.formulaHref && (
-                    <Link
+                    <SafeLink
                       href={item.formulaHref}
                       className="font-tabular-mono text-[11px] text-[var(--text-muted)] hover:text-[var(--text-primary)] inline-flex items-center gap-1"
                     >
                       <FileText className="w-3 h-3" aria-hidden="true" />
                       <span>Formula Sheet</span>
-                    </Link>
+                    </SafeLink>
                   )}
                 </div>
               </div>

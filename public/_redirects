@@ -1,0 +1,8 @@
+# Legacy permanent redirects migrated from vercel.json
+/visualization /visualizations 301
+/calculus /multivariable-calculus 301
+/calculus/:slug /multivariable-calculus/integral-calculus/:slug 301
+/multivariable-calculus/multiple-integrals /multivariable-calculus/integral-calculus 301
+/multivariable-calculus/multiple-integrals/:slug /multivariable-calculus/integral-calculus/:slug 301
+/multivariable-calculus/multivariable-differentiation /multivariable-calculus/differential-calculus 301
+/multivariable-calculus/multivariable-differentiation/:slug /multivariable-calculus/differential-calculus/:slug 301

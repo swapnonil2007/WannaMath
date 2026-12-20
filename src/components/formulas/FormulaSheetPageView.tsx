@@ -1,5 +1,5 @@
 import React from "react";
-import Link from "next/link";
+import { SafeLink } from "@/components/navigation/SafeLink";
 import {
   ArrowLeft,
   ArrowRight,
@@ -59,13 +59,13 @@ export function FormulaSheetPageView({ sheet }: FormulaSheetPageViewProps) {
           aria-label="Breadcrumb"
           className="flex flex-wrap items-center gap-1.5 text-xs font-tabular-mono text-[var(--text-muted)]"
         >
-          <Link href="/" className="hover:text-[var(--text-primary)]">
+          <SafeLink href="/" className="hover:text-[var(--text-primary)]">
             wanna math
-          </Link>
+          </SafeLink>
           <ChevronRight className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-          <Link href="/formulas" className="hover:text-[var(--text-primary)]">
+          <SafeLink href="/formulas" className="hover:text-[var(--text-primary)]">
             Formula Sheets
-          </Link>
+          </SafeLink>
           <ChevronRight className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
           <span className="text-[var(--text-primary)] font-semibold">
             {sheet.shortTitle}
@@ -74,7 +74,7 @@ export function FormulaSheetPageView({ sheet }: FormulaSheetPageViewProps) {
 
         <div className="flex flex-wrap items-center gap-2">
           <FormulaPrintButton sheetTitle={sheet.shortTitle} />
-          <Link
+          <SafeLink
             href={sheet.backChapterRoute}
             className="inline-flex items-center gap-2 px-3.5 py-2 border border-[var(--border-strong)] bg-[var(--bg-panel)] hover:bg-[var(--bg-panel-elevated)] text-xs font-tabular-mono font-medium text-[var(--text-primary)] transition-colors shrink-0"
           >
@@ -84,7 +84,7 @@ export function FormulaSheetPageView({ sheet }: FormulaSheetPageViewProps) {
               aria-hidden="true"
             />
             <span>{sheet.backChapterLabel}</span>
-          </Link>
+          </SafeLink>
         </div>
       </div>
 
@@ -415,13 +415,13 @@ export function FormulaSheetPageView({ sheet }: FormulaSheetPageViewProps) {
             <span>Related Formula Reference Sheets</span>
           </h2>
           <div className="flex items-center gap-3">
-            <Link
+            <SafeLink
               href="/formulas"
               className="text-xs font-tabular-mono text-[var(--text-secondary)] hover:text-[var(--text-primary)] flex items-center gap-1"
             >
               <span>All Formula Sheets</span>
               <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
-            </Link>
+            </SafeLink>
             <Doodle
               id="feather-quill"
               maxWidth={60}
@@ -437,7 +437,7 @@ export function FormulaSheetPageView({ sheet }: FormulaSheetPageViewProps) {
             const relInk =
               getAdaptiveAccentInk(rel.accentHex) ?? "var(--math-ink-x)";
             return (
-              <Link
+              <SafeLink
                 key={rel.slug}
                 href={`/formulas/${rel.slug}`}
                 className="p-4 border border-[var(--border-subtle)] hover:border-[var(--border-strong)] bg-[var(--bg-panel)] flex flex-col justify-between gap-2 transition-colors"
@@ -458,7 +458,7 @@ export function FormulaSheetPageView({ sheet }: FormulaSheetPageViewProps) {
                   <span>Open Sheet</span>
                   <ArrowRight className="w-3 h-3" aria-hidden="true" />
                 </span>
-              </Link>
+              </SafeLink>
             );
           })}
         </div>

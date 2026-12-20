@@ -1,6 +1,6 @@
 import React from "react";
 import type { Metadata } from "next";
-import Link from "next/link";
+import { SafeLink } from "@/components/navigation/SafeLink";
 import { ArrowRight, ChevronRight, FileText } from "lucide-react";
 import {
   getAllFormulaSheets,
@@ -79,13 +79,13 @@ function FormulaSheetGroup({
           </div>
         </div>
 
-        <Link
+        <SafeLink
           href={volumeRoute}
           className="text-xs font-tabular-mono text-[var(--text-secondary)] hover:text-[var(--text-primary)] inline-flex items-center gap-1.5"
         >
           <span>Explore Volume</span>
           <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
-        </Link>
+        </SafeLink>
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -111,12 +111,12 @@ function FormulaSheetGroup({
                 </div>
 
                 <h3 className="font-math-serif text-2xl font-semibold text-[var(--text-primary)]">
-                  <Link
+                  <SafeLink
                     href={`/formulas/${sheet.slug}`}
                     className="hover:underline underline-offset-4"
                   >
                     {sheet.title}
-                  </Link>
+                  </SafeLink>
                 </h3>
 
                 <p className="font-math-serif text-sm text-[var(--text-secondary)] leading-relaxed">
@@ -131,14 +131,14 @@ function FormulaSheetGroup({
               </div>
 
               <div className="pt-3 border-t border-[var(--border-subtle)] flex flex-wrap items-center justify-between gap-3">
-                <Link
+                <SafeLink
                   href={sheet.backChapterRoute}
                   className="text-xs font-tabular-mono text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:underline"
                 >
                   {sheet.backChapterLabel}
-                </Link>
+                </SafeLink>
 
-                <Link
+                <SafeLink
                   href={`/formulas/${sheet.slug}`}
                   className="px-3.5 py-2 border border-[var(--border-strong)] bg-[var(--bg-canvas)] hover:bg-[var(--bg-panel-elevated)] text-xs font-tabular-mono font-medium text-[var(--text-primary)] inline-flex items-center gap-1.5"
                 >
@@ -149,7 +149,7 @@ function FormulaSheetGroup({
                   />
                   <span>Open {sheet.shortTitle}</span>
                   <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
-                </Link>
+                </SafeLink>
               </div>
             </article>
           );
@@ -178,9 +178,9 @@ export default function FormulasIndexPage() {
         aria-label="Breadcrumb"
         className="flex flex-wrap items-center gap-2 text-xs font-tabular-mono text-[var(--text-muted)] border-b border-[var(--border-subtle)] pb-4"
       >
-        <Link href="/" className="hover:text-[var(--text-primary)]">
+        <SafeLink href="/" className="hover:text-[var(--text-primary)]">
           wanna math
-        </Link>
+        </SafeLink>
         <ChevronRight className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
         <span className="text-[var(--text-primary)] font-semibold">
           Formula Reference Sheets
