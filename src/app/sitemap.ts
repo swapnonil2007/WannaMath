@@ -3,6 +3,8 @@ import { getAllVolumes } from "@/registry/index";
 import { getAllFormulaSheets } from "@/lib/formulas";
 import { CONTENT_LAST_MODIFIED, absoluteUrl } from "@/lib/seo/siteConfig";
 
+export const dynamic = "force-static";
+
 export default function sitemap(): MetadataRoute.Sitemap {
   const volumes = getAllVolumes();
   const formulaSheets = getAllFormulaSheets();

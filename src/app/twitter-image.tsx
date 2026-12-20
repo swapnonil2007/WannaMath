@@ -1,5 +1,7 @@
 import OpenGraphImage from "./opengraph-image";
 
+export const dynamic = "force-static";
+
 export const alt =
   "Wanna Math — Math ain't scary (not anymore) | Interactive Math & Statistics Visualizations";
 

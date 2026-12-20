@@ -6,6 +6,7 @@ import {
 import { getChapterSeo } from "@/lib/seo/topicSeoRegistry";
 import { stripMathDelimiters } from "@/lib/mathText";
 
+export const dynamic = "force-static";
 export const size = OG_IMAGE_SIZE;
 export const contentType = "image/png";
 

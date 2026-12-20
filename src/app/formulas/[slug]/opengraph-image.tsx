@@ -5,6 +5,7 @@ import {
 } from "@/lib/seo/ogCardRenderer";
 import { getFormulaSheetSeo } from "@/lib/seo/topicSeoRegistry";
 
+export const dynamic = "force-static";
 export const size = OG_IMAGE_SIZE;
 export const contentType = "image/png";
 

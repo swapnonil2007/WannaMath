@@ -1,10 +1,22 @@
 #!/usr/bin/env node
-import { readdirSync, readFileSync, statSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import path from "node:path";
 import { execSync } from "node:child_process";
 
 const ROOT = process.cwd();
-const APP_BUILD_DIR = path.join(ROOT, ".next", "server", "app");
+const OUT_DIR = path.join(ROOT, "out");
+const SERVER_APP_DIR = path.join(ROOT, ".next", "server", "app");
+const IS_STATIC_EXPORT = existsSync(OUT_DIR);
+const APP_BUILD_DIR = IS_STATIC_EXPORT ? OUT_DIR : SERVER_APP_DIR;
+
+function readGeneratedAsset(...segments) {
+  if (IS_STATIC_EXPORT) {
+    return readFileSync(path.join(OUT_DIR, ...segments), "utf8");
+  }
+  const last = segments[segments.length - 1];
+  const bodySegments = [...segments.slice(0, -1), `${last}.body`];
+  return readFileSync(path.join(SERVER_APP_DIR, ...bodySegments), "utf8");
+}
 
 function walkFiles(dir, suffix, acc = []) {
   for (const entry of readdirSync(dir)) {
@@ -184,28 +196,35 @@ function main() {
   }
 
   // 2. Verify robots.txt, sitemap.xml, llms feeds & search-index.json
-  const robotsBody = readFileSync(
-    path.join(APP_BUILD_DIR, "robots.txt.body"),
-    "utf8"
-  );
+  const robotsBody = readGeneratedAsset("robots.txt");
   for (const token of [
+    "Googlebot",
+    "Googlebot-Image",
+    "Bingbot",
     "OAI-SearchBot",
-    "GPTBot",
-    "ClaudeBot",
     "Claude-SearchBot",
     "PerplexityBot",
-    "Google-Extended",
     "https://wannamath.app/sitemap.xml",
   ]) {
     if (!robotsBody.includes(token)) {
-      throw new Error(`robots.txt missing token: ${token}`);
+      throw new Error(`robots.txt missing allowed bot/token: ${token}`);
+    }
+  }
+  for (const blockedBot of [
+    "GPTBot",
+    "ClaudeBot",
+    "Google-Extended",
+    "Bytespider",
+    "AhrefsBot",
+    "SemrushBot",
+  ]) {
+    const blockPattern = new RegExp(`User-Agent:\\s*${blockedBot}\\r?\\nDisallow:\\s*/`);
+    if (!blockPattern.test(robotsBody)) {
+      throw new Error(`robots.txt missing Disallow: / rule for blocked bot: ${blockedBot}`);
     }
   }
 
-  const sitemapBody = readFileSync(
-    path.join(APP_BUILD_DIR, "sitemap.xml.body"),
-    "utf8"
-  );
+  const sitemapBody = readGeneratedAsset("sitemap.xml");
   for (const url of [
     "https://wannamath.app/visualizations",
     "https://wannamath.app/glossary",
@@ -216,22 +235,10 @@ function main() {
     }
   }
 
-  const llmsTxt = readFileSync(
-    path.join(APP_BUILD_DIR, "llms.txt.body"),
-    "utf8"
-  );
-  const llmsFullTxt = readFileSync(
-    path.join(APP_BUILD_DIR, "llms-full.txt.body"),
-    "utf8"
-  );
-  const llmsStatsTxt = readFileSync(
-    path.join(APP_BUILD_DIR, "llms", "statistics.txt.body"),
-    "utf8"
-  );
-  const llmsFormulasTxt = readFileSync(
-    path.join(APP_BUILD_DIR, "llms", "formulas.txt.body"),
-    "utf8"
-  );
+  const llmsTxt = readGeneratedAsset("llms.txt");
+  const llmsFullTxt = readGeneratedAsset("llms-full.txt");
+  const llmsStatsTxt = readGeneratedAsset("llms", "statistics.txt");
+  const llmsFormulasTxt = readGeneratedAsset("llms", "formulas.txt");
 
   for (const [name, content] of [
     ["llms.txt", llmsTxt],
@@ -257,10 +264,7 @@ function main() {
     throw new Error("llms/formulas.txt missing statistics-regression-bayesian");
   }
 
-  const searchIndexRaw = readFileSync(
-    path.join(APP_BUILD_DIR, "search-index.json.body"),
-    "utf8"
-  );
+  const searchIndexRaw = readGeneratedAsset("search-index.json");
   const searchIndex = JSON.parse(searchIndexRaw);
   if (!Array.isArray(searchIndex) || searchIndex.length < 240) {
     throw new Error(
@@ -268,7 +272,11 @@ function main() {
     );
   }
 
-  const ogFiles = walkFiles(APP_BUILD_DIR, "opengraph-image.body");
+  const ogFiles = IS_STATIC_EXPORT
+    ? walkFiles(OUT_DIR, "opengraph-image").filter(
+        (f) => path.basename(f) === "opengraph-image"
+      )
+    : walkFiles(SERVER_APP_DIR, "opengraph-image.body");
   if (ogFiles.length < 140) {
     throw new Error(`Expected >= 140 OG PNGs, found ${ogFiles.length}`);
   }
