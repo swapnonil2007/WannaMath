@@ -74,9 +74,10 @@ export function TopicPageShell({
   const closingPlaceLeft = closingDoodleEntry.facing === "right";
 
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-7">
-      {/* 4-Tier Textbook Breadcrumb & Module Chapter Switcher Bar */}
-      <div className="flex flex-wrap lg:flex-nowrap items-center justify-between gap-4 border-b border-[var(--border-subtle)] pb-4">
+    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-3.5 pb-6 space-y-4">
+      <div className="space-y-2">
+        {/* 4-Tier Textbook Breadcrumb & Module Chapter Switcher Bar */}
+        <div className="flex flex-wrap lg:flex-nowrap items-center justify-between gap-2.5 border-b border-[var(--border-subtle)] pb-2.5">
         <nav
           aria-label="Breadcrumb"
           className="flex flex-wrap items-center gap-1.5 text-xs font-sans font-medium text-[var(--text-muted)]"
@@ -139,88 +140,92 @@ export function TopicPageShell({
         </div>
       </div>
 
-      {/* Prerequisite Chips Bar */}
-      <div className="flex flex-wrap md:flex-nowrap items-center gap-2 border border-[var(--border-subtle)] bg-[var(--bg-panel)] px-4 py-2.5 md:overflow-x-auto">
-        <span className="text-xs font-tabular-mono uppercase tracking-wider text-[var(--text-muted)] flex items-center gap-1.5 mr-1 whitespace-nowrap shrink-0">
-          <GitBranch
-            className="w-3.5 h-3.5 text-[var(--math-ink-grid)]"
-            aria-hidden="true"
-          />
-          <span>Prerequisite Chapters:</span>
-        </span>
-        {prereqs.length === 0 ? (
-          <span className="text-xs font-tabular-mono text-[var(--text-secondary)] px-2 py-0.5 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] whitespace-nowrap">
-            Foundational Entry Chapter (No prior chapters required)
-          </span>
-        ) : (
-          prereqs.map((p) => (
-            <SafeLink
-              key={p.chapter.id}
-              href={p.route}
-              className="px-2.5 py-1 border border-[var(--border-subtle)] hover:border-[var(--border-strong)] bg-[var(--bg-canvas)] text-xs font-sans font-medium text-[var(--text-primary)] flex items-center gap-1.5 transition-colors whitespace-nowrap shrink-0"
-            >
-              <span
-                className="w-1.5 h-1.5 inline-block shrink-0"
-                style={{
-                  backgroundColor:
-                    p.chapter.status === "published" ? "#96B898" : "#AAA36D",
-                }}
-                aria-hidden="true"
-              />
-              <span className="font-tabular-mono text-[var(--text-muted)]">{p.chapter.id}</span>
-              <span>
-                <MathRichText text={p.chapter.title} />
-              </span>
-            </SafeLink>
-          ))
-        )}
-      </div>
-
-      {/* Cross-Volume Connections Strip */}
-      {related.length > 0 && (
-        <div className="flex flex-wrap md:flex-nowrap items-center gap-2 border border-[var(--border-subtle)] bg-[var(--bg-panel)] px-4 py-2.5 md:overflow-x-auto">
+      {/* Unified Prerequisite & Cross-Volume Context Strip */}
+      <div className="border border-[var(--border-subtle)] bg-[var(--bg-panel)] divide-y divide-[var(--border-subtle)]">
+        {/* Prerequisite Chips Row */}
+        <div className="flex flex-wrap md:flex-nowrap items-center gap-1.5 px-3 py-1.5 md:overflow-x-auto">
           <span className="text-xs font-tabular-mono uppercase tracking-wider text-[var(--text-muted)] flex items-center gap-1.5 mr-1 whitespace-nowrap shrink-0">
-            <Link2
-              className="w-3.5 h-3.5 text-[var(--math-ink-z)]"
+            <GitBranch
+              className="w-3.5 h-3.5 text-[var(--math-ink-grid)]"
               aria-hidden="true"
             />
-            <span>Cross-Volume Connections:</span>
+            <span>Prerequisite Chapters:</span>
           </span>
-          {related.map((r) => (
-            <SafeLink
-              key={r.chapter.id}
-              href={r.route}
-              className="px-2.5 py-1 border border-[var(--border-subtle)] hover:border-[var(--border-strong)] bg-[var(--bg-canvas)] text-xs font-sans font-medium text-[var(--text-primary)] flex items-center gap-1.5 transition-colors whitespace-nowrap shrink-0"
-            >
-              <span
-                className="w-1.5 h-1.5 inline-block shrink-0"
-                style={{
-                  backgroundColor:
-                    r.chapter.accentHex ?? r.volume.accentHex,
-                }}
+          {prereqs.length === 0 ? (
+            <span className="text-xs font-tabular-mono text-[var(--text-secondary)] px-2 py-0.5 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] whitespace-nowrap">
+              Foundational Entry Chapter (No prior chapters required)
+            </span>
+          ) : (
+            prereqs.map((p) => (
+              <SafeLink
+                key={p.chapter.id}
+                href={p.route}
+                className="px-2 py-0.5 border border-[var(--border-subtle)] hover:border-[var(--border-strong)] bg-[var(--bg-canvas)] text-xs font-sans font-medium text-[var(--text-primary)] flex items-center gap-1.5 transition-colors whitespace-nowrap shrink-0"
+              >
+                <span
+                  className="w-1.5 h-1.5 inline-block shrink-0"
+                  style={{
+                    backgroundColor:
+                      p.chapter.status === "published" ? "#96B898" : "#AAA36D",
+                  }}
+                  aria-hidden="true"
+                />
+                <span className="font-tabular-mono text-[var(--text-muted)]">{p.chapter.id}</span>
+                <span>
+                  <MathRichText text={p.chapter.title} />
+                </span>
+              </SafeLink>
+            ))
+          )}
+        </div>
+
+        {/* Cross-Volume Connections Row */}
+        {related.length > 0 && (
+          <div className="flex flex-wrap md:flex-nowrap items-center gap-1.5 px-3 py-1.5 md:overflow-x-auto">
+            <span className="text-xs font-tabular-mono uppercase tracking-wider text-[var(--text-muted)] flex items-center gap-1.5 mr-1 whitespace-nowrap shrink-0">
+              <Link2
+                className="w-3.5 h-3.5 text-[var(--math-ink-z)]"
                 aria-hidden="true"
               />
-              <span className="font-tabular-mono text-[var(--text-muted)]">
-                VOL. {r.volume.volumeNumber} • {r.chapter.id}
-              </span>
-              <span>
-                <MathRichText text={r.chapter.title} />
-              </span>
-            </SafeLink>
-          ))}
-        </div>
-      )}
+              <span>Cross-Volume Connections:</span>
+            </span>
+            {related.map((r) => (
+              <SafeLink
+                key={r.chapter.id}
+                href={r.route}
+                className="px-2 py-0.5 border border-[var(--border-subtle)] hover:border-[var(--border-strong)] bg-[var(--bg-canvas)] text-xs font-sans font-medium text-[var(--text-primary)] flex items-center gap-1.5 transition-colors whitespace-nowrap shrink-0"
+              >
+                <span
+                  className="w-1.5 h-1.5 inline-block shrink-0"
+                  style={{
+                    backgroundColor:
+                      r.chapter.accentHex ?? r.volume.accentHex,
+                  }}
+                  aria-hidden="true"
+                />
+                <span className="font-tabular-mono text-[var(--text-muted)]">
+                  VOL. {r.volume.volumeNumber} • {r.chapter.id}
+                </span>
+                <span>
+                  <MathRichText text={r.chapter.title} />
+                </span>
+              </SafeLink>
+            ))}
+          </div>
+        )}
+      </div>
+      </div>
 
       {/* Academic Chapter Core Content */}
       <article className="space-y-7">
       <section className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-        <div className="lg:col-span-7 space-y-4">
+        <div className="lg:col-span-7 space-y-3">
           <div className="flex items-center justify-between gap-3">
             {heroBadgePlaceLeft && (
               <Doodle
                 id={heroBadgeDoodle.id}
-                maxWidth={78}
-                maxHeight={68}
+                maxWidth={44}
+                maxHeight={38}
                 whisper={heroBadgeDoodle.whisper}
                 whisperPlacement="bottom"
                 whisperAlign="left"
@@ -249,8 +254,8 @@ export function TopicPageShell({
             {!heroBadgePlaceLeft && (
               <Doodle
                 id={heroBadgeDoodle.id}
-                maxWidth={78}
-                maxHeight={68}
+                maxWidth={44}
+                maxHeight={38}
                 whisper={heroBadgeDoodle.whisper}
                 whisperPlacement="bottom"
                 whisperAlign="right"

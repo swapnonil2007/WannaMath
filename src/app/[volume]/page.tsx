@@ -71,13 +71,14 @@ export default async function VolumePage({
   const volumeBotanical = getVolumeBotanical(volume.slug);
 
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-12">
+    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-4 pb-8 space-y-10">
       <JsonLd data={buildVolumeJsonLd(volume)} />
-      {/* Breadcrumb */}
-      <nav
-        aria-label="Breadcrumb"
-        className="flex flex-wrap items-center gap-2 text-xs font-tabular-mono text-[var(--text-muted)] border-b border-[var(--border-subtle)] pb-4"
-      >
+      <div className="space-y-4">
+        {/* Breadcrumb */}
+        <nav
+          aria-label="Breadcrumb"
+          className="flex flex-wrap items-center gap-2 text-xs font-tabular-mono text-[var(--text-muted)] border-b border-[var(--border-subtle)] pb-2.5"
+        >
         <SafeLink href="/" className="hover:text-[var(--text-primary)]">
           wanna math
         </SafeLink>
@@ -140,6 +141,7 @@ export default async function VolumePage({
           </ul>
         </div>
       </section>
+      </div>
 
       {/* Modules & Chapters Directory */}
       <section className="space-y-8">
