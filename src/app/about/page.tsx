@@ -31,13 +31,14 @@ export const metadata: Metadata = buildPageMetadata({
 
 export default function AboutPage() {
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-12">
+    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-4 pb-8 space-y-10">
       <JsonLd data={buildAboutJsonLd()} />
-      {/* Breadcrumb */}
-      <nav
-        aria-label="Breadcrumb"
-        className="flex items-center gap-2 text-xs font-tabular-mono text-[var(--text-muted)] border-b border-[var(--border-subtle)] pb-4"
-      >
+      <div className="space-y-4">
+        {/* Breadcrumb */}
+        <nav
+          aria-label="Breadcrumb"
+          className="flex items-center gap-2 text-xs font-tabular-mono text-[var(--text-muted)] border-b border-[var(--border-subtle)] pb-2.5"
+        >
         <Link href="/" className="hover:text-[var(--text-primary)]">
           wanna math
         </Link>
@@ -163,6 +164,7 @@ export default function AboutPage() {
           </div>
         </div>
       </section>
+      </div>
 
       {/* Creator & Developer Section */}
       <section className="space-y-4">

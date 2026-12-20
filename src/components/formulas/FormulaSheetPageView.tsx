@@ -37,7 +37,7 @@ export function FormulaSheetPageView({ sheet }: FormulaSheetPageViewProps) {
   const canonicalUrl = `${SITE_URL}/formulas/${sheet.slug}`;
 
   return (
-    <div className="formula-sheet-root max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-10">
+    <div className="formula-sheet-root max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-4 pb-8 space-y-9">
       <FormulaLatexCopyController />
 
       {/* Print-only Branding Header with Clickable Hyperlink */}
@@ -53,8 +53,9 @@ export function FormulaSheetPageView({ sheet }: FormulaSheetPageViewProps) {
         </a>
       </div>
 
-      {/* Breadcrumb + Print / Back to Chapter Bar */}
-      <div className="print-hide flex flex-wrap items-center justify-between gap-4 border-b border-[var(--border-subtle)] pb-4">
+      <div className="space-y-4">
+        {/* Breadcrumb + Print / Back to Chapter Bar */}
+        <div className="print-hide flex flex-wrap items-center justify-between gap-4 border-b border-[var(--border-subtle)] pb-2.5">
         <nav
           aria-label="Breadcrumb"
           className="flex flex-wrap items-center gap-1.5 text-xs font-tabular-mono text-[var(--text-muted)]"
@@ -119,6 +120,7 @@ export function FormulaSheetPageView({ sheet }: FormulaSheetPageViewProps) {
           </p>
         </DoodleGazeRow>
       </header>
+      </div>
 
       {/* Mathematical Rigor & Verification Notes */}
       {sheet.accuracyNotes && sheet.accuracyNotes.length > 0 && (
