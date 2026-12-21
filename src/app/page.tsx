@@ -34,6 +34,7 @@ import {
 import { getAdaptiveAccentInk } from "@/lib/accentInk";
 import { Doodle } from "@/components/doodles/Doodle";
 import { HomepageSupportSection } from "@/components/support/HomepageSupportSection";
+import { SuggestionFormSection } from "@/components/support/SuggestionFormSection";
 
 export const metadata: Metadata = buildPageMetadata({
   title: "Home",
@@ -912,6 +913,8 @@ export default function HomePage() {
         labsCount={totalLabs}
         formulaSheetsCount={formulaSheets.length}
       />
+
+      <SuggestionFormSection sourcePage="/" />
     </div>
   );
 }

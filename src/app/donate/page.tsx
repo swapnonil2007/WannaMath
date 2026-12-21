@@ -12,6 +12,7 @@ import { SUPPORT_CONFIG, hasRazorpaySupport } from "@/config/support";
 import { getAllVolumes } from "@/registry/index";
 import { getAllFormulaSheets } from "@/lib/formulas";
 import { ShareSiteButton } from "@/components/support/ShareSiteButton";
+import { SuggestionFormSection } from "@/components/support/SuggestionFormSection";
 import { Doodle } from "@/components/doodles/Doodle";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { buildDonateJsonLd } from "@/lib/seo/structuredData";
@@ -188,14 +189,14 @@ export default function DonatePage() {
         </div>
       </section>
 
-      {/* 3. Concrete Cost Anchors ("What Your Support Fuels") */}
-      <section aria-labelledby="cost-anchors-heading" className="space-y-4">
+      {/* 3. How Support Helps ("What Your Support Fuels") */}
+      <section aria-labelledby="support-pillars-heading" className="space-y-4">
         <div className="space-y-1">
           <span className="font-tabular-mono text-xs uppercase tracking-wider text-[var(--math-ink-y)] block">
-            SUGGESTED TIERS · COST ANCHORS
+            HOW SUPPORT HELPS · ZERO PAYWALLS
           </span>
           <h2
-            id="cost-anchors-heading"
+            id="support-pillars-heading"
             className="font-math-serif text-2xl sm:text-3xl font-semibold text-[var(--text-primary)]"
           >
             What Your Support Fuels
@@ -203,37 +204,29 @@ export default function DonatePage() {
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 border-t border-l border-[var(--border-strong)]">
-          {SUPPORT_CONFIG.tiers.map((tier) => (
-            <a
-              key={tier.id}
-              href={SUPPORT_CONFIG.githubSponsorsUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="group border-r border-b border-[var(--border-strong)] bg-[var(--bg-panel)] hover:bg-[var(--bg-panel-elevated)] p-5 flex flex-col justify-between gap-5 transition-colors"
+          {SUPPORT_CONFIG.pillars.map((pillar) => (
+            <article
+              key={pillar.id}
+              className="border-r border-b border-[var(--border-strong)] bg-[var(--bg-panel)] p-5 flex flex-col gap-3"
             >
-              <div className="space-y-2.5">
-                <span className="font-tabular-mono text-[11px] uppercase tracking-wider text-[var(--text-muted)] block">
-                  {tier.cadence}
-                </span>
-                <p
-                  className="font-tabular-mono text-3xl font-semibold"
-                  style={{ color: tier.accentVar }}
+              <div className="flex items-center justify-between gap-2">
+                <span
+                  className="font-tabular-mono text-2xl font-semibold"
+                  style={{ color: pillar.accentVar }}
                 >
-                  {tier.amount}
-                </p>
-                <h3 className="font-math-serif text-xl font-semibold text-[var(--text-primary)] group-hover:underline underline-offset-4">
-                  {tier.name}
-                </h3>
-                <p className="font-sans text-sm text-[var(--text-secondary)] leading-relaxed">
-                  {tier.description}
-                </p>
+                  {pillar.index}
+                </span>
+                <span className="font-tabular-mono text-[11px] uppercase tracking-wider text-[var(--text-muted)]">
+                  {pillar.eyebrow}
+                </span>
               </div>
-
-              <div className="pt-3 border-t border-[var(--border-subtle)] flex items-center justify-between text-xs font-tabular-mono text-[var(--text-muted)] group-hover:text-[var(--text-primary)] transition-colors">
-                <span>Sponsor on GitHub</span>
-                <span aria-hidden="true">→</span>
-              </div>
-            </a>
+              <h3 className="font-math-serif text-xl font-semibold text-[var(--text-primary)]">
+                {pillar.title}
+              </h3>
+              <p className="font-sans text-sm text-[var(--text-secondary)] leading-relaxed">
+                {pillar.description}
+              </p>
+            </article>
           ))}
         </div>
       </section>
@@ -363,6 +356,9 @@ export default function DonatePage() {
           </div>
         </div>
       </section>
+
+      {/* 6. Reader Suggestions (Google Sheets) */}
+      <SuggestionFormSection sourcePage="/donate" />
     </div>
   );
 }

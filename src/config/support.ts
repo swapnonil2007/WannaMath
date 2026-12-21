@@ -1,8 +1,8 @@
-export interface SupportTier {
+export interface SupportPillar {
   id: string;
-  name: string;
-  amount: string;
-  cadence: string;
+  index: string;
+  eyebrow: string;
+  title: string;
   description: string;
   accentVar: string;
 }
@@ -15,18 +15,32 @@ export interface SupportPatron {
   date?: string;
 }
 
+export const SUGGESTION_CATEGORIES = [
+  "New Lab Idea",
+  "Typo or Bug",
+  "Formula Sheet",
+  "General",
+] as const;
+
+export type SuggestionCategory = (typeof SUGGESTION_CATEGORIES)[number];
+
 export interface SupportConfig {
   githubSponsorsUrl: string;
   githubRepoUrl: string;
   githubIssuesUrl: string;
   siteUrl: string;
   /**
+   * Google Apps Script Web App endpoint that appends reader suggestions
+   * directly into the Wanna Math Google Sheet.
+   */
+  suggestionsEndpointUrl: string;
+  /**
    * Optional India UPI / Cards link (e.g., a Razorpay Payment Page URL).
    * Setting a non-empty string automatically enables a second payment panel
    * beside GitHub Sponsors on /donate with zero UI rewrites.
    */
   razorpayUrl: string;
-  tiers: SupportTier[];
+  pillars: SupportPillar[];
   patrons: SupportPatron[];
 }
 
@@ -35,38 +49,44 @@ export const SUPPORT_CONFIG: SupportConfig = {
   githubRepoUrl: "https://github.com/swapnonil2007/WannaMath",
   githubIssuesUrl: "https://github.com/swapnonil2007/WannaMath/issues",
   siteUrl: "https://wannamath.app",
+  suggestionsEndpointUrl:
+    "https://script.google.com/macros/s/AKfycbwMRl3jt35JFwXngZ7kfvbDr1Mrnbntm8pwSO4HXu_Bwu78-cEBLGiy3SDrYIovep1k/exec",
   razorpayUrl: "",
-  tiers: [
+  pillars: [
     {
-      id: "notebook-margin",
-      name: "Notebook Margin",
-      amount: "$3",
-      cadence: "One-time or Monthly",
-      description: "Covers a week of domain and hosting upkeep.",
+      id: "domain-upkeep",
+      index: "01",
+      eyebrow: "INFRASTRUCTURE",
+      title: "Domain & Fast Delivery",
+      description:
+        "Helps keep wannamath.app online, fast worldwide, and completely free of ads or trackers.",
       accentVar: "var(--math-ink-x)",
     },
     {
-      id: "chai-derivations",
-      name: "Chai & Derivations",
-      amount: "$10",
-      cadence: "One-time or Monthly",
-      description: "Fuels maintenance across 135 interactive 2D/3D labs.",
+      id: "coffee-derivations",
+      index: "02",
+      eyebrow: "MAINTENANCE",
+      title: "Coffee & Derivations",
+      description:
+        "Fuels late-night debugging, math checks, and upkeep across 135 interactive 2D/3D labs.",
       accentVar: "var(--math-ink-y)",
     },
     {
-      id: "new-lab-patron",
-      name: "New Lab Patron",
-      amount: "$25",
-      cadence: "One-time or Monthly",
-      description: "Helps fund a brand-new simulation or verified formula sheet.",
+      id: "new-labs-sheets",
+      index: "03",
+      eyebrow: "EXPANSION",
+      title: "New Labs & Sheets",
+      description:
+        "Supports writing fresh visual simulations, step-by-step proofs, and verified formula sheets.",
       accentVar: "var(--math-ink-z)",
     },
     {
-      id: "custom-amount",
-      name: "Custom Amount",
-      amount: "Any",
-      cadence: "One-time or Monthly",
-      description: "Chip in whatever feels right on GitHub Sponsors.",
+      id: "open-access",
+      index: "04",
+      eyebrow: "OPEN SOURCE",
+      title: "Open Access Forever",
+      description:
+        "Keeps every volume MIT-licensed and open to any student with a browser—any amount helps.",
       accentVar: "var(--math-ink-grid)",
     },
   ],
