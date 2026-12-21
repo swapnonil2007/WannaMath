@@ -1,6 +1,6 @@
 # 01 — Global 6-Volume Curriculum & Build Status (`wanna math` v2.0)
 
-> **Last Updated:** 2026-12-18 — All 6 Core Volumes (`85` Chapters, `104` Labs) + `22` Formula Reference Sheets + **Statistics Volume (`Volume S`, `11` Modules, `31/31` Chapters, `31` Labs)** + **Full SEO, GEO & AIO Upgrade (`https://wannamath.app`, `/visualizations`, `/glossary`, `Ctrl+K` Search, `146` dynamic OG cards, `/llms/*` modular feeds, IndexNow — `352` static pages)**
+> **Last Updated:** 2026-12-21 — All 6 Core Volumes (`85` Chapters, `104` Labs) + `22` Formula Reference Sheets (Print/PDF + Copy LaTeX) + **Statistics Volume (`Volume S`, `11` Modules, `31/31` Chapters, `31` Labs)** + **SEO/GEO/AIO Upgrade (`https://wannamath.app`, `146` dynamic OG PNGs, `/visualizations`, `/glossary`, `Ctrl+K` Search, `robots.ts` bot filtering, `public/BingSiteAuth.xml`, IndexNow)** + **Cloudflare Workers Static Assets Migration (`output: "export"`, `wrangler.jsonc`, `public/_headers`, `public/_redirects`, `<SafeLink>`, `.webp` doodles, tightened top chrome — `352` static routes, `workers_dev: false`)**
 > **Active Branch:** `main` (`https://github.com/swapnonil2007/WannaMath.git`)
 > **Master Architecture Plan:** [`archive/00_MASTER_TEXTBOOK_PLAN.md`](./00_MASTER_TEXTBOOK_PLAN.md)
 
@@ -86,7 +86,7 @@
 | `3.2.5` | `/multivariable-calculus/integral-calculus/convergence-and-divergence` | Convergence & Divergence (Improper Integrals & Series Tests) | **`published`** | `ImproperIntegralConvergenceLab`, `ConvergenceTestsTutorialLab` |
 | `3.2.6` | `/multivariable-calculus/integral-calculus/gamma-and-beta-functions` | Gamma & Beta Functions | **`published`** | `GammaFunctionLab`, `BetaFunctionLab` |
 
-> **Legacy Route Redirects:** `/calculus` $\rightarrow$ `/multivariable-calculus`, `/calculus/:slug` $\rightarrow$ `/multivariable-calculus/integral-calculus/:slug`, and `/multivariable-calculus/multiple-integrals(/*)` $\rightarrow$ `/multivariable-calculus/integral-calculus(/*)` are permanently redirected in `next.config.ts`.
+> **Legacy Route Redirects:** `/visualization` $\rightarrow$ `/visualizations`, `/calculus` $\rightarrow$ `/multivariable-calculus`, `/calculus/:slug` $\rightarrow$ `/multivariable-calculus/integral-calculus/:slug`, `/multivariable-calculus/multiple-integrals(/*)` $\rightarrow$ `/multivariable-calculus/integral-calculus(/*)`, and `/multivariable-calculus/multivariable-differentiation(/*)` $\rightarrow$ `/multivariable-calculus/differential-calculus(/*)` are permanently redirected (`301`) via **`public/_redirects`** on Cloudflare Workers Static Assets.
 > **Historical Build Logs:** Preserved in [`archive/phase_logs/`](./phase_logs/) and indexed in [`archive/volumes/vol_03_multivariable/README.md`](./volumes/vol_03_multivariable/README.md).
 
 ### Module 3.3: Vector Calculus & Integral Theorems (`/multivariable-calculus/vector-calculus`) — **ALL PUBLISHED (9/9)**

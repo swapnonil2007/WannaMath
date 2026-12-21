@@ -10,11 +10,11 @@ An open-source, interactive **7-Volume Engineering Mathematics & Statistics Text
 
 | Guide | What It Covers |
 | :--- | :--- |
-| **[`docs/ARCHITECTURE.md`](./docs/ARCHITECTURE.md)** | 4-tier Next.js 15 App Router architecture, static generation (`200` routes), typed registries (`vol1`–`vol6` + `vol-statistics`), `TopicPageShell`, legacy redirects, and `React.lazy` + `<Suspense>` (`lazyLab`) lab code splitting |
+| **[`docs/ARCHITECTURE.md`](./docs/ARCHITECTURE.md)** | 4-tier Next.js 15 App Router architecture, pure static export (`352` routes on Cloudflare Workers Static Assets), typed registries (`vol1`–`vol6` + `vol-statistics`), `<SafeLink>`, `TopicPageShell`, legacy redirects (`public/_redirects`), and `React.lazy` + `<Suspense>` (`lazyLab`) lab code splitting |
 | **[`docs/CURRICULUM_CATALOG.md`](./docs/CURRICULUM_CATALOG.md)** | Complete index of all **7 Volumes, 31 Modules, 116 Chapters, 135 Interactive Labs, and 22 Formula Sheets** with canonical URLs, study estimates, and component keys |
 | **[`docs/VISUALIZATION_AND_MATH_ENGINE.md`](./docs/VISUALIZATION_AND_MATH_ENGINE.md)** | Butterfly palette tokens, zero-gradient flat design, Light/Dark WCAG AA adaptive inks (`--math-ink-*`), tree-shaken `mathjs/number` compiler, and shared 2D/3D primitives |
-| **[`docs/SEO_GEO_PERFORMANCE.md`](./docs/SEO_GEO_PERFORMANCE.md)** | Technical SEO (`sitemap.xml`, `robots.txt`, OG/Twitter, PWA icons), GEO (`/llms.txt`, `/llms-full.txt`, Schema.org JSON-LD `@graph`), CWV/CLS engineering, & Lighthouse/AST verification benchmarks |
-| **[`docs/CONTRIBUTING_AND_DEPLOYMENT.md`](./docs/CONTRIBUTING_AND_DEPLOYMENT.md)** | Local setup, environment variables (`NEXT_PUBLIC_SITE_URL`), chapter/lab authoring workflow, accessibility/design rules, and Vercel production deployment checklist |
+| **[`docs/SEO_GEO_PERFORMANCE.md`](./docs/SEO_GEO_PERFORMANCE.md)** | Technical SEO (`sitemap.xml`, `robots.txt`, OG/Twitter, static `favicon_io` icons), GEO (`/llms.txt`, `/llms-full.txt`, Schema.org JSON-LD `@graph`), CWV/CLS engineering, & automated verification |
+| **[`docs/CONTRIBUTING_AND_DEPLOYMENT.md`](./docs/CONTRIBUTING_AND_DEPLOYMENT.md)** | Local setup, environment variables (`NEXT_PUBLIC_SITE_URL`), chapter/lab authoring workflow, accessibility/design rules, and Cloudflare Workers Static Assets deployment checklist |
 
 *(Internal architectural rules and historical milestone logs remain preserved in [`AGENTS.md`](./AGENTS.md) and [`archive/`](./archive/).)*
 
@@ -41,13 +41,14 @@ An open-source, interactive **7-Volume Engineering Mathematics & Statistics Text
 ## Key Platform Capabilities
 
 - **Synchronized 2D + 3D Interactive Laboratories:** Manipulate bounds, sliders, 2D clickable SVG coordinate planes (`SvgCoordinatePlane2D`), and orbitable Three.js WebGL viewports (`ThreeOrbitViewport`) powered by demand-driven rendering (`createDemandDrivenRenderLoop` - zero idle animation loop burn).
-- **Interactive Onboarding, Hubs & Quick Search:** Start directly on the Home Page's **4-Stop Interactive Demo** (`MathAdventureDemo`), filter all 135 labs inside **`/visualizations`**, browse 109 plain-English concepts in **`/glossary`**, press **`Ctrl+K` / `⌘K`** for instant Navbar search, test syntax inside **`/how-to-use`**, or open **`/formulas`** (`22` verified reference sheets).
-- **4-Step Chapter Rhythm & Direct Lab Jump:** Every chapter pairs box-free `heroIntro` prose, a **"Jump straight to lab"** (`#chapter-labs`) quick-scroll CTA, prerequisite/cross-volume chips, and pure Server-Component written lessons (`Vol1WrittenLessons`–`VolSWrittenLessons`, `0 B` client JS) with `React.lazy` + `<Suspense>` (`lazyLab`) lab splitting (`TopicPageShell`).
+- **Interactive Onboarding, Hubs & Quick Search:** Start directly on the Home Page's **4-Stop Interactive Demo** (`MathAdventureDemo`), filter all 135 labs inside **`/visualizations`**, browse 109 plain-English concepts in **`/glossary`**, press **`Ctrl+K` / `⌘K`** for the anchored `NavbarSearch` popover, test syntax inside **`/how-to-use`**, or open **`/formulas`** (`22` verified reference sheets with Print/PDF export and one-click Copy LaTeX).
+- **Shareable Labs & Static Edge Hosting:** Interactive labs support shareable URL state and PNG/SVG export, deployed as a pure Next.js static export (`output: "export"` → `./out`) on **Cloudflare Workers Static Assets** (`wrangler.jsonc`, `public/_headers`, `public/_redirects`, `workers_dev: false`, `preview_urls: false`) with `<SafeLink>` (`prefetch={false}` default) eliminating navigation prefetch floods.
+- **4-Step Chapter Rhythm & Direct Lab Jump:** Every chapter pairs box-free `heroIntro` prose, a **"Jump straight to lab"** (`#chapter-labs`) quick-scroll CTA, a compact unified prerequisite/cross-volume strip, and pure Server-Component written lessons (`Vol1WrittenLessons`–`VolSWrittenLessons`, `0 B` client JS) with `React.lazy` + `<Suspense>` (`lazyLab`) lab splitting (`TopicPageShell`).
 - **Dual-Drawer Curriculum Navigation:** Browse Volumes I–VI via **`Engineering Math`** (`TextbookSidebar`) and Modules `S.1`–`S.11` via **`Statistics`** (`StatisticsSidebar`), plus a custom **`404`** experience (`not-found.tsx`).
-- **Editorial Doodle System (`0 B` Client JS):** `82` verified transparent doodles from `public/images/doodles/` placed with strict gaze alignment (`<DoodleGazeRow />`), pure-CSS hover whispers, and automatic dark-mode chalk inversion (`--doodle-ink-filter`) without ever overlapping labs.
+- **Editorial Doodle System (`0 B` Client JS):** `92` pre-compressed `.webp` assets (`819 KB` total, avg `8.9 KB`) in `public/images/doodles/` (`82` cataloged in `src/lib/doodles/catalog.ts`), placed with strict gaze alignment (`<DoodleGazeRow />`), pure-CSS multi-line hover whispers, and automatic dark-mode chalk inversion (`--doodle-ink-filter`) without ever overlapping labs.
 - **Live Symbolic Expression Parsing & Ligature-Free Plots:** Custom equation inputs (`MathExpressionInput`) powered by a tree-shaken `mathjs/number` compiler (`compileMathExpression`) validate domains cleanly and typeset into adaptive-contrast `KaTeXMath` (`role="math"`), with `font-variant-ligatures: none` enforced across SVG/canvas/mono math labels (preventing `!=` from rendering as `≠`).
 - **Academic Typography & Accessible Light/Dark Themes:** Combines `Newsreader` prose, `KaTeX` equations, `IBM Plex Sans` controls, and `JetBrains Mono` (`tabular-nums`) readouts across **Drafting Dark Mode** (`#1E1F22`) and **Warm Textbook Paper Light Mode** (`#FFFBE4`), enforcing flat solid surfaces (zero decorative gradients) and WCAG-tuned `--math-ink-*` variable remapping.
-- **SEO, GEO & AIO Discovery Ready:** Emits Schema.org `@graph` JSON-LD (with Wikipedia `sameAs` entities, aligned `heroIntro` Q&A, `SearchAction`, and `DefinedTermSet`) across every route, auto-generated `/sitemap.xml` & AI-welcoming `/robots.txt`, static `/llms.txt`, `/llms-full.txt`, and per-volume `/llms/[slug]` Markdown feeds, 146 dynamic Satori `opengraph-image` cards, `/search-index.json`, IndexNow (`scripts/submit-indexnow.mjs`), and `/manifest.webmanifest`.
+- **SEO, GEO & AIO Discovery Ready:** Emits Schema.org `@graph` JSON-LD (with Wikipedia `sameAs` entities, aligned `heroIntro` Q&A, `SearchAction`, and `DefinedTermSet`) across every route, auto-generated `/sitemap.xml` & `/robots.txt` (allowing search engines + live AI-search/citation bots while blocking 30 AI training & parasitic SEO scrapers), static `/llms.txt`, `/llms-full.txt`, and per-volume `/llms/[slug]` Markdown feeds, 146 dynamic Satori `opengraph-image` PNG cards (`Content-Type: image/png` via `public/_headers`), `/search-index.json`, `public/BingSiteAuth.xml`, IndexNow (`scripts/submit-indexnow.mjs`), and `/manifest.webmanifest`.
 
 ---
 
@@ -75,24 +76,27 @@ An open-source, interactive **7-Volume Engineering Mathematics & Statistics Text
 │   │   ├── [volume]/[module]/[chapter]/    # 4-tier Volume → Module → Chapter dispatcher
 │   │   ├── calculus/                       # Permanent-redirected v1.0 static fallback routes
 │   │   ├── formulas/                       # Multi-volume /formulas index & 22 [slug] reference sheets
+│   │   ├── glossary/                       # Visual Math Glossary (/glossary, 109 terms)
 │   │   ├── how-to-use/                     # Interactive syntax & control guide (/how-to-use)
+│   │   ├── visualizations/                 # Interactive 135-lab atlas (/visualizations)
 │   │   ├── roadmap/                        # Master Syllabus Matrix (/roadmap)
 │   │   ├── about/                          # Project mission, open-source overview & creator bio (/about)
 │   │   ├── not-found.tsx                   # Custom KaTeX & doodle 404 page
-│   │   ├── llms.txt/ & llms-full.txt/      # Static machine-readable GEO textbook feeds
+│   │   ├── llms.txt/, llms-full.txt/ & llms/[slug]/  # Static GEO Markdown textbook feeds
+│   │   ├── search-index.json/              # Static Ctrl+K search index (247 items)
 │   │   ├── opengraph-image.tsx             # Satori 1200×630 OpenGraph social card (+ twitter-image.tsx)
-│   │   ├── pwa-icon/[size]/                # Static 192×192 & 512×512 PNG app icons
 │   │   ├── robots.ts, sitemap.ts, manifest.ts
 │   │   ├── layout.tsx                      # Root fonts, color-scheme boot script & site metadata
 │   │   └── globals.css                     # Butterfly tokens, light-dark(), ligature-free & doodle CSS
 │   ├── components/
 │   │   ├── doodles/                        # Pure Server-Component <Doodle /> & <DoodleGazeRow />
-│   │   ├── formulas/                       # FormulaSheetPageView renderer
+│   │   ├── formulas/                       # FormulaSheetPageView & Print/Copy LaTeX actions
 │   │   ├── home/                           # Home 4-stop MathAdventureDemo & loader
-│   │   ├── layout/                         # Navbar, TextbookSidebar, StatisticsSidebar, TopicPageShell, Footer
+│   │   ├── layout/                         # Navbar, NavbarSearch, TextbookSidebar, StatisticsSidebar, TopicPageShell, Footer
+│   │   ├── navigation/                     # SafeLink.tsx (prefetch={false} default wrapper)
 │   │   ├── lessons/                        # Pure Server-Component Vol1..Vol6, VolS & VectorIntegralTheoremsLessons
 │   │   ├── math/                           # KaTeXMath, MathRichText, UnifiedMathFormulaBar & MathExpressionInput
-│   │   ├── seo/                            # JsonLd (<script type="application/ld+json">)
+│   │   ├── seo/                            # JsonLd & GlossaryFilterClient
 │   │   └── visualizations/
 │   │       ├── DynamicLabRenderer.tsx      # 135 React.lazy (<Suspense>) lazy-loaded lab chunks
 │   │       ├── HeroIntegralPreviewLoader.tsx / HeroIntegral3DViewport.tsx / HowToUseInteractiveDemo.tsx
@@ -114,7 +118,14 @@ An open-source, interactive **7-Volume Engineering Mathematics & Statistics Text
 │   │   ├── mathText.ts                     # Delimiter & text normalization helpers
 │   │   └── mathParser.ts                   # Tree-shaken mathjs/number expression compiler
 │   └── registry/                           # 7-volume typed curriculum manifests (vol1..vol6, vol-statistics)
-├── public/images/doodles/                  # Static portrait & editorial doodle assets
+├── public/
+│   ├── _headers & _redirects               # Cloudflare Workers edge headers & 7 legacy 301 redirects
+│   ├── BingSiteAuth.xml & wannamath-indexnow-*.txt  # Bing & IndexNow verification files
+│   ├── favicon.ico & images/favicon_io/    # Static favicons & PWA icons
+│   └── images/doodles/                     # 92 pre-compressed .webp doodles & creator portrait
+├── scripts/                                # verify-seo-geo.mjs & submit-indexnow.mjs
+├── .github/workflows/                      # ci.yml & indexnow.yml
+├── wrangler.jsonc                          # Cloudflare Workers Static Assets config
 ├── archive/                                # Internal design tokens, topic guide & milestone logs
 └── AGENTS.md                               # AI/developer handoff & architectural rules
 ```
@@ -134,10 +145,17 @@ npm install
 # 3. Start the development server (http://localhost:3000)
 npm run dev
 
-# 4. Run typecheck, lint, and production build
+# 4. Run typecheck, lint, static export build, and SEO/GEO checks
 npx tsc --noEmit
 npm run lint
 npm run build
+node scripts/verify-seo-geo.mjs
+
+# 5. Preview the static export locally via Cloudflare Wrangler
+npm run preview:cf
+
+# 6. Deploy to Cloudflare Workers Static Assets
+npx wrangler deploy
 ```
 
 Optional environment variable (for custom production domains outside `https://wannamath.app`):

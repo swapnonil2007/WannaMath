@@ -1,4 +1,4 @@
-# Complete Curriculum Catalog — Volumes I–VI
+# Complete Curriculum Catalog — Volumes I–VI & Statistics Volume S
 
 All **6 Core Volumes, 20 Modules, 85 Chapters, and 104 Interactive Laboratories** in **wanna math** (`v2.0`) are **`published`** and statically pre-rendered under `/[volume]/[module]/[chapter]` (alongside the **11-Module, 31-Chapter Statistics Volume (`Volume S`, `/statistics`)** for **116 Chapters and 135 Labs** textbook-wide across **31 Modules**, plus **22 Dedicated Formula Reference Sheets** under `/formulas`).
 

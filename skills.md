@@ -289,7 +289,7 @@ Agents executing this workflow follow these exact repository patterns:
 
 ### Phases 2 & 3 — Multi-Volume `/formulas` Reference Library & `heroActionLinks`
 - **Files:**
-  - [`src/lib/formulas/types.ts`](./src/lib/formulas/types.ts) — Extend `FormulaSheetSlug` union and `FormulaSheetDefinition.volumeId` (currently `"vol-1" | "vol-2" | "vol-3" | "vol-5" | "vol-6"`; expand when onboarding `"vol-4"` or `"vol-s"`).
+  - [`src/lib/formulas/types.ts`](./src/lib/formulas/types.ts) — Extend `FormulaSheetSlug` union and `FormulaSheetDefinition.volumeId` (all 7 volumes `"vol-1"` .. `"vol-6"` and `"vol-s"` are already registered).
   - `src/lib/formulas/<newSheet>.ts` — Export `FormulaSheetDefinition` with `previewLatex`, `badge`, `accentHex`, `backChapterRoute`, `backChapterLabel`, `relatedSlugs`, `accuracyNotes`, and `sections` (`formulas`, `examples`, `table`, `bulletNotes`). Every non-trivial formula should include `condition` or `note` specifying domain, regularity ($C^1/C^2$), interval of convergence, or exception cases.
   - [`src/lib/formulas/index.ts`](./src/lib/formulas/index.ts) — Register in `ALL_FORMULA_SHEETS` and widen `getFormulaSheetsByVolume` parameter type.
   - [`src/app/formulas/page.tsx`](./src/app/formulas/page.tsx) — Fetch sheets via `getFormulaSheetsByVolume(...)` and render a `<FormulaSheetGroup />` with the volume's canonical route and accent hex.
@@ -350,9 +350,15 @@ Run this exact check suite after any edit phase (especially Phases 1, 3, 4, 5, a
 npx tsc --noEmit; if ($LASTEXITCODE -eq 0) { npm run build }
 ```
 
-### 7.2 Built-HTML `katex-error` & Regression Sweep (`.next/server/app`)
+### 7.2 Built-HTML `katex-error` & SEO/GEO Sweep (`out/`)
 
-Runs against the fresh production output of `npm run build` to prove zero KaTeX parse errors exist in any rendered page:
+Run the canonical automated verification script against the static export output (`out/`):
+
+```powershell
+node scripts/verify-seo-geo.mjs
+```
+
+Or run a quick standalone `katex-error` scan on `out/`:
 
 ```powershell
 node -e '
@@ -366,7 +372,7 @@ function walk(dir, acc = []) {
   }
   return acc;
 }
-const htmlFiles = walk(".next/server/app");
+const htmlFiles = walk("out");
 let katexErrors = 0;
 for (const f of htmlFiles) {
   const html = fs.readFileSync(f, "utf8");

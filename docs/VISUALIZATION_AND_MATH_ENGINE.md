@@ -58,7 +58,7 @@ User-editable equation inputs across calculators and integrators use [`MathExpre
 
 ## 4. Shared Visualization & Numerical Primitives (`src/components/visualizations/primitives/`)
 
-All 82 interactive laboratories import reusable 2D, 3D, and numerical routines from [`primitives/index.ts`](../src/components/visualizations/primitives/index.ts) (with lightweight 2D-only imports available via [`core2d.ts`](../src/components/visualizations/primitives/core2d.ts)):
+All **135** interactive laboratories import reusable 2D, 3D, and numerical routines from [`primitives/index.ts`](../src/components/visualizations/primitives/index.ts) (with lightweight 2D-only imports available via [`core2d.ts`](../src/components/visualizations/primitives/core2d.ts)). Multi-input labs share [`UnifiedMathFormulaBar.tsx`](../src/components/math/UnifiedMathFormulaBar.tsx) with tabbed live KaTeX preview, SVG/canvas/mono math labels enforce `font-variant-ligatures: none` (so `!=` never renders as `≠`), labs support shareable URL state and PNG/SVG export, and editorial `.webp` doodles (`92` files, `82` cataloged in [`catalog.ts`](../src/lib/doodles/catalog.ts)) run with `0 B` client JS and automatic dark-mode chalk inversion (`--doodle-ink-filter`).
 
 ### A. 3D WebGL & Demand-Driven Scheduling
 - **[`ThreeOrbitViewport.tsx`](../src/components/visualizations/primitives/ThreeOrbitViewport.tsx):** Managed WebGL viewport with `THREE.PerspectiveCamera`, `OrbitControls` damping, pixel ratio clamping (`Math.min(window.devicePixelRatio, 2)`), reset control, and automatic disposal.
