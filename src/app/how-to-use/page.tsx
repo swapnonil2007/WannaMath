@@ -1,6 +1,6 @@
 import React from "react";
 import type { Metadata } from "next";
-import Link from "next/link";
+import { SafeLink } from "@/components/navigation/SafeLink";
 import {
   ArrowRight,
   BookOpen,
@@ -143,9 +143,9 @@ export default function HowToUsePage() {
           aria-label="Breadcrumb"
           className="flex items-center gap-2 text-xs font-tabular-mono text-[var(--text-muted)] border-b border-[var(--border-subtle)] pb-2.5"
         >
-        <Link href="/" className="hover:text-[var(--text-primary)]">
+        <SafeLink href="/" className="hover:text-[var(--text-primary)]">
           wanna math
-        </Link>
+        </SafeLink>
         <ChevronRight className="w-3.5 h-3.5" aria-hidden="true" />
         <span className="text-[var(--text-primary)] font-medium">
           How to Use Wanna Math
@@ -192,9 +192,9 @@ export default function HowToUsePage() {
               Click <strong>Engineering Math</strong> in the top bar for Calculus, Linear Algebra,
               ODEs, Transforms, and Numerical Methods. Open <strong>Statistics</strong> right beside
               it for Descriptive Stats through Bayes &amp; Bootstrap, browse{" "}
-              <Link href="/formulas" className="underline underline-offset-4 text-[var(--math-ink-z)]">Formula Sheets</Link>{" "}
+              <SafeLink href="/formulas" className="underline underline-offset-4 text-[var(--math-ink-z)]">Formula Sheets</SafeLink>{" "}
               for quick study summaries, or view{" "}
-              <Link href="/roadmap" className="underline underline-offset-4 text-[var(--math-ink-x)]">All Topics</Link>.
+              <SafeLink href="/roadmap" className="underline underline-offset-4 text-[var(--math-ink-x)]">All Topics</SafeLink>.
             </p>
           </article>
 
@@ -402,14 +402,14 @@ export default function HowToUsePage() {
 
               <div className="flex flex-wrap gap-2 pt-1">
                 {track.steps.map((step) => (
-                  <Link
+                  <SafeLink
                     key={step.id}
                     href={step.href}
                     className="px-2.5 py-1.5 border border-[var(--border-subtle)] hover:border-[var(--border-strong)] bg-[var(--bg-canvas)] text-xs font-tabular-mono text-[var(--text-primary)] inline-flex items-center gap-1.5 transition-colors"
                   >
                     <span>{step.label}</span>
                     <ArrowRight className="w-3 h-3 text-[var(--text-muted)]" aria-hidden="true" />
-                  </Link>
+                  </SafeLink>
                 ))}
               </div>
             </article>

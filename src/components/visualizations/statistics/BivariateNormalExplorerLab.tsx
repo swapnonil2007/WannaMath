@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useMemo, useState } from "react";
-import Link from "next/link";
+import { SafeLink } from "@/components/navigation/SafeLink";
 import { KaTeXMath } from "@/components/math/KaTeXMath";
 import { createSeededRng, normalPdf, sampleNormal } from "./statMath";
 
@@ -339,12 +339,12 @@ export function BivariateNormalExplorerLab() {
               Notice how the conditional variance <KaTeXMath math="\sigma_Y^2(1-\rho^2)" /> is{" "}
               <strong>independent of <KaTeXMath math="x_0" /></strong> (homoscedastic!), shrinking sharply as{" "}
               <KaTeXMath math="|\rho| \to 1" />.{" "}
-              <Link
+              <SafeLink
                 href="/probability-numerical-methods/probability-distributions/joint-bivariate-distributions"
                 className="underline text-[var(--math-ink-z)] hover:opacity-80"
               >
                 Explore the 3D WebGL density bell in Vol. VI 6.1.2 →
-              </Link>
+              </SafeLink>
             </p>
           </div>
         </div>

@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useEffect, useId, useState } from "react";
-import Link from "next/link";
+import { SafeLink } from "@/components/navigation/SafeLink";
 import { usePathname } from "next/navigation";
 import { Sun, Moon, Map, BookOpen, FileText, Info, Menu, X } from "lucide-react";
 import { TextbookSidebar } from "@/components/layout/TextbookSidebar";
@@ -174,7 +174,7 @@ export function Navbar({
       <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 min-h-16 py-2 sm:py-0 sm:h-16 flex items-center justify-between gap-2 sm:gap-3 lg:gap-4">
         {/* Left Cluster: 1. Brand Logo/Name/Tagline, 2. 6-Volume TOC & Statistics TOC, 3–4. Syllabus Matrix & About */}
         <div className="flex flex-wrap sm:flex-nowrap items-center gap-2 sm:gap-3 lg:gap-3.5 min-w-0">
-          <Link
+          <SafeLink
             href="/"
             className="flex items-center gap-2.5 sm:gap-3 min-w-0 shrink sm:shrink-0 group"
           >
@@ -192,7 +192,7 @@ export function Navbar({
                 {BRAND_TAGLINE}
               </span>
             </div>
-          </Link>
+          </SafeLink>
 
           <span
             className="hidden sm:block h-6 w-px bg-[var(--border-subtle)] shrink-0"
@@ -213,7 +213,7 @@ export function Navbar({
                 const isActive = pathname === item.href;
                 return (
                   <li key={item.href}>
-                    <Link
+                    <SafeLink
                       href={item.href}
                       aria-current={isActive ? "page" : undefined}
                       className={`min-h-[36px] px-2.5 lg:px-3 py-1.5 text-xs font-medium transition-colors flex items-center gap-1.5 border whitespace-nowrap ${
@@ -229,7 +229,7 @@ export function Navbar({
                     >
                       {item.icon}
                       <span>{item.label}</span>
-                    </Link>
+                    </SafeLink>
                   </li>
                 );
               })}
@@ -302,7 +302,7 @@ export function Navbar({
               const isActive = pathname === item.href;
               return (
                 <li key={item.href}>
-                  <Link
+                  <SafeLink
                     href={item.href}
                     onClick={() => setMobileOpen(false)}
                     aria-current={isActive ? "page" : undefined}
@@ -314,7 +314,7 @@ export function Navbar({
                   >
                     {item.icon}
                     <span>{item.label}</span>
-                  </Link>
+                  </SafeLink>
                 </li>
               );
             })}

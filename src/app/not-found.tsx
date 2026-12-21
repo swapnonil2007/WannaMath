@@ -1,5 +1,5 @@
 import React from "react";
-import Link from "next/link";
+import { SafeLink } from "@/components/navigation/SafeLink";
 import { ArrowLeft, BarChart3, FileText, Map } from "lucide-react";
 import { Doodle } from "@/components/doodles/Doodle";
 import { KaTeXMath } from "@/components/math/KaTeXMath";
@@ -40,37 +40,37 @@ export default function NotFound() {
         </div>
 
         <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
-          <Link
+          <SafeLink
             href="/"
             className="px-4 py-2.5 border border-[var(--border-strong)] bg-[#8D9FCE] text-[#1E1F22] font-sans font-semibold text-xs inline-flex items-center gap-2 hover:opacity-95 transition-opacity"
           >
             <ArrowLeft className="w-3.5 h-3.5" aria-hidden="true" />
             <span>Back to Home</span>
-          </Link>
+          </SafeLink>
 
-          <Link
+          <SafeLink
             href="/roadmap"
             className="px-4 py-2.5 border border-[var(--border-strong)] bg-[var(--bg-canvas)] hover:bg-[var(--bg-panel-elevated)] text-[var(--text-primary)] font-tabular-mono text-xs inline-flex items-center gap-2 transition-colors"
           >
             <Map className="w-3.5 h-3.5 text-[var(--math-ink-z)]" aria-hidden="true" />
             <span>All 116 Topics</span>
-          </Link>
+          </SafeLink>
 
-          <Link
+          <SafeLink
             href="/formulas"
             className="px-4 py-2.5 border border-[var(--border-strong)] bg-[var(--bg-canvas)] hover:bg-[var(--bg-panel-elevated)] text-[var(--text-primary)] font-tabular-mono text-xs inline-flex items-center gap-2 transition-colors"
           >
             <FileText className="w-3.5 h-3.5 text-[var(--math-ink-x)]" aria-hidden="true" />
             <span>Formula Sheets</span>
-          </Link>
+          </SafeLink>
 
-          <Link
+          <SafeLink
             href="/statistics"
             className="px-4 py-2.5 border border-[var(--border-strong)] bg-[var(--bg-canvas)] hover:bg-[var(--bg-panel-elevated)] text-[var(--text-primary)] font-tabular-mono text-xs inline-flex items-center gap-2 transition-colors"
           >
             <BarChart3 className="w-3.5 h-3.5 text-[var(--math-ink-lower)]" aria-hidden="true" />
             <span>Statistics Volume</span>
-          </Link>
+          </SafeLink>
         </div>
 
         <div className="pt-4 border-t border-[var(--border-subtle)] flex items-center justify-center gap-3 text-xs font-math-serif italic text-[var(--text-muted)]">

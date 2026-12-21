@@ -1,6 +1,6 @@
 import React from "react";
 import type { Metadata } from "next";
-import Link from "next/link";
+import { SafeLink } from "@/components/navigation/SafeLink";
 import { ChevronRight } from "lucide-react";
 import { getAllResolvedChapters } from "@/registry/index";
 import { GLOSSARY_TERMS } from "@/lib/seo/glossaryData";
@@ -60,9 +60,9 @@ export default function GlossaryPage() {
           aria-label="Breadcrumb"
           className="flex items-center gap-2 text-xs font-tabular-mono text-[var(--text-muted)] border-b border-[var(--border-subtle)] pb-2.5"
         >
-        <Link href="/" className="hover:text-[var(--text-primary)]">
+        <SafeLink href="/" className="hover:text-[var(--text-primary)]">
           wanna math
-        </Link>
+        </SafeLink>
         <ChevronRight className="w-3.5 h-3.5" aria-hidden="true" />
         <span className="text-[var(--text-primary)] font-medium">
           Visual Math Glossary

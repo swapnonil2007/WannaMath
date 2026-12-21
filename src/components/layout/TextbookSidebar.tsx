@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useEffect, useId, useRef, useState } from "react";
-import Link from "next/link";
+import { SafeLink } from "@/components/navigation/SafeLink";
 import { usePathname } from "next/navigation";
 import {
   ChevronDown,
@@ -135,7 +135,7 @@ export function TextbookSidebar({ volumes }: { volumes: TocVolumeItem[] }) {
                 >
                   {/* Volume Row */}
                   <div className="p-3 flex items-center justify-between gap-2">
-                    <Link
+                    <SafeLink
                       href={`/${vol.slug}`}
                       aria-current={
                         pathname === `/${vol.slug}` ? "page" : undefined
@@ -156,7 +156,7 @@ export function TextbookSidebar({ volumes }: { volumes: TocVolumeItem[] }) {
                       <span className="font-math-serif text-sm font-semibold text-[var(--text-primary)] group-hover:underline block mt-1 truncate">
                         {vol.title}
                       </span>
-                    </Link>
+                    </SafeLink>
 
                     <button
                       type="button"
@@ -182,7 +182,7 @@ export function TextbookSidebar({ volumes }: { volumes: TocVolumeItem[] }) {
                   >
                     {vol.modules.map((mod) => (
                       <div key={mod.id} className="space-y-1.5">
-                        <Link
+                        <SafeLink
                           href={`/${vol.slug}/${mod.slug}`}
                           aria-current={
                             pathname === `/${vol.slug}/${mod.slug}`
@@ -194,7 +194,7 @@ export function TextbookSidebar({ volumes }: { volumes: TocVolumeItem[] }) {
                           <span>
                             Module {mod.numberLabel}: {mod.title}
                           </span>
-                        </Link>
+                        </SafeLink>
 
                         <ul className="space-y-1 pl-2 border-l border-[var(--border-subtle)]">
                           {(() => {
@@ -203,7 +203,7 @@ export function TextbookSidebar({ volumes }: { volumes: TocVolumeItem[] }) {
                               const active = pathname === chRoute;
                               return (
                                 <li key={ch.id}>
-                                  <Link
+                                  <SafeLink
                                     href={chRoute}
                                     aria-current={active ? "page" : undefined}
                                     className={`px-2 py-1.5 text-xs flex items-center justify-between gap-2 border transition-colors ${
@@ -225,7 +225,7 @@ export function TextbookSidebar({ volumes }: { volumes: TocVolumeItem[] }) {
                                       </span>
                                       {stripMathDelimiters(ch.title)}
                                     </span>
-                                  </Link>
+                                  </SafeLink>
                                 </li>
                               );
                             };
@@ -279,12 +279,12 @@ export function TextbookSidebar({ volumes }: { volumes: TocVolumeItem[] }) {
               )}{" "}
               Chapters
             </span>
-            <Link
+            <SafeLink
               href="/roadmap"
               className="text-[var(--math-ink-diff)] hover:underline"
             >
               Full Matrix →
-            </Link>
+            </SafeLink>
           </div>
         </div>
       </dialog>

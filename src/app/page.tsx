@@ -1,6 +1,6 @@
 import React from "react";
 import type { Metadata } from "next";
-import Link from "next/link";
+import { SafeLink } from "@/components/navigation/SafeLink";
 import {
   ArrowDown,
   ArrowRight,
@@ -314,7 +314,7 @@ export default function HomePage() {
                 <ArrowDown className="w-4 h-4" aria-hidden="true" />
               </a>
 
-              <Link
+              <SafeLink
                 href="/visualizations"
                 className="px-5 py-3 border border-[var(--border-strong)] bg-[var(--bg-panel)] hover:bg-[var(--bg-panel-elevated)] text-[var(--text-primary)] font-sans font-medium text-sm inline-flex items-center gap-2 transition-colors"
               >
@@ -323,23 +323,23 @@ export default function HomePage() {
                   aria-hidden="true"
                 />
                 <span>Browse {totalLabs} Visualizations</span>
-              </Link>
+              </SafeLink>
 
-              <Link
+              <SafeLink
                 href="/roadmap"
                 className="px-4 py-3 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] hover:bg-[var(--bg-panel)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] font-sans text-sm inline-flex items-center gap-1.5 transition-colors"
               >
                 <Map className="w-4 h-4" aria-hidden="true" />
                 <span>All {totalChapters} Topics</span>
-              </Link>
+              </SafeLink>
 
-              <Link
+              <SafeLink
                 href="/formulas"
                 className="px-4 py-3 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] hover:bg-[var(--bg-panel)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] font-sans text-sm inline-flex items-center gap-1.5 transition-colors"
               >
                 <FileText className="w-4 h-4" aria-hidden="true" />
                 <span>{formulaSheets.length} Formula Sheets</span>
-              </Link>
+              </SafeLink>
             </div>
 
             {/* Live Site Scope Strip */}
@@ -436,13 +436,13 @@ export default function HomePage() {
               <span className="font-math-serif text-[var(--text-secondary)]">
                 Want a quick tour of the controls?
               </span>
-              <Link
+              <SafeLink
                 href="/how-to-use"
                 className="font-sans font-semibold text-[var(--math-ink-x)] hover:underline underline-offset-4 inline-flex items-center gap-1 shrink-0"
               >
                 <span>How to Use Guide</span>
                 <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
-              </Link>
+              </SafeLink>
             </div>
           </aside>
         </div>
@@ -514,13 +514,13 @@ export default function HomePage() {
               </div>
             </div>
             <div className="flex items-center gap-3">
-              <Link
+              <SafeLink
                 href="/how-to-use"
                 className="text-xs font-sans font-semibold text-[var(--math-ink-x)] hover:underline underline-offset-4 inline-flex items-center gap-1"
               >
                 <span>See Interactive Controls &amp; Syntax Guide</span>
                 <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
-              </Link>
+              </SafeLink>
               <Doodle
                 id="ideaaaa"
                 maxWidth={52}
@@ -617,7 +617,7 @@ export default function HomePage() {
                     <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-1">
                       {trail.links.map((linkItem) => (
                         <li key={linkItem.href}>
-                          <Link
+                          <SafeLink
                             href={linkItem.href}
                             className="border border-[var(--border-subtle)] bg-[var(--bg-canvas)] hover:bg-[var(--bg-panel-elevated)] px-2.5 py-2 text-xs font-sans text-[var(--text-primary)] flex items-center justify-between gap-1.5 transition-colors"
                           >
@@ -626,21 +626,21 @@ export default function HomePage() {
                               className="w-3 h-3 shrink-0 text-[var(--text-muted)]"
                               aria-hidden="true"
                             />
-                          </Link>
+                          </SafeLink>
                         </li>
                       ))}
                     </ul>
                   </div>
 
                   <div className="pt-3 border-t border-[var(--border-subtle)]">
-                    <Link
+                    <SafeLink
                       href={trail.primaryHref}
                       className="text-xs font-sans font-semibold inline-flex items-center gap-1.5 hover:underline underline-offset-4"
                       style={{ color: ink }}
                     >
                       <span>{trail.primaryLabel}</span>
                       <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
-                    </Link>
+                    </SafeLink>
                   </div>
                 </article>
               );
@@ -671,13 +671,13 @@ export default function HomePage() {
               </h2>
             </div>
           </div>
-          <Link
+          <SafeLink
             href="/roadmap"
             className="text-sm font-sans font-semibold text-[var(--text-secondary)] hover:text-[var(--text-primary)] inline-flex items-center gap-1.5"
           >
             <span>Open Complete Topic Directory</span>
             <ArrowRight className="w-4 h-4" aria-hidden="true" />
-          </Link>
+          </SafeLink>
         </div>
 
         {/* 6 Engineering Math Volumes Grid */}
@@ -713,12 +713,12 @@ export default function HomePage() {
                   </div>
 
                   <h3 className="font-math-serif text-xl font-semibold text-[var(--text-primary)]">
-                    <Link
+                    <SafeLink
                       href={`/${vol.slug}`}
                       className="hover:underline underline-offset-4"
                     >
                       {vol.title}
-                    </Link>
+                    </SafeLink>
                   </h3>
 
                   <p className="font-math-serif text-sm text-[var(--text-secondary)] leading-relaxed">
@@ -731,7 +731,7 @@ export default function HomePage() {
                         key={m.id}
                         className="flex items-center justify-between gap-2"
                       >
-                        <Link
+                        <SafeLink
                           href={`/${vol.slug}/${m.slug}`}
                           className="inline-flex items-center min-h-[24px] py-0.5 hover:text-[var(--text-primary)] truncate"
                         >
@@ -742,7 +742,7 @@ export default function HomePage() {
                             {m.numberLabel}
                           </span>
                           {m.title}
-                        </Link>
+                        </SafeLink>
                         <span className="text-[10px] font-tabular-mono text-[var(--text-muted)] shrink-0">
                           {m.chapters.length} ch
                         </span>
@@ -752,7 +752,7 @@ export default function HomePage() {
                 </div>
 
                 <div className="pt-3 border-t border-[var(--border-subtle)]">
-                  <Link
+                  <SafeLink
                     href={`/${vol.slug}`}
                     className="w-full px-3 py-2 border border-[var(--border-strong)] bg-[var(--bg-canvas)] hover:bg-[var(--bg-panel-elevated)] text-xs font-sans font-medium text-[var(--text-primary)] flex items-center justify-between transition-colors"
                   >
@@ -760,7 +760,7 @@ export default function HomePage() {
                       Open Volume {vol.volumeNumber}: {vol.shortTitle ?? vol.title}
                     </span>
                     <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
-                  </Link>
+                  </SafeLink>
                 </div>
               </div>
             );
@@ -775,12 +775,12 @@ export default function HomePage() {
                 COMPANION STATISTICS VOLUME · {statsVolume.modules.length} MODULES · {statsLabs} INTERACTIVE LABS
               </span>
               <h3 className="font-math-serif text-2xl font-semibold text-[var(--text-primary)]">
-                <Link
+                <SafeLink
                   href={`/${statsVolume.slug}`}
                   className="hover:underline underline-offset-4"
                 >
                   {statsVolume.title}
-                </Link>
+                </SafeLink>
               </h3>
               <p className="font-math-serif text-sm text-[var(--text-secondary)] max-w-3xl">
                 <MathRichText text={statsVolume.description} />
@@ -795,19 +795,19 @@ export default function HomePage() {
                 whisper="31 interactive stats labs"
                 className="hidden md:inline-flex"
               />
-              <Link
+              <SafeLink
                 href={`/${statsVolume.slug}`}
                 className="px-4 py-2.5 border border-[var(--border-strong)] bg-[#D5658B] text-[#1E1F22] font-sans font-semibold text-xs inline-flex items-center gap-1.5 hover:opacity-95 shrink-0"
               >
                 <span>Explore Statistics Volume</span>
                 <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
-              </Link>
+              </SafeLink>
             </div>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5">
             {statsVolume.modules.map((mod) => (
-              <Link
+              <SafeLink
                 key={mod.id}
                 href={`/${statsVolume.slug}/${mod.slug}`}
                 className="border border-[var(--border-subtle)] bg-[var(--bg-canvas)] hover:bg-[var(--bg-panel-elevated)] px-3 py-2.5 flex items-center justify-between gap-2 text-xs transition-colors"
@@ -821,14 +821,14 @@ export default function HomePage() {
                 <span className="font-tabular-mono text-[11px] text-[var(--text-muted)] shrink-0">
                   {mod.chapters.length} ch
                 </span>
-              </Link>
+              </SafeLink>
             ))}
           </div>
         </div>
 
         {/* Bottom Resource Interlink Strip */}
         <div className="border border-[var(--border-subtle)] bg-[var(--bg-panel)] p-4 sm:p-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
-          <Link
+          <SafeLink
             href="/visualizations"
             className="border border-[var(--border-subtle)] bg-[var(--bg-canvas)] hover:bg-[var(--bg-panel-elevated)] p-3 flex items-center justify-between gap-2 transition-colors"
           >
@@ -841,9 +841,9 @@ export default function HomePage() {
               </span>
             </div>
             <Compass className="w-4 h-4 text-[var(--math-ink-sweep)] shrink-0" aria-hidden="true" />
-          </Link>
+          </SafeLink>
 
-          <Link
+          <SafeLink
             href="/glossary"
             className="border border-[var(--border-subtle)] bg-[var(--bg-canvas)] hover:bg-[var(--bg-panel-elevated)] p-3 flex items-center justify-between gap-2 transition-colors"
           >
@@ -856,9 +856,9 @@ export default function HomePage() {
               </span>
             </div>
             <BookOpen className="w-4 h-4 text-[var(--math-ink-y)] shrink-0" aria-hidden="true" />
-          </Link>
+          </SafeLink>
 
-          <Link
+          <SafeLink
             href="/formulas"
             className="border border-[var(--border-subtle)] bg-[var(--bg-canvas)] hover:bg-[var(--bg-panel-elevated)] p-3 flex items-center justify-between gap-2 transition-colors"
           >
@@ -871,9 +871,9 @@ export default function HomePage() {
               </span>
             </div>
             <Sigma className="w-4 h-4 text-[var(--math-ink-x)] shrink-0" aria-hidden="true" />
-          </Link>
+          </SafeLink>
 
-          <Link
+          <SafeLink
             href="/roadmap"
             className="border border-[var(--border-subtle)] bg-[var(--bg-canvas)] hover:bg-[var(--bg-panel-elevated)] p-3 flex items-center justify-between gap-2 transition-colors"
           >
@@ -886,9 +886,9 @@ export default function HomePage() {
               </span>
             </div>
             <Layers className="w-4 h-4 text-[var(--math-ink-z)] shrink-0" aria-hidden="true" />
-          </Link>
+          </SafeLink>
 
-          <Link
+          <SafeLink
             href="/how-to-use"
             className="border border-[var(--border-subtle)] bg-[var(--bg-canvas)] hover:bg-[var(--bg-panel-elevated)] p-3 flex items-center justify-between gap-2 transition-colors"
           >
@@ -901,7 +901,7 @@ export default function HomePage() {
               </span>
             </div>
             <ArrowRight className="w-4 h-4 text-[var(--text-muted)] shrink-0" aria-hidden="true" />
-          </Link>
+          </SafeLink>
         </div>
       </section>
     </div>

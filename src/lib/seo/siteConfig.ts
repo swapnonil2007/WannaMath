@@ -3,9 +3,7 @@ import type { Metadata } from "next";
 const rawSiteUrl =
   process.env.NEXT_PUBLIC_SITE_URL ||
   process.env.SITE_URL ||
-  (process.env.VERCEL_PROJECT_PRODUCTION_URL
-    ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
-    : "https://wannamath.app");
+  "https://wannamath.app";
 
 export const SITE_URL = rawSiteUrl.replace(/\/+$/, "");
 export const CONTENT_LAST_MODIFIED = "2026-12-18";

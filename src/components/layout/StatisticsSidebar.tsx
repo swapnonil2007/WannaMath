@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useEffect, useId, useRef, useState } from "react";
-import Link from "next/link";
+import { SafeLink } from "@/components/navigation/SafeLink";
 import { usePathname } from "next/navigation";
 import {
   BarChart3,
@@ -133,7 +133,7 @@ export function StatisticsSidebar({ volume }: { volume: TocVolumeItem }) {
             className="flex-1 overflow-y-auto p-4 space-y-3"
           >
             {/* Volume S Overview Link Card */}
-            <Link
+            <SafeLink
               href={`/${volume.slug}`}
               aria-current={pathname === `/${volume.slug}` ? "page" : undefined}
               className="block p-3 border border-[var(--border-strong)] bg-[var(--bg-canvas)] hover:bg-[var(--bg-panel-elevated)] transition-colors"
@@ -152,7 +152,7 @@ export function StatisticsSidebar({ volume }: { volume: TocVolumeItem }) {
               <span className="font-math-serif text-sm font-semibold text-[var(--text-primary)] block mt-1.5">
                 {volume.title}
               </span>
-            </Link>
+            </SafeLink>
 
             {volume.modules.map((mod) => {
               const isExpanded = Boolean(expandedModules[mod.slug]);
@@ -165,7 +165,7 @@ export function StatisticsSidebar({ volume }: { volume: TocVolumeItem }) {
                 >
                   {/* Module Row */}
                   <div className="p-3 flex items-center justify-between gap-2">
-                    <Link
+                    <SafeLink
                       href={`/${volume.slug}/${mod.slug}`}
                       aria-current={
                         pathname === `/${volume.slug}/${mod.slug}`
@@ -188,7 +188,7 @@ export function StatisticsSidebar({ volume }: { volume: TocVolumeItem }) {
                       <span className="font-math-serif text-sm font-semibold text-[var(--text-primary)] group-hover:underline block mt-1 truncate">
                         {mod.title}
                       </span>
-                    </Link>
+                    </SafeLink>
 
                     <button
                       type="button"
@@ -219,7 +219,7 @@ export function StatisticsSidebar({ volume }: { volume: TocVolumeItem }) {
 
                         return (
                           <li key={ch.id}>
-                            <Link
+                            <SafeLink
                               href={chRoute}
                               aria-current={active ? "page" : undefined}
                               className={`px-2 py-1.5 text-xs flex items-center justify-between gap-2 border transition-colors ${
@@ -241,7 +241,7 @@ export function StatisticsSidebar({ volume }: { volume: TocVolumeItem }) {
                                 </span>
                                 {stripMathDelimiters(ch.title)}
                               </span>
-                            </Link>
+                            </SafeLink>
                           </li>
                         );
                       })}
@@ -257,12 +257,12 @@ export function StatisticsSidebar({ volume }: { volume: TocVolumeItem }) {
             <span className="text-[var(--text-muted)]">
               {volume.modules.length} Modules • {totalChapters} Chapters
             </span>
-            <Link
+            <SafeLink
               href={`/${volume.slug}`}
               className="text-[var(--math-ink-x)] hover:underline"
             >
               Statistics Index →
-            </Link>
+            </SafeLink>
           </div>
         </div>
       </dialog>

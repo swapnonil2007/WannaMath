@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useCallback, useEffect, useId, useMemo, useRef, useState } from "react";
-import Link from "next/link";
+import { SafeLink } from "@/components/navigation/SafeLink";
 import {
   ArrowLeft,
   ArrowRight,
@@ -984,20 +984,20 @@ export function MathAdventureDemo() {
 
               {/* Direct Interlinks */}
               <div className="flex flex-wrap items-center gap-2 pt-1">
-                <Link
+                <SafeLink
                   href="/single-variable-calculus/limits-continuity/limits"
                   className="px-3.5 py-2 border border-[var(--border-strong)] bg-[var(--bg-canvas)] hover:bg-[var(--bg-panel-elevated)] text-xs font-sans font-semibold text-[var(--text-primary)] inline-flex items-center gap-1.5 transition-colors"
                 >
                   <span>Try Full Limits Lab</span>
                   <ArrowRight className="w-3.5 h-3.5 text-[var(--math-ink-x)]" aria-hidden="true" />
-                </Link>
-                <Link
+                </SafeLink>
+                <SafeLink
                   href="/formulas/limits"
                   className="px-3 py-2 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] hover:bg-[var(--bg-panel-elevated)] text-xs font-sans text-[var(--text-secondary)] hover:text-[var(--text-primary)] inline-flex items-center gap-1.5 transition-colors"
                 >
                   <FileText className="w-3.5 h-3.5" aria-hidden="true" />
                   <span>Limits Formula Sheet</span>
-                </Link>
+                </SafeLink>
               </div>
             </div>
           </div>
@@ -1311,20 +1311,20 @@ export function MathAdventureDemo() {
               </div>
 
               <div className="flex flex-wrap items-center gap-2 pt-1">
-                <Link
+                <SafeLink
                   href="/single-variable-calculus/differential-calculus/secant-tangent-homotopy"
                   className="px-3.5 py-2 border border-[var(--border-strong)] bg-[var(--bg-canvas)] hover:bg-[var(--bg-panel-elevated)] text-xs font-sans font-semibold text-[var(--text-primary)] inline-flex items-center gap-1.5 transition-colors"
                 >
                   <span>Try Full Derivative Lab</span>
                   <ArrowRight className="w-3.5 h-3.5 text-[var(--math-ink-sweep)]" aria-hidden="true" />
-                </Link>
-                <Link
+                </SafeLink>
+                <SafeLink
                   href="/formulas/derivatives"
                   className="px-3 py-2 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] hover:bg-[var(--bg-panel-elevated)] text-xs font-sans text-[var(--text-secondary)] hover:text-[var(--text-primary)] inline-flex items-center gap-1.5 transition-colors"
                 >
                   <FileText className="w-3.5 h-3.5" aria-hidden="true" />
                   <span>Derivatives Formula Sheet</span>
-                </Link>
+                </SafeLink>
               </div>
             </div>
           </div>
@@ -1611,26 +1611,26 @@ export function MathAdventureDemo() {
               </div>
 
               <div className="flex flex-wrap items-center gap-2 pt-1">
-                <Link
+                <SafeLink
                   href="/single-variable-calculus/integral-calculus/riemann-sums-1d"
                   className="px-3.5 py-2 border border-[var(--border-strong)] bg-[var(--bg-canvas)] hover:bg-[var(--bg-panel-elevated)] text-xs font-sans font-semibold text-[var(--text-primary)] inline-flex items-center gap-1.5 transition-colors"
                 >
                   <span>Try 1D Integrals Lab</span>
                   <ArrowRight className="w-3.5 h-3.5 text-[var(--math-ink-z)]" aria-hidden="true" />
-                </Link>
-                <Link
+                </SafeLink>
+                <SafeLink
                   href="/multivariable-calculus/integral-calculus/double-integrals"
                   className="px-3 py-2 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] hover:bg-[var(--bg-panel-elevated)] text-xs font-sans text-[var(--text-secondary)] hover:text-[var(--text-primary)] inline-flex items-center gap-1.5 transition-colors"
                 >
                   <span>Jump to 3D Double Integrals</span>
-                </Link>
-                <Link
+                </SafeLink>
+                <SafeLink
                   href="/formulas/integrals"
                   className="px-3 py-2 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] hover:bg-[var(--bg-panel-elevated)] text-xs font-sans text-[var(--text-secondary)] hover:text-[var(--text-primary)] inline-flex items-center gap-1.5 transition-colors"
                 >
                   <FileText className="w-3.5 h-3.5" aria-hidden="true" />
                   <span>Integrals Sheet</span>
-                </Link>
+                </SafeLink>
               </div>
             </div>
           </div>
@@ -1894,19 +1894,19 @@ export function MathAdventureDemo() {
               </div>
 
               <div className="flex flex-wrap items-center gap-2 pt-1">
-                <Link
+                <SafeLink
                   href="/statistics/sampling-distributions-clt/law-of-large-numbers-central-limit-theorem"
                   className="px-3.5 py-2 border border-[var(--border-strong)] bg-[var(--bg-canvas)] hover:bg-[var(--bg-panel-elevated)] text-xs font-sans font-semibold text-[var(--text-primary)] inline-flex items-center gap-1.5 transition-colors"
                 >
                   <span>Try Full CLT Lab</span>
                   <ArrowRight className="w-3.5 h-3.5 text-[var(--math-ink-lower)]" aria-hidden="true" />
-                </Link>
-                <Link
+                </SafeLink>
+                <SafeLink
                   href="/statistics"
                   className="px-3 py-2 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] hover:bg-[var(--bg-panel-elevated)] text-xs font-sans text-[var(--text-secondary)] hover:text-[var(--text-primary)] inline-flex items-center gap-1.5 transition-colors"
                 >
                   <span>Explore Statistics Volume</span>
-                </Link>
+                </SafeLink>
               </div>
             </div>
           </div>
@@ -1944,13 +1944,13 @@ export function MathAdventureDemo() {
               <ArrowRight className="w-3.5 h-3.5" style={{ color: getAdaptiveAccentInk(nextStop.accentHex) }} aria-hidden="true" />
             </button>
           ) : (
-            <Link
+            <SafeLink
               href="/roadmap"
               className="px-3.5 py-1.5 border border-[var(--border-strong)] bg-[#016869] text-[#FFFBE4] text-xs font-sans font-semibold inline-flex items-center gap-1.5 hover:opacity-95"
             >
               <span>Explore All 116 Chapters</span>
               <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
-            </Link>
+            </SafeLink>
           )}
         </div>
       </div>

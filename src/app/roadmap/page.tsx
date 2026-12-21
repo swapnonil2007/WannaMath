@@ -1,6 +1,6 @@
 import React from "react";
 import type { Metadata } from "next";
-import Link from "next/link";
+import { SafeLink } from "@/components/navigation/SafeLink";
 import {
   ChevronRight,
   ArrowRight,
@@ -57,9 +57,9 @@ export default function RoadmapPage() {
           aria-label="Breadcrumb"
           className="flex items-center gap-2 text-xs font-tabular-mono text-[var(--text-muted)] border-b border-[var(--border-subtle)] pb-2.5"
         >
-        <Link href="/" className="hover:text-[var(--text-primary)]">
+        <SafeLink href="/" className="hover:text-[var(--text-primary)]">
           wanna math
-        </Link>
+        </SafeLink>
         <ChevronRight className="w-3.5 h-3.5" aria-hidden="true" />
         <span className="text-[var(--text-primary)] font-medium">
           All Topics
@@ -80,17 +80,17 @@ export default function RoadmapPage() {
             <strong>wanna math</strong>—spanning all 6 Engineering Mathematics
             volumes and the full Statistics volume. Want to filter by lab type
             or check concise terms? Open{" "}
-            <Link href="/visualizations" className="underline underline-offset-4 text-[var(--math-ink-sweep)]">
+            <SafeLink href="/visualizations" className="underline underline-offset-4 text-[var(--math-ink-sweep)]">
               {totalLabs} Visualizations
-            </Link>
+            </SafeLink>
             ,{" "}
-            <Link href="/glossary" className="underline underline-offset-4 text-[var(--math-ink-x)]">
+            <SafeLink href="/glossary" className="underline underline-offset-4 text-[var(--math-ink-x)]">
               Visual Glossary
-            </Link>
+            </SafeLink>
             , or{" "}
-            <Link href="/formulas" className="underline underline-offset-4 text-[var(--math-ink-z)]">
+            <SafeLink href="/formulas" className="underline underline-offset-4 text-[var(--math-ink-z)]">
               {formulaSheets.length} Formula Sheets
-            </Link>
+            </SafeLink>
             .
           </p>
         </div>
@@ -133,12 +133,12 @@ export default function RoadmapPage() {
                     </span>
                   </div>
                   <h2 className="font-math-serif text-2xl sm:text-3xl font-semibold text-[var(--text-primary)]">
-                    <Link
+                    <SafeLink
                       href={`/${vol.slug}`}
                       className="hover:underline underline-offset-4"
                     >
                       Volume {vol.volumeNumber}: {vol.title}
-                    </Link>
+                    </SafeLink>
                   </h2>
                   <p className="font-math-serif text-sm text-[var(--text-secondary)] leading-relaxed">
                     {vol.description}
@@ -153,13 +153,13 @@ export default function RoadmapPage() {
                     whisper={getVolumeMascot(vol.slug).whisper}
                     className="hidden sm:inline-flex"
                   />
-                  <Link
+                  <SafeLink
                     href={`/${vol.slug}`}
                     className="px-3.5 py-2 border border-[var(--border-strong)] bg-[var(--bg-canvas)] hover:bg-[var(--bg-panel-elevated)] text-xs font-tabular-mono text-[var(--text-primary)] flex items-center gap-1.5 shrink-0"
                   >
                     <span>Open Volume {vol.volumeNumber}</span>
                     <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
-                  </Link>
+                  </SafeLink>
                 </div>
               </div>
 
@@ -178,12 +178,12 @@ export default function RoadmapPage() {
                         >
                           MODULE {mod.numberLabel}
                         </span>
-                        <Link
+                        <SafeLink
                           href={`/${vol.slug}/${mod.slug}`}
                           className="text-[11px] font-tabular-mono text-[var(--text-muted)] hover:text-[var(--text-primary)]"
                         >
                           View Module →
-                        </Link>
+                        </SafeLink>
                       </div>
 
                       <h3 className="font-math-serif text-lg font-semibold text-[var(--text-primary)]">
@@ -199,7 +199,7 @@ export default function RoadmapPage() {
                               className="p-2.5 border border-[var(--border-subtle)] bg-[var(--bg-panel)] space-y-1.5"
                             >
                               <div className="flex items-center justify-between gap-2">
-                                <Link
+                                <SafeLink
                                   href={chRoute}
                                   className="text-xs font-medium text-[var(--text-primary)] hover:underline truncate"
                                 >
@@ -214,7 +214,7 @@ export default function RoadmapPage() {
                                     {ch.id}
                                   </span>
                                   <MathRichText text={ch.title} />
-                                </Link>
+                                </SafeLink>
                               </div>
                               {ch.keyEquationsLatex[0] && (
                                 <div className="text-[11px] text-[var(--text-secondary)] overflow-x-auto">
@@ -245,7 +245,7 @@ export default function RoadmapPage() {
 
       {/* Visualizations, Glossary & Formula Sheets Quick Links */}
       <section className="grid grid-cols-1 md:grid-cols-3 gap-4">
-        <Link
+        <SafeLink
           href="/visualizations"
           className="border border-[var(--border-subtle)] hover:border-[var(--border-strong)] bg-[var(--bg-panel)] p-5 flex items-center justify-between gap-4 transition-colors"
         >
@@ -261,9 +261,9 @@ export default function RoadmapPage() {
             </p>
           </div>
           <ArrowRight className="w-5 h-5 shrink-0 text-[var(--math-ink-sweep)]" aria-hidden="true" />
-        </Link>
+        </SafeLink>
 
-        <Link
+        <SafeLink
           href="/glossary"
           className="border border-[var(--border-subtle)] hover:border-[var(--border-strong)] bg-[var(--bg-panel)] p-5 flex items-center justify-between gap-4 transition-colors"
         >
@@ -279,9 +279,9 @@ export default function RoadmapPage() {
             </p>
           </div>
           <ArrowRight className="w-5 h-5 shrink-0 text-[var(--math-ink-x)]" aria-hidden="true" />
-        </Link>
+        </SafeLink>
 
-        <Link
+        <SafeLink
           href="/formulas"
           className="border border-[var(--border-subtle)] hover:border-[var(--border-strong)] bg-[var(--bg-panel)] p-5 flex items-center justify-between gap-4 transition-colors"
         >
@@ -297,7 +297,7 @@ export default function RoadmapPage() {
             </p>
           </div>
           <ArrowRight className="w-5 h-5 shrink-0 text-[var(--math-ink-z)]" aria-hidden="true" />
-        </Link>
+        </SafeLink>
       </section>
     </div>
   );
