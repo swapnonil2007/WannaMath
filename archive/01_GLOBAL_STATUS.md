@@ -1,6 +1,6 @@
 # 01 — Global 6-Volume Curriculum & Build Status (`wanna math` v2.0)
 
-> **Last Updated:** 2026-12-21 — All 6 Core Volumes (`85` Chapters, `104` Labs) + `22` Formula Reference Sheets (Print/PDF + Copy LaTeX) + **Statistics Volume (`Volume S`, `11` Modules, `31/31` Chapters, `31` Labs)** + **SEO/GEO/AIO Upgrade (`https://wannamath.app`, `146` dynamic OG PNGs, `/visualizations`, `/glossary`, `Ctrl+K` Search, `robots.ts` bot filtering, `public/BingSiteAuth.xml`, IndexNow)** + **Cloudflare Workers Static Assets Migration (`output: "export"`, `wrangler.jsonc`, `public/_headers`, `public/_redirects`, `<SafeLink>`, `.webp` doodles, tightened top chrome — `352` static routes, `workers_dev: false`)**
+> **Last Updated:** 2026-12-22 — All 6 Core Volumes (`85` Chapters, `104` Labs) + `22` Formula Reference Sheets (Print/PDF + Copy LaTeX) + **Statistics Volume (`Volume S`, `11` Modules, `31/31` Chapters, `31` Labs)** + **SEO/GEO/AIO Upgrade (`https://wannamath.app`, `146` dynamic OG PNGs, `/visualizations`, `/glossary`, `Ctrl+K` Search, `robots.ts` bot filtering, `public/BingSiteAuth.xml`, IndexNow)** + **Cloudflare Workers Static Assets Migration** + **Voluntary Patronage Phase 1 (`/donate`, GitHub Sponsors, `.github/FUNDING.yml`, `<SupportNudge />`)**
 > **Active Branch:** `main` (`https://github.com/swapnonil2007/WannaMath.git`)
 > **Master Architecture Plan:** [`archive/00_MASTER_TEXTBOOK_PLAN.md`](./00_MASTER_TEXTBOOK_PLAN.md)
 

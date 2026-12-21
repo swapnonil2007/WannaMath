@@ -88,6 +88,7 @@ export function GET() {
     `- [All Topics Roadmap](${absoluteUrl("/roadmap")}): Complete syllabus map across all ${volumes.length} volumes and ${totalChapters} chapters.`,
     `- [How to Use Guide](${absoluteUrl("/how-to-use")}): Quick-start orientation, equation syntax, 2D/3D controls, and starter tracks.`,
     `- [About & Creator](${absoluteUrl("/about")}): Open-source philosophy and creator profile (${CREATOR.name}).`,
+    `- [Support Wanna Math](${absoluteUrl("/donate")}): Voluntary patronage via GitHub Sponsors to keep all volumes, labs, and formula sheets free and ad-free.`,
     `- [Full Machine-Readable Textbook Index](${absoluteUrl("/llms-full.txt")}): Complete Markdown catalog with all ${totalChapters} chapters, intuitive Q&As, LaTeX equations, ${totalLabs} lab specs, and ${formulaSheets.length} formula sheets.`,
     "",
     "## Modular Markdown Feeds (Token-Efficient)",

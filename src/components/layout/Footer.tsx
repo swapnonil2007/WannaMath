@@ -186,6 +186,14 @@ export function Footer() {
               Project &amp; External
             </h2>
             <ul className="space-y-1 text-sm">
+              <li>
+                <SafeLink
+                  href="/donate"
+                  className="min-h-[26px] py-0.5 text-[var(--text-secondary)] hover:text-[var(--text-primary)] inline-flex items-center gap-1.5 transition-colors"
+                >
+                  Support / Donate
+                </SafeLink>
+              </li>
               {EXTERNAL_RESOURCE_LINKS.map((item) => (
                 <li key={item.href}>
                   <a

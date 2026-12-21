@@ -23,6 +23,7 @@ import {
   getVolumeSeo,
 } from "@/lib/seo/topicSeoRegistry";
 import { stripMathDelimiters } from "@/lib/mathText";
+import { SUPPORT_CONFIG } from "@/config/support";
 
 const CREATOR_ID = `${SITE_URL}/#creator`;
 const ORGANIZATION_ID = `${SITE_URL}/#organization`;
@@ -295,6 +296,42 @@ export function buildAboutJsonLd() {
         dateModified: CONTENT_LAST_MODIFIED,
         inLanguage: "en-US",
         mainEntity: getCreatorNode(true),
+      },
+    ],
+  };
+}
+
+export function buildDonateJsonLd() {
+  const donateUrl = absoluteUrl("/donate");
+
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      getOrganizationNode(),
+      buildBreadcrumbList(
+        [
+          { name: BRAND_DISPLAY_NAME, path: "/" },
+          { name: "Support", path: "/donate" },
+        ],
+        donateUrl
+      ),
+      {
+        "@type": "WebPage",
+        "@id": `${donateUrl}#webpage`,
+        url: donateUrl,
+        name: "Support Wanna Math — Keep the Graph Paper Free",
+        description:
+          "Support Wanna Math via GitHub Sponsors—keep 7 volumes, 116 chapters, 135 interactive 2D/3D labs, and 22 formula sheets 100% free, ad-free, and open source.",
+        isPartOf: { "@id": WEBSITE_ID },
+        datePublished: CONTENT_LAST_MODIFIED,
+        dateModified: CONTENT_LAST_MODIFIED,
+        inLanguage: "en-US",
+        mainEntity: getCreatorNode(),
+        potentialAction: {
+          "@type": "DonateAction",
+          target: SUPPORT_CONFIG.githubSponsorsUrl,
+          recipient: { "@id": CREATOR_ID },
+        },
       },
     ],
   };

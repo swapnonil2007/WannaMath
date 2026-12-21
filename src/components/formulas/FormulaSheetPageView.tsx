@@ -23,6 +23,7 @@ import {
   FormulaPrintButton,
 } from "@/components/formulas/FormulaSheetActionsClient";
 import { SITE_URL } from "@/lib/seo/siteConfig";
+import { SupportNudge } from "@/components/support/SupportNudge";
 
 interface FormulaSheetPageViewProps {
   sheet: FormulaSheetDefinition;
@@ -465,6 +466,8 @@ export function FormulaSheetPageView({ sheet }: FormulaSheetPageViewProps) {
           })}
         </div>
       </section>
+
+      <SupportNudge />
 
       {/* Print-only Repeating Bottom Footer with Clickable Wanna Math Link */}
       <div className="print-footer items-center justify-between gap-4 border-t border-[#333333] bg-white pt-1.5 text-[10px] font-tabular-mono text-[#333333]">

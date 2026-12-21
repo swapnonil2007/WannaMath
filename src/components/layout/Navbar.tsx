@@ -3,7 +3,7 @@
 import React, { useEffect, useId, useState } from "react";
 import { SafeLink } from "@/components/navigation/SafeLink";
 import { usePathname } from "next/navigation";
-import { Sun, Moon, Map, BookOpen, FileText, Info, Menu, X } from "lucide-react";
+import { Sun, Moon, Map, BookOpen, FileText, Info, Heart, Menu, X } from "lucide-react";
 import { TextbookSidebar } from "@/components/layout/TextbookSidebar";
 import { StatisticsSidebar } from "@/components/layout/StatisticsSidebar";
 import { NavbarSearch } from "@/components/layout/NavbarSearch";
@@ -122,7 +122,13 @@ export function Navbar({
     );
   };
 
-  const navLinks = [
+  const navLinks: Array<{
+    href: string;
+    label: string;
+    icon: React.ReactNode;
+    accentHex: string;
+    desktopOnlyXl?: boolean;
+  }> = [
     {
       href: "/formulas",
       label: "Formula Sheets",
@@ -166,6 +172,18 @@ export function Navbar({
         />
       ),
       accentHex: "var(--math-ink-x)",
+    },
+    {
+      href: "/donate",
+      label: "Support",
+      icon: (
+        <Heart
+          className="w-3.5 h-3.5 text-[var(--math-ink-lower)]"
+          aria-hidden="true"
+        />
+      ),
+      accentHex: "var(--math-ink-lower)",
+      desktopOnlyXl: true,
     },
   ];
 
@@ -212,7 +230,12 @@ export function Navbar({
               {navLinks.map((item) => {
                 const isActive = pathname === item.href;
                 return (
-                  <li key={item.href}>
+                  <li
+                    key={item.href}
+                    className={
+                      item.desktopOnlyXl ? "hidden xl:list-item" : undefined
+                    }
+                  >
                     <SafeLink
                       href={item.href}
                       aria-current={isActive ? "page" : undefined}

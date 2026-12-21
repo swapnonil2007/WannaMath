@@ -28,6 +28,7 @@ import {
   getChapterHeroBadgeDoodle,
   getChapterHeroDoodle,
 } from "@/lib/doodles/placements";
+import { SupportNudge } from "@/components/support/SupportNudge";
 
 interface TopicPageShellProps {
   topicId?: string;
@@ -642,6 +643,8 @@ export function TopicPageShell({
           </SafeLink>
         )}
       </nav>
+
+      <SupportNudge />
     </div>
   );
 }

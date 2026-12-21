@@ -33,6 +33,7 @@ import {
 } from "@/lib/seo/siteConfig";
 import { getAdaptiveAccentInk } from "@/lib/accentInk";
 import { Doodle } from "@/components/doodles/Doodle";
+import { HomepageSupportSection } from "@/components/support/HomepageSupportSection";
 
 export const metadata: Metadata = buildPageMetadata({
   title: "Home",
@@ -904,6 +905,13 @@ export default function HomePage() {
           </SafeLink>
         </div>
       </section>
+
+      <HomepageSupportSection
+        volumesCount={allVolumes.length}
+        chaptersCount={totalChapters}
+        labsCount={totalLabs}
+        formulaSheetsCount={formulaSheets.length}
+      />
     </div>
   );
 }

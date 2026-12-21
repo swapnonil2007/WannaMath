@@ -14,6 +14,7 @@ import { buildPageMetadata } from "@/lib/seo/siteConfig";
 import { getAdaptiveAccentInk } from "@/lib/accentInk";
 import { Doodle } from "@/components/doodles/Doodle";
 import { getVolumeMascot } from "@/lib/doodles/placements";
+import { SupportNudge } from "@/components/support/SupportNudge";
 
 export const metadata: Metadata = buildPageMetadata({
   title: "Math & Statistics Formula Sheets (22 Verified Guides)",
@@ -277,6 +278,8 @@ export default function FormulasIndexPage() {
           sheets={volSSheets}
         />
       </div>
+
+      <SupportNudge />
     </div>
   );
 }
