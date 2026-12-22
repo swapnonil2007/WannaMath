@@ -38,11 +38,29 @@
 /images/doodles/*
   Cache-Control: public, max-age=2592000, stale-while-revalidate=86400
 
+/images/logo/*
+  Cache-Control: public, max-age=2592000, stale-while-revalidate=86400
+  X-Robots-Tag: all
+
 /images/favicon_io/*
   Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+  X-Robots-Tag: all
 
 /favicon.ico
   Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+  X-Robots-Tag: all
+
+/icon.svg
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+  X-Robots-Tag: all
+
+/icon-*.png
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+  X-Robots-Tag: all
+
+/apple-touch-icon.png
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+  X-Robots-Tag: all
 
 /opengraph-image
   Content-Type: image/png

@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none" role="img" aria-label="wanna math logo">
+  <style>
+    .wm-dark { display: none; }
+    @media (prefers-color-scheme: dark) {
+      .wm-light { display: none; }
+      .wm-dark { display: inline; }
+    }
+  </style>
+  <defs>
+    <linearGradient id="wm-wing-x-light" x1="0%" y1="15%" x2="100%" y2="85%">
+      <stop offset="0%" stop-color="#435B96" stop-opacity="0.20" />
+      <stop offset="100%" stop-color="#435B96" stop-opacity="0.03" />
+    </linearGradient>
+    <linearGradient id="wm-wing-z-light" x1="100%" y1="15%" x2="0%" y2="85%">
+      <stop offset="0%" stop-color="#017A7B" stop-opacity="0.20" />
+      <stop offset="100%" stop-color="#017A7B" stop-opacity="0.03" />
+    </linearGradient>
+    <linearGradient id="wm-wing-x-dark" x1="0%" y1="15%" x2="100%" y2="85%">
+      <stop offset="0%" stop-color="#8D9FCE" stop-opacity="0.24" />
+      <stop offset="100%" stop-color="#8D9FCE" stop-opacity="0.04" />
+    </linearGradient>
+    <linearGradient id="wm-wing-z-dark" x1="100%" y1="15%" x2="0%" y2="85%">
+      <stop offset="0%" stop-color="#28B7B8" stop-opacity="0.24" />
+      <stop offset="100%" stop-color="#28B7B8" stop-opacity="0.04" />
+    </linearGradient>
+  </defs>
+  <g class="wm-light">
+    <rect x="2" y="2" width="60" height="60" fill="#FFFBE4" stroke="#7C7454" stroke-width="2" />
+  <path d="M 32 31.2 C 25.2 14.4, 11.4 13.6, 10 26.2 C 8.6 38.8, 20.5 51.8, 32 38.2 Z" fill="url(#wm-wing-x-light)" />
+  <path d="M 32 31.2 C 38.8 14.4, 52.6 13.6, 54 26.2 C 55.4 38.8, 43.5 51.8, 32 38.2 Z" fill="url(#wm-wing-z-light)" />
+  <path d="M 31.2 31.2 C 25.2 14.4, 11.4 13.6, 10 26.2" stroke="#435B96" stroke-width="3.4" stroke-linecap="round" />
+  <path d="M 32.8 31.2 C 38.8 14.4, 52.6 13.6, 54 26.2" stroke="#017A7B" stroke-width="3.4" stroke-linecap="round" />
+  <path d="M 10 26.2 C 8.6 38.8, 20.5 51.8, 32 38.2 C 43.5 51.8, 55.4 38.8, 54 26.2" stroke="#1E1F22" stroke-width="3.7" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M 31 23.6 C 29.5 18.8, 27.6 16.4, 25.4 16.6" stroke="#B87D20" stroke-width="1.65" stroke-linecap="round" />
+  <circle cx="25.2" cy="16.6" r="1.15" fill="#B87D20" />
+  <path d="M 33 23.6 C 34.5 18.8, 36.4 16.4, 38.6 16.6" stroke="#B87D20" stroke-width="1.65" stroke-linecap="round" />
+  <circle cx="38.8" cy="16.6" r="1.15" fill="#B87D20" />
+  <path d="M 32 29.8 C 33.4 31.8, 33.2 36.2, 32 39.8 C 30.8 36.2, 30.6 31.8, 32 29.8 Z" fill="#1E1F22" />
+  <circle cx="32" cy="26.1" r="2.75" fill="#D35323" />
+  </g>
+  <g class="wm-dark">
+    <rect x="2" y="2" width="60" height="60" fill="#1E1F22" stroke="#6C707C" stroke-width="2" />
+  <path d="M 32 31.2 C 25.2 14.4, 11.4 13.6, 10 26.2 C 8.6 38.8, 20.5 51.8, 32 38.2 Z" fill="url(#wm-wing-x-dark)" />
+  <path d="M 32 31.2 C 38.8 14.4, 52.6 13.6, 54 26.2 C 55.4 38.8, 43.5 51.8, 32 38.2 Z" fill="url(#wm-wing-z-dark)" />
+  <path d="M 31.2 31.2 C 25.2 14.4, 11.4 13.6, 10 26.2" stroke="#8D9FCE" stroke-width="3.4" stroke-linecap="round" />
+  <path d="M 32.8 31.2 C 38.8 14.4, 52.6 13.6, 54 26.2" stroke="#28B7B8" stroke-width="3.4" stroke-linecap="round" />
+  <path d="M 10 26.2 C 8.6 38.8, 20.5 51.8, 32 38.2 C 43.5 51.8, 55.4 38.8, 54 26.2" stroke="#FFFBE4" stroke-width="3.7" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M 31 23.6 C 29.5 18.8, 27.6 16.4, 25.4 16.6" stroke="#FBEAA4" stroke-width="1.65" stroke-linecap="round" />
+  <circle cx="25.2" cy="16.6" r="1.15" fill="#FBEAA4" />
+  <path d="M 33 23.6 C 34.5 18.8, 36.4 16.4, 38.6 16.6" stroke="#FBEAA4" stroke-width="1.65" stroke-linecap="round" />
+  <circle cx="38.8" cy="16.6" r="1.15" fill="#FBEAA4" />
+  <path d="M 32 29.8 C 33.4 31.8, 33.2 36.2, 32 39.8 C 30.8 36.2, 30.6 31.8, 32 29.8 Z" fill="#FFFBE4" />
+  <circle cx="32" cy="26.1" r="2.75" fill="#EF7547" />
+  </g>
+</svg>

@@ -64,7 +64,7 @@ function getOrganizationNode() {
     url: SITE_URL,
     logo: {
       "@type": "ImageObject",
-      url: absoluteUrl("/images/favicon_io/android-chrome-512x512.png"),
+      url: absoluteUrl("/icon-512x512.png"),
       width: 512,
       height: 512,
     },

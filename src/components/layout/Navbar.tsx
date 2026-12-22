@@ -7,6 +7,7 @@ import { Sun, Moon, Map, BookOpen, FileText, Info, Heart, Menu, X } from "lucide
 import { TextbookSidebar } from "@/components/layout/TextbookSidebar";
 import { StatisticsSidebar } from "@/components/layout/StatisticsSidebar";
 import { NavbarSearch } from "@/components/layout/NavbarSearch";
+import { WannaMathLogo } from "@/components/brand/WannaMathLogo";
 import { BRAND_DISPLAY_NAME, BRAND_TAGLINE } from "@/lib/seo/siteConfig";
 import type { TocVolumeItem } from "@/registry/types";
 
@@ -196,12 +197,7 @@ export function Navbar({
             href="/"
             className="flex items-center gap-2.5 sm:gap-3 min-w-0 shrink sm:shrink-0 group"
           >
-            <div
-              className="w-8 h-8 sm:w-9 sm:h-9 shrink-0 flex items-center justify-center border border-[var(--border-strong)] bg-[var(--bg-canvas)] font-math-serif text-base sm:text-lg font-semibold tracking-tight text-[var(--math-ink-x)]"
-              aria-hidden="true"
-            >
-              ∬
-            </div>
+            <WannaMathLogo className="w-8 h-8 sm:w-9 sm:h-9" />
             <div className="min-w-0 flex flex-col justify-center">
               <span className="font-math-serif text-base sm:text-xl font-semibold tracking-tight text-[var(--text-primary)] block leading-none">
                 {BRAND_DISPLAY_NAME}

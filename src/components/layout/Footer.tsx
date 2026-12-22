@@ -2,6 +2,7 @@ import React from "react";
 import { SafeLink } from "@/components/navigation/SafeLink";
 import { ExternalLink, GitBranch, Globe, Linkedin } from "lucide-react";
 import { Doodle } from "@/components/doodles/Doodle";
+import { WannaMathLogo } from "@/components/brand/WannaMathLogo";
 import { SEMANTIC_MATH_PALETTE } from "@/registry/curriculum";
 import { getTextbookVolumes } from "@/registry/index";
 import {
@@ -51,12 +52,7 @@ export function Footer() {
           {/* Col 1: Brand Lockup & Developed By */}
           <div className="sm:col-span-2 lg:col-span-4 space-y-4">
             <SafeLink href="/" className="inline-flex items-center gap-3 group">
-              <span
-                className="w-9 h-9 shrink-0 flex items-center justify-center border border-[var(--border-strong)] bg-[var(--bg-canvas)] font-math-serif text-lg font-semibold tracking-tight text-[var(--math-ink-x)]"
-                aria-hidden="true"
-              >
-                ∬
-              </span>
+              <WannaMathLogo className="w-9 h-9" />
               <span className="flex flex-col justify-center">
                 <span className="font-math-serif text-xl font-semibold tracking-tight text-[var(--text-primary)] leading-none">
                   {BRAND_DISPLAY_NAME}

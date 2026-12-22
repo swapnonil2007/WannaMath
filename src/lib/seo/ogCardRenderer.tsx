@@ -14,6 +14,10 @@ const katexSansRegular = readFileSync(
   )
 );
 
+const LOGO_DATA_URI = `data:image/png;base64,${readFileSync(
+  path.join(process.cwd(), "public/icon-192x192.png")
+).toString("base64")}`;
+
 export const BUTTERFLY_SWATCHES = [
   "#8D9FCE",
   "#FBEAA4",
@@ -157,38 +161,13 @@ export function renderWannaMathOgCard({
               }}
             >
               <div style={{ display: "flex", alignItems: "center", gap: 18 }}>
-                <div
-                  style={{
-                    width: 68,
-                    height: 68,
-                    display: "flex",
-                    alignItems: "center",
-                    justifyContent: "center",
-                    backgroundColor: "#1E1F22",
-                    border: "2px solid #6C707C",
-                  }}
-                >
-                  <svg
-                    width={44}
-                    height={44}
-                    viewBox="0 0 64 64"
-                    fill="none"
-                    xmlns="http://www.w3.org/2000/svg"
-                  >
-                    <path
-                      d="M32 13C30 9 26 10 25 18L21 46C20 54 16 55 14 51"
-                      stroke={accentHex}
-                      strokeWidth="4.4"
-                      strokeLinecap="round"
-                    />
-                    <path
-                      d="M50 13C48 9 44 10 43 18L39 46C38 54 34 55 32 51"
-                      stroke={accentHex}
-                      strokeWidth="4.4"
-                      strokeLinecap="round"
-                    />
-                  </svg>
-                </div>
+                <img
+                  src={LOGO_DATA_URI}
+                  width={68}
+                  height={68}
+                  alt=""
+                  style={{ width: 68, height: 68, display: "flex" }}
+                />
                 <div style={{ display: "flex", flexDirection: "column", gap: 2 }}>
                   <div
                     style={{

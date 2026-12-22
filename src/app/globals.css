@@ -835,3 +835,51 @@ dialog::backdrop {
     page-break-inside: avoid;
   }
 }
+
+/* ==========================================================================
+   Theme-Aware Brand Logo (Pure CSS, Zero JS Flicker)
+   ========================================================================== */
+
+.wm-logo-light {
+  display: block;
+}
+
+.wm-logo-dark {
+  display: none;
+}
+
+@media (prefers-color-scheme: dark) {
+  .wm-logo-light {
+    display: none;
+  }
+
+  .wm-logo-dark {
+    display: block;
+  }
+}
+
+html:has(> head > meta[name="color-scheme"][content="dark"]) .wm-logo-light {
+  display: none;
+}
+
+html:has(> head > meta[name="color-scheme"][content="dark"]) .wm-logo-dark {
+  display: block;
+}
+
+html:has(> head > meta[name="color-scheme"][content="light"]) .wm-logo-light {
+  display: block;
+}
+
+html:has(> head > meta[name="color-scheme"][content="light"]) .wm-logo-dark {
+  display: none;
+}
+
+@media print {
+  .wm-logo-light {
+    display: block !important;
+  }
+
+  .wm-logo-dark {
+    display: none !important;
+  }
+}
