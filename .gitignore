@@ -20,8 +20,12 @@ yarn-debug.log*
 yarn-error.log*
 .pnpm-debug.log*
 
-# Local env files
-.env*.local
+# Local env files & Cloudflare Worker local secrets
+.env
+.env.*
+!.env.example
+.dev.vars
+.dev.vars.*
 
 # Vercel
 .vercel

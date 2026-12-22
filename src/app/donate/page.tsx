@@ -8,10 +8,11 @@ import {
   Heart,
   Star,
 } from "lucide-react";
-import { SUPPORT_CONFIG, hasRazorpaySupport } from "@/config/support";
+import { SUPPORT_CONFIG } from "@/config/support";
 import { getAllVolumes } from "@/registry/index";
 import { getAllFormulaSheets } from "@/lib/formulas";
 import { ShareSiteButton } from "@/components/support/ShareSiteButton";
+import { RazorpayCheckoutCard } from "@/components/support/RazorpayCheckoutCard";
 import { SuggestionFormSection } from "@/components/support/SuggestionFormSection";
 import { Doodle } from "@/components/doodles/Doodle";
 import { JsonLd } from "@/components/seo/JsonLd";
@@ -53,7 +54,6 @@ export default function DonatePage() {
     0
   );
   const formulaSheetsCount = formulaSheets.length;
-  const showRazorpay = hasRazorpaySupport();
 
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-4 pb-8 space-y-12">
@@ -102,21 +102,11 @@ export default function DonatePage() {
         </header>
       </div>
 
-      {/* 2. Primary Support Panel (GitHub Sponsors + Conditional Razorpay Slot) */}
-      <section aria-labelledby="primary-support-heading">
-        <div
-          className={
-            showRazorpay ? "grid grid-cols-1 lg:grid-cols-2 gap-6" : ""
-          }
-        >
-          <article
-            className={`border border-[var(--border-strong)] border-l-4 border-l-[var(--math-ink-z)] bg-[var(--bg-panel)] p-6 sm:p-8 ${
-              showRazorpay
-                ? "flex flex-col justify-between gap-6"
-                : "flex flex-col lg:flex-row lg:items-center justify-between gap-6"
-            }`}
-          >
-            <div className="space-y-3 max-w-2xl">
+      {/* 2. Primary Support Panels (GitHub Sponsors + Razorpay India Checkout) */}
+      <section aria-label="Choose a support method">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          <article className="border border-[var(--border-strong)] border-l-4 border-l-[var(--math-ink-z)] bg-[var(--bg-panel)] p-6 sm:p-8 flex flex-col justify-between gap-6">
+            <div className="space-y-3">
               <span className="font-tabular-mono text-[11px] uppercase tracking-wider text-[var(--math-ink-x)] inline-block px-2.5 py-1 border border-[var(--border-subtle)] bg-[var(--bg-canvas)]">
                 0% PLATFORM FEE ON PERSONAL SPONSORSHIPS · ONE-TIME OR MONTHLY
               </span>
@@ -135,7 +125,7 @@ export default function DonatePage() {
               </p>
             </div>
 
-            <div className="shrink-0">
+            <div>
               <a
                 href={SUPPORT_CONFIG.githubSponsorsUrl}
                 target="_blank"
@@ -153,39 +143,7 @@ export default function DonatePage() {
             </div>
           </article>
 
-          {showRazorpay && (
-            <article className="border border-[var(--border-strong)] border-l-4 border-l-[var(--math-ink-x)] bg-[var(--bg-panel)] p-6 sm:p-8 flex flex-col justify-between gap-6">
-              <div className="space-y-3 max-w-2xl">
-                <span className="font-tabular-mono text-[11px] uppercase tracking-wider text-[var(--math-ink-z)] inline-block px-2.5 py-1 border border-[var(--border-subtle)] bg-[var(--bg-canvas)]">
-                  INDIA · UPI &amp; CARDS VIA RAZORPAY
-                </span>
-                <h2 className="font-math-serif text-2xl sm:text-3xl font-semibold text-[var(--text-primary)]">
-                  Support from India
-                </h2>
-                <p className="font-sans text-sm sm:text-base text-[var(--text-secondary)] leading-relaxed">
-                  Prefer UPI, debit cards, or net banking in INR? Contribute
-                  directly through Razorpay to keep Wanna Math free and ad-free
-                  for students everywhere.
-                </p>
-              </div>
-
-              <div className="shrink-0">
-                <a
-                  href={SUPPORT_CONFIG.razorpayUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="min-h-[44px] px-6 py-3 border border-[var(--border-strong)] bg-[var(--bg-canvas)] hover:bg-[var(--bg-panel-elevated)] text-[var(--text-primary)] font-tabular-mono text-xs sm:text-sm font-semibold inline-flex items-center gap-2 transition-colors whitespace-nowrap"
-                >
-                  <span>Contribute via Razorpay</span>
-                  <span aria-hidden="true">→</span>
-                  <ExternalLink
-                    className="w-3.5 h-3.5 shrink-0 text-[var(--text-muted)]"
-                    aria-hidden="true"
-                  />
-                </a>
-              </div>
-            </article>
-          )}
+          <RazorpayCheckoutCard />
         </div>
       </section>
 

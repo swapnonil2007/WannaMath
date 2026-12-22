@@ -34,12 +34,12 @@ export interface SupportConfig {
    * directly into the Wanna Math Google Sheet.
    */
   suggestionsEndpointUrl: string;
-  /**
-   * Optional India UPI / Cards link (e.g., a Razorpay Payment Page URL).
-   * Setting a non-empty string automatically enables a second payment panel
-   * beside GitHub Sponsors on /donate with zero UI rewrites.
-   */
-  razorpayUrl: string;
+  razorpayPresetsInr: readonly number[];
+  razorpayDefaultInr: number;
+  razorpayMinInr: number;
+  razorpayMaxInr: number;
+  razorpayCreateOrderPath: string;
+  razorpayVerifyPaymentPath: string;
   pillars: SupportPillar[];
   patrons: SupportPatron[];
 }
@@ -51,7 +51,12 @@ export const SUPPORT_CONFIG: SupportConfig = {
   siteUrl: "https://wannamath.app",
   suggestionsEndpointUrl:
     "https://script.google.com/macros/s/AKfycbwMRl3jt35JFwXngZ7kfvbDr1Mrnbntm8pwSO4HXu_Bwu78-cEBLGiy3SDrYIovep1k/exec",
-  razorpayUrl: "",
+  razorpayPresetsInr: [50, 100, 250, 500],
+  razorpayDefaultInr: 100,
+  razorpayMinInr: 10,
+  razorpayMaxInr: 500000,
+  razorpayCreateOrderPath: "/api/create-order",
+  razorpayVerifyPaymentPath: "/api/verify-payment",
   pillars: [
     {
       id: "domain-upkeep",
@@ -92,7 +97,3 @@ export const SUPPORT_CONFIG: SupportConfig = {
   ],
   patrons: [],
 };
-
-export function hasRazorpaySupport(): boolean {
-  return SUPPORT_CONFIG.razorpayUrl.trim().length > 0;
-}
