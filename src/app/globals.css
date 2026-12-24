@@ -1100,3 +1100,93 @@ html:has(> head > meta[name="color-scheme"][content="light"]) .wm-logo-dark {
     display: none !important;
   }
 }
+
+/* === SEASONAL: CHRISTMAS THEME (REMOVE ON DEC 31) === */
+:root {
+  --xmas-snow-color: #7b8fc2;
+  --xmas-snow-alt: #4e8f8f;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --xmas-snow-color: #fffbe4;
+    --xmas-snow-alt: #8d9fce;
+  }
+}
+
+@supports (color: light-dark(white, black)) {
+  :root {
+    --xmas-snow-color: light-dark(#7b8fc2, #fffbe4);
+    --xmas-snow-alt: light-dark(#4e8f8f, #8d9fce);
+  }
+}
+
+:root:has(> head > meta[name="color-scheme"][content="dark"]) {
+  --xmas-snow-color: #fffbe4;
+  --xmas-snow-alt: #8d9fce;
+}
+
+:root:has(> head > meta[name="color-scheme"][content="light"]) {
+  --xmas-snow-color: #7b8fc2;
+  --xmas-snow-alt: #4e8f8f;
+}
+
+.xmas-snowflake {
+  position: fixed;
+  top: -2rem;
+  font-family: var(--font-mono), ui-monospace, SFMono-Regular, monospace;
+  line-height: 1;
+  user-select: none;
+  will-change: transform;
+  animation-name: xmas-snow-fall;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
+@keyframes xmas-snow-fall {
+  0% {
+    transform: translate3d(0, -1rem, 0) rotate(0deg);
+  }
+  50% {
+    transform: translate3d(var(--xmas-drift, 18px), 52vh, 0) rotate(120deg);
+  }
+  100% {
+    transform: translate3d(calc(var(--xmas-drift, 18px) * -0.4), 108vh, 0) rotate(240deg);
+  }
+}
+
+.xmas-bulb-a {
+  animation: xmas-bulb-twinkle 2.8s ease-in-out infinite;
+}
+
+.xmas-bulb-b {
+  animation: xmas-bulb-twinkle 2.8s ease-in-out 1.4s infinite;
+}
+
+@keyframes xmas-bulb-twinkle {
+  0%,
+  100% {
+    opacity: 0.55;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .christmas-snow-layer {
+    display: none !important;
+  }
+
+  .xmas-bulb-a,
+  .xmas-bulb-b {
+    animation: none !important;
+  }
+}
+
+@media print {
+  .christmas-seasonal {
+    display: none !important;
+  }
+}
+/* === END SEASONAL: CHRISTMAS THEME === */

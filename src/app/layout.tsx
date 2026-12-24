@@ -3,6 +3,8 @@ import { Newsreader, IBM_Plex_Sans, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
+import { ChristmasDecorations } from "@/components/seasonal/ChristmasDecorations";
+import { CHRISTMAS_THEME_ENABLED } from "@/config/seasonal";
 import { getStatisticsTocVolume, getTocVolumes } from "@/registry/index";
 import {
   CREATOR,
@@ -130,6 +132,7 @@ export default function RootLayout({
       </head>
       <body className="min-h-screen flex flex-col antialiased">
         <Navbar tocVolumes={tocVolumes} statisticsVolume={statisticsVolume} />
+        {CHRISTMAS_THEME_ENABLED && <ChristmasDecorations />}
         <main className="flex-1">{children}</main>
         <Footer />
       </body>

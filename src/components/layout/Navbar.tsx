@@ -8,6 +8,7 @@ import { TextbookSidebar } from "@/components/layout/TextbookSidebar";
 import { StatisticsSidebar } from "@/components/layout/StatisticsSidebar";
 import { NavbarSearch } from "@/components/layout/NavbarSearch";
 import { WannaMathLogo } from "@/components/brand/WannaMathLogo";
+import { CHRISTMAS_THEME_ENABLED } from "@/config/seasonal";
 import { BRAND_DISPLAY_NAME, BRAND_TAGLINE } from "@/lib/seo/siteConfig";
 import type { TocVolumeItem } from "@/registry/types";
 
@@ -196,7 +197,42 @@ export function Navbar({
           href="/"
           className="order-1 min-w-0 flex-1 sm:flex-initial sm:shrink-0 flex items-center gap-2.5 sm:gap-3 group"
         >
-          <WannaMathLogo className="w-8 h-8 sm:w-9 sm:h-9 shrink-0" />
+          <span className="relative inline-flex shrink-0">
+            <WannaMathLogo className="w-8 h-8 sm:w-9 sm:h-9 shrink-0" />
+            {CHRISTMAS_THEME_ENABLED && (
+              <svg
+                viewBox="0 0 24 24"
+                className="christmas-seasonal print-hide w-4 h-4 absolute -top-1.5 -right-1.5 pointer-events-none rotate-12"
+                aria-hidden="true"
+              >
+                <path
+                  d="M3 16L13 4c2.8 1 6.5 4.8 8 8l-3 1c-.8-1.5-2.6-3.2-4.6-4.2L10 16Z"
+                  fill="#B95869"
+                  stroke="#1E1F22"
+                  strokeWidth="1"
+                  strokeLinejoin="round"
+                />
+                <rect
+                  x="2"
+                  y="15"
+                  width="12.5"
+                  height="3.2"
+                  rx="1.6"
+                  fill="#FFFBE4"
+                  stroke="#1E1F22"
+                  strokeWidth="0.9"
+                />
+                <circle
+                  cx="20.5"
+                  cy="12.5"
+                  r="2.1"
+                  fill="#FFFBE4"
+                  stroke="#1E1F22"
+                  strokeWidth="0.9"
+                />
+              </svg>
+            )}
+          </span>
           <div className="min-w-0 flex flex-col justify-center">
             <span className="font-math-serif text-base sm:text-xl font-semibold tracking-tight text-[var(--text-primary)] block leading-none">
               {BRAND_DISPLAY_NAME}
