@@ -287,6 +287,81 @@ export default function AboutPage() {
           </div>
         </div>
       </section>
+
+      {/* Origin Chronicle / Backstory Section */}
+      <section aria-labelledby="backstory-heading" className="space-y-4">
+        <div className="flex items-center gap-4 border-b border-[var(--border-subtle)] pb-3">
+          <Doodle
+            id="ideaaaa"
+            maxWidth={78}
+            maxHeight={80}
+            whisper="A midnight spark, two nights before mid-sems!"
+            whisperAlign="left"
+            className="hidden sm:inline-flex"
+          />
+          <div>
+            <span className="text-xs font-tabular-mono uppercase tracking-wider text-[var(--math-ink-sweep)] block">
+              Origin Chronicle • The Backstory
+            </span>
+            <h2
+              id="backstory-heading"
+              className="font-math-serif text-2xl sm:text-3xl font-semibold text-[var(--text-primary)] mt-1"
+            >
+              Charts Drawn at Midnight
+            </h2>
+          </div>
+        </div>
+
+        <div className="border border-[var(--border-strong)] bg-[var(--bg-panel)] p-6 sm:p-8 space-y-5">
+          <div className="font-math-serif text-base text-[var(--text-secondary)] leading-relaxed max-w-3xl space-y-4">
+            <p>
+              The idea of wanna math came so randomly, two nights before my
+              mid-sem math exam, when one of my friends in mischief, Ankita,
+              asked me for notes. While taking the photographs, it hit me that
+              this is a very common scenario around the world two nights before
+              an exam—so what if there were a universal note? Universal,
+              all-in-one formula sheets so you don&apos;t have to wander across
+              different websites.
+            </p>
+            <p>
+              That idea evolved into mathematical visualization during my
+              late-night overthinking. As an engineering student, I understand
+              that to properly grasp any mathematical concept, you have to be
+              able to see clearly what is happening behind the scenes—the
+              equations, the matrices—when you close your eyes. If you love
+              sleeping in class like me, then that visualization part becomes a
+              bit tougher. Desmos helps here to some extent. There are great
+              YouTube channels too—my favorite is 3Blue1Brown; Grant explains
+              math how it is supposed to be explained. Still, the scarcity of
+              different interactive chapters and details across the internet is
+              huge. And with that realization, I became determined to fill that
+              gap.
+            </p>
+            <p>
+              Well, I started. And I must acknowledge the help and emotional
+              support I got from my friends: Srijan and Sagnik, my mates from
+              the Mesozoic period; Koushani (you debugged better than me);
+              Rajanyya, for your designs; Ankita (if you had not asked for
+              those notes, this idea might never have crossed my mind);
+              Devanurag, for all the hype; and finally Nandini (my pet dog),
+              because you are the cutest.
+            </p>
+          </div>
+
+          <div className="pt-4 border-t border-[var(--border-subtle)] flex flex-wrap items-center justify-between gap-4 max-w-3xl">
+            <p className="font-math-serif text-base font-medium text-[var(--text-primary)]">
+              Thank you all. Love you all. Love you Wanna Math.
+            </p>
+            <Doodle
+              id="dog"
+              maxWidth={76}
+              maxHeight={54}
+              whisper="Woof! — Nandini"
+              whisperAlign="right"
+            />
+          </div>
+        </div>
+      </section>
     </div>
   );
 }
