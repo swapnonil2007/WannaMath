@@ -266,7 +266,7 @@ export function SVDThreeStageLab() {
           </div>
         </div>
 
-        <div className="mt-4 grid gap-4 md:grid-cols-3">
+        <div className="mt-4 grid gap-4 md:grid-cols-3 [&>*]:min-w-0">
           {/* Matrix Editor */}
           <div className="rounded-lg border border-[#35383F] bg-[#1E1F22] p-3">
             <span className="font-sans text-xs font-semibold text-[#F6F0D0]">Matrix A Entries</span>
@@ -311,7 +311,7 @@ export function SVDThreeStageLab() {
               </button>
             </div>
 
-            <div className="mt-2.5 grid grid-cols-4 gap-2">
+            <div className="mt-2.5 grid grid-cols-2 sm:grid-cols-4 gap-2">
               {[
                 { val: 0, label: "0. Input I" },
                 { val: 1, label: "1. Rotate Vᵀ" },
@@ -349,7 +349,7 @@ export function SVDThreeStageLab() {
       </div>
 
       {/* Main Stage + Spectral Factors */}
-      <div className="grid gap-5 lg:grid-cols-2">
+      <div className="grid gap-5 lg:grid-cols-2 [&>*]:min-w-0">
         {/* Left: Deforming Unit Circle & Orthogonal Basis Vectors */}
         <div className="rounded-xl border border-[#35383F] bg-[#26282C] p-4">
           <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
@@ -437,7 +437,7 @@ export function SVDThreeStageLab() {
             <p className="font-sans text-xs font-semibold uppercase tracking-wider text-[#28B7B8]">
               Exact SVD Matrix Factors
             </p>
-            <div className="mt-3 overflow-x-auto text-xs text-[#F6F0D0]">
+            <div className="mt-3 overflow-x-auto min-w-0 text-xs text-[#F6F0D0]">
               <KaTeXMath
                 block
                 math={`A = \\underbrace{\\begin{bmatrix} ${fmt(svd.u1[0])} & ${fmt(svd.u2[0])} \\\\ ${fmt(svd.u1[1])} & ${fmt(svd.u2[1])} \\end{bmatrix}}_{U} \\underbrace{\\begin{bmatrix} ${fmt(svd.sigma1)} & 0 \\\\ 0 & ${fmt(svd.sigma2)} \\end{bmatrix}}_{\\Sigma} \\underbrace{\\begin{bmatrix} ${fmt(svd.v1[0])} & ${fmt(svd.v1[1])} \\\\ ${fmt(svd.v2[0])} & ${fmt(svd.v2[1])} \\end{bmatrix}}_{V^T}`}

@@ -196,7 +196,7 @@ export function NewtonRaphsonLab() {
       </div>
 
       {/* Controls */}
-      <div className="grid grid-cols-1 lg:grid-cols-4 gap-3 p-3 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] items-center">
+      <div className="grid grid-cols-1 lg:grid-cols-4 gap-3 p-3 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] items-center [&>*]:min-w-0">
         <MathExpressionInput
           label="Function f(x)"
           prefixLatex="f(x) ="
@@ -269,7 +269,7 @@ export function NewtonRaphsonLab() {
       {/* Dual Viewports */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
         {/* Left: Differential dy vs Δy */}
-        <div className="space-y-1.5 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-2.5">
+        <div className="min-w-0 space-y-1.5 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-2.5">
           <div className="flex items-center justify-between text-xs font-sans">
             <span className="font-medium text-[var(--text-primary)]">
               1. Tangent Differential <KaTeXMath math="dy" /> vs. True Increment{" "}
@@ -361,7 +361,7 @@ export function NewtonRaphsonLab() {
             }}
           </SvgCoordinatePlane2D>
 
-          <div className="grid grid-cols-3 gap-2 p-2 border border-[var(--border-subtle)] bg-[var(--bg-panel)] text-xs font-tabular-mono">
+          <div className="grid grid-cols-1 min-[360px]:grid-cols-3 gap-2 p-2 border border-[var(--border-subtle)] bg-[var(--bg-panel)] text-xs font-tabular-mono [&>*]:min-w-0">
             <div>
               Δy = <span className="text-[var(--math-ink-diff)]">{model.trueDeltaY.toFixed(4)}</span>
             </div>
@@ -375,7 +375,7 @@ export function NewtonRaphsonLab() {
         </div>
 
         {/* Right: Newton-Raphson Tangent Shooting */}
-        <div className="space-y-1.5 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-2.5">
+        <div className="min-w-0 space-y-1.5 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-2.5">
           <div className="flex flex-wrap items-center justify-between gap-2 text-xs font-sans">
             <span className="font-medium text-[var(--text-primary)]">
               2. Newton-Raphson Tangent Steps ({maxIters} iters)
@@ -473,7 +473,7 @@ export function NewtonRaphsonLab() {
             )}
           </SvgCoordinatePlane2D>
 
-          <div className="border border-[var(--border-subtle)] bg-[var(--bg-panel)] max-h-24 overflow-y-auto">
+          <div className="border border-[var(--border-subtle)] bg-[var(--bg-panel)] max-h-24 overflow-auto">
             <table className="w-full text-left border-collapse text-[11px] font-tabular-mono">
               <thead className="border-b border-[var(--border-subtle)] bg-[var(--bg-canvas)] text-[var(--text-secondary)] sticky top-0">
                 <tr>

@@ -69,10 +69,10 @@ export function TextbookSidebar({ volumes }: { volumes: TocVolumeItem[] }) {
         onClick={openDrawer}
         aria-expanded={isOpen}
         aria-controls={dialogId}
-        className="min-h-[36px] px-2.5 sm:px-3 py-1.5 border border-[var(--border-strong)] bg-[var(--bg-canvas)] hover:bg-[var(--bg-panel-elevated)] text-xs font-tabular-mono font-medium text-[var(--text-primary)] flex items-center gap-1.5 sm:gap-2 cursor-pointer transition-colors whitespace-nowrap"
+        className="min-h-[36px] max-w-full min-w-0 px-2.5 sm:px-3 py-1.5 border border-[var(--border-strong)] bg-[var(--bg-canvas)] hover:bg-[var(--bg-panel-elevated)] text-xs font-tabular-mono font-medium text-[var(--text-primary)] flex items-center gap-1.5 sm:gap-2 cursor-pointer transition-colors sm:whitespace-nowrap"
       >
-        <Sigma className="w-3.5 h-3.5 text-[var(--math-ink-z)]" aria-hidden="true" />
-        <span>Engineering Math</span>
+        <Sigma className="w-3.5 h-3.5 text-[var(--math-ink-z)] shrink-0" aria-hidden="true" />
+        <span className="min-w-0">Engineering Math</span>
       </button>
 
       <dialog
@@ -113,7 +113,7 @@ export function TextbookSidebar({ volumes }: { volumes: TocVolumeItem[] }) {
               onClick={closeDrawer}
               autoFocus
               aria-label="Close textbook table of contents"
-              className="p-2 border border-[var(--border-strong)] bg-[var(--bg-panel)] hover:bg-[var(--bg-panel-elevated)] text-[var(--text-primary)] cursor-pointer"
+              className="shrink-0 min-w-[36px] min-h-[36px] flex items-center justify-center p-2 border border-[var(--border-strong)] bg-[var(--bg-panel)] hover:bg-[var(--bg-panel-elevated)] text-[var(--text-primary)] cursor-pointer"
             >
               <X className="w-4 h-4" aria-hidden="true" />
             </button>
@@ -122,7 +122,7 @@ export function TextbookSidebar({ volumes }: { volumes: TocVolumeItem[] }) {
           {/* Scrollable 6-Volume Tree */}
           <nav
             aria-label="Textbook Volumes and Chapters"
-            className="flex-1 overflow-y-auto p-4 space-y-3"
+            className="flex-1 overflow-y-auto overscroll-y-contain p-4 space-y-3"
           >
             {volumes.map((vol) => {
               const isExpanded = Boolean(expandedVolumes[vol.slug]);
@@ -164,7 +164,7 @@ export function TextbookSidebar({ volumes }: { volumes: TocVolumeItem[] }) {
                       aria-expanded={isExpanded}
                       aria-controls={panelId}
                       aria-label={`Toggle chapters in Volume ${vol.volumeNumber}: ${vol.title}`}
-                      className="p-1.5 border border-[var(--border-subtle)] bg-[var(--bg-panel)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] cursor-pointer"
+                      className="shrink-0 p-1.5 border border-[var(--border-subtle)] bg-[var(--bg-panel)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] cursor-pointer"
                     >
                       {isExpanded ? (
                         <ChevronDown className="w-4 h-4" aria-hidden="true" />
@@ -189,9 +189,9 @@ export function TextbookSidebar({ volumes }: { volumes: TocVolumeItem[] }) {
                               ? "page"
                               : undefined
                           }
-                          className="text-xs font-tabular-mono font-semibold text-[var(--text-secondary)] hover:text-[var(--text-primary)] flex items-center justify-between"
+                          className="min-w-0 text-xs font-tabular-mono font-semibold text-[var(--text-secondary)] hover:text-[var(--text-primary)] flex items-center justify-between"
                         >
-                          <span>
+                          <span className="min-w-0 break-words">
                             Module {mod.numberLabel}: {mod.title}
                           </span>
                         </SafeLink>
@@ -202,17 +202,17 @@ export function TextbookSidebar({ volumes }: { volumes: TocVolumeItem[] }) {
                               const chRoute = `/${vol.slug}/${mod.slug}/${ch.slug}`;
                               const active = pathname === chRoute;
                               return (
-                                <li key={ch.id}>
+                                <li key={ch.id} className="min-w-0">
                                   <SafeLink
                                     href={chRoute}
                                     aria-current={active ? "page" : undefined}
-                                    className={`px-2 py-1.5 text-xs flex items-center justify-between gap-2 border transition-colors ${
+                                    className={`min-w-0 px-2 py-1.5 text-xs flex items-center justify-between gap-2 border transition-colors ${
                                       active
                                         ? "border-[var(--border-strong)] bg-[var(--bg-canvas)] text-[var(--text-primary)] font-semibold"
                                         : "border-transparent text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-canvas)]"
                                     }`}
                                   >
-                                    <span className="truncate">
+                                    <span className="truncate min-w-0">
                                       <span
                                         className="font-tabular-mono mr-1.5"
                                         style={{
@@ -268,8 +268,8 @@ export function TextbookSidebar({ volumes }: { volumes: TocVolumeItem[] }) {
           </nav>
 
           {/* Drawer Footer */}
-          <div className="p-3.5 border-t border-[var(--border-subtle)] bg-[var(--bg-canvas)] flex items-center justify-between text-xs font-tabular-mono">
-            <span className="text-[var(--text-muted)]">
+          <div className="p-3.5 border-t border-[var(--border-subtle)] bg-[var(--bg-canvas)] flex flex-wrap items-center justify-between gap-2 text-xs font-tabular-mono">
+            <span className="min-w-0 text-[var(--text-muted)]">
               {volumes.length} Volumes •{" "}
               {volumes.reduce((sum, v) => sum + v.modules.length, 0)} Modules •{" "}
               {volumes.reduce(
@@ -281,7 +281,7 @@ export function TextbookSidebar({ volumes }: { volumes: TocVolumeItem[] }) {
             </span>
             <SafeLink
               href="/roadmap"
-              className="text-[var(--math-ink-diff)] hover:underline"
+              className="shrink-0 text-[var(--math-ink-diff)] hover:underline"
             >
               Full Matrix →
             </SafeLink>

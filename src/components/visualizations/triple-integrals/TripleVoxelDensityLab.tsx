@@ -566,7 +566,7 @@ export function TripleVoxelDensityLab() {
         </div>
 
         {/* Readout Pills */}
-        <div className="grid grid-cols-3 gap-2 border border-[var(--border-strong)] bg-[var(--bg-canvas)] p-2.5 text-center font-tabular-mono">
+        <div className="grid grid-cols-1 min-[360px]:grid-cols-3 gap-2 border border-[var(--border-strong)] bg-[var(--bg-canvas)] p-2.5 text-center font-tabular-mono w-full sm:w-auto [&>*]:min-w-0">
           <div className="px-2">
             <span className="text-[10px] uppercase text-[var(--text-muted)] block">
               Volume ∑ΔV
@@ -575,7 +575,7 @@ export function TripleVoxelDensityLab() {
               {voxelData.totalVolume.toFixed(4)}
             </span>
           </div>
-          <div className="px-2 border-x border-[var(--border-subtle)]">
+          <div className="px-2 min-[360px]:border-x border-[var(--border-subtle)]">
             <span className="text-[10px] uppercase text-[var(--text-muted)] block">
               Total Mass M
             </span>
@@ -606,8 +606,8 @@ export function TripleVoxelDensityLab() {
       {/* Main Split Workspace */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 items-stretch">
         {/* Left: 3D Voxel & Center of Mass Viewport */}
-        <figure className="lg:col-span-7 border border-[var(--border-subtle)] bg-[#1E1F22] flex flex-col justify-between relative">
-          <div className="absolute top-2.5 left-2.5 z-10 px-2.5 py-1 bg-[#25272C] border border-[#383B43] text-[11px] font-tabular-mono text-[#FFFBE4] flex items-center gap-3">
+        <figure className="lg:col-span-7 min-w-0 border border-[var(--border-subtle)] bg-[#1E1F22] flex flex-col justify-between relative">
+          <div className="absolute top-2 left-2 right-2 sm:top-2.5 sm:left-2.5 sm:right-auto max-w-[calc(100%-1rem)] z-10 px-2.5 py-1 bg-[#25272C] border border-[#383B43] text-[11px] font-tabular-mono text-[#FFFBE4] flex flex-wrap items-center gap-x-3 gap-y-1">
             <span>3D Voxel Lattice ΔV = Δx Δy Δz</span>
             <span className="text-[#FBEAA4]">● Center of Mass</span>
           </div>
@@ -625,14 +625,14 @@ export function TripleVoxelDensityLab() {
         </figure>
 
         {/* Right: Controls & Engineering Context */}
-        <div className="lg:col-span-5 flex flex-col justify-between gap-3">
+        <div className="lg:col-span-5 min-w-0 flex flex-col justify-between gap-3">
           {/* Solid & Density Selectors */}
           <div className="border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-3 space-y-2">
             <div className="space-y-1">
               <span className="text-[11px] font-tabular-mono uppercase text-[var(--text-muted)] block">
                 1. 3D Solid Domain Presets
               </span>
-              <div className="grid grid-cols-3 gap-1">
+              <div className="grid grid-cols-1 min-[360px]:grid-cols-3 gap-1 [&>*]:min-w-0">
                 {SOLID_REGION_PRESETS.map((s) => (
                   <button
                     key={s.id}

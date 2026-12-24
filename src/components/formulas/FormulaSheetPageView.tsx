@@ -59,7 +59,7 @@ export function FormulaSheetPageView({ sheet }: FormulaSheetPageViewProps) {
         <div className="print-hide flex flex-wrap items-center justify-between gap-4 border-b border-[var(--border-subtle)] pb-2.5">
         <nav
           aria-label="Breadcrumb"
-          className="flex flex-wrap items-center gap-1.5 text-xs font-tabular-mono text-[var(--text-muted)]"
+          className="flex flex-wrap items-center gap-1.5 text-xs font-tabular-mono text-[var(--text-muted)] min-w-0"
         >
           <SafeLink href="/" className="hover:text-[var(--text-primary)]">
             wanna math
@@ -74,18 +74,18 @@ export function FormulaSheetPageView({ sheet }: FormulaSheetPageViewProps) {
           </span>
         </nav>
 
-        <div className="flex flex-wrap items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2 min-w-0 max-w-full">
           <FormulaPrintButton sheetTitle={sheet.shortTitle} />
           <SafeLink
             href={sheet.backChapterRoute}
-            className="inline-flex items-center gap-2 px-3.5 py-2 border border-[var(--border-strong)] bg-[var(--bg-panel)] hover:bg-[var(--bg-panel-elevated)] text-xs font-tabular-mono font-medium text-[var(--text-primary)] transition-colors shrink-0"
+            className="inline-flex items-center gap-2 px-3.5 py-2 border border-[var(--border-strong)] bg-[var(--bg-panel)] hover:bg-[var(--bg-panel-elevated)] text-xs font-tabular-mono font-medium text-[var(--text-primary)] transition-colors max-w-full min-w-0"
           >
             <ArrowLeft
               className="w-3.5 h-3.5 shrink-0"
               style={{ color: accentInk }}
               aria-hidden="true"
             />
-            <span>{sheet.backChapterLabel}</span>
+            <span className="min-w-0">{sheet.backChapterLabel}</span>
           </SafeLink>
         </div>
       </div>
@@ -127,7 +127,7 @@ export function FormulaSheetPageView({ sheet }: FormulaSheetPageViewProps) {
       {sheet.accuracyNotes && sheet.accuracyNotes.length > 0 && (
         <section
           aria-label="Mathematical Rigor and Verification Notes"
-          className="formula-print-card border border-[var(--border-strong)] bg-[var(--bg-panel)] p-5 space-y-3"
+          className="formula-print-card border border-[var(--border-strong)] bg-[var(--bg-panel)] p-5 space-y-3 min-w-0"
         >
           <div className="flex items-center gap-2 text-xs font-tabular-mono uppercase tracking-wider text-[var(--math-ink-sweep)]">
             <AlertCircle className="w-4 h-4 shrink-0" aria-hidden="true" />
@@ -135,7 +135,7 @@ export function FormulaSheetPageView({ sheet }: FormulaSheetPageViewProps) {
           </div>
           <ul className="space-y-2 text-sm font-math-serif text-[var(--text-secondary)] leading-relaxed">
             {sheet.accuracyNotes.map((note, idx) => (
-              <li key={idx} className="flex items-start gap-2">
+              <li key={idx} className="flex items-start gap-2 min-w-0">
                 <span
                   className="font-tabular-mono text-xs mt-1 shrink-0"
                   style={{ color: accentInk }}
@@ -143,7 +143,7 @@ export function FormulaSheetPageView({ sheet }: FormulaSheetPageViewProps) {
                 >
                   •
                 </span>
-                <span>
+                <span className="min-w-0">
                   <MathRichText text={note} />
                 </span>
               </li>
@@ -155,18 +155,18 @@ export function FormulaSheetPageView({ sheet }: FormulaSheetPageViewProps) {
       {/* Quick Section Jump Bar */}
       <nav
         aria-label="Formula sections"
-        className="print-hide border border-[var(--border-subtle)] bg-[var(--bg-panel)] p-4 space-y-2.5"
+        className="print-hide border border-[var(--border-subtle)] bg-[var(--bg-panel)] p-4 space-y-2.5 min-w-0"
       >
         <div className="flex items-center gap-2 text-xs font-tabular-mono uppercase tracking-wider text-[var(--text-muted)]">
-          <Hash className="w-3.5 h-3.5" style={{ color: accentInk }} aria-hidden="true" />
+          <Hash className="w-3.5 h-3.5 shrink-0" style={{ color: accentInk }} aria-hidden="true" />
           <span>Jump to Formula Section</span>
         </div>
-        <div className="flex flex-wrap gap-2">
+        <div className="flex flex-wrap gap-2 min-w-0">
           {sheet.sections.map((section) => (
             <a
               key={section.id}
               href={`#${section.id}`}
-              className="px-3 py-1.5 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] hover:border-[var(--border-strong)] text-xs font-sans text-[var(--text-primary)] transition-colors"
+              className="px-3 py-1.5 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] hover:border-[var(--border-strong)] text-xs font-sans text-[var(--text-primary)] transition-colors max-w-full"
             >
               {section.title}
             </a>
@@ -217,9 +217,9 @@ export function FormulaSheetPageView({ sheet }: FormulaSheetPageViewProps) {
                     return (
                       <article
                         key={idx}
-                        className="formula-print-card border border-[var(--border-subtle)] bg-[var(--bg-panel)] p-4 flex flex-col justify-between gap-3"
+                        className="formula-print-card border border-[var(--border-subtle)] bg-[var(--bg-panel)] p-4 flex flex-col justify-between gap-3 min-w-0"
                       >
-                        <div className="space-y-2.5">
+                        <div className="space-y-2.5 min-w-0">
                           <div className="flex flex-wrap items-center justify-between gap-2">
                             {entry.label ? (
                               <span
@@ -250,7 +250,7 @@ export function FormulaSheetPageView({ sheet }: FormulaSheetPageViewProps) {
                               <span role="status" className="copy-latex-tip" />
                             </span>
                           </div>
-                          <div className="p-3 bg-[var(--bg-canvas)] border border-[var(--border-subtle)] text-[var(--text-primary)] overflow-x-auto">
+                          <div className="p-3 bg-[var(--bg-canvas)] border border-[var(--border-subtle)] text-[var(--text-primary)] overflow-x-auto min-w-0">
                             <KaTeXMath math={entry.latex} block />
                           </div>
                         </div>
@@ -284,7 +284,7 @@ export function FormulaSheetPageView({ sheet }: FormulaSheetPageViewProps) {
                   {section.examples.map((ex, idx) => (
                     <article
                       key={idx}
-                      className="formula-print-card border border-[var(--border-strong)] bg-[var(--bg-panel)] p-5 space-y-3"
+                      className="formula-print-card border border-[var(--border-strong)] bg-[var(--bg-panel)] p-5 space-y-3 min-w-0"
                     >
                       <h3
                         className="font-math-serif text-lg font-semibold"
@@ -292,13 +292,13 @@ export function FormulaSheetPageView({ sheet }: FormulaSheetPageViewProps) {
                       >
                         Worked Example: {ex.title}
                       </h3>
-                      <div className="space-y-2">
+                      <div className="space-y-2 min-w-0">
                         {ex.stepsLatex.map((step, sIdx) => {
                           const stepCopyId = `latex-${section.id}-ex-${idx}-s-${sIdx}`;
                           return (
                             <div
                               key={sIdx}
-                              className="relative flex items-start justify-between gap-2 p-3 bg-[var(--bg-canvas)] border border-[var(--border-subtle)] text-[var(--text-primary)] overflow-x-auto"
+                              className="relative flex items-start justify-between gap-2 p-3 bg-[var(--bg-canvas)] border border-[var(--border-subtle)] text-[var(--text-primary)] overflow-x-auto min-w-0"
                             >
                               <div className="min-w-0 flex-1 overflow-x-auto">
                                 <KaTeXMath math={step} block />
@@ -336,11 +336,11 @@ export function FormulaSheetPageView({ sheet }: FormulaSheetPageViewProps) {
 
               {/* Reference Table */}
               {section.table && (
-                <div className="formula-print-card border border-[var(--border-strong)] bg-[var(--bg-panel)] p-4 space-y-3">
+                <div className="formula-print-card border border-[var(--border-strong)] bg-[var(--bg-panel)] p-4 space-y-3 min-w-0">
                   <h3 className="font-math-serif text-base font-semibold text-[var(--text-primary)]">
                     {section.table.title}
                   </h3>
-                  <div className="overflow-x-auto">
+                  <div className="overflow-x-auto min-w-0">
                     <table className="w-full text-left border-collapse text-sm">
                       <thead>
                         <tr className="border-b border-[var(--border-strong)] bg-[var(--bg-canvas)]">
@@ -379,10 +379,10 @@ export function FormulaSheetPageView({ sheet }: FormulaSheetPageViewProps) {
 
               {/* Bulleted Notes */}
               {section.bulletNotes && section.bulletNotes.length > 0 && (
-                <div className="border border-[var(--border-subtle)] bg-[var(--bg-panel)] p-5">
+                <div className="border border-[var(--border-subtle)] bg-[var(--bg-panel)] p-5 min-w-0">
                   <ul className="space-y-2.5 text-sm font-math-serif text-[var(--text-secondary)] leading-relaxed">
                     {section.bulletNotes.map((item, bIdx) => (
-                      <li key={bIdx} className="flex items-start gap-2.5">
+                      <li key={bIdx} className="flex items-start gap-2.5 min-w-0">
                         <span
                           className="font-tabular-mono text-xs mt-1 shrink-0"
                           style={{ color: secInk }}
@@ -390,7 +390,7 @@ export function FormulaSheetPageView({ sheet }: FormulaSheetPageViewProps) {
                         >
                           →
                         </span>
-                        <span>
+                        <span className="min-w-0">
                           <MathRichText text={item} />
                         </span>
                       </li>
@@ -443,9 +443,9 @@ export function FormulaSheetPageView({ sheet }: FormulaSheetPageViewProps) {
               <SafeLink
                 key={rel.slug}
                 href={`/formulas/${rel.slug}`}
-                className="p-4 border border-[var(--border-subtle)] hover:border-[var(--border-strong)] bg-[var(--bg-panel)] flex flex-col justify-between gap-2 transition-colors"
+                className="p-4 border border-[var(--border-subtle)] hover:border-[var(--border-strong)] bg-[var(--bg-panel)] flex flex-col justify-between gap-2 transition-colors min-w-0"
               >
-                <div className="space-y-1">
+                <div className="space-y-1 min-w-0">
                   <div className="flex items-center justify-between text-xs font-tabular-mono">
                     <span style={{ color: relInk }}>{rel.shortTitle}</span>
                     <FileText

@@ -177,11 +177,11 @@ export function MathExpressionInput({
       )}
 
       {/* Compact Inline Input + Inline KaTeX Preview */}
-      <div className="grid grid-cols-1 md:grid-cols-12 gap-2 items-stretch">
+      <div className="grid grid-cols-1 md:grid-cols-12 gap-2 items-stretch min-w-0">
         <div
           className={`${
             compact ? "md:col-span-12" : "md:col-span-7"
-          } flex items-stretch gap-1.5`}
+          } min-w-0 flex items-stretch gap-1.5`}
         >
           {prefixLatex && (
             <div className="px-2 py-1 border border-[var(--border-subtle)] bg-[var(--bg-panel)] text-xs flex items-center shrink-0 text-[var(--text-secondary)]">
@@ -211,7 +211,7 @@ export function MathExpressionInput({
                 ? hintId
                 : undefined
             }
-            className={`w-full px-2.5 py-1 text-sm font-tabular-mono bg-[var(--bg-panel)] text-[var(--text-primary)] border focus:outline-none transition-colors ${
+            className={`flex-1 min-w-0 w-full px-2.5 py-1 text-sm font-tabular-mono bg-[var(--bg-panel)] text-[var(--text-primary)] border focus:outline-none transition-colors ${
               showError
                 ? "border-[var(--math-ink-upper)]"
                 : "border-[var(--border-strong)] focus:border-[var(--math-ink-x)]"
@@ -241,7 +241,7 @@ export function MathExpressionInput({
         <div
           className={`${
             compact ? "md:col-span-12" : "md:col-span-5"
-          } px-2.5 py-1 border border-[var(--border-subtle)] bg-[var(--bg-panel)] flex items-center text-xs text-[var(--text-primary)] overflow-x-auto`}
+          } min-w-0 px-2.5 py-1 border border-[var(--border-subtle)] bg-[var(--bg-panel)] flex items-center text-xs text-[var(--text-primary)] overflow-x-auto`}
         >
           <KaTeXMath
             math={

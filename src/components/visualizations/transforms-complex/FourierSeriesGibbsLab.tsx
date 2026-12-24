@@ -222,7 +222,7 @@ export function FourierSeriesGibbsLab() {
             </p>
             <p className="mt-1 font-serif text-sm text-[#D6DAE2]">{preset.description}</p>
           </div>
-          <div className="flex flex-col items-start lg:items-end gap-2">
+          <div className="flex flex-col items-start lg:items-end gap-2 min-w-0 max-w-full">
             <LabShareExportBar
               labId="fourier-gibbs"
               exportBaseName="fourier-series-gibbs"
@@ -253,7 +253,7 @@ export function FourierSeriesGibbsLab() {
           </div>
         </div>
 
-        <div className="mt-4 grid gap-3 md:grid-cols-3">
+        <div className="mt-4 grid gap-3 md:grid-cols-3 [&>*]:min-w-0">
           <label className="rounded-lg border border-[#35383F] bg-[#1E1F22] p-3">
             <div className="flex justify-between font-mono text-xs text-[#FBEAA4]">
               <span>Harmonic Cutoff N</span>
@@ -318,7 +318,7 @@ export function FourierSeriesGibbsLab() {
 
       {/* Main Dual View: Waveform Overlay + Epicycle / Spectrum */}
       <div className="grid gap-5 lg:grid-cols-3">
-        <div className="rounded-xl border border-[#35383F] bg-[#26282C] p-4 lg:col-span-2">
+        <div className="rounded-xl border border-[#35383F] bg-[#26282C] p-4 lg:col-span-2 min-w-0">
           <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
             <div>
               <h3 className="font-sans text-sm font-semibold text-[#F6F0D0]">
@@ -389,7 +389,7 @@ export function FourierSeriesGibbsLab() {
         </div>
 
         {/* Right: Epicycle Vector Chain + Harmonic Spectrum */}
-        <div className="space-y-4">
+        <div className="space-y-4 min-w-0">
           <div className="rounded-xl border border-[#35383F] bg-[#26282C] p-4">
             <h3 className="font-sans text-xs font-semibold uppercase tracking-wider text-[#28B7B8]">
               Rotating Epicycles (Top 14 Modes)
@@ -478,7 +478,7 @@ export function FourierSeriesGibbsLab() {
         </div>
       </div>
 
-      <div className="rounded-xl border border-[#35383F] bg-[#26282C] p-4">
+      <div className="rounded-xl border border-[#35383F] bg-[#26282C] p-4 overflow-x-auto min-w-0">
         <KaTeXMath block math={preset.formulaLatex} />
       </div>
     </div>

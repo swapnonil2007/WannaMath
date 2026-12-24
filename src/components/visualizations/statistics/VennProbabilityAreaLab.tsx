@@ -533,7 +533,7 @@ export function VennProbabilityAreaLab() {
           </div>
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-3.5">
-            <div className="lg:col-span-7 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-3">
+            <div className="lg:col-span-7 min-w-0 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-3">
               <svg
                 viewBox="0 0 420 230"
                 role="img"
@@ -596,7 +596,7 @@ export function VennProbabilityAreaLab() {
               </svg>
             </div>
 
-            <div className="lg:col-span-5 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-3 space-y-2.5 text-xs font-tabular-mono tabular-nums">
+            <div className="lg:col-span-5 min-w-0 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-3 space-y-2.5 text-xs font-tabular-mono tabular-nums">
               <div className="grid grid-cols-2 gap-2">
                 <div className="p-2 border border-[var(--border-subtle)] bg-[var(--bg-panel)]">
                   <div className="text-[10px] text-[var(--math-ink-x)]">P(A) = |A|/|Ω|</div>
@@ -888,7 +888,7 @@ export function VennProbabilityAreaLab() {
       </div>
 
       {/* Dual Synchronized Canvases: Venn Diagram + Exact Unit-Square Sample Space */}
-      <div className="grid grid-cols-1 xl:grid-cols-2 gap-3.5">
+      <div className="grid grid-cols-1 xl:grid-cols-2 gap-3.5 [&>*]:min-w-0">
         {/* Left SVG: Classic Venn Circles with Boolean Region Highlight */}
         <div className="border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-3 space-y-2">
           <div className="flex flex-wrap items-center justify-between gap-2 text-xs font-tabular-mono">
@@ -1304,7 +1304,7 @@ export function VennProbabilityAreaLab() {
       </div>
 
       {/* Bottom Readout Cards: Inclusion-Exclusion + Independence Verdict */}
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-3">
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-3 [&>*]:min-w-0">
         <div className="p-2.5 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] space-y-1.5">
           <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] font-tabular-mono tabular-nums">
             <span className="uppercase tracking-wider text-[var(--math-ink-x)]">
@@ -1314,7 +1314,7 @@ export function VennProbabilityAreaLab() {
               P(A∪B) = {fmt(pA, 2)} + {fmt(pB, 2)} − {fmt(clampedPAB, 3)} = {fmt(pUnion, 3)}
             </span>
           </div>
-          <div className="grid grid-cols-4 gap-2 text-center text-xs font-tabular-mono tabular-nums">
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 text-center text-xs font-tabular-mono tabular-nums">
             <div className="p-1.5 border border-[var(--border-subtle)] bg-[var(--bg-panel)]">
               <div className="text-[10px] text-[var(--text-muted)]">A \ B</div>
               <div className="font-semibold text-[var(--math-ink-x)]">{fmt(pAOnly, 3)}</div>

@@ -173,7 +173,7 @@ export function ConvolutionFlipSlideLab() {
       </div>
 
       {/* Canvas-Adjacent Transport & Time Shift Toolbar */}
-      <div className="grid gap-3 md:grid-cols-3 rounded-xl border border-[#35383F] bg-[#26282C] p-2.5">
+      <div className="grid gap-3 md:grid-cols-3 rounded-xl border border-[#35383F] bg-[#26282C] p-2.5 [&>*]:min-w-0">
         <div className="rounded-lg border border-[#35383F] bg-[#1E1F22] px-3 py-2 md:col-span-2">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <span className="font-mono text-xs text-[#FBEAA4]">
@@ -212,7 +212,7 @@ export function ConvolutionFlipSlideLab() {
       </div>
 
       {/* Synchronized Left (τ sliding) + Right (Output y(t)) */}
-      <div className="grid gap-4 lg:grid-cols-2">
+      <div className="grid gap-4 lg:grid-cols-2 [&>*]:min-w-0">
         <div className="rounded-xl border border-[#35383F] bg-[#26282C] p-3">
           <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
             <div>
@@ -339,12 +339,12 @@ export function ConvolutionFlipSlideLab() {
       </div>
 
       {/* Time-Frequency Duality Formula Strip */}
-      <div className="grid gap-3 md:grid-cols-3">
+      <div className="grid gap-3 md:grid-cols-3 [&>*]:min-w-0">
         <div className="rounded-xl border border-[#35383F] bg-[#26282C] p-2.5">
           <span className="font-sans text-[11px] font-semibold uppercase tracking-wider text-[#8D9FCE] block">
             Input Signal x(τ)
           </span>
-          <div className="mt-1 text-xs text-[#F6F0D0]">
+          <div className="mt-1 overflow-x-auto min-w-0 text-xs text-[#F6F0D0]">
             <KaTeXMath block math={preset.xLabelLatex} />
           </div>
         </div>
@@ -352,7 +352,7 @@ export function ConvolutionFlipSlideLab() {
           <span className="font-sans text-[11px] font-semibold uppercase tracking-wider text-[#96B898] block">
             Impulse Kernel h(τ)
           </span>
-          <div className="mt-1 text-xs text-[#F6F0D0]">
+          <div className="mt-1 overflow-x-auto min-w-0 text-xs text-[#F6F0D0]">
             <KaTeXMath block math={preset.hLabelLatex} />
           </div>
         </div>
@@ -360,7 +360,7 @@ export function ConvolutionFlipSlideLab() {
           <span className="font-sans text-[11px] font-semibold uppercase tracking-wider text-[#28B7B8] block">
             Laplace Convolution Theorem
           </span>
-          <div className="mt-1 overflow-x-auto text-xs text-[#F6F0D0]">
+          <div className="mt-1 overflow-x-auto min-w-0 text-xs text-[#F6F0D0]">
             <KaTeXMath block math={preset.sDomainLatex} />
           </div>
         </div>

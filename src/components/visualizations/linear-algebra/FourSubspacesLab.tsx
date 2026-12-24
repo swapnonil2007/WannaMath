@@ -190,12 +190,12 @@ export function FourSubspacesLab() {
       </div>
 
       {/* Controls: 2x2 Matrix & Nullspace Fiber Scrubber */}
-      <div className="border-b border-[var(--border-subtle)] px-6 py-4 bg-[var(--bg-canvas)] grid grid-cols-1 md:grid-cols-12 gap-4 items-center">
-        <div className="md:col-span-5 p-3 border border-[var(--border-subtle)] bg-[var(--bg-panel)] space-y-2">
+      <div className="border-b border-[var(--border-subtle)] px-4 sm:px-6 py-4 bg-[var(--bg-canvas)] grid grid-cols-1 md:grid-cols-12 gap-4 items-center">
+        <div className="md:col-span-5 min-w-0 p-3 border border-[var(--border-subtle)] bg-[var(--bg-panel)] space-y-2">
           <span className="text-[11px] font-tabular-mono uppercase tracking-wider text-[var(--text-secondary)] block">
             2×2 Matrix A Entries [[a, b], [c, d]]
           </span>
-          <div className="grid grid-cols-4 gap-2">
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
             {[
               { lbl: "a", val: a, set: setA },
               { lbl: "b", val: b, set: setB },
@@ -219,7 +219,7 @@ export function FourSubspacesLab() {
           </div>
         </div>
 
-        <div className="md:col-span-7 p-3 border border-[var(--border-subtle)] bg-[var(--bg-panel)] space-y-2">
+        <div className="md:col-span-7 min-w-0 p-3 border border-[var(--border-subtle)] bg-[var(--bg-panel)] space-y-2">
           <div className="flex flex-wrap items-center justify-between gap-2 text-xs font-tabular-mono">
             <span className="text-[var(--math-ink-upper)] flex items-center gap-1.5">
               <Split className="w-3.5 h-3.5" aria-hidden="true" />
@@ -253,7 +253,7 @@ export function FourSubspacesLab() {
       {/* Dual Domain & Codomain Planes */}
       <div className="grid grid-cols-1 lg:grid-cols-12">
         {/* Domain Plane R^2 */}
-        <div className="lg:col-span-6 border-b lg:border-b-0 lg:border-r border-[var(--border-subtle)] p-5 space-y-3 bg-[var(--bg-canvas)]">
+        <div className="lg:col-span-6 min-w-0 border-b lg:border-b-0 lg:border-r border-[var(--border-subtle)] p-4 sm:p-5 space-y-3 bg-[var(--bg-canvas)]">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <span className="text-xs font-tabular-mono uppercase tracking-wider text-[var(--math-ink-x)]">
               Domain ℝ²: Row Space ℛ(Aᵀ) ⊥ Nullspace 𝒩(A)
@@ -375,7 +375,7 @@ export function FourSubspacesLab() {
         </div>
 
         {/* Codomain Plane R^2 */}
-        <div className="lg:col-span-6 p-5 space-y-3 bg-[var(--bg-panel)]">
+        <div className="lg:col-span-6 min-w-0 p-4 sm:p-5 space-y-3 bg-[var(--bg-panel)]">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <span className="text-xs font-tabular-mono uppercase tracking-wider text-[var(--math-ink-y)] flex items-center gap-1.5">
               <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />

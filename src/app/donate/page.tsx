@@ -105,7 +105,7 @@ export default function DonatePage() {
       {/* 2. Primary Support Panels (GitHub Sponsors + Razorpay India Checkout) */}
       <section aria-label="Choose a support method">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-          <article className="border border-[var(--border-strong)] border-l-4 border-l-[var(--math-ink-z)] bg-[var(--bg-panel)] p-6 sm:p-8 flex flex-col justify-between gap-6">
+          <article className="min-w-0 border border-[var(--border-strong)] border-l-4 border-l-[var(--math-ink-z)] bg-[var(--bg-panel)] p-6 sm:p-8 flex flex-col justify-between gap-6">
             <div className="space-y-3">
               <span className="font-tabular-mono text-[11px] uppercase tracking-wider text-[var(--math-ink-x)] inline-block px-2.5 py-1 border border-[var(--border-subtle)] bg-[var(--bg-canvas)]">
                 0% PLATFORM FEE ON PERSONAL SPONSORSHIPS · ONE-TIME OR MONTHLY
@@ -130,7 +130,7 @@ export default function DonatePage() {
                 href={SUPPORT_CONFIG.githubSponsorsUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="min-h-[44px] px-6 py-3 border border-[var(--border-strong)] bg-[#8D9FCE] text-[#1E1F22] hover:opacity-95 font-tabular-mono text-xs sm:text-sm font-semibold inline-flex items-center gap-2 transition-opacity whitespace-nowrap"
+                className="min-h-[44px] max-w-full px-6 py-3 border border-[var(--border-strong)] bg-[#8D9FCE] text-[#1E1F22] hover:opacity-95 font-tabular-mono text-xs sm:text-sm font-semibold inline-flex flex-wrap items-center justify-center gap-2 transition-opacity"
               >
                 <Heart className="w-4 h-4 shrink-0" aria-hidden="true" />
                 <span>Sponsor on GitHub</span>
@@ -165,7 +165,7 @@ export default function DonatePage() {
           {SUPPORT_CONFIG.pillars.map((pillar) => (
             <article
               key={pillar.id}
-              className="border-r border-b border-[var(--border-strong)] bg-[var(--bg-panel)] p-5 flex flex-col gap-3"
+              className="min-w-0 border-r border-b border-[var(--border-strong)] bg-[var(--bg-panel)] p-5 flex flex-col gap-3"
             >
               <div className="flex items-center justify-between gap-2">
                 <span
@@ -208,7 +208,7 @@ export default function DonatePage() {
             {SUPPORT_CONFIG.patrons.map((patron, idx) => (
               <div
                 key={`${patron.name}-${patron.handle ?? idx}`}
-                className="border-r border-b border-[var(--border-subtle)] bg-[var(--bg-panel)] p-4 space-y-1.5"
+                className="min-w-0 border-r border-b border-[var(--border-subtle)] bg-[var(--bg-panel)] p-4 space-y-1.5"
               >
                 <div className="flex items-baseline justify-between gap-2">
                   {patron.url ? (

@@ -190,37 +190,31 @@ export function Navbar({
 
   return (
     <header className="sticky top-0 z-50 border-b border-[var(--border-subtle)] bg-[var(--bg-panel)]">
-      <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 min-h-16 py-2 sm:py-0 sm:h-16 flex items-center justify-between gap-2 sm:gap-3 lg:gap-4">
-        {/* Left Cluster: 1. Brand Logo/Name/Tagline, 2. 6-Volume TOC & Statistics TOC, 3–4. Syllabus Matrix & About */}
-        <div className="flex flex-wrap sm:flex-nowrap items-center gap-2 sm:gap-3 lg:gap-3.5 min-w-0">
-          <SafeLink
-            href="/"
-            className="flex items-center gap-2.5 sm:gap-3 min-w-0 shrink sm:shrink-0 group"
-          >
-            <WannaMathLogo className="w-8 h-8 sm:w-9 sm:h-9" />
-            <div className="min-w-0 flex flex-col justify-center">
-              <span className="font-math-serif text-base sm:text-xl font-semibold tracking-tight text-[var(--text-primary)] block leading-none">
-                {BRAND_DISPLAY_NAME}
-              </span>
-              <span className="text-[10px] sm:text-[11px] font-sans font-medium tracking-normal text-[var(--text-muted)] block mt-0.5 leading-[1.2] sm:whitespace-nowrap">
-                {BRAND_TAGLINE}
-              </span>
-            </div>
-          </SafeLink>
-
-          <span
-            className="hidden sm:block h-6 w-px bg-[var(--border-subtle)] shrink-0"
-            aria-hidden="true"
-          />
-
-          <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
-            <TextbookSidebar volumes={tocVolumes} />
-            <StatisticsSidebar volume={statisticsVolume} />
+      <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 min-h-16 py-2 sm:py-0 sm:h-16 flex flex-wrap sm:flex-nowrap items-center justify-between gap-x-2 gap-y-2 sm:gap-3 lg:gap-4">
+        {/* Row 1 Left: Brand Logo/Name/Tagline */}
+        <SafeLink
+          href="/"
+          className="order-1 min-w-0 flex-1 sm:flex-initial sm:shrink-0 flex items-center gap-2.5 sm:gap-3 group"
+        >
+          <WannaMathLogo className="w-8 h-8 sm:w-9 sm:h-9 shrink-0" />
+          <div className="min-w-0 flex flex-col justify-center">
+            <span className="font-math-serif text-base sm:text-xl font-semibold tracking-tight text-[var(--text-primary)] block leading-none">
+              {BRAND_DISPLAY_NAME}
+            </span>
+            <span className="text-[10px] sm:text-[11px] font-sans font-medium tracking-normal text-[var(--text-muted)] block mt-0.5 leading-[1.2] sm:whitespace-nowrap">
+              {BRAND_TAGLINE}
+            </span>
           </div>
+        </SafeLink>
+
+        {/* Row 2 Mobile / Row 1 Center Desktop: TOC Drawers & Primary Navigation */}
+        <div className="order-3 sm:order-2 sm:mr-auto w-full sm:w-auto flex flex-wrap sm:flex-nowrap items-center gap-1.5 sm:gap-2 lg:gap-3.5 pt-2 border-t border-[var(--border-subtle)] sm:pt-0 sm:border-t-0 sm:pl-3 sm:border-l min-w-0">
+          <TextbookSidebar volumes={tocVolumes} />
+          <StatisticsSidebar volume={statisticsVolume} />
 
           <nav
             aria-label="Primary"
-            className="hidden md:flex items-center gap-1 pl-2.5 lg:pl-3 border-l border-[var(--border-subtle)]"
+            className="hidden md:flex items-center gap-1 pl-2.5 lg:pl-3 border-l border-[var(--border-subtle)] min-w-0"
           >
             <ul className="flex items-center gap-1">
               {navLinks.map((item) => {
@@ -256,8 +250,8 @@ export function Navbar({
           </nav>
         </div>
 
-        {/* Right Cluster: Quick Search, Dark/Light Mode Toggle & Mobile Drawer */}
-        <div className="flex items-center gap-2 sm:gap-2.5 shrink-0">
+        {/* Row 1 Right: Quick Search, Dark/Light Mode Toggle & Mobile Drawer */}
+        <div className="order-2 sm:order-3 flex items-center gap-2 sm:gap-2.5 shrink-0">
           <NavbarSearch
             tocVolumes={tocVolumes}
             statisticsVolume={statisticsVolume}
@@ -314,7 +308,7 @@ export function Navbar({
         <nav
           id={mobileMenuId}
           aria-label="Primary"
-          className="md:hidden border-t border-[var(--border-subtle)] bg-[var(--bg-panel)] px-4 py-3 space-y-2"
+          className="md:hidden border-t border-[var(--border-subtle)] bg-[var(--bg-panel)] px-4 py-3 space-y-2 max-h-[calc(100dvh-7.5rem)] overflow-y-auto overscroll-y-contain"
         >
           <ul className="space-y-1">
             {navLinks.map((item) => {

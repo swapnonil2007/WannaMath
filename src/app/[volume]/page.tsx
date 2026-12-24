@@ -90,7 +90,7 @@ export default async function VolumePage({
 
       {/* Volume Header */}
       <section className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-        <div className="lg:col-span-8 flex flex-col sm:flex-row sm:items-center justify-between gap-6">
+        <div className="lg:col-span-8 min-w-0 flex flex-col sm:flex-row sm:items-center justify-between gap-6">
           <div className="space-y-4 min-w-0 flex-1">
             <div className="flex flex-wrap items-center gap-2.5">
               <span
@@ -122,7 +122,7 @@ export default async function VolumePage({
         </div>
 
         {/* Engineering Applications Card */}
-        <div className="lg:col-span-4 border border-[var(--border-strong)] bg-[var(--bg-panel)] p-5 space-y-3">
+        <div className="lg:col-span-4 min-w-0 border border-[var(--border-strong)] bg-[var(--bg-panel)] p-5 space-y-3">
           <div className="flex items-center gap-2 text-xs font-tabular-mono uppercase tracking-wider text-[var(--text-muted)] border-b border-[var(--border-subtle)] pb-2">
             <Cpu
               className="w-3.5 h-3.5"
@@ -145,7 +145,7 @@ export default async function VolumePage({
 
       {/* Modules & Chapters Directory */}
       <section className="space-y-8">
-        <div className="flex items-center justify-between border-b border-[var(--border-subtle)] pb-3">
+        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border-subtle)] pb-3">
           <h2 className="font-math-serif text-2xl sm:text-3xl font-semibold text-[var(--text-primary)] flex items-center gap-2.5">
             <BookOpen
               className="w-6 h-6"
@@ -176,7 +176,7 @@ export default async function VolumePage({
                 }`}
               >
                 <div className="flex flex-wrap items-start justify-between gap-4 border-b border-[var(--border-subtle)] pb-4">
-                  <div className="space-y-1 max-w-3xl">
+                  <div className="space-y-1 max-w-3xl min-w-0">
                     <div className="flex items-center gap-2">
                       <span
                         className="px-2 py-0.5 text-xs font-tabular-mono font-semibold border border-[var(--border-subtle)] bg-[var(--bg-canvas)]"
@@ -219,7 +219,7 @@ export default async function VolumePage({
                     return (
                       <article
                         key={chapter.id}
-                        className="border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-4 flex flex-col justify-between gap-3"
+                        className="min-w-0 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-4 flex flex-col justify-between gap-3"
                       >
                         <div className="space-y-2">
                           <div className="flex items-center justify-between gap-2">
@@ -261,7 +261,7 @@ export default async function VolumePage({
                             </div>
                           )}
 
-                          <div className="flex items-center justify-between gap-2">
+                          <div className="flex flex-wrap items-center justify-between gap-2">
                             <span className="text-[11px] font-tabular-mono text-[var(--text-muted)] flex items-center gap-1 min-w-0">
                               <Layers className="w-3 h-3 shrink-0" aria-hidden="true" />
                               <span className="truncate">
@@ -303,7 +303,7 @@ export default async function VolumePage({
       </section>
 
       {/* Quiet Botanical Colophon Strip */}
-      <div className="pt-4 border-t border-[var(--border-subtle)] flex items-center justify-between gap-4 text-xs font-math-serif text-[var(--text-muted)]">
+      <div className="pt-4 border-t border-[var(--border-subtle)] flex flex-wrap items-center justify-between gap-4 text-xs font-math-serif text-[var(--text-muted)]">
         <div className="flex items-center gap-3">
           <Doodle
             id={volumeBotanical}

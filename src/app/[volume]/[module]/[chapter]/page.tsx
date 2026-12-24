@@ -214,7 +214,7 @@ function MvtFamilyNav({ activeSlug }: { activeSlug: string }) {
       <span className="text-xs font-tabular-mono uppercase tracking-wider text-[var(--math-ink-sweep)]">
         Theorem Family Navigation
       </span>
-      <div className="flex flex-wrap gap-2">
+      <div className="flex flex-wrap gap-2 min-w-0 max-w-full">
         {MVT_FAMILY_TABS.map((tab) => {
           const active = tab.slug === activeSlug;
           return (
@@ -222,7 +222,7 @@ function MvtFamilyNav({ activeSlug }: { activeSlug: string }) {
               key={tab.slug}
               href={`/single-variable-calculus/differential-calculus/${tab.slug}`}
               aria-current={active ? "page" : undefined}
-              className={`px-3 py-1.5 text-xs font-tabular-mono border transition-colors ${
+              className={`px-3 py-1.5 text-xs font-tabular-mono border transition-colors max-w-full ${
                 active
                   ? "border-[var(--math-ink-sweep)] bg-[var(--bg-canvas)] text-[var(--math-ink-sweep)] font-semibold"
                   : "border-[var(--border-subtle)] bg-[var(--bg-canvas)] text-[var(--text-secondary)] hover:border-[var(--border-strong)] hover:text-[var(--text-primary)]"
@@ -266,7 +266,7 @@ export default async function ChapterPage({
           {/* LHL, RHL & Two-Sided Limit Existence Guide */}
           <section className="border border-[var(--border-subtle)] bg-[var(--bg-panel)] p-6 space-y-6">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[var(--border-subtle)] pb-3">
-              <div>
+              <div className="min-w-0">
                 <span className="text-xs font-tabular-mono uppercase tracking-wider text-[var(--math-ink-x)] block">
                   One-Sided Foundations • LHL &amp; RHL
                 </span>
@@ -277,7 +277,7 @@ export default async function ChapterPage({
               </div>
               <SafeLink
                 href="/formulas/limits"
-                className="px-3.5 py-2 border border-[var(--border-strong)] bg-[var(--bg-canvas)] hover:bg-[var(--bg-panel-elevated)] text-xs font-tabular-mono text-[var(--math-ink-x)] transition-colors shrink-0"
+                className="px-3.5 py-2 border border-[var(--border-strong)] bg-[var(--bg-canvas)] hover:bg-[var(--bg-panel-elevated)] text-xs font-tabular-mono text-[var(--math-ink-x)] transition-colors max-w-full self-start sm:self-auto"
               >
                 See Common Limit Formulas →
               </SafeLink>
@@ -402,7 +402,7 @@ export default async function ChapterPage({
           {/* Algebraic Limit Evaluation Playbook */}
           <section className="border border-[var(--border-strong)] bg-[var(--bg-panel)] p-6 space-y-4">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[var(--border-subtle)] pb-3">
-              <div>
+              <div className="min-w-0">
                 <span className="text-xs font-tabular-mono uppercase tracking-wider text-[var(--math-ink-z)] block">
                   0/0 &amp; ∞/∞ Algebraic Playbook
                 </span>
@@ -410,16 +410,16 @@ export default async function ChapterPage({
                   Resolving Indeterminate Forms Before Plugging In
                 </h2>
               </div>
-              <div className="flex flex-wrap gap-2">
+              <div className="flex flex-wrap gap-2 min-w-0 max-w-full">
                 <SafeLink
                   href="/formulas/limits"
-                  className="px-3 py-1.5 border border-[var(--border-strong)] bg-[var(--bg-canvas)] hover:bg-[var(--bg-panel-elevated)] text-xs font-tabular-mono text-[var(--math-ink-x)] transition-colors"
+                  className="px-3 py-1.5 border border-[var(--border-strong)] bg-[var(--bg-canvas)] hover:bg-[var(--bg-panel-elevated)] text-xs font-tabular-mono text-[var(--math-ink-x)] transition-colors max-w-full"
                 >
                   Open Full Limit Formula Sheet →
                 </SafeLink>
                 <SafeLink
                   href="/single-variable-calculus/limits-continuity/epsilon-delta-limits"
-                  className="px-3 py-1.5 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] hover:border-[var(--border-strong)] text-xs font-tabular-mono text-[var(--math-ink-y)] transition-colors"
+                  className="px-3 py-1.5 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] hover:border-[var(--border-strong)] text-xs font-tabular-mono text-[var(--math-ink-y)] transition-colors max-w-full"
                 >
                   Next: Ch. 1.1.2 Formal ε–δ →
                 </SafeLink>
@@ -819,7 +819,7 @@ export default async function ChapterPage({
           {/* Proof Sketch, Root-Separation Corollary & Counterexamples */}
           <section className="border border-[var(--border-subtle)] bg-[var(--bg-panel)] p-6 space-y-6">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[var(--border-subtle)] pb-3">
-              <div>
+              <div className="min-w-0">
                 <span className="text-xs font-tabular-mono uppercase tracking-wider text-[var(--math-ink-sweep)] block">
                   Formal Proof, Root Separation &amp; Counterexamples
                 </span>
@@ -829,7 +829,7 @@ export default async function ChapterPage({
               </div>
               <SafeLink
                 href="/single-variable-calculus/differential-calculus/lagrange-mean-value-theorem"
-                className="px-3.5 py-2 border border-[var(--border-strong)] bg-[var(--bg-canvas)] hover:bg-[var(--bg-panel-elevated)] text-xs font-tabular-mono text-[var(--math-ink-z)] transition-colors shrink-0"
+                className="px-3.5 py-2 border border-[var(--border-strong)] bg-[var(--bg-canvas)] hover:bg-[var(--bg-panel-elevated)] text-xs font-tabular-mono text-[var(--math-ink-z)] transition-colors max-w-full self-start sm:self-auto"
               >
                 Next: Ch. 1.2.5b Lagrange&apos;s MVT →
               </SafeLink>
@@ -919,7 +919,7 @@ export default async function ChapterPage({
           {/* Auxiliary Rolle Proof, Corollaries & Cusp Counterexample */}
           <section className="border border-[var(--border-subtle)] bg-[var(--bg-panel)] p-6 space-y-6">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[var(--border-subtle)] pb-3">
-              <div>
+              <div className="min-w-0">
                 <span className="text-xs font-tabular-mono uppercase tracking-wider text-[var(--math-ink-z)] block">
                   Proof from Rolle, Key Corollaries &amp; Cusp Trap
                 </span>
@@ -930,7 +930,7 @@ export default async function ChapterPage({
               </div>
               <SafeLink
                 href="/single-variable-calculus/differential-calculus/cauchy-mean-value-theorem"
-                className="px-3.5 py-2 border border-[var(--border-strong)] bg-[var(--bg-canvas)] hover:bg-[var(--bg-panel-elevated)] text-xs font-tabular-mono text-[var(--math-ink-x)] transition-colors shrink-0"
+                className="px-3.5 py-2 border border-[var(--border-strong)] bg-[var(--bg-canvas)] hover:bg-[var(--bg-panel-elevated)] text-xs font-tabular-mono text-[var(--math-ink-x)] transition-colors max-w-full self-start sm:self-auto"
               >
                 Next: Ch. 1.2.5c Cauchy&apos;s MVT →
               </SafeLink>
@@ -1028,7 +1028,7 @@ export default async function ChapterPage({
           {/* Auxiliary H(t), c_f != c_g, Cross vs Ratio, and L'Hopital Derivation */}
           <section className="border border-[var(--border-subtle)] bg-[var(--bg-panel)] p-6 space-y-6">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[var(--border-subtle)] pb-3">
-              <div>
+              <div className="min-w-0">
                 <span className="text-xs font-tabular-mono uppercase tracking-wider text-[var(--math-ink-x)] block">
                   Proof, Ratio Conditions &amp; L&apos;Hôpital Derivation
                 </span>
@@ -1036,16 +1036,16 @@ export default async function ChapterPage({
                   From Parametric Tangents to L&apos;Hôpital&apos;s Rule
                 </h2>
               </div>
-              <div className="flex flex-wrap gap-2">
+              <div className="flex flex-wrap gap-2 min-w-0 max-w-full">
                 <SafeLink
                   href="/formulas/limits#evaluation-techniques"
-                  className="px-3 py-1.5 border border-[var(--border-strong)] bg-[var(--bg-canvas)] hover:bg-[var(--bg-panel-elevated)] text-xs font-tabular-mono text-[var(--math-ink-x)] transition-colors"
+                  className="px-3 py-1.5 border border-[var(--border-strong)] bg-[var(--bg-canvas)] hover:bg-[var(--bg-panel-elevated)] text-xs font-tabular-mono text-[var(--math-ink-x)] transition-colors max-w-full"
                 >
                   See L&apos;Hôpital in Limit Formulas →
                 </SafeLink>
                 <SafeLink
                   href="/single-variable-calculus/integral-calculus/riemann-sums-1d"
-                  className="px-3 py-1.5 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] hover:border-[var(--border-strong)] text-xs font-tabular-mono text-[var(--math-ink-z)] transition-colors"
+                  className="px-3 py-1.5 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] hover:border-[var(--border-strong)] text-xs font-tabular-mono text-[var(--math-ink-z)] transition-colors max-w-full"
                 >
                   Continue to Module 1.3: Integration →
                 </SafeLink>
@@ -1194,7 +1194,7 @@ export default async function ChapterPage({
 
           <section className="border border-[var(--border-strong)] bg-[var(--bg-panel)] p-6 space-y-6">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-[var(--border-subtle)] pb-3">
-              <div>
+              <div className="min-w-0">
                 <span className="text-xs font-tabular-mono uppercase tracking-wider text-[var(--math-ink-sweep)] block">
                   First-Principles Proofs &amp; Geometric Intuition
                 </span>
@@ -1204,7 +1204,7 @@ export default async function ChapterPage({
               </div>
               <SafeLink
                 href="/multivariable-calculus/vector-calculus/vector-fields-divergence-curl"
-                className="px-3 py-1.5 border border-[var(--border-subtle)] hover:border-[var(--math-ink-z)] bg-[var(--bg-canvas)] text-xs font-tabular-mono text-[var(--math-ink-z)] transition-colors shrink-0"
+                className="px-3 py-1.5 border border-[var(--border-subtle)] hover:border-[var(--math-ink-z)] bg-[var(--bg-canvas)] text-xs font-tabular-mono text-[var(--math-ink-z)] transition-colors max-w-full self-start sm:self-auto"
               >
                 Continue to Vector Fields &amp; Del Quartet (3.3.3) →
               </SafeLink>
@@ -1919,7 +1919,7 @@ export default async function ChapterPage({
 
           <section className="border border-[var(--border-strong)] bg-[var(--bg-panel)] p-6 space-y-6">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-[var(--border-subtle)] pb-3">
-              <div>
+              <div className="min-w-0">
                 <span className="text-xs font-tabular-mono uppercase tracking-wider text-[var(--math-ink-sweep)] block">
                   Vector Differential Foundations • Module 3.3.1
                 </span>
@@ -1929,7 +1929,7 @@ export default async function ChapterPage({
               </div>
               <SafeLink
                 href="/multivariable-calculus/vector-calculus/directional-derivatives"
-                className="px-3 py-1.5 border border-[var(--border-subtle)] hover:border-[var(--math-ink-x)] bg-[var(--bg-canvas)] text-xs font-tabular-mono text-[var(--math-ink-x)] transition-colors shrink-0"
+                className="px-3 py-1.5 border border-[var(--border-subtle)] hover:border-[var(--math-ink-x)] bg-[var(--bg-canvas)] text-xs font-tabular-mono text-[var(--math-ink-x)] transition-colors max-w-full self-start sm:self-auto"
               >
                 Continue to Directional Derivatives (3.3.2) →
               </SafeLink>
@@ -1999,7 +1999,7 @@ export default async function ChapterPage({
 
           <section className="border border-[var(--border-strong)] bg-[var(--bg-panel)] p-6 space-y-6">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-[var(--border-subtle)] pb-3">
-              <div>
+              <div className="min-w-0">
                 <span className="text-xs font-tabular-mono uppercase tracking-wider text-[var(--math-ink-x)] block">
                   Directional Rate of Change • Module 3.3.2
                 </span>
@@ -2009,7 +2009,7 @@ export default async function ChapterPage({
               </div>
               <SafeLink
                 href="/multivariable-calculus/vector-calculus/vector-fields-divergence-curl"
-                className="px-3 py-1.5 border border-[var(--border-subtle)] hover:border-[var(--math-ink-z)] bg-[var(--bg-canvas)] text-xs font-tabular-mono text-[var(--math-ink-z)] transition-colors shrink-0"
+                className="px-3 py-1.5 border border-[var(--border-subtle)] hover:border-[var(--math-ink-z)] bg-[var(--bg-canvas)] text-xs font-tabular-mono text-[var(--math-ink-z)] transition-colors max-w-full self-start sm:self-auto"
               >
                 Continue to Vector Fields, Div &amp; Curl (3.3.3) →
               </SafeLink>
@@ -2083,7 +2083,7 @@ export default async function ChapterPage({
           {/* Comprehensive Vector Calculus Explanation Guide */}
           <section className="border border-[var(--border-strong)] bg-[var(--bg-panel)] p-6 space-y-6">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-[var(--border-subtle)] pb-3">
-              <div>
+              <div className="min-w-0">
                 <span className="text-xs font-tabular-mono uppercase tracking-wider text-[var(--math-ink-z)] block">
                   The Del (∇) Operator Quartet &amp; Coordinate-Free Geometry
                 </span>
@@ -2091,16 +2091,16 @@ export default async function ChapterPage({
                   Unifying Gradient, Directional Derivatives, Vector Fields, Divergence &amp; Curl
                 </h2>
               </div>
-              <div className="flex flex-wrap gap-2 shrink-0">
+              <div className="flex flex-wrap gap-2 min-w-0 max-w-full">
                 <SafeLink
                   href="/multivariable-calculus/vector-calculus/gradient-of-scalar-fields"
-                  className="px-3 py-1.5 border border-[var(--border-subtle)] hover:border-[var(--math-ink-sweep)] bg-[var(--bg-canvas)] text-xs font-tabular-mono text-[var(--math-ink-sweep)] transition-colors"
+                  className="px-3 py-1.5 border border-[var(--border-subtle)] hover:border-[var(--math-ink-sweep)] bg-[var(--bg-canvas)] text-xs font-tabular-mono text-[var(--math-ink-sweep)] transition-colors max-w-full"
                 >
                   ← Gradient ∇φ (3.3.1)
                 </SafeLink>
                 <SafeLink
                   href="/multivariable-calculus/vector-calculus/directional-derivatives"
-                  className="px-3 py-1.5 border border-[var(--border-subtle)] hover:border-[var(--math-ink-x)] bg-[var(--bg-canvas)] text-xs font-tabular-mono text-[var(--math-ink-x)] transition-colors"
+                  className="px-3 py-1.5 border border-[var(--border-subtle)] hover:border-[var(--math-ink-x)] bg-[var(--bg-canvas)] text-xs font-tabular-mono text-[var(--math-ink-x)] transition-colors max-w-full"
                 >
                   ← Directional D_û f (3.3.2)
                 </SafeLink>
@@ -4301,7 +4301,7 @@ export default async function ChapterPage({
       {chapter.status !== "published" && (
         <section className="border border-[var(--border-strong)] bg-[var(--bg-panel)] p-6 space-y-4">
           <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border-subtle)] pb-3">
-            <div>
+            <div className="min-w-0">
               <span
                 className="text-xs font-tabular-mono uppercase tracking-wider block"
                 style={{
@@ -4315,7 +4315,7 @@ export default async function ChapterPage({
                 Interactive Laboratory Workspace Scheduled for Buildout
               </h2>
             </div>
-            <span className="px-2.5 py-1 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] text-xs font-tabular-mono text-[var(--math-ink-diff)]">
+            <span className="px-2.5 py-1 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] text-xs font-tabular-mono text-[var(--math-ink-diff)] max-w-full">
               Status: {chapter.status.toUpperCase()}
             </span>
           </div>

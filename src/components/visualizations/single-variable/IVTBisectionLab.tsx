@@ -278,7 +278,7 @@ export function IVTBisectionLab() {
 
       {/* Controls */}
       <div className="grid grid-cols-1 lg:grid-cols-4 gap-3 p-3 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] items-center">
-        <div className="lg:col-span-1">
+        <div className="lg:col-span-1 min-w-0">
           <MathExpressionInput
             label="Function f(x)"
             prefixLatex="f(x) ="
@@ -400,7 +400,7 @@ export function IVTBisectionLab() {
             </span>
           </div>
 
-          <div className="flex items-center gap-1.5">
+          <div className="flex flex-wrap items-center gap-1.5">
             <button
               type="button"
               onClick={() => setBisectionSteps((s) => Math.min(12, s + 1))}
@@ -428,8 +428,8 @@ export function IVTBisectionLab() {
         </div>
 
         {/* Visual + Iteration Table */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 p-3">
-          <div className="lg:col-span-7 space-y-1">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 p-3 min-w-0">
+          <div className="lg:col-span-7 min-w-0 space-y-1">
             <span className="text-xs font-sans font-medium text-[var(--text-primary)] block">
               1. Curve, Target <KaTeXMath math={`y = ${targetN.toFixed(2)}`} />, and Active Bracket
             </span>
@@ -551,11 +551,11 @@ export function IVTBisectionLab() {
           </div>
 
           {/* Iteration Table */}
-          <div className="lg:col-span-5 space-y-1">
+          <div className="lg:col-span-5 min-w-0 space-y-1">
             <span className="text-xs font-sans font-medium text-[var(--text-primary)] block">
               2. Bisection Trace (<KaTeXMath math="\text{width} = \frac{b-a}{2^k}" />)
             </span>
-            <div className="border border-[var(--border-subtle)] bg-[var(--bg-panel)] h-[295px] overflow-y-auto">
+            <div className="border border-[var(--border-subtle)] bg-[var(--bg-panel)] h-[295px] overflow-auto">
               <table className="w-full text-left border-collapse text-xs font-tabular-mono">
                 <thead className="border-b border-[var(--border-subtle)] bg-[var(--bg-canvas)] text-[var(--text-secondary)] sticky top-0">
                   <tr>

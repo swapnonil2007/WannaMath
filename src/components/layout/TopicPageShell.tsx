@@ -81,7 +81,7 @@ export function TopicPageShell({
         <div className="flex flex-wrap lg:flex-nowrap items-center justify-between gap-2.5 border-b border-[var(--border-subtle)] pb-2.5">
         <nav
           aria-label="Breadcrumb"
-          className="flex flex-wrap items-center gap-1.5 text-xs font-sans font-medium text-[var(--text-muted)]"
+          className="flex flex-wrap items-center gap-1.5 text-xs font-sans font-medium text-[var(--text-muted)] min-w-0"
         >
           <SafeLink
             href="/"
@@ -112,7 +112,7 @@ export function TopicPageShell({
         {/* Sibling Chapters Quick Pill Switcher within Current Module */}
         <div
           data-nosnippet=""
-          className="flex flex-wrap items-center gap-1.5 shrink-0"
+          className="flex flex-wrap items-center gap-1.5 w-full lg:w-auto min-w-0 max-w-full"
         >
           {mod.chapters.map((sibling) => {
             const active = sibling.id === chapter.id;
@@ -142,18 +142,18 @@ export function TopicPageShell({
       </div>
 
       {/* Unified Prerequisite & Cross-Volume Context Strip */}
-      <div className="border border-[var(--border-subtle)] bg-[var(--bg-panel)] divide-y divide-[var(--border-subtle)]">
+      <div className="border border-[var(--border-subtle)] bg-[var(--bg-panel)] divide-y divide-[var(--border-subtle)] min-w-0">
         {/* Prerequisite Chips Row */}
-        <div className="flex flex-wrap md:flex-nowrap items-center gap-1.5 px-3 py-1.5 md:overflow-x-auto">
-          <span className="text-xs font-tabular-mono uppercase tracking-wider text-[var(--text-muted)] flex items-center gap-1.5 mr-1 whitespace-nowrap shrink-0">
+        <div className="flex flex-wrap md:flex-nowrap items-center gap-1.5 px-3 py-1.5 md:overflow-x-auto min-w-0">
+          <span className="text-xs font-tabular-mono uppercase tracking-wider text-[var(--text-muted)] flex items-center gap-1.5 mr-1 max-w-full min-w-0 whitespace-normal md:whitespace-nowrap md:shrink-0">
             <GitBranch
-              className="w-3.5 h-3.5 text-[var(--math-ink-grid)]"
+              className="w-3.5 h-3.5 text-[var(--math-ink-grid)] shrink-0"
               aria-hidden="true"
             />
             <span>Prerequisite Chapters:</span>
           </span>
           {prereqs.length === 0 ? (
-            <span className="text-xs font-tabular-mono text-[var(--text-secondary)] px-2 py-0.5 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] whitespace-nowrap">
+            <span className="text-xs font-tabular-mono text-[var(--text-secondary)] px-2 py-0.5 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] max-w-full min-w-0 whitespace-normal md:whitespace-nowrap md:shrink-0">
               Foundational Entry Chapter (No prior chapters required)
             </span>
           ) : (
@@ -161,18 +161,18 @@ export function TopicPageShell({
               <SafeLink
                 key={p.chapter.id}
                 href={p.route}
-                className="px-2 py-0.5 border border-[var(--border-subtle)] hover:border-[var(--border-strong)] bg-[var(--bg-canvas)] text-xs font-sans font-medium text-[var(--text-primary)] flex items-center gap-1.5 transition-colors whitespace-nowrap shrink-0"
+                className="px-2 py-0.5 border border-[var(--border-subtle)] hover:border-[var(--border-strong)] bg-[var(--bg-canvas)] text-xs font-sans font-medium text-[var(--text-primary)] flex items-start md:items-center gap-1.5 transition-colors max-w-full min-w-0 whitespace-normal md:whitespace-nowrap md:shrink-0"
               >
                 <span
-                  className="w-1.5 h-1.5 inline-block shrink-0"
+                  className="w-1.5 h-1.5 inline-block shrink-0 mt-1.5 md:mt-0"
                   style={{
                     backgroundColor:
                       p.chapter.status === "published" ? "#96B898" : "#AAA36D",
                   }}
                   aria-hidden="true"
                 />
-                <span className="font-tabular-mono text-[var(--text-muted)]">{p.chapter.id}</span>
-                <span>
+                <span className="font-tabular-mono text-[var(--text-muted)] shrink-0">{p.chapter.id}</span>
+                <span className="min-w-0">
                   <MathRichText text={p.chapter.title} />
                 </span>
               </SafeLink>
@@ -182,10 +182,10 @@ export function TopicPageShell({
 
         {/* Cross-Volume Connections Row */}
         {related.length > 0 && (
-          <div className="flex flex-wrap md:flex-nowrap items-center gap-1.5 px-3 py-1.5 md:overflow-x-auto">
-            <span className="text-xs font-tabular-mono uppercase tracking-wider text-[var(--text-muted)] flex items-center gap-1.5 mr-1 whitespace-nowrap shrink-0">
+          <div className="flex flex-wrap md:flex-nowrap items-center gap-1.5 px-3 py-1.5 md:overflow-x-auto min-w-0">
+            <span className="text-xs font-tabular-mono uppercase tracking-wider text-[var(--text-muted)] flex items-center gap-1.5 mr-1 max-w-full min-w-0 whitespace-normal md:whitespace-nowrap md:shrink-0">
               <Link2
-                className="w-3.5 h-3.5 text-[var(--math-ink-z)]"
+                className="w-3.5 h-3.5 text-[var(--math-ink-z)] shrink-0"
                 aria-hidden="true"
               />
               <span>Cross-Volume Connections:</span>
@@ -194,20 +194,20 @@ export function TopicPageShell({
               <SafeLink
                 key={r.chapter.id}
                 href={r.route}
-                className="px-2 py-0.5 border border-[var(--border-subtle)] hover:border-[var(--border-strong)] bg-[var(--bg-canvas)] text-xs font-sans font-medium text-[var(--text-primary)] flex items-center gap-1.5 transition-colors whitespace-nowrap shrink-0"
+                className="px-2 py-0.5 border border-[var(--border-subtle)] hover:border-[var(--border-strong)] bg-[var(--bg-canvas)] text-xs font-sans font-medium text-[var(--text-primary)] flex items-start md:items-center gap-1.5 transition-colors max-w-full min-w-0 whitespace-normal md:whitespace-nowrap md:shrink-0"
               >
                 <span
-                  className="w-1.5 h-1.5 inline-block shrink-0"
+                  className="w-1.5 h-1.5 inline-block shrink-0 mt-1.5 md:mt-0"
                   style={{
                     backgroundColor:
                       r.chapter.accentHex ?? r.volume.accentHex,
                   }}
                   aria-hidden="true"
                 />
-                <span className="font-tabular-mono text-[var(--text-muted)]">
+                <span className="font-tabular-mono text-[var(--text-muted)] shrink-0">
                   VOL. {r.volume.volumeNumber} • {r.chapter.id}
                 </span>
-                <span>
+                <span className="min-w-0">
                   <MathRichText text={r.chapter.title} />
                 </span>
               </SafeLink>
@@ -220,7 +220,7 @@ export function TopicPageShell({
       {/* Academic Chapter Core Content */}
       <article className="space-y-7">
       <section className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-        <div className="lg:col-span-7 space-y-3">
+        <div className="lg:col-span-7 space-y-3 min-w-0">
           <div className="flex items-center justify-between gap-3">
             {heroBadgePlaceLeft && (
               <Doodle
@@ -275,11 +275,11 @@ export function TopicPageShell({
 
           {(chapter.labs.length > 0 ||
             (chapter.heroActionLinks && chapter.heroActionLinks.length > 0)) && (
-            <div className="flex flex-wrap items-center gap-3 pt-1">
+            <div className="flex flex-wrap items-center gap-3 pt-1 min-w-0">
               {chapter.labs.length > 0 && (
                 <a
                   href="#chapter-labs"
-                  className="inline-flex items-center gap-2 px-4 py-2.5 border border-[var(--border-strong)] bg-[#8D9FCE] text-[#1E1F22] hover:opacity-95 text-sm font-sans font-semibold transition-opacity"
+                  className="inline-flex items-center gap-2 px-4 py-2.5 border border-[var(--border-strong)] bg-[#8D9FCE] text-[#1E1F22] hover:opacity-95 text-sm font-sans font-semibold transition-opacity max-w-full"
                 >
                   <span>Jump straight to lab</span>
                   <ArrowDown className="w-4 h-4 shrink-0" aria-hidden="true" />
@@ -289,7 +289,7 @@ export function TopicPageShell({
                 <SafeLink
                   key={action.href}
                   href={action.href}
-                  className="inline-flex items-center gap-2.5 px-4 py-2.5 border border-[var(--border-strong)] bg-[var(--bg-panel)] hover:bg-[var(--bg-panel-elevated)] text-sm font-sans font-medium text-[var(--text-primary)] transition-colors"
+                  className="inline-flex items-center gap-2.5 px-4 py-2.5 border border-[var(--border-strong)] bg-[var(--bg-panel)] hover:bg-[var(--bg-panel-elevated)] text-sm font-sans font-medium text-[var(--text-primary)] transition-colors max-w-full min-w-0"
                 >
                   <FileText
                     className="w-4 h-4 shrink-0"
@@ -324,13 +324,13 @@ export function TopicPageShell({
         </div>
 
         {/* Right: Governing Equations Card */}
-        <div className="lg:col-span-5 border border-[var(--border-strong)] bg-[var(--bg-panel)] p-5 space-y-4">
+        <div className="lg:col-span-5 border border-[var(--border-strong)] bg-[var(--bg-panel)] p-5 space-y-4 min-w-0">
           <div className="flex items-center justify-between border-b border-[var(--border-subtle)] pb-2.5">
             <span className="text-xs font-tabular-mono uppercase tracking-wider text-[var(--text-muted)]">
               Key Equations
             </span>
             <span
-              className="w-3 h-3 inline-block border border-[var(--border-strong)]"
+              className="w-3 h-3 inline-block border border-[var(--border-strong)] shrink-0"
               style={{ backgroundColor: accentHex }}
               aria-hidden="true"
             />
@@ -339,7 +339,7 @@ export function TopicPageShell({
           {chapter.keyEquationsLatex.map((eq, idx) => (
             <div
               key={idx}
-              className="p-3 min-h-[88px] flex items-center bg-[var(--bg-canvas)] border border-[var(--border-subtle)] text-[var(--text-primary)] overflow-x-auto chapter-key-eq"
+              className="p-3 min-h-[88px] flex items-center bg-[var(--bg-canvas)] border border-[var(--border-subtle)] text-[var(--text-primary)] overflow-x-auto chapter-key-eq min-w-0 max-w-full"
             >
               <KaTeXMath math={eq} block className="w-full" />
             </div>
@@ -376,7 +376,7 @@ export function TopicPageShell({
             </div>
           )}
 
-          <div className="lg:col-span-9 max-w-4xl space-y-6">
+          <div className="lg:col-span-9 max-w-4xl space-y-6 min-w-0">
             <div className="space-y-1.5">
               <h2
                 className="text-xs font-tabular-mono uppercase tracking-wider font-semibold"
@@ -436,7 +436,7 @@ export function TopicPageShell({
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-3.5">
-            <div className="p-3.5 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] space-y-1.5">
+            <div className="p-3.5 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] space-y-1.5 min-w-0">
               <span className="text-[11px] font-tabular-mono font-semibold text-[var(--math-ink-x)] block">
                 STEP 1 • GEOMETRIC QUESTION
               </span>
@@ -445,7 +445,7 @@ export function TopicPageShell({
               </p>
             </div>
 
-            <div className="p-3.5 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] space-y-1.5">
+            <div className="p-3.5 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] space-y-1.5 min-w-0">
               <span className="text-[11px] font-tabular-mono font-semibold text-[var(--math-ink-y)] block">
                 STEP 2 • INTERACTIVE LAB EXPLORATION
               </span>
@@ -465,7 +465,7 @@ export function TopicPageShell({
               </div>
             </div>
 
-            <div className="p-3.5 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] space-y-1.5">
+            <div className="p-3.5 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] space-y-1.5 min-w-0">
               <span className="text-[11px] font-tabular-mono font-semibold text-[var(--math-ink-sweep)] block">
                 STEP 4 • EDGE CASES &amp; NEXT BRIDGE
               </span>
@@ -496,10 +496,10 @@ export function TopicPageShell({
               <a
                 key={lab.id}
                 href={`#${lab.slug}`}
-                className="p-3.5 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] hover:border-[var(--border-strong)] transition-colors flex flex-col justify-between gap-2"
+                className="p-3.5 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] hover:border-[var(--border-strong)] transition-colors flex flex-col justify-between gap-2 min-w-0"
               >
-                <div className="space-y-1">
-                  <div className="flex items-center justify-between text-xs font-tabular-mono text-[var(--text-muted)]">
+                <div className="space-y-1 min-w-0">
+                  <div className="flex items-center justify-between gap-2 text-xs font-tabular-mono text-[var(--text-muted)]">
                     <span>LAB {chapter.id}.{idx + 1}</span>
                     <span style={{ color: accentInk }}>
                       {lab.dimensionBadge ?? "2D + 3D"}
@@ -513,7 +513,7 @@ export function TopicPageShell({
                   </p>
                 </div>
                 {lab.formulaLatex && (
-                  <div className="text-xs text-[var(--text-secondary)] pt-1.5 border-t border-[var(--border-subtle)] overflow-x-auto">
+                  <div className="text-xs text-[var(--text-secondary)] pt-1.5 border-t border-[var(--border-subtle)] overflow-x-auto max-w-full">
                     <KaTeXMath math={lab.formulaLatex} />
                   </div>
                 )}
@@ -553,7 +553,7 @@ export function TopicPageShell({
           <SafeLink
             href={prev.route}
             prefetch={true}
-            className="p-4 border border-[var(--border-subtle)] bg-[var(--bg-panel)] hover:border-[var(--border-strong)] transition-colors flex items-center gap-3"
+            className="p-4 border border-[var(--border-subtle)] bg-[var(--bg-panel)] hover:border-[var(--border-strong)] transition-colors flex items-center gap-3 min-w-0"
           >
             <ArrowLeft
               className="w-5 h-5 shrink-0"
@@ -564,7 +564,7 @@ export function TopicPageShell({
               }}
               aria-hidden="true"
             />
-            <div>
+            <div className="min-w-0">
               <span className="text-xs font-tabular-mono uppercase text-[var(--text-muted)] block">
                 Previous Chapter ({prev.chapter.id} • Vol.{" "}
                 {prev.volume.volumeNumber})
@@ -577,13 +577,13 @@ export function TopicPageShell({
         ) : (
           <SafeLink
             href={`/${volume.slug}`}
-            className="p-4 border border-[var(--border-subtle)] bg-[var(--bg-panel)] hover:border-[var(--border-strong)] transition-colors flex items-center gap-3"
+            className="p-4 border border-[var(--border-subtle)] bg-[var(--bg-panel)] hover:border-[var(--border-strong)] transition-colors flex items-center gap-3 min-w-0"
           >
             <ArrowLeft
               className="w-5 h-5 shrink-0 text-[var(--math-ink-x)]"
               aria-hidden="true"
             />
-            <div>
+            <div className="min-w-0">
               <span className="text-xs font-tabular-mono uppercase text-[var(--text-muted)] block">
                 Volume Index
               </span>
@@ -598,9 +598,9 @@ export function TopicPageShell({
           <SafeLink
             href={next.route}
             prefetch={true}
-            className="p-4 border border-[var(--border-subtle)] bg-[var(--bg-panel)] hover:border-[var(--border-strong)] transition-colors flex items-center justify-end gap-3 text-right"
+            className="p-4 border border-[var(--border-subtle)] bg-[var(--bg-panel)] hover:border-[var(--border-strong)] transition-colors flex items-center justify-end gap-3 text-right min-w-0"
           >
-            <div>
+            <div className="min-w-0">
               <span className="text-xs font-tabular-mono uppercase text-[var(--text-muted)] block">
                 Next Chapter ({next.chapter.id} • Vol.{" "}
                 {next.volume.volumeNumber})
@@ -622,9 +622,9 @@ export function TopicPageShell({
         ) : (
           <SafeLink
             href={volume.slug === "statistics" ? "/statistics" : "/roadmap"}
-            className="p-4 border border-[var(--border-subtle)] bg-[var(--bg-panel)] hover:border-[var(--border-strong)] transition-colors flex items-center justify-end gap-3 text-right"
+            className="p-4 border border-[var(--border-subtle)] bg-[var(--bg-panel)] hover:border-[var(--border-strong)] transition-colors flex items-center justify-end gap-3 text-right min-w-0"
           >
-            <div>
+            <div className="min-w-0">
               <span className="text-xs font-tabular-mono uppercase text-[var(--text-muted)] block">
                 {volume.slug === "statistics"
                   ? "Statistics Curriculum"

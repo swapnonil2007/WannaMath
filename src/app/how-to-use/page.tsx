@@ -155,7 +155,7 @@ export default function HowToUsePage() {
       {/* Section 1: Hero & 60-Second Quick Start */}
       <section className="space-y-6">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-6">
-          <div className="max-w-3xl space-y-3">
+          <div className="max-w-3xl min-w-0 space-y-3">
             <span className="px-2.5 py-1 border border-[var(--border-strong)] bg-[var(--bg-panel)] text-xs font-tabular-mono text-[var(--math-ink-y)] inline-block">
               USER GUIDE • 6 CORE VOLUMES + DEDICATED STATISTICS VOLUME
             </span>
@@ -180,7 +180,7 @@ export default function HowToUsePage() {
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
-          <article className="border border-[var(--border-strong)] bg-[var(--bg-panel)] p-5 space-y-2.5">
+          <article className="min-w-0 border border-[var(--border-strong)] bg-[var(--bg-panel)] p-5 space-y-2.5">
             <div className="flex items-center gap-2 text-xs font-tabular-mono text-[var(--math-ink-x)]">
               <Compass className="w-4 h-4 shrink-0" aria-hidden="true" />
               <span>01. DUAL-DRAWER NAVIGATION</span>
@@ -198,7 +198,7 @@ export default function HowToUsePage() {
             </p>
           </article>
 
-          <article className="border border-[var(--border-strong)] bg-[var(--bg-panel)] p-5 space-y-2.5">
+          <article className="min-w-0 border border-[var(--border-strong)] bg-[var(--bg-panel)] p-5 space-y-2.5">
             <div className="flex items-center gap-2 text-xs font-tabular-mono text-[var(--math-ink-y)]">
               <Layers className="w-4 h-4 shrink-0" aria-hidden="true" />
               <span>02. 4-STEP CHAPTER RHYTHM</span>
@@ -213,7 +213,7 @@ export default function HowToUsePage() {
             </p>
           </article>
 
-          <article className="border border-[var(--border-strong)] bg-[var(--bg-panel)] p-5 space-y-2.5">
+          <article className="min-w-0 border border-[var(--border-strong)] bg-[var(--bg-panel)] p-5 space-y-2.5">
             <div className="flex items-center gap-2 text-xs font-tabular-mono text-[var(--math-ink-sweep)]">
               <MousePointerClick className="w-4 h-4 shrink-0" aria-hidden="true" />
               <span>03. BREAK THE THEOREM ON PURPOSE</span>
@@ -246,8 +246,8 @@ export default function HowToUsePage() {
         <DynamicLabRenderer name="HowToUseInteractiveDemo" />
 
         {/* Keyboard Syntax Cheat Sheet */}
-        <div className="border border-[var(--border-subtle)] bg-[var(--bg-panel)] p-5 space-y-3">
-          <div className="flex items-center gap-3">
+        <div className="min-w-0 border border-[var(--border-subtle)] bg-[var(--bg-panel)] p-5 space-y-3">
+          <div className="flex items-center gap-3 min-w-0">
             <Doodle
               id="hand-holding-pencil"
               maxWidth={108}
@@ -255,8 +255,8 @@ export default function HowToUsePage() {
               whisperAlign="left"
               className="hidden sm:inline-flex"
             />
-            <h3 className="font-math-serif text-lg font-semibold text-[var(--text-primary)]">
-              Custom Equation Syntax Cheat Sheet (<code className="font-tabular-mono text-sm">MathExpressionInput</code>)
+            <h3 className="min-w-0 flex-1 break-words font-math-serif text-lg font-semibold text-[var(--text-primary)]">
+              Custom Equation Syntax Cheat Sheet (<code className="font-tabular-mono text-sm break-words [overflow-wrap:anywhere]">MathExpressionInput</code>)
             </h3>
           </div>
           <div className="overflow-x-auto">
@@ -310,7 +310,7 @@ export default function HowToUsePage() {
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-          <div className="border border-[var(--border-subtle)] bg-[var(--bg-panel)] p-5 space-y-3">
+          <div className="min-w-0 border border-[var(--border-subtle)] bg-[var(--bg-panel)] p-5 space-y-3">
             <div className="flex items-center gap-2 text-xs font-tabular-mono font-semibold text-[var(--math-ink-z)]">
               <Box className="w-4 h-4 shrink-0" aria-hidden="true" />
               <span>3D WEBGL VIEWPORTS (THREE.JS Z-UP COORDINATES)</span>
@@ -332,7 +332,7 @@ export default function HowToUsePage() {
             </ul>
           </div>
 
-          <div className="border border-[var(--border-subtle)] bg-[var(--bg-panel)] p-5 space-y-3">
+          <div className="min-w-0 border border-[var(--border-subtle)] bg-[var(--bg-panel)] p-5 space-y-3">
             <div className="flex items-center gap-2 text-xs font-tabular-mono font-semibold text-[var(--math-ink-x)]">
               <BookOpen className="w-4 h-4 shrink-0" aria-hidden="true" />
               <span>2D SVG PLANES, DIRECT CANVAS CLICKS &amp; MONTE CARLO BUTTONS</span>
@@ -382,7 +382,7 @@ export default function HowToUsePage() {
           {starterTracks.map((track) => (
             <article
               key={track.title}
-              className="border border-[var(--border-strong)] bg-[var(--bg-panel)] p-5 space-y-3"
+              className="min-w-0 border border-[var(--border-strong)] bg-[var(--bg-panel)] p-5 space-y-3"
               style={{ boxShadow: `inset 3px 0 0 ${track.accentHex}` }}
             >
               <div className="space-y-1">

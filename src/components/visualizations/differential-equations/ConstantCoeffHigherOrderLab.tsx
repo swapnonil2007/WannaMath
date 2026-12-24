@@ -313,19 +313,19 @@ export function ConstantCoeffHigherOrderLab() {
 
       {/* Equation & Wronskian Strip */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-3">
-        <div className="lg:col-span-5 p-2.5 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] overflow-x-auto space-y-0.5 text-xs">
+        <div className="lg:col-span-5 min-w-0 p-2.5 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] overflow-x-auto space-y-0.5 text-xs">
           <span className="text-[10px] font-tabular-mono uppercase tracking-wider text-[var(--text-muted)] block">
             Order-{preset.order} Homogeneous Equation
           </span>
           <KaTeXMath math={preset.odeLatex} block />
         </div>
-        <div className="lg:col-span-4 p-2.5 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] overflow-x-auto space-y-0.5 text-xs">
+        <div className="lg:col-span-4 min-w-0 p-2.5 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] overflow-x-auto space-y-0.5 text-xs">
           <span className="text-[10px] font-tabular-mono uppercase tracking-wider text-[var(--text-muted)] block">
             Characteristic Polynomial P(r)
           </span>
           <KaTeXMath math={preset.factoredPolyLatex} block />
         </div>
-        <div className="lg:col-span-3 p-2.5 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] overflow-x-auto space-y-0.5 text-xs">
+        <div className="lg:col-span-3 min-w-0 p-2.5 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] overflow-x-auto space-y-0.5 text-xs">
           <span className="text-[10px] font-tabular-mono uppercase tracking-wider text-[var(--text-muted)] block">
             Abel Wronskian Identity
           </span>
@@ -336,7 +336,7 @@ export function ConstantCoeffHigherOrderLab() {
       {/* Dual Plots: Complex Root Plane + Solution Superposition */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
         {/* Complex Root Plane */}
-        <div className="lg:col-span-5 space-y-2.5">
+        <div className="lg:col-span-5 min-w-0 space-y-2.5">
           <div className="flex items-center justify-between text-xs font-tabular-mono text-[var(--text-muted)]">
             <span className="flex items-center gap-1.5">
               <GitCommitHorizontal className="w-3.5 h-3.5 text-[var(--math-ink-cage)]" aria-hidden="true" />
@@ -458,7 +458,7 @@ export function ConstantCoeffHigherOrderLab() {
               })}
             </div>
 
-            <div className="p-2 border border-[var(--border-subtle)] bg-[var(--bg-panel)] space-y-1 text-xs overflow-x-auto">
+            <div className="p-2 border border-[var(--border-subtle)] bg-[var(--bg-panel)] space-y-1 text-xs overflow-x-auto min-w-0">
               <div className="flex items-center justify-between font-tabular-mono">
                 <span className="text-[var(--text-muted)]">
                   Root Multiplicity s of {forcing.lambdaCoords[0][0] === 0 && forcing.lambdaCoords[0][1] === 1 ? "±i" : forcing.lambdaCoords[0][0]} in P(r):
@@ -479,7 +479,7 @@ export function ConstantCoeffHigherOrderLab() {
         </div>
 
         {/* Time-Domain Superposition & Coefficient Sliders */}
-        <div className="lg:col-span-7 space-y-2.5">
+        <div className="lg:col-span-7 min-w-0 space-y-2.5">
           <div className="flex items-center justify-between text-xs font-tabular-mono text-[var(--text-muted)]">
             <span className="flex items-center gap-1.5">
               <Activity className="w-3.5 h-3.5 text-[var(--math-ink-sweep)]" aria-hidden="true" />

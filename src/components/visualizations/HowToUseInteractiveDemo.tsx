@@ -257,7 +257,7 @@ export function HowToUseInteractiveDemo() {
 
       {/* Sliders */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-        <label className="px-3 py-2 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] space-y-1 block">
+        <label className="min-w-0 px-3 py-2 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] space-y-1 block">
           <div className="flex justify-between text-xs font-tabular-mono tabular-nums">
             <span className="text-[var(--math-ink-sweep)] font-semibold">
               Tangent Probe Point x₀
@@ -276,7 +276,7 @@ export function HowToUseInteractiveDemo() {
           />
         </label>
 
-        <label className="px-3 py-2 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] space-y-1 block">
+        <label className="min-w-0 px-3 py-2 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] space-y-1 block">
           <div className="flex justify-between text-xs font-tabular-mono tabular-nums">
             <span className="text-[var(--math-ink-z)] font-semibold">
               Integral Upper Limit b (from a = {lowerBound.toFixed(2)})
@@ -298,7 +298,7 @@ export function HowToUseInteractiveDemo() {
 
       {/* Synchronized SVG Plot + Readouts */}
       <div className="grid grid-cols-1 xl:grid-cols-12 gap-3.5">
-        <div className="xl:col-span-8 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-3">
+        <div className="xl:col-span-8 min-w-0 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-3">
           <svg
             viewBox={`0 0 ${svgW} ${svgH}`}
             className="w-full h-auto block"
@@ -394,7 +394,7 @@ export function HowToUseInteractiveDemo() {
         </div>
 
         {/* Numerical Telemetry Panel */}
-        <div className="xl:col-span-4 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-3.5 flex flex-col justify-between space-y-3">
+        <div className="xl:col-span-4 min-w-0 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-3.5 flex flex-col justify-between space-y-3">
           <div className="space-y-2.5 text-xs font-tabular-mono tabular-nums">
             <span className="text-[11px] uppercase tracking-wider text-[var(--math-ink-y)] font-semibold block">
               Live Tabular Readouts

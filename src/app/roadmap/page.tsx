@@ -68,7 +68,7 @@ export default function RoadmapPage() {
 
       {/* Header */}
       <section className="flex flex-col sm:flex-row sm:items-center justify-between gap-6">
-        <div className="max-w-3xl space-y-3">
+        <div className="max-w-3xl min-w-0 space-y-3">
           <span className="px-2.5 py-1 border border-[var(--border-strong)] bg-[var(--bg-panel)] text-xs font-tabular-mono text-[var(--math-ink-grid)] inline-block">
             {volumes.length} COMPLETE VOLUMES • {totalModules} MODULES • {totalChapters} CHAPTERS
           </span>
@@ -122,7 +122,7 @@ export default function RoadmapPage() {
               }`}
             >
               <div className="flex flex-wrap items-start justify-between gap-4 border-b border-[var(--border-subtle)] pb-4">
-                <div className="space-y-1 max-w-3xl">
+                <div className="space-y-1 max-w-3xl min-w-0">
                   <div className="flex items-center gap-2">
                     <span
                       className="text-xs font-tabular-mono font-semibold px-2 py-0.5 border border-[var(--border-subtle)] bg-[var(--bg-canvas)]"
@@ -168,7 +168,7 @@ export default function RoadmapPage() {
                 {vol.modules.map((mod) => (
                   <div
                     key={mod.id}
-                    className="border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-4 flex flex-col justify-between gap-4"
+                    className="min-w-0 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-4 flex flex-col justify-between gap-4"
                   >
                     <div className="space-y-3">
                       <div className="flex items-center justify-between">
@@ -196,9 +196,9 @@ export default function RoadmapPage() {
                           return (
                             <li
                               key={ch.id}
-                              className="p-2.5 border border-[var(--border-subtle)] bg-[var(--bg-panel)] space-y-1.5"
+                              className="min-w-0 p-2.5 border border-[var(--border-subtle)] bg-[var(--bg-panel)] space-y-1.5"
                             >
-                              <div className="flex items-center justify-between gap-2">
+                              <div className="flex items-center justify-between gap-2 min-w-0">
                                 <SafeLink
                                   href={chRoute}
                                   className="text-xs font-medium text-[var(--text-primary)] hover:underline truncate"
@@ -247,9 +247,9 @@ export default function RoadmapPage() {
       <section className="grid grid-cols-1 md:grid-cols-3 gap-4">
         <SafeLink
           href="/visualizations"
-          className="border border-[var(--border-subtle)] hover:border-[var(--border-strong)] bg-[var(--bg-panel)] p-5 flex items-center justify-between gap-4 transition-colors"
+          className="min-w-0 border border-[var(--border-subtle)] hover:border-[var(--border-strong)] bg-[var(--bg-panel)] p-5 flex items-center justify-between gap-4 transition-colors"
         >
-          <div className="space-y-1">
+          <div className="space-y-1 min-w-0">
             <span className="text-xs font-tabular-mono uppercase tracking-wider text-[var(--math-ink-sweep)] block">
               Interactive Visual Atlas
             </span>
@@ -265,9 +265,9 @@ export default function RoadmapPage() {
 
         <SafeLink
           href="/glossary"
-          className="border border-[var(--border-subtle)] hover:border-[var(--border-strong)] bg-[var(--bg-panel)] p-5 flex items-center justify-between gap-4 transition-colors"
+          className="min-w-0 border border-[var(--border-subtle)] hover:border-[var(--border-strong)] bg-[var(--bg-panel)] p-5 flex items-center justify-between gap-4 transition-colors"
         >
-          <div className="space-y-1">
+          <div className="space-y-1 min-w-0">
             <span className="text-xs font-tabular-mono uppercase tracking-wider text-[var(--math-ink-x)] block">
               A–Z Visual Definitions
             </span>
@@ -283,9 +283,9 @@ export default function RoadmapPage() {
 
         <SafeLink
           href="/formulas"
-          className="border border-[var(--border-subtle)] hover:border-[var(--border-strong)] bg-[var(--bg-panel)] p-5 flex items-center justify-between gap-4 transition-colors"
+          className="min-w-0 border border-[var(--border-subtle)] hover:border-[var(--border-strong)] bg-[var(--bg-panel)] p-5 flex items-center justify-between gap-4 transition-colors"
         >
-          <div className="space-y-1">
+          <div className="space-y-1 min-w-0">
             <span className="text-xs font-tabular-mono uppercase tracking-wider text-[var(--math-ink-z)] block">
               Quick Study Reference
             </span>

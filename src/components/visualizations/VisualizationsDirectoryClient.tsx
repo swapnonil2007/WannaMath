@@ -66,7 +66,7 @@ export function VisualizationsDirectoryClient({
       {/* Search & Filter Controls */}
       <div className="border border-[var(--border-strong)] bg-[var(--bg-panel)] p-4 sm:p-5 space-y-4">
         <div className="flex flex-col sm:flex-row gap-3">
-          <div className="relative flex-1">
+          <div className="relative flex-1 min-w-0">
             <label htmlFor="viz-directory-search" className="sr-only">
               Search interactive math and statistics visualizations
             </label>
@@ -184,7 +184,7 @@ export function VisualizationsDirectoryClient({
             return (
               <article
                 key={item.id}
-                className="border border-[var(--border-subtle)] hover:border-[var(--border-strong)] bg-[var(--bg-panel)] p-4 flex flex-col justify-between gap-3 transition-colors"
+                className="min-w-0 border border-[var(--border-subtle)] hover:border-[var(--border-strong)] bg-[var(--bg-panel)] p-4 flex flex-col justify-between gap-3 transition-colors"
               >
                 <div className="space-y-2">
                   <div className="flex items-center justify-between gap-2 text-[11px] font-tabular-mono">
@@ -214,16 +214,16 @@ export function VisualizationsDirectoryClient({
                   </p>
                 </div>
 
-                <div className="pt-2.5 border-t border-[var(--border-subtle)] flex items-center justify-between gap-2 text-xs">
+                <div className="pt-2.5 border-t border-[var(--border-subtle)] flex flex-wrap items-center justify-between gap-2 text-xs">
                   {item.formulaHref ? (
                     <SafeLink
                       href={item.formulaHref}
-                      className="font-tabular-mono text-[11px] text-[var(--text-muted)] hover:text-[var(--text-primary)] hover:underline underline-offset-4 truncate"
+                      className="min-w-0 font-tabular-mono text-[11px] text-[var(--text-muted)] hover:text-[var(--text-primary)] hover:underline underline-offset-4 truncate"
                     >
                       Formula Sheet
                     </SafeLink>
                   ) : (
-                    <span className="text-[11px] font-tabular-mono text-[var(--text-muted)] truncate">
+                    <span className="min-w-0 text-[11px] font-tabular-mono text-[var(--text-muted)] truncate">
                       {item.chapterTitle}
                     </span>
                   )}

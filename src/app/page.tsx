@@ -272,7 +272,7 @@ export default function HomePage() {
       <section className="space-y-6">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
           {/* Left Hero Story */}
-          <div className="lg:col-span-7 space-y-5">
+          <div className="lg:col-span-7 min-w-0 space-y-5">
             <div className="flex items-center justify-between gap-3">
               <div className="inline-flex items-center gap-2 px-3 py-1 border border-[var(--border-strong)] bg-[var(--bg-panel)] text-xs font-tabular-mono text-[var(--text-secondary)]">
                 <Sparkles
@@ -384,7 +384,7 @@ export default function HomePage() {
           {/* Right: 4-Stop Adventure Itinerary Card */}
           <aside
             aria-label="4-Stop Math Adventure Itinerary"
-            className="lg:col-span-5 border border-[var(--border-strong)] bg-[var(--bg-panel)] p-5 space-y-4"
+            className="lg:col-span-5 min-w-0 border border-[var(--border-strong)] bg-[var(--bg-panel)] p-5 space-y-4"
           >
             <div className="flex items-center justify-between border-b border-[var(--border-subtle)] pb-3 gap-3">
               <div>
@@ -537,7 +537,7 @@ export default function HomePage() {
             {CHAPTER_RHYTHM_STEPS.map((item) => (
               <div
                 key={item.step}
-                className="border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-4 space-y-2"
+                className="min-w-0 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-4 space-y-2"
               >
                 <span
                   className="text-xs font-tabular-mono font-semibold inline-block px-2 py-0.5 border border-[var(--border-subtle)] bg-[var(--bg-panel)]"
@@ -587,7 +587,7 @@ export default function HomePage() {
               return (
                 <article
                   key={trail.id}
-                  className="border border-[var(--border-strong)] bg-[var(--bg-panel)] p-5 flex flex-col justify-between gap-4"
+                  className="min-w-0 border border-[var(--border-strong)] bg-[var(--bg-panel)] p-5 flex flex-col justify-between gap-4"
                 >
                   <div className="space-y-3">
                     <div className="flex items-start justify-between gap-3">
@@ -618,7 +618,7 @@ export default function HomePage() {
 
                     <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-1">
                       {trail.links.map((linkItem) => (
-                        <li key={linkItem.href}>
+                        <li key={linkItem.href} className="min-w-0">
                           <SafeLink
                             href={linkItem.href}
                             className="border border-[var(--border-subtle)] bg-[var(--bg-canvas)] hover:bg-[var(--bg-panel-elevated)] px-2.5 py-2 text-xs font-sans text-[var(--text-primary)] flex items-center justify-between gap-1.5 transition-colors"
@@ -699,7 +699,7 @@ export default function HomePage() {
             return (
               <div
                 key={vol.id}
-                className="border border-[var(--border-subtle)] bg-[var(--bg-panel)] p-5 flex flex-col justify-between gap-4"
+                className="min-w-0 border border-[var(--border-subtle)] bg-[var(--bg-panel)] p-5 flex flex-col justify-between gap-4"
               >
                 <div className="space-y-3">
                   <div className="flex items-center justify-between gap-2">
@@ -772,7 +772,7 @@ export default function HomePage() {
         {/* Dedicated Companion Card: Interactive Statistics Volume */}
         <div className="border border-[var(--border-strong)] bg-[var(--bg-panel)] p-5 sm:p-6 space-y-4">
           <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--border-subtle)] pb-3">
-            <div className="space-y-1">
+            <div className="space-y-1 min-w-0">
               <span className="text-xs font-tabular-mono uppercase tracking-wider font-semibold text-[var(--math-ink-lower)] block">
                 COMPANION STATISTICS VOLUME · {statsVolume.modules.length} MODULES · {statsLabs} INTERACTIVE LABS
               </span>
@@ -789,7 +789,7 @@ export default function HomePage() {
               </p>
             </div>
 
-            <div className="flex items-center gap-4 shrink-0">
+            <div className="flex flex-wrap items-center gap-4 max-w-full">
               <Doodle
                 id="stat"
                 maxWidth={72}
@@ -799,7 +799,7 @@ export default function HomePage() {
               />
               <SafeLink
                 href={`/${statsVolume.slug}`}
-                className="px-4 py-2.5 border border-[var(--border-strong)] bg-[#D5658B] text-[#1E1F22] font-sans font-semibold text-xs inline-flex items-center gap-1.5 hover:opacity-95 shrink-0"
+                className="px-4 py-2.5 border border-[var(--border-strong)] bg-[#D5658B] text-[#1E1F22] font-sans font-semibold text-xs inline-flex items-center gap-1.5 hover:opacity-95 max-w-full"
               >
                 <span>Explore Statistics Volume</span>
                 <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
@@ -812,7 +812,7 @@ export default function HomePage() {
               <SafeLink
                 key={mod.id}
                 href={`/${statsVolume.slug}/${mod.slug}`}
-                className="border border-[var(--border-subtle)] bg-[var(--bg-canvas)] hover:bg-[var(--bg-panel-elevated)] px-3 py-2.5 flex items-center justify-between gap-2 text-xs transition-colors"
+                className="min-w-0 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] hover:bg-[var(--bg-panel-elevated)] px-3 py-2.5 flex items-center justify-between gap-2 text-xs transition-colors"
               >
                 <span className="truncate text-[var(--text-primary)] font-sans font-medium">
                   <span className="font-tabular-mono text-[var(--math-ink-lower)] mr-1.5">
@@ -832,9 +832,9 @@ export default function HomePage() {
         <div className="border border-[var(--border-subtle)] bg-[var(--bg-panel)] p-4 sm:p-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
           <SafeLink
             href="/visualizations"
-            className="border border-[var(--border-subtle)] bg-[var(--bg-canvas)] hover:bg-[var(--bg-panel-elevated)] p-3 flex items-center justify-between gap-2 transition-colors"
+            className="min-w-0 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] hover:bg-[var(--bg-panel-elevated)] p-3 flex items-center justify-between gap-2 transition-colors"
           >
-            <div>
+            <div className="min-w-0">
               <span className="text-xs font-sans font-semibold text-[var(--text-primary)] block">
                 Visualizations ({totalLabs})
               </span>
@@ -847,9 +847,9 @@ export default function HomePage() {
 
           <SafeLink
             href="/glossary"
-            className="border border-[var(--border-subtle)] bg-[var(--bg-canvas)] hover:bg-[var(--bg-panel-elevated)] p-3 flex items-center justify-between gap-2 transition-colors"
+            className="min-w-0 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] hover:bg-[var(--bg-panel-elevated)] p-3 flex items-center justify-between gap-2 transition-colors"
           >
-            <div>
+            <div className="min-w-0">
               <span className="text-xs font-sans font-semibold text-[var(--text-primary)] block">
                 Visual Math Glossary
               </span>
@@ -862,9 +862,9 @@ export default function HomePage() {
 
           <SafeLink
             href="/formulas"
-            className="border border-[var(--border-subtle)] bg-[var(--bg-canvas)] hover:bg-[var(--bg-panel-elevated)] p-3 flex items-center justify-between gap-2 transition-colors"
+            className="min-w-0 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] hover:bg-[var(--bg-panel-elevated)] p-3 flex items-center justify-between gap-2 transition-colors"
           >
-            <div>
+            <div className="min-w-0">
               <span className="text-xs font-sans font-semibold text-[var(--text-primary)] block">
                 Formula Sheets ({formulaSheets.length})
               </span>
@@ -877,9 +877,9 @@ export default function HomePage() {
 
           <SafeLink
             href="/roadmap"
-            className="border border-[var(--border-subtle)] bg-[var(--bg-canvas)] hover:bg-[var(--bg-panel-elevated)] p-3 flex items-center justify-between gap-2 transition-colors"
+            className="min-w-0 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] hover:bg-[var(--bg-panel-elevated)] p-3 flex items-center justify-between gap-2 transition-colors"
           >
-            <div>
+            <div className="min-w-0">
               <span className="text-xs font-sans font-semibold text-[var(--text-primary)] block">
                 All Topics ({totalChapters})
               </span>
@@ -892,9 +892,9 @@ export default function HomePage() {
 
           <SafeLink
             href="/how-to-use"
-            className="border border-[var(--border-subtle)] bg-[var(--bg-canvas)] hover:bg-[var(--bg-panel-elevated)] p-3 flex items-center justify-between gap-2 transition-colors"
+            className="min-w-0 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] hover:bg-[var(--bg-panel-elevated)] p-3 flex items-center justify-between gap-2 transition-colors"
           >
-            <div>
+            <div className="min-w-0">
               <span className="text-xs font-sans font-semibold text-[var(--text-primary)] block">
                 How to Use &amp; About
               </span>

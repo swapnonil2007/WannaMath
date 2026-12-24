@@ -160,7 +160,7 @@ export function MatrixTransformationLab() {
           </h2>
         </div>
 
-        <div className="flex border border-[var(--border-strong)] bg-[var(--bg-canvas)]">
+        <div className="flex flex-wrap border border-[var(--border-strong)] bg-[var(--bg-canvas)] max-w-full">
           <button
             type="button"
             aria-pressed={mode === "homotopy"}
@@ -215,12 +215,12 @@ export function MatrixTransformationLab() {
           </div>
         </div>
 
-        <div className={`grid grid-cols-1 ${mode === "composition" ? "md:grid-cols-2" : ""} gap-2.5`}>
+        <div className={`grid grid-cols-1 ${mode === "composition" ? "md:grid-cols-2" : ""} gap-2.5 [&>*]:min-w-0`}>
           <div className="p-2 border border-[var(--border-subtle)] bg-[var(--bg-panel)] flex flex-wrap items-center justify-between gap-2.5">
-            <span className="text-[11px] font-tabular-mono uppercase tracking-wider text-[var(--math-ink-sweep)] shrink-0">
+            <span className="text-[11px] font-tabular-mono uppercase tracking-wider text-[var(--math-ink-sweep)]">
               Matrix A = [[a₁ₓ, a₂ₓ], [a₁ᵧ, a₂ᵧ]]
             </span>
-            <div className="grid grid-cols-4 gap-2 flex-1 max-w-md">
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 flex-1 min-w-[min(200px,100%)] max-w-md">
               {["a", "b", "c", "d"].map((lbl, idx) => (
                 <label key={lbl} className="flex items-center gap-1.5">
                   <span className="text-[11px] font-tabular-mono text-[var(--text-muted)]">
@@ -244,10 +244,10 @@ export function MatrixTransformationLab() {
 
           {mode === "composition" && (
             <div className="p-2 border border-[var(--border-subtle)] bg-[var(--bg-panel)] flex flex-wrap items-center justify-between gap-2.5">
-              <span className="text-[11px] font-tabular-mono uppercase tracking-wider text-[var(--math-ink-x)] shrink-0">
+              <span className="text-[11px] font-tabular-mono uppercase tracking-wider text-[var(--math-ink-x)]">
                 Matrix B (Default 90° CCW)
               </span>
-              <div className="grid grid-cols-4 gap-2 flex-1 max-w-md">
+              <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 flex-1 min-w-[min(200px,100%)] max-w-md">
                 {["b₁₁", "b₁₂", "b₂₁", "b₂₂"].map((lbl, idx) => (
                   <label key={lbl} className="flex items-center gap-1.5">
                     <span className="text-[10px] font-tabular-mono text-[var(--text-muted)]">
@@ -275,7 +275,7 @@ export function MatrixTransformationLab() {
       {/* Visualizations */}
       {mode === "homotopy" ? (
         <div className="grid grid-cols-1 lg:grid-cols-12">
-          <div className="lg:col-span-7 border-b lg:border-b-0 lg:border-r border-[var(--border-subtle)] p-3.5 space-y-2 bg-[var(--bg-canvas)]">
+          <div className="lg:col-span-7 min-w-0 border-b lg:border-b-0 lg:border-r border-[var(--border-subtle)] p-3.5 space-y-2 bg-[var(--bg-canvas)]">
             {/* Canvas-Adjacent Homotopy Transport & Scrubber */}
             <div className="p-2 border border-[var(--border-subtle)] bg-[var(--bg-panel)] flex flex-wrap items-center gap-2.5">
               <button
@@ -307,7 +307,7 @@ export function MatrixTransformationLab() {
               >
                 <RotateCcw className="w-3 h-3" aria-hidden="true" /> t = 0
               </button>
-              <div className="flex-1 min-w-[160px] flex items-center gap-2">
+              <div className="flex-1 min-w-[min(160px,100%)] flex items-center gap-2">
                 <span className="text-[11px] font-tabular-mono text-[var(--math-ink-z)] shrink-0">
                   t = {homotopyT.toFixed(2)}
                 </span>
@@ -414,12 +414,12 @@ export function MatrixTransformationLab() {
             </SvgCoordinatePlane2D>
           </div>
 
-          <div className="lg:col-span-5 p-3.5 space-y-2.5 bg-[var(--bg-panel)] flex flex-col justify-between">
-            <div className="space-y-2.5">
+          <div className="lg:col-span-5 min-w-0 p-3.5 space-y-2.5 bg-[var(--bg-panel)] flex flex-col justify-between">
+            <div className="space-y-2.5 min-w-0">
               <span className="text-xs font-tabular-mono uppercase tracking-wider text-[var(--math-ink-sweep)] block">
                 Action on Standard Basis &amp; Test Vector x
               </span>
-              <div className="p-2.5 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] overflow-x-auto text-xs">
+              <div className="p-2.5 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] overflow-x-auto min-w-0 text-xs">
                 <KaTeXMath
                   math={`M(${homotopyT.toFixed(2)})\\begin{bmatrix}${probeX[0].toFixed(
                     2
@@ -461,11 +461,11 @@ export function MatrixTransformationLab() {
           ].map((pane, idx) => (
             <div
               key={pane.title}
-              className={`lg:col-span-6 p-3.5 space-y-2 ${
+              className={`lg:col-span-6 min-w-0 p-3.5 space-y-2 ${
                 idx === 0 ? "border-b lg:border-b-0 lg:border-r border-[var(--border-subtle)] bg-[var(--bg-canvas)]" : "bg-[var(--bg-panel)]"
               }`}
             >
-              <div className="flex items-center justify-between">
+              <div className="flex flex-wrap items-center justify-between gap-1.5">
                 <span
                   className="text-xs font-tabular-mono uppercase tracking-wider"
                   style={{ color: getAdaptiveAccentInk(pane.color) }}
@@ -502,7 +502,7 @@ export function MatrixTransformationLab() {
             </div>
           ))}
 
-          <div className="lg:col-span-12 border-t border-[var(--border-subtle)] px-6 py-3 bg-[var(--bg-canvas)] flex flex-wrap items-center justify-between gap-2 text-xs font-tabular-mono">
+          <div className="lg:col-span-12 min-w-0 border-t border-[var(--border-subtle)] px-6 py-3 bg-[var(--bg-canvas)] flex flex-wrap items-center justify-between gap-2 text-xs font-tabular-mono">
             <span className="flex items-center gap-1.5 text-[var(--math-ink-diff)]">
               <Shuffle className="w-3.5 h-3.5" aria-hidden="true" />
               {compStats.commutes

@@ -52,7 +52,7 @@ export default function CalculusDomainPage() {
 
       {/* Domain Header */}
       <section className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-        <div className="lg:col-span-7 space-y-4">
+        <div className="lg:col-span-7 min-w-0 space-y-4">
           <div className="flex items-center justify-between gap-3">
             <span className="px-2.5 py-1 border border-[var(--border-strong)] bg-[var(--bg-panel)] text-xs font-tabular-mono text-[var(--math-ink-x)] inline-block">
               DOMAIN MATH-01 • 4 DEDICATED TOPIC LABORATORIES
@@ -81,7 +81,7 @@ export default function CalculusDomainPage() {
         </div>
 
         {/* Conceptual Synthesis Box */}
-        <div className="lg:col-span-5 border border-[var(--border-strong)] bg-[var(--bg-panel)] p-5 space-y-3">
+        <div className="lg:col-span-5 min-w-0 border border-[var(--border-strong)] bg-[var(--bg-panel)] p-5 space-y-3">
           <div className="flex items-center gap-2 text-xs font-tabular-mono uppercase tracking-wider text-[var(--math-ink-diff)]">
             <GitBranch className="w-4 h-4" aria-hidden="true" />
             <span>How the 4 Topics Unify Mathematically</span>
@@ -90,13 +90,13 @@ export default function CalculusDomainPage() {
             Every coordinate change in a double or triple integral is a special
             case of the <strong>Jacobian transformation</strong>:
           </p>
-          <div className="p-3 bg-[var(--bg-canvas)] border border-[var(--border-subtle)] text-sm">
+          <div className="p-3 bg-[var(--bg-canvas)] border border-[var(--border-subtle)] text-sm overflow-x-auto">
             <KaTeXMath
               block
               math={`dA = dx\\,dy = \\underbrace{\\left|\\frac{\\partial(x,y)}{\\partial(r,\\theta)}\\right|}_{r}\\,dr\\,d\\theta`}
             />
           </div>
-          <div className="p-3 bg-[var(--bg-canvas)] border border-[var(--border-subtle)] text-sm">
+          <div className="p-3 bg-[var(--bg-canvas)] border border-[var(--border-subtle)] text-sm overflow-x-auto">
             <KaTeXMath
               block
               math={`dV = dx\\,dy\\,dz = \\underbrace{\\left|\\frac{\\partial(x,y,z)}{\\partial(\\rho,\\phi,\\theta)}\\right|}_{\\rho^2\\sin\\phi}\\,d\\rho\\,d\\phi\\,d\\theta`}
@@ -117,15 +117,15 @@ export default function CalculusDomainPage() {
               key={topic.id}
               className="border border-[var(--border-strong)] bg-[var(--bg-panel)] p-6 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center"
             >
-              <div className="lg:col-span-7 space-y-3">
+              <div className="lg:col-span-7 min-w-0 space-y-3">
                 <div className="flex items-center gap-3">
                   <span
-                    className="w-9 h-9 flex items-center justify-center border border-[var(--border-strong)] bg-[var(--bg-canvas)]"
+                    className="w-9 h-9 shrink-0 flex items-center justify-center border border-[var(--border-strong)] bg-[var(--bg-canvas)]"
                     style={{ color: getAdaptiveAccentInk(topic.accentHex) }}
                   >
                     {TOPIC_ICONS[topic.id]}
                   </span>
-                  <div>
+                  <div className="min-w-0">
                     <span className="text-xs font-tabular-mono text-[var(--text-muted)] block">
                       TOPIC {topic.number} • {topic.dimensionBadge}
                     </span>
@@ -143,7 +143,7 @@ export default function CalculusDomainPage() {
                   {topic.subtopics.map((sub, i) => (
                     <div
                       key={sub.id}
-                      className="px-3 py-2 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] text-xs text-[var(--text-secondary)] flex items-center gap-2"
+                      className="min-w-0 px-3 py-2 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] text-xs text-[var(--text-secondary)] flex items-center gap-2"
                     >
                       <span
                         className="font-tabular-mono font-semibold"
@@ -157,8 +157,8 @@ export default function CalculusDomainPage() {
                 </div>
               </div>
 
-              <div className="lg:col-span-5 flex flex-col justify-between gap-4 border-t lg:border-t-0 lg:border-l border-[var(--border-subtle)] pt-4 lg:pt-0 lg:pl-6">
-                <div className="p-3.5 bg-[var(--bg-canvas)] border border-[var(--border-subtle)]">
+              <div className="lg:col-span-5 min-w-0 flex flex-col justify-between gap-4 border-t lg:border-t-0 lg:border-l border-[var(--border-subtle)] pt-4 lg:pt-0 lg:pl-6">
+                <div className="p-3.5 bg-[var(--bg-canvas)] border border-[var(--border-subtle)] overflow-x-auto">
                   <KaTeXMath math={topic.keyFormulaLatex} block />
                 </div>
 

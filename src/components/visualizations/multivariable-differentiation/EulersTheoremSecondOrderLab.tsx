@@ -196,7 +196,7 @@ export function EulersTheoremSecondOrderLab() {
           </h3>
         </div>
 
-        <div className="flex gap-1.5">
+        <div className="flex flex-wrap gap-1.5">
           <button
             type="button"
             aria-pressed={mode === "direct-second-order"}
@@ -303,7 +303,7 @@ export function EulersTheoremSecondOrderLab() {
               at ({px.toFixed(2)}, {py.toFixed(2)}):
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-4 gap-2.5 text-xs font-tabular-mono">
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 text-xs font-tabular-mono [&>*]:min-w-0">
               <div className="p-2.5 border border-[var(--border-subtle)] bg-[var(--bg-panel)]">
                 <div className="text-[var(--text-muted)]">x² f_xx</div>
                 <div className="mt-0.5 text-[var(--math-ink-x)] text-sm">
@@ -399,11 +399,11 @@ export function EulersTheoremSecondOrderLab() {
           </div>
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-3.5">
-            <div className="lg:col-span-6 p-3 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] space-y-2">
+            <div className="lg:col-span-6 min-w-0 p-3 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] space-y-2">
               <div className="text-xs font-tabular-mono uppercase tracking-wider text-[var(--math-ink-z)]">
                 Step-by-Step Symbolic Deduction
               </div>
-              <div className="p-2 border border-[var(--border-subtle)] bg-[var(--bg-panel)] overflow-x-auto text-xs">
+              <div className="p-2 border border-[var(--border-subtle)] bg-[var(--bg-panel)] overflow-x-auto min-w-0 text-xs">
                 <KaTeXMath math={compCase.uLatex} block />
               </div>
               <ul className="space-y-1 text-xs font-serif text-[var(--text-secondary)]">
@@ -415,14 +415,16 @@ export function EulersTheoremSecondOrderLab() {
               </ul>
             </div>
 
-            <div className="lg:col-span-6 space-y-2.5">
-              <div className="p-3 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] space-y-1.5">
+            <div className="lg:col-span-6 min-w-0 space-y-2.5">
+              <div className="p-3 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] space-y-1.5 min-w-0">
                 <div className="text-xs font-sans font-semibold text-[var(--math-ink-y)] flex items-center gap-1.5">
                   <ShieldCheck className="w-3.5 h-3.5" aria-hidden="true" />
                   Live 1st-Order Verification
                 </div>
-                <KaTeXMath math={compCase.firstOrderLatex} block />
-                <div className="pt-1.5 border-t border-[var(--border-subtle)] flex justify-between text-xs font-tabular-mono">
+                <div className="overflow-x-auto min-w-0">
+                  <KaTeXMath math={compCase.firstOrderLatex} block />
+                </div>
+                <div className="pt-1.5 border-t border-[var(--border-subtle)] flex flex-wrap justify-between gap-1 text-xs font-tabular-mono">
                   <span className="text-[var(--text-muted)]">
                     Numeric x uₓ + y u_y:
                   </span>
@@ -432,13 +434,15 @@ export function EulersTheoremSecondOrderLab() {
                 </div>
               </div>
 
-              <div className="p-3 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] space-y-1.5">
+              <div className="p-3 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] space-y-1.5 min-w-0">
                 <div className="text-xs font-sans font-semibold text-[var(--math-ink-sweep)] flex items-center gap-1.5">
                   <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
                   Live 2nd-Order Verification
                 </div>
-                <KaTeXMath math={compCase.secondOrderLatex} block />
-                <div className="pt-1.5 border-t border-[var(--border-subtle)] flex justify-between text-xs font-tabular-mono">
+                <div className="overflow-x-auto min-w-0">
+                  <KaTeXMath math={compCase.secondOrderLatex} block />
+                </div>
+                <div className="pt-1.5 border-t border-[var(--border-subtle)] flex flex-wrap justify-between gap-1 text-xs font-tabular-mono">
                   <span className="text-[var(--text-muted)]">
                     x²u_xx + 2xy u_xy + y²u_yy:
                   </span>

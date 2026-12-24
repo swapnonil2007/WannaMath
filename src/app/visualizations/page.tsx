@@ -92,7 +92,7 @@ export default function VisualizationsPage() {
 
       {/* Header */}
       <header className="flex flex-col sm:flex-row sm:items-center justify-between gap-6">
-        <div className="max-w-3xl space-y-3">
+        <div className="max-w-3xl min-w-0 space-y-3">
           <span className="px-2.5 py-1 border border-[var(--border-strong)] bg-[var(--bg-panel)] text-xs font-tabular-mono text-[var(--math-ink-z)] inline-block">
             VISUAL ATLAS · {items.length} LIVE 2D &amp; 3D LABORATORIES
           </span>

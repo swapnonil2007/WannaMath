@@ -1111,8 +1111,8 @@ export function IteratedOrderChangeLab() {
       {/* Main Synchronized 3D + 2D Viewports */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 items-stretch">
         {/* Left: 3D Curtain & Accumulated Volume Viewport */}
-        <figure className="lg:col-span-7 border border-[var(--border-subtle)] bg-[#1E1F22] flex flex-col justify-between relative">
-          <div className="absolute top-2.5 left-2.5 z-10 px-2.5 py-1 bg-[#25272C] border border-[#383B43] text-[11px] font-tabular-mono text-[#FFFBE4] flex items-center gap-3">
+        <figure className="lg:col-span-7 min-w-0 border border-[var(--border-subtle)] bg-[#1E1F22] flex flex-col justify-between relative">
+          <div className="absolute top-2 left-2 right-2 sm:top-2.5 sm:left-2.5 sm:right-auto max-w-[calc(100%-1rem)] z-10 px-2.5 py-1 bg-[#25272C] border border-[#383B43] text-[11px] font-tabular-mono text-[#FFFBE4] flex flex-wrap items-center gap-x-3 gap-y-1">
             <span>3D Cross-Sectional Curtain &amp; Volume</span>
             <span className="text-[#8D9FCE]">x</span>
             <span className="text-[#96B898]">y</span>
@@ -1146,7 +1146,7 @@ export function IteratedOrderChangeLab() {
         </figure>
 
         {/* Right: 2D Entry/Exit Ray Diagram + Controls */}
-        <div className="lg:col-span-5 flex flex-col justify-between gap-3">
+        <div className="lg:col-span-5 min-w-0 flex flex-col justify-between gap-3">
           {/* 2D Domain Entry/Exit SVG */}
           <figure className="border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-3 flex flex-col items-center">
             <div className="w-full flex items-center justify-between text-xs font-tabular-mono mb-1.5">
@@ -1375,13 +1375,13 @@ export function IteratedOrderChangeLab() {
         className="grid grid-cols-1 lg:grid-cols-2 gap-4 scroll-mt-24"
       >
         <div
-          className={`p-4 border transition-colors ${
+          className={`min-w-0 p-4 border transition-colors ${
             order === "dydx"
               ? "border-[var(--border-strong)] bg-[var(--bg-canvas)]"
               : "border-[var(--border-subtle)] bg-[var(--bg-panel)]"
           }`}
         >
-          <div className="flex items-center justify-between mb-2">
+          <div className="flex flex-wrap items-center justify-between gap-1.5 mb-2">
             <span className="text-xs font-tabular-mono uppercase text-[var(--math-ink-x)] font-semibold">
               Type I • Vertical Strips (dy dx)
             </span>
@@ -1391,17 +1391,19 @@ export function IteratedOrderChangeLab() {
               </span>
             )}
           </div>
-          <KaTeXMath math={typeIDynamicLatex} block />
+          <div className="overflow-x-auto min-w-0">
+            <KaTeXMath math={typeIDynamicLatex} block />
+          </div>
         </div>
 
         <div
-          className={`p-4 border transition-colors ${
+          className={`min-w-0 p-4 border transition-colors ${
             order === "dxdy"
               ? "border-[var(--border-strong)] bg-[var(--bg-canvas)]"
               : "border-[var(--border-subtle)] bg-[var(--bg-panel)]"
           }`}
         >
-          <div className="flex items-center justify-between mb-2">
+          <div className="flex flex-wrap items-center justify-between gap-1.5 mb-2">
             <span className="text-xs font-tabular-mono uppercase text-[var(--math-ink-y)] font-semibold">
               Type II • Horizontal Strips (dx dy)
             </span>
@@ -1411,7 +1413,9 @@ export function IteratedOrderChangeLab() {
               </span>
             )}
           </div>
-          <KaTeXMath math={typeIIDynamicLatex} block />
+          <div className="overflow-x-auto min-w-0">
+            <KaTeXMath math={typeIIDynamicLatex} block />
+          </div>
         </div>
       </div>
 
@@ -1437,7 +1441,7 @@ export function IteratedOrderChangeLab() {
           </summary>
           <div className="px-4 pb-4 pt-2 border-t border-[var(--border-subtle)] space-y-2 text-sm font-math-serif text-[var(--text-secondary)] leading-relaxed">
             <p>{preset.pedagogicalSteps.boundsExplanation}</p>
-            <div className="p-3 bg-[var(--bg-panel)] border border-[var(--border-subtle)] text-[var(--text-primary)]">
+            <div className="p-3 bg-[var(--bg-panel)] border border-[var(--border-subtle)] text-[var(--text-primary)] overflow-x-auto min-w-0">
               <KaTeXMath
                 math={preset.pedagogicalSteps.inversionAlgebraLatex}
                 block

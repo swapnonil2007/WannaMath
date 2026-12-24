@@ -341,7 +341,7 @@ export function ComplexLimitHarmonicLab() {
 
       {tab === "limit" ? (
         <div className="p-5 space-y-5 bg-[var(--bg-canvas)]">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-5 [&>*]:min-w-0">
             {/* Left: Input z-plane approach ray */}
             <div className="space-y-2">
               <div className="flex justify-between text-xs font-tabular-mono">
@@ -439,7 +439,7 @@ export function ComplexLimitHarmonicLab() {
 
           {/* Sliders & Verdict */}
           <div className="grid grid-cols-1 md:grid-cols-12 gap-4 items-center">
-            <div className="md:col-span-6 grid grid-cols-1 sm:grid-cols-2 gap-3 p-3 border border-[var(--border-subtle)] bg-[var(--bg-panel)]">
+            <div className="md:col-span-6 min-w-0 grid grid-cols-1 sm:grid-cols-2 gap-3 p-3 border border-[var(--border-subtle)] bg-[var(--bg-panel)]">
               <div>
                 <div className="flex justify-between text-xs font-tabular-mono mb-1">
                   <label htmlFor="complex-limit-theta">Approach Angle θ</label>
@@ -474,7 +474,7 @@ export function ComplexLimitHarmonicLab() {
               </div>
             </div>
 
-            <div className="md:col-span-6 p-3.5 border border-[var(--border-subtle)] bg-[var(--bg-panel)] space-y-1.5">
+            <div className="md:col-span-6 min-w-0 p-3.5 border border-[var(--border-subtle)] bg-[var(--bg-panel)] space-y-1.5">
               <div
                 className="text-xs font-tabular-mono font-semibold"
                 style={{
@@ -490,13 +490,15 @@ export function ComplexLimitHarmonicLab() {
                   ? "At z₀ = 0, quotient collapses to 0 — yet f fails C–R on every open disk!"
                   : limitPreset.verdict}
               </div>
-              <KaTeXMath math={limitPreset.formulaLatex} block />
+              <div className="overflow-x-auto min-w-0">
+                <KaTeXMath math={limitPreset.formulaLatex} block />
+              </div>
             </div>
           </div>
         </div>
       ) : (
         <div className="grid grid-cols-1 lg:grid-cols-12">
-          <div className="lg:col-span-6 p-5 border-b lg:border-b-0 lg:border-r border-[var(--border-subtle)] bg-[var(--bg-canvas)] space-y-3">
+          <div className="lg:col-span-6 min-w-0 p-5 border-b lg:border-b-0 lg:border-r border-[var(--border-subtle)] bg-[var(--bg-canvas)] space-y-3">
             <div className="flex justify-between text-xs font-tabular-mono">
               <span className="text-[var(--math-ink-x)]">Equipotentials u = c</span>
               <span className="text-[var(--math-ink-lower)]">Harmonic Conjugates v = k</span>
@@ -551,7 +553,7 @@ export function ComplexLimitHarmonicLab() {
             </SvgCoordinatePlane2D>
           </div>
 
-          <div className="lg:col-span-6 p-5 space-y-4 bg-[var(--bg-panel)]">
+          <div className="lg:col-span-6 min-w-0 p-5 space-y-4 bg-[var(--bg-panel)]">
             <div className="p-3.5 border border-[var(--border-strong)] bg-[var(--bg-canvas)] space-y-2">
               <div className="flex justify-between text-xs font-tabular-mono">
                 <span className="text-[var(--text-muted)]">
@@ -588,7 +590,7 @@ export function ComplexLimitHarmonicLab() {
               )}
             </div>
 
-            <div className="p-3.5 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] space-y-2 overflow-x-auto">
+            <div className="p-3.5 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] space-y-2 overflow-x-auto min-w-0">
               <span className="text-xs font-tabular-mono uppercase tracking-wider text-[var(--math-ink-lower)] block">
                 Milne–Thomson Reconstruction
               </span>

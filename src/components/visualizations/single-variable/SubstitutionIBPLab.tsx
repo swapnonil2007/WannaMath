@@ -263,7 +263,7 @@ export function SubstitutionIBPLab() {
           </p>
         </div>
 
-        <div className="inline-flex border border-[var(--border-strong)] bg-[var(--bg-canvas)]">
+        <div className="inline-flex flex-wrap border border-[var(--border-strong)] bg-[var(--bg-canvas)] max-w-full">
           <button
             type="button"
             aria-pressed={mode === "ibp"}
@@ -314,7 +314,7 @@ export function SubstitutionIBPLab() {
           </div>
 
           <div className="p-3 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] flex flex-wrap items-center gap-3">
-            <div className="flex-1 min-w-[240px] space-y-1">
+            <div className="flex-1 min-w-[min(240px,100%)] space-y-1">
               <div className="flex justify-between text-xs font-sans">
                 <span className="text-[var(--text-secondary)]">
                   Upper Parameter <KaTeXMath math="t_1" /> ({ibpPreset.uLabel},{" "}
@@ -346,7 +346,7 @@ export function SubstitutionIBPLab() {
           </div>
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-4">
-            <div className="lg:col-span-7">
+            <div className="lg:col-span-7 min-w-0">
               <SvgCoordinatePlane2D
                 xRange={ibpModel.uRange}
                 yRange={ibpModel.vRange}
@@ -427,7 +427,7 @@ export function SubstitutionIBPLab() {
               </SvgCoordinatePlane2D>
             </div>
 
-            <div className="lg:col-span-5 space-y-2.5">
+            <div className="lg:col-span-5 min-w-0 space-y-2.5">
               <div className="p-3 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] space-y-1.5 text-xs font-tabular-mono">
                 <span className="font-sans uppercase tracking-wider text-[var(--text-secondary)] block">
                   Rectangular Area Balance
@@ -473,7 +473,7 @@ export function SubstitutionIBPLab() {
           </div>
 
           <div className="p-3 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] flex flex-wrap items-center gap-3">
-            <div className="flex-1 min-w-[240px] space-y-1">
+            <div className="flex-1 min-w-[min(240px,100%)] space-y-1">
               <div className="flex flex-wrap justify-between gap-2 text-xs font-sans">
                 <span>
                   Strip Cursor <KaTeXMath math="x_0 \in [a, b]" /> → Mapped{" "}
@@ -506,7 +506,7 @@ export function SubstitutionIBPLab() {
           </div>
 
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
-            <div className="space-y-1">
+            <div className="min-w-0 space-y-1">
               <div className="flex justify-between text-xs font-sans">
                 <span className="font-medium text-[var(--text-primary)]">
                   1. Original Domain <KaTeXMath math="[a, b]" />
@@ -552,7 +552,7 @@ export function SubstitutionIBPLab() {
               </SvgCoordinatePlane2D>
             </div>
 
-            <div className="space-y-1">
+            <div className="min-w-0 space-y-1">
               <div className="flex justify-between text-xs font-sans">
                 <span className="font-medium text-[var(--text-primary)]">
                   2. Substituted Domain <KaTeXMath math="[g(a), g(b)]" />

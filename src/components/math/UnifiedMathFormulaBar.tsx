@@ -220,11 +220,11 @@ export function UnifiedMathFormulaBar({
       }`}
     >
       {/* Row 1: Field Selector Tabs + Optional Header Slot */}
-      <div className="flex flex-wrap items-center justify-between gap-2">
+      <div className="flex flex-wrap items-center justify-between gap-2 min-w-0">
         <div
           role="group"
           aria-label="Select which part of the formula to edit"
-          className="flex flex-wrap items-center gap-1.5"
+          className="flex flex-wrap items-center gap-1.5 max-w-full min-w-0"
         >
           {fields.map((field) => {
             const isActive = field.id === activeField.id;
@@ -284,11 +284,11 @@ export function UnifiedMathFormulaBar({
       </div>
 
       {/* Row 2: Left = Single Input + Slim Symbol Strip, Right = Assembled Live KaTeX */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-2.5 items-stretch">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-2.5 items-stretch min-w-0">
         <div
           className={`${
             assembledLatex ? "lg:col-span-7" : "lg:col-span-12"
-          } space-y-1.5`}
+          } min-w-0 space-y-1.5`}
         >
           {/* Active Label + Syntax Help Toggle */}
           <div className="flex items-center justify-between gap-2">
@@ -364,7 +364,7 @@ export function UnifiedMathFormulaBar({
                   ? helpId
                   : undefined
               }
-              className={`w-full px-2.5 py-1 text-sm font-tabular-mono bg-[var(--bg-panel)] text-[var(--text-primary)] border focus:outline-none transition-colors ${
+              className={`flex-1 min-w-0 w-full px-2.5 py-1 text-sm font-tabular-mono bg-[var(--bg-panel)] text-[var(--text-primary)] border focus:outline-none transition-colors ${
                 showError
                   ? "border-[var(--math-ink-upper)]"
                   : "border-[var(--border-strong)] focus:border-[var(--math-ink-x)]"
@@ -424,11 +424,11 @@ export function UnifiedMathFormulaBar({
 
         {/* Assembled Live KaTeX Preview beside the single typing box */}
         {assembledLatex && (
-          <div className="lg:col-span-5 border border-[var(--border-subtle)] bg-[var(--bg-panel)] px-3 py-2 flex flex-col justify-center gap-1 overflow-x-auto">
+          <div className="lg:col-span-5 min-w-0 border border-[var(--border-subtle)] bg-[var(--bg-panel)] px-3 py-2 flex flex-col justify-center gap-1 overflow-x-auto">
             <span className="text-[10px] font-tabular-mono uppercase tracking-wider text-[var(--text-muted)]">
               {assembledLabel}
             </span>
-            <div className="text-sm text-[var(--text-primary)]">
+            <div className="text-sm text-[var(--text-primary)] min-w-0">
               <KaTeXMath math={assembledLatex} />
             </div>
           </div>

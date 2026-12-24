@@ -221,7 +221,7 @@ export function HeatEquationDiffusionLab() {
         </div>
 
         {/* Boundary Condition Toggle */}
-        <div className="flex border border-[var(--border-strong)] bg-[var(--bg-canvas)]">
+        <div className="flex flex-wrap border border-[var(--border-strong)] bg-[var(--bg-canvas)] max-w-full">
           <button
             type="button"
             aria-pressed={boundary === "dirichlet"}
@@ -309,10 +309,10 @@ export function HeatEquationDiffusionLab() {
       {/* Main Split Stage */}
       <div className="grid grid-cols-1 lg:grid-cols-12">
         {/* Left: 3D Space-Time Diffusion Sheet */}
-        <div className="lg:col-span-7 border-b lg:border-b-0 lg:border-r border-[var(--border-subtle)] p-3.5 space-y-2.5 bg-[var(--bg-canvas)]">
+        <div className="lg:col-span-7 min-w-0 border-b lg:border-b-0 lg:border-r border-[var(--border-subtle)] p-3.5 space-y-2.5 bg-[var(--bg-canvas)]">
           {/* Canvas-Adjacent Transport & Sliders Toolbar */}
-          <div className="p-2.5 border border-[var(--border-subtle)] bg-[var(--bg-panel)] grid grid-cols-1 sm:grid-cols-12 gap-2.5 items-center">
-            <div className="sm:col-span-4 flex items-center gap-1.5">
+          <div className="p-2.5 border border-[var(--border-subtle)] bg-[var(--bg-panel)] grid grid-cols-1 sm:grid-cols-12 gap-2.5 items-center [&>*]:min-w-0">
+            <div className="sm:col-span-4 flex flex-wrap items-center gap-1.5">
               <button
                 type="button"
                 aria-pressed={isPlaying}
@@ -469,7 +469,7 @@ export function HeatEquationDiffusionLab() {
           />
 
           {/* Formula Banner */}
-          <div className="p-2.5 border border-[var(--border-subtle)] bg-[var(--bg-panel)] space-y-1 overflow-x-auto text-xs">
+          <div className="p-2.5 border border-[var(--border-subtle)] bg-[var(--bg-panel)] space-y-1 overflow-x-auto min-w-0 text-xs">
             <span className="text-[11px] font-tabular-mono uppercase tracking-wider text-[var(--math-ink-upper)] block">
               {boundary === "dirichlet"
                 ? "Dirichlet Fixed-Zero Solution (Fourier Sine Series)"
@@ -489,7 +489,7 @@ export function HeatEquationDiffusionLab() {
         </div>
 
         {/* Right: 2D Spatial Profile + Mode Spectrum */}
-        <div className="lg:col-span-5 p-3.5 space-y-2.5 bg-[var(--bg-panel)] flex flex-col justify-between">
+        <div className="lg:col-span-5 min-w-0 p-3.5 space-y-2.5 bg-[var(--bg-panel)] flex flex-col justify-between">
           <div className="space-y-2.5">
             <div className="flex items-center justify-between">
               <span className="text-xs font-tabular-mono uppercase tracking-wider text-[var(--text-secondary)] flex items-center gap-1.5">
@@ -572,7 +572,7 @@ export function HeatEquationDiffusionLab() {
                 </span>
               </div>
 
-              <div className="grid grid-cols-12 gap-1.5 items-end h-14 pt-1 border-b border-[var(--border-subtle)]">
+              <div className="grid grid-cols-12 gap-0.5 sm:gap-1.5 items-end h-14 pt-1 border-b border-[var(--border-subtle)]">
                 {profileData.spectrum.map((item) => {
                   const maxAmp = Math.max(
                     0.5,
@@ -583,7 +583,7 @@ export function HeatEquationDiffusionLab() {
                   return (
                     <div
                       key={item.n}
-                      className="relative h-full flex flex-col justify-end items-center"
+                      className="relative h-full flex flex-col justify-end items-center min-w-0"
                       title={`Mode n=${item.n}: initial |c|=${item.initialAmp.toFixed(3)}, live=${item.decayedAmp.toFixed(3)}`}
                     >
                       <div
@@ -599,7 +599,7 @@ export function HeatEquationDiffusionLab() {
                   );
                 })}
               </div>
-              <div className="grid grid-cols-12 gap-1.5 text-center text-[10px] font-tabular-mono text-[var(--text-muted)]">
+              <div className="grid grid-cols-12 gap-0.5 sm:gap-1.5 text-center text-[9px] sm:text-[10px] font-tabular-mono text-[var(--text-muted)]">
                 {profileData.spectrum.map((item) => (
                   <span key={item.n}>n{item.n}</span>
                 ))}

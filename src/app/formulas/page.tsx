@@ -82,7 +82,7 @@ function FormulaSheetGroup({
 
         <SafeLink
           href={volumeRoute}
-          className="text-xs font-tabular-mono text-[var(--text-secondary)] hover:text-[var(--text-primary)] inline-flex items-center gap-1.5"
+          className="text-xs font-tabular-mono text-[var(--text-secondary)] hover:text-[var(--text-primary)] inline-flex items-center gap-1.5 max-w-full"
         >
           <span>Explore Volume</span>
           <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
@@ -96,10 +96,10 @@ function FormulaSheetGroup({
           return (
             <article
               key={sheet.slug}
-              className="border border-[var(--border-strong)] bg-[var(--bg-panel)] p-6 flex flex-col justify-between gap-5"
+              className="border border-[var(--border-strong)] bg-[var(--bg-panel)] p-6 flex flex-col justify-between gap-5 min-w-0"
             >
-              <div className="space-y-3.5">
-                <div className="flex items-center justify-between gap-2">
+              <div className="space-y-3.5 min-w-0">
+                <div className="flex flex-wrap items-center justify-between gap-2">
                   <span
                     className="px-2 py-0.5 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] text-xs font-tabular-mono font-semibold"
                     style={{ color: accentInk }}
@@ -125,23 +125,23 @@ function FormulaSheetGroup({
                 </p>
 
                 {sheet.previewLatex && (
-                  <div className="p-3 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] overflow-x-auto">
+                  <div className="p-3 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] overflow-x-auto min-w-0">
                     <KaTeXMath math={sheet.previewLatex} block />
                   </div>
                 )}
               </div>
 
-              <div className="pt-3 border-t border-[var(--border-subtle)] flex flex-wrap items-center justify-between gap-3">
+              <div className="pt-3 border-t border-[var(--border-subtle)] flex flex-wrap items-center justify-between gap-3 min-w-0">
                 <SafeLink
                   href={sheet.backChapterRoute}
-                  className="text-xs font-tabular-mono text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:underline"
+                  className="text-xs font-tabular-mono text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:underline max-w-full min-w-0"
                 >
                   {sheet.backChapterLabel}
                 </SafeLink>
 
                 <SafeLink
                   href={`/formulas/${sheet.slug}`}
-                  className="px-3.5 py-2 border border-[var(--border-strong)] bg-[var(--bg-canvas)] hover:bg-[var(--bg-panel-elevated)] text-xs font-tabular-mono font-medium text-[var(--text-primary)] inline-flex items-center gap-1.5"
+                  className="px-3.5 py-2 border border-[var(--border-strong)] bg-[var(--bg-canvas)] hover:bg-[var(--bg-panel-elevated)] text-xs font-tabular-mono font-medium text-[var(--text-primary)] inline-flex items-center gap-1.5 max-w-full"
                 >
                   <FileText
                     className="w-3.5 h-3.5"
@@ -191,8 +191,8 @@ export default function FormulasIndexPage() {
 
       {/* Header */}
       <header className="flex flex-col sm:flex-row sm:items-center justify-between gap-6">
-        <div className="space-y-3 max-w-4xl">
-          <span className="px-2.5 py-0.5 border border-[var(--border-strong)] bg-[var(--bg-panel)] text-xs font-tabular-mono text-[var(--math-ink-x)] inline-block">
+        <div className="space-y-3 max-w-4xl min-w-0">
+          <span className="px-2.5 py-0.5 border border-[var(--border-strong)] bg-[var(--bg-panel)] text-xs font-tabular-mono text-[var(--math-ink-x)] inline-block max-w-full">
             FORMULA REFERENCE LIBRARY • {allSheets.length} VERIFIED SHEETS
           </span>
           <h1 className="font-math-serif text-4xl sm:text-5xl font-semibold text-[var(--text-primary)] tracking-tight leading-tight">

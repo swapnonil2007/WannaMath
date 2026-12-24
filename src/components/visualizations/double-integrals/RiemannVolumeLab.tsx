@@ -771,7 +771,7 @@ export function RiemannVolumeLab() {
               rule: sampleRule,
             })}
           />
-          <div className="grid grid-cols-3 gap-2 border border-[var(--border-strong)] bg-[var(--bg-canvas)] p-2.5 text-center font-tabular-mono">
+          <div className="grid grid-cols-1 min-[360px]:grid-cols-3 gap-2 border border-[var(--border-strong)] bg-[var(--bg-canvas)] p-2.5 text-center font-tabular-mono w-full sm:w-auto [&>*]:min-w-0">
           <div className="px-2">
             <span className="text-[10px] uppercase text-[var(--text-muted)] block">
               Riemann Sum S
@@ -780,7 +780,7 @@ export function RiemannVolumeLab() {
               {partitionData.riemannSum.toFixed(4)}
             </span>
           </div>
-          <div className="px-2 border-x border-[var(--border-subtle)]">
+          <div className="px-2 min-[360px]:border-x border-[var(--border-subtle)]">
             <span className="text-[10px] uppercase text-[var(--text-muted)] block">
               Exact Volume V
             </span>
@@ -801,7 +801,7 @@ export function RiemannVolumeLab() {
       </div>
 
       {/* Top Controls Bar: Surface Preset, Domain Shape, Sample Rule */}
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-3 [&>*]:min-w-0">
         {/* 1. Surface Selector */}
         <div className="border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-2.5 space-y-1.5">
           <span className="text-[11px] font-tabular-mono uppercase tracking-wider text-[var(--text-muted)] block">
@@ -868,7 +868,7 @@ export function RiemannVolumeLab() {
             <span className="text-[11px] font-tabular-mono uppercase tracking-wider text-[var(--text-muted)] block">
               3. Sample Point (xᵢ*, yⱼ*) &amp; Mesh
             </span>
-            <div className="grid grid-cols-3 gap-1">
+            <div className="grid grid-cols-1 min-[360px]:grid-cols-3 gap-1 [&>*]:min-w-0">
               {(
                 [
                   { id: "midpoint", label: "Midpoint" },
@@ -920,8 +920,8 @@ export function RiemannVolumeLab() {
       {/* Main Split Workspace: Left 3D WebGL + Right 2D Interactive Partition Grid */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 items-stretch">
         {/* Left: 3D WebGL Riemann Prism Viewport */}
-        <figure className="lg:col-span-7 border border-[var(--border-subtle)] bg-[#1E1F22] flex flex-col justify-between relative">
-          <div className="absolute top-2.5 left-2.5 z-10 px-2.5 py-1 bg-[#25272C] border border-[#383B43] text-[11px] font-tabular-mono text-[#FFFBE4] flex items-center gap-3">
+        <figure className="lg:col-span-7 min-w-0 border border-[var(--border-subtle)] bg-[#1E1F22] flex flex-col justify-between relative">
+          <div className="absolute top-2 left-2 right-2 sm:top-2.5 sm:left-2.5 sm:right-auto max-w-[calc(100%-1rem)] z-10 px-2.5 py-1 bg-[#25272C] border border-[#383B43] text-[11px] font-tabular-mono text-[#FFFBE4] flex flex-wrap items-center gap-x-3 gap-y-1">
             <span>3D Riemann Columns (Drag to Orbit)</span>
             <span className="text-[#8D9FCE]">x</span>
             <span className="text-[#96B898]">y</span>
@@ -954,7 +954,7 @@ export function RiemannVolumeLab() {
         </figure>
 
         {/* Right: 2D Partition Grid + Subdivision Sliders + Engineering Note */}
-        <div className="lg:col-span-5 flex flex-col justify-between gap-3">
+        <div className="lg:col-span-5 min-w-0 flex flex-col justify-between gap-3">
           {/* Interactive 2D Partition Grid (Click any cell to inspect) */}
           <figure className="border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-3 flex flex-col items-center">
             <div className="w-full flex items-center justify-between text-xs font-tabular-mono text-[var(--text-muted)] mb-1.5">

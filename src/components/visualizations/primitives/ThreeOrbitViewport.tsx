@@ -134,11 +134,17 @@ export function ThreeOrbitViewport({
       renderLoop.requestRender(2);
     };
     window.addEventListener("resize", handleResize);
+    const resizeObserver =
+      typeof ResizeObserver !== "undefined"
+        ? new ResizeObserver(() => handleResize())
+        : null;
+    resizeObserver?.observe(container);
 
     return () => {
       renderLoop.dispose();
       renderLoopRef.current = null;
       window.removeEventListener("resize", handleResize);
+      resizeObserver?.disconnect();
       controls.dispose();
       disposeThreeObject(axesGroup);
       disposeThreeObject(dynamicGroup);
@@ -188,21 +194,21 @@ export function ThreeOrbitViewport({
   return (
     <div className="border border-[var(--border-subtle)] bg-[#18191C] relative overflow-hidden">
       {/* Top Overlay Header */}
-      <div className="absolute top-3 left-3 right-3 z-10 flex flex-wrap items-center justify-between gap-2 pointer-events-none">
-        <div className="px-2.5 py-1 bg-[#1E1F22]/90 border border-[#383B43] text-xs font-tabular-mono text-[#FFFBE4] flex items-center gap-2.5">
-          <span>{titleBadge}</span>
+      <div className="absolute top-2 left-2 right-2 sm:top-3 sm:left-3 sm:right-3 z-10 flex flex-wrap items-center justify-between gap-1.5 sm:gap-2 pointer-events-none">
+        <div className="px-2 py-0.5 sm:px-2.5 sm:py-1 bg-[#1E1F22]/90 border border-[#383B43] text-[11px] sm:text-xs font-tabular-mono text-[#FFFBE4] flex flex-wrap items-center gap-1.5 sm:gap-2.5 min-w-0 max-w-full">
+          <span className="min-w-0 break-words">{titleBadge}</span>
           <span className="text-[#8D9FCE]">x</span>
           <span className="text-[#96B898]">y</span>
           <span className="text-[#28B7B8]">z</span>
         </div>
 
-        <div className="flex items-center gap-2 pointer-events-auto">
+        <div className="flex flex-wrap items-center gap-1.5 sm:gap-2 pointer-events-auto max-w-full">
           {headerRightSlot}
           <button
             type="button"
             onClick={handleExportPng}
             aria-label="Export 3D plot as PNG"
-            className="print-hide px-2.5 py-1 bg-[#1E1F22]/90 border border-[#383B43] hover:border-[#28B7B8] text-xs font-tabular-mono text-[#C9C5B5] hover:text-[#FFFBE4] flex items-center gap-1 cursor-pointer"
+            className="print-hide px-2 py-0.5 sm:px-2.5 sm:py-1 bg-[#1E1F22]/90 border border-[#383B43] hover:border-[#28B7B8] text-[11px] sm:text-xs font-tabular-mono text-[#C9C5B5] hover:text-[#FFFBE4] flex items-center gap-1 cursor-pointer shrink-0"
             title="Export 3D viewport as PNG"
           >
             <Download className="w-3 h-3 text-[#28B7B8]" aria-hidden="true" />
@@ -211,7 +217,7 @@ export function ThreeOrbitViewport({
           <button
             type="button"
             onClick={handleResetCamera}
-            className="print-hide px-2.5 py-1 bg-[#1E1F22]/90 border border-[#383B43] hover:border-[#8D9FCE] text-xs font-tabular-mono text-[#C9C5B5] hover:text-[#FFFBE4] flex items-center gap-1 cursor-pointer"
+            className="print-hide px-2 py-0.5 sm:px-2.5 sm:py-1 bg-[#1E1F22]/90 border border-[#383B43] hover:border-[#8D9FCE] text-[11px] sm:text-xs font-tabular-mono text-[#C9C5B5] hover:text-[#FFFBE4] flex items-center gap-1 cursor-pointer shrink-0"
             title="Reset 3D camera orientation"
           >
             <RotateCcw className="w-3 h-3" aria-hidden="true" />

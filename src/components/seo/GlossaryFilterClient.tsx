@@ -68,7 +68,7 @@ export function GlossaryFilterClient({
     <div className="space-y-6">
       <div className="border border-[var(--border-strong)] bg-[var(--bg-panel)] p-4 sm:p-5 space-y-4">
         <div className="flex flex-col sm:flex-row gap-3 items-stretch sm:items-center">
-          <div className="relative flex-1">
+          <div className="relative flex-1 min-w-0">
             <label htmlFor="glossary-search" className="sr-only">
               Search visual math glossary terms
             </label>
@@ -184,7 +184,7 @@ export function GlossaryFilterClient({
               <div
                 key={item.slug}
                 id={item.slug}
-                className="border border-[var(--border-subtle)] bg-[var(--bg-panel)] p-5 flex flex-col justify-between gap-3 scroll-mt-24"
+                className="min-w-0 border border-[var(--border-subtle)] bg-[var(--bg-panel)] p-5 flex flex-col justify-between gap-3 scroll-mt-24"
               >
                 <div className="space-y-2">
                   <div className="flex items-center justify-between gap-2 text-[11px] font-tabular-mono">

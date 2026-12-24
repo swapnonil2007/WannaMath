@@ -21,7 +21,7 @@ export function HomepageSupportSection({
       aria-labelledby="homepage-support-heading"
       className="below-fold-section border border-[var(--border-strong)] bg-[var(--bg-panel)] border-t-2 border-t-[var(--math-ink-z)] p-6 sm:p-8 flex flex-col lg:flex-row lg:items-center justify-between gap-6"
     >
-      <div className="space-y-2.5 max-w-2xl">
+      <div className="space-y-2.5 max-w-2xl min-w-0">
         <span className="font-tabular-mono text-xs uppercase tracking-wider text-[var(--math-ink-z)] block">
           OPEN-SOURCE &amp; INDEPENDENT · MIT LICENSED
         </span>
@@ -39,10 +39,10 @@ export function HomepageSupportSection({
         </p>
       </div>
 
-      <div className="flex flex-wrap items-center gap-3 shrink-0">
+      <div className="flex flex-wrap items-center gap-3 max-w-full">
         <SafeLink
           href="/donate"
-          className="min-h-[42px] px-5 py-2.5 border border-[var(--border-strong)] bg-[#8D9FCE] text-[#1E1F22] hover:opacity-95 font-tabular-mono text-xs font-semibold inline-flex items-center gap-2 transition-opacity whitespace-nowrap"
+          className="min-h-[42px] max-w-full px-5 py-2.5 border border-[var(--border-strong)] bg-[#8D9FCE] text-[#1E1F22] hover:opacity-95 font-tabular-mono text-xs font-semibold inline-flex items-center gap-2 transition-opacity"
         >
           <span>Support Wanna Math</span>
           <span aria-hidden="true">→</span>
@@ -52,7 +52,7 @@ export function HomepageSupportSection({
           href={SUPPORT_CONFIG.githubRepoUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className="min-h-[42px] px-4 py-2.5 border border-[var(--border-strong)] bg-[var(--bg-canvas)] hover:bg-[var(--bg-panel-elevated)] text-[var(--text-primary)] font-tabular-mono text-xs font-medium inline-flex items-center gap-2 transition-colors whitespace-nowrap"
+          className="min-h-[42px] max-w-full px-4 py-2.5 border border-[var(--border-strong)] bg-[var(--bg-canvas)] hover:bg-[var(--bg-panel-elevated)] text-[var(--text-primary)] font-tabular-mono text-xs font-medium inline-flex items-center gap-2 transition-colors"
         >
           <Star
             className="w-3.5 h-3.5 text-[var(--math-ink-diff)] shrink-0"

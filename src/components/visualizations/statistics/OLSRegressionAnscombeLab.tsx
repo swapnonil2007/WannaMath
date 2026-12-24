@@ -325,7 +325,7 @@ export function OLSRegressionAnscombeLab() {
           </p>
         </div>
 
-        <div className="flex flex-col items-start lg:items-end gap-2">
+        <div className="flex flex-col items-start lg:items-end gap-2 min-w-0 max-w-full">
           <LabShareExportBar
             labId="ols-regression"
             exportBaseName="ols-regression-anscombe"
@@ -420,7 +420,7 @@ export function OLSRegressionAnscombeLab() {
       {/* Optional Manual Slope Challenge Slider */}
       {manualSlopeEnabled && (
         <div className="p-2.5 border border-[#D35323] bg-[#D35323]/10 flex flex-wrap items-center justify-between gap-3">
-          <label className="flex-1 min-w-[220px] space-y-1 block">
+          <label className="flex-1 min-w-[min(220px,100%)] space-y-1 block">
             <div className="flex justify-between text-xs font-tabular-mono tabular-nums">
               <span className="font-semibold text-[var(--math-ink-sweep)]">
                 Manual Slope: b₁ = {manualSlope.toFixed(2)} (OLS: {stats.olsSlope.toFixed(2)})
@@ -454,7 +454,7 @@ export function OLSRegressionAnscombeLab() {
       {/* Main Split View: Scatter + Residual Diagnostics */}
       <div className="grid grid-cols-1 xl:grid-cols-12 gap-3.5">
         {/* Scatter + Squared Residual Boxes */}
-        <div className="xl:col-span-7 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-3 space-y-2">
+        <div className="xl:col-span-7 min-w-0 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-3 space-y-2">
           <div className="flex flex-wrap items-center justify-between gap-2 text-xs font-tabular-mono">
             <span className="text-[var(--text-secondary)]">
               Scatter &amp; Squared Residuals (Drag/click points)
@@ -685,7 +685,7 @@ export function OLSRegressionAnscombeLab() {
         </div>
 
         {/* Right Column: Live Readouts + Residual Plot */}
-        <div className="xl:col-span-5 flex flex-col justify-between gap-2.5">
+        <div className="xl:col-span-5 min-w-0 flex flex-col justify-between gap-2.5">
           {/* Metrics */}
           <div className="border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-3 space-y-2">
             <div className="flex flex-wrap items-center justify-between gap-2">
@@ -699,7 +699,7 @@ export function OLSRegressionAnscombeLab() {
               </span>
             </div>
 
-            <div className="grid grid-cols-2 sm:grid-cols-4 xl:grid-cols-2 gap-1.5 text-xs font-tabular-mono tabular-nums">
+            <div className="grid grid-cols-2 sm:grid-cols-4 xl:grid-cols-2 gap-1.5 text-xs font-tabular-mono tabular-nums [&>*]:min-w-0">
               <div className="p-1.5 border border-[var(--border-subtle)] bg-[var(--bg-panel)]">
                 <span className="block text-[var(--text-muted)] text-[10px]">
                   Correlation r

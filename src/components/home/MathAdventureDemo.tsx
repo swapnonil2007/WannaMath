@@ -640,7 +640,7 @@ export function MathAdventureDemo() {
       >
         {/* Stop Headline & Contextual Summary */}
         <div className="flex flex-wrap items-start justify-between gap-3 border-b border-[var(--border-subtle)] pb-3">
-          <div className="space-y-1 max-w-2xl">
+          <div className="space-y-1 max-w-2xl min-w-0">
             <span
               className="text-[11px] font-tabular-mono uppercase tracking-wider font-semibold block"
               style={{ color: activeAccentInk }}
@@ -661,7 +661,7 @@ export function MathAdventureDemo() {
         {/* ================================================================ */}
         {activeStop === "limits" && (
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 items-stretch">
-            <div className="lg:col-span-7 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-3 flex flex-col justify-between">
+            <div className="lg:col-span-7 min-w-0 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-3 flex flex-col justify-between">
               <svg
                 viewBox={`0 0 ${SVG_W} ${SVG_H}`}
                 role="img"
@@ -849,7 +849,7 @@ export function MathAdventureDemo() {
               </div>
             </div>
 
-            <div className="lg:col-span-5 flex flex-col justify-between gap-3">
+            <div className="lg:col-span-5 min-w-0 flex flex-col justify-between gap-3">
               <div className="space-y-3">
                 {/* Presets */}
                 <div className="space-y-1.5">
@@ -944,8 +944,8 @@ export function MathAdventureDemo() {
                 </div>
 
                 {/* Telemetry Readout */}
-                <div className="grid grid-cols-3 gap-2">
-                  <div className="border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-2">
+                <div className="grid grid-cols-1 min-[360px]:grid-cols-3 gap-2">
+                  <div className="min-w-0 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-2">
                     <span className="text-[10px] font-tabular-mono uppercase text-[var(--text-muted)] block">
                       Left f(a−δ)
                     </span>
@@ -953,7 +953,7 @@ export function MathAdventureDemo() {
                       {yLeftProbe.toFixed(3)}
                     </span>
                   </div>
-                  <div className="border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-2">
+                  <div className="min-w-0 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-2">
                     <span className="text-[10px] font-tabular-mono uppercase text-[var(--text-muted)] block">
                       Right f(a+δ)
                     </span>
@@ -961,7 +961,7 @@ export function MathAdventureDemo() {
                       {yRightProbe.toFixed(3)}
                     </span>
                   </div>
-                  <div className="border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-2">
+                  <div className="min-w-0 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-2">
                     <span className="text-[10px] font-tabular-mono uppercase text-[var(--text-muted)] block">
                       True Limit L
                     </span>
@@ -1008,7 +1008,7 @@ export function MathAdventureDemo() {
         {/* ================================================================ */}
         {activeStop === "derivatives" && (
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 items-stretch">
-            <div className="lg:col-span-7 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-3 flex flex-col justify-between">
+            <div className="lg:col-span-7 min-w-0 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-3 flex flex-col justify-between">
               <svg
                 viewBox={`0 0 ${SVG_W} ${SVG_H}`}
                 role="img"
@@ -1161,7 +1161,7 @@ export function MathAdventureDemo() {
               </div>
             </div>
 
-            <div className="lg:col-span-5 flex flex-col justify-between gap-3">
+            <div className="lg:col-span-5 min-w-0 flex flex-col justify-between gap-3">
               <div className="space-y-3">
                 <div className="space-y-1.5">
                   <span className="text-[11px] font-tabular-mono uppercase tracking-wider text-[var(--text-muted)] block">
@@ -1195,7 +1195,7 @@ export function MathAdventureDemo() {
 
                 <div className="border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-3 space-y-2.5">
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                    <div>
+                    <div className="min-w-0">
                       <div className="flex items-center justify-between text-xs mb-1">
                         <label
                           htmlFor={`${uid}-x0-slider`}
@@ -1282,8 +1282,8 @@ export function MathAdventureDemo() {
                   <KaTeXMath math={derivPreset.derivLatex} />
                 </div>
 
-                <div className="grid grid-cols-3 gap-2">
-                  <div className="border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-2">
+                <div className="grid grid-cols-1 min-[360px]:grid-cols-3 gap-2">
+                  <div className="min-w-0 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-2">
                     <span className="text-[10px] font-tabular-mono uppercase text-[var(--text-muted)] block">
                       Secant Slope
                     </span>
@@ -1291,7 +1291,7 @@ export function MathAdventureDemo() {
                       {secantSlope.toFixed(3)}
                     </span>
                   </div>
-                  <div className="border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-2">
+                  <div className="min-w-0 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-2">
                     <span className="text-[10px] font-tabular-mono uppercase text-[var(--text-muted)] block">
                       True f&apos;(x₀)
                     </span>
@@ -1299,7 +1299,7 @@ export function MathAdventureDemo() {
                       {trueSlope.toFixed(3)}
                     </span>
                   </div>
-                  <div className="border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-2">
+                  <div className="min-w-0 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-2">
                     <span className="text-[10px] font-tabular-mono uppercase text-[var(--text-muted)] block">
                       Slope Gap
                     </span>
@@ -1335,7 +1335,7 @@ export function MathAdventureDemo() {
         {/* ================================================================ */}
         {activeStop === "integrals" && (
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 items-stretch">
-            <div className="lg:col-span-7 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-3 flex flex-col justify-between">
+            <div className="lg:col-span-7 min-w-0 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-3 flex flex-col justify-between">
               <svg
                 viewBox={`0 0 ${SVG_W} ${SVG_H}`}
                 role="img"
@@ -1463,7 +1463,7 @@ export function MathAdventureDemo() {
               </div>
             </div>
 
-            <div className="lg:col-span-5 flex flex-col justify-between gap-3">
+            <div className="lg:col-span-5 min-w-0 flex flex-col justify-between gap-3">
               <div className="space-y-3">
                 <div className="space-y-1.5">
                   <span className="text-[11px] font-tabular-mono uppercase tracking-wider text-[var(--text-muted)] block">
@@ -1582,8 +1582,8 @@ export function MathAdventureDemo() {
                   />
                 </div>
 
-                <div className="grid grid-cols-3 gap-2">
-                  <div className="border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-2">
+                <div className="grid grid-cols-1 min-[360px]:grid-cols-3 gap-2">
+                  <div className="min-w-0 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-2">
                     <span className="text-[10px] font-tabular-mono uppercase text-[var(--text-muted)] block">
                       Riemann Sum
                     </span>
@@ -1591,7 +1591,7 @@ export function MathAdventureDemo() {
                       {intBars.riemannSum.toFixed(4)}
                     </span>
                   </div>
-                  <div className="border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-2">
+                  <div className="min-w-0 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-2">
                     <span className="text-[10px] font-tabular-mono uppercase text-[var(--text-muted)] block">
                       Exact Area
                     </span>
@@ -1599,7 +1599,7 @@ export function MathAdventureDemo() {
                       {intPreset.exact.toFixed(4)}
                     </span>
                   </div>
-                  <div className="border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-2">
+                  <div className="min-w-0 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-2">
                     <span className="text-[10px] font-tabular-mono uppercase text-[var(--text-muted)] block">
                       Rel. Error
                     </span>
@@ -1641,7 +1641,7 @@ export function MathAdventureDemo() {
         {/* ================================================================ */}
         {activeStop === "statistics" && (
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 items-stretch">
-            <div className="lg:col-span-7 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-3 flex flex-col justify-between">
+            <div className="lg:col-span-7 min-w-0 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-3 flex flex-col justify-between">
               <svg
                 viewBox={`0 0 ${SVG_W} ${SVG_H}`}
                 role="img"
@@ -1759,7 +1759,7 @@ export function MathAdventureDemo() {
               </div>
             </div>
 
-            <div className="lg:col-span-5 flex flex-col justify-between gap-3">
+            <div className="lg:col-span-5 min-w-0 flex flex-col justify-between gap-3">
               <div className="space-y-3">
                 <div className="space-y-1.5">
                   <span className="text-[11px] font-tabular-mono uppercase tracking-wider text-[var(--text-muted)] block">
@@ -1865,8 +1865,8 @@ export function MathAdventureDemo() {
                   />
                 </div>
 
-                <div className="grid grid-cols-3 gap-2">
-                  <div className="border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-2">
+                <div className="grid grid-cols-1 min-[360px]:grid-cols-3 gap-2">
+                  <div className="min-w-0 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-2">
                     <span className="text-[10px] font-tabular-mono uppercase text-[var(--text-muted)] block">
                       Total Samples
                     </span>
@@ -1874,7 +1874,7 @@ export function MathAdventureDemo() {
                       {cltStats.total}
                     </span>
                   </div>
-                  <div className="border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-2">
+                  <div className="min-w-0 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-2">
                     <span className="text-[10px] font-tabular-mono uppercase text-[var(--text-muted)] block">
                       Observed Mean
                     </span>
@@ -1882,7 +1882,7 @@ export function MathAdventureDemo() {
                       {cltStats.empMean.toFixed(2)}
                     </span>
                   </div>
-                  <div className="border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-2">
+                  <div className="min-w-0 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-2">
                     <span className="text-[10px] font-tabular-mono uppercase text-[var(--text-muted)] block">
                       Std. Error
                     </span>

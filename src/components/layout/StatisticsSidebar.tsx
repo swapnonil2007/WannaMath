@@ -74,13 +74,13 @@ export function StatisticsSidebar({ volume }: { volume: TocVolumeItem }) {
         onClick={openDrawer}
         aria-expanded={isOpen}
         aria-controls={dialogId}
-        className="min-h-[36px] px-2.5 sm:px-3 py-1.5 border border-[var(--border-strong)] bg-[var(--bg-canvas)] hover:bg-[var(--bg-panel-elevated)] text-xs font-tabular-mono font-medium text-[var(--text-primary)] flex items-center gap-1.5 sm:gap-2 cursor-pointer transition-colors whitespace-nowrap"
+        className="min-h-[36px] max-w-full min-w-0 px-2.5 sm:px-3 py-1.5 border border-[var(--border-strong)] bg-[var(--bg-canvas)] hover:bg-[var(--bg-panel-elevated)] text-xs font-tabular-mono font-medium text-[var(--text-primary)] flex items-center gap-1.5 sm:gap-2 cursor-pointer transition-colors sm:whitespace-nowrap"
       >
         <BarChart3
-          className="w-3.5 h-3.5 text-[var(--math-ink-x)]"
+          className="w-3.5 h-3.5 text-[var(--math-ink-x)] shrink-0"
           aria-hidden="true"
         />
-        <span>Statistics</span>
+        <span className="min-w-0">Statistics</span>
       </button>
 
       <dialog
@@ -121,7 +121,7 @@ export function StatisticsSidebar({ volume }: { volume: TocVolumeItem }) {
               onClick={closeDrawer}
               autoFocus
               aria-label="Close statistics table of contents"
-              className="p-2 border border-[var(--border-strong)] bg-[var(--bg-panel)] hover:bg-[var(--bg-panel-elevated)] text-[var(--text-primary)] cursor-pointer"
+              className="shrink-0 min-w-[36px] min-h-[36px] flex items-center justify-center p-2 border border-[var(--border-strong)] bg-[var(--bg-panel)] hover:bg-[var(--bg-panel-elevated)] text-[var(--text-primary)] cursor-pointer"
             >
               <X className="w-4 h-4" aria-hidden="true" />
             </button>
@@ -130,13 +130,13 @@ export function StatisticsSidebar({ volume }: { volume: TocVolumeItem }) {
           {/* Scrollable Statistics Volume Tree */}
           <nav
             aria-label="Statistics Modules and Chapters"
-            className="flex-1 overflow-y-auto p-4 space-y-3"
+            className="flex-1 overflow-y-auto overscroll-y-contain p-4 space-y-3"
           >
             {/* Volume S Overview Link Card */}
             <SafeLink
               href={`/${volume.slug}`}
               aria-current={pathname === `/${volume.slug}` ? "page" : undefined}
-              className="block p-3 border border-[var(--border-strong)] bg-[var(--bg-canvas)] hover:bg-[var(--bg-panel-elevated)] transition-colors"
+              className="block min-w-0 p-3 border border-[var(--border-strong)] bg-[var(--bg-canvas)] hover:bg-[var(--bg-panel-elevated)] transition-colors"
             >
               <div className="flex items-center justify-between gap-2">
                 <span
@@ -196,7 +196,7 @@ export function StatisticsSidebar({ volume }: { volume: TocVolumeItem }) {
                       aria-expanded={isExpanded}
                       aria-controls={panelId}
                       aria-label={`Toggle chapters in Module ${mod.numberLabel}: ${mod.title}`}
-                      className="p-1.5 border border-[var(--border-subtle)] bg-[var(--bg-panel)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] cursor-pointer"
+                      className="shrink-0 p-1.5 border border-[var(--border-subtle)] bg-[var(--bg-panel)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] cursor-pointer"
                     >
                       {isExpanded ? (
                         <ChevronDown className="w-4 h-4" aria-hidden="true" />
@@ -218,17 +218,17 @@ export function StatisticsSidebar({ volume }: { volume: TocVolumeItem }) {
                         const active = pathname === chRoute;
 
                         return (
-                          <li key={ch.id}>
+                          <li key={ch.id} className="min-w-0">
                             <SafeLink
                               href={chRoute}
                               aria-current={active ? "page" : undefined}
-                              className={`px-2 py-1.5 text-xs flex items-center justify-between gap-2 border transition-colors ${
+                              className={`min-w-0 px-2 py-1.5 text-xs flex items-center justify-between gap-2 border transition-colors ${
                                 active
                                   ? "border-[var(--border-strong)] bg-[var(--bg-canvas)] text-[var(--text-primary)] font-semibold"
                                   : "border-transparent text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-canvas)]"
                               }`}
                             >
-                              <span className="truncate">
+                              <span className="truncate min-w-0">
                                 <span
                                   className="font-tabular-mono mr-1.5"
                                   style={{
@@ -253,13 +253,13 @@ export function StatisticsSidebar({ volume }: { volume: TocVolumeItem }) {
           </nav>
 
           {/* Drawer Footer */}
-          <div className="p-3.5 border-t border-[var(--border-subtle)] bg-[var(--bg-canvas)] flex items-center justify-between text-xs font-tabular-mono">
-            <span className="text-[var(--text-muted)]">
+          <div className="p-3.5 border-t border-[var(--border-subtle)] bg-[var(--bg-canvas)] flex flex-wrap items-center justify-between gap-2 text-xs font-tabular-mono">
+            <span className="min-w-0 text-[var(--text-muted)]">
               {volume.modules.length} Modules • {totalChapters} Chapters
             </span>
             <SafeLink
               href={`/${volume.slug}`}
-              className="text-[var(--math-ink-x)] hover:underline"
+              className="shrink-0 text-[var(--math-ink-x)] hover:underline"
             >
               Statistics Index →
             </SafeLink>

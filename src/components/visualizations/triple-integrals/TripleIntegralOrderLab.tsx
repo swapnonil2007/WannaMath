@@ -1137,7 +1137,7 @@ export function TripleIntegralOrderLab() {
       {/* Top Row: 3D Solid Preset Selector + 6-Order Permutation Selector */}
       <div
         id="six-orders-of-integration"
-        className="grid grid-cols-1 lg:grid-cols-12 gap-3 scroll-mt-24"
+        className="grid grid-cols-1 lg:grid-cols-12 gap-3 scroll-mt-24 [&>*]:min-w-0"
       >
         <div className="lg:col-span-5 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-2.5 space-y-1.5">
           <span className="text-[11px] font-tabular-mono uppercase tracking-wider text-[var(--text-muted)] block">
@@ -1231,8 +1231,8 @@ export function TripleIntegralOrderLab() {
         className="grid grid-cols-1 lg:grid-cols-12 gap-4 items-stretch scroll-mt-24"
       >
         {/* Left: 3D WebGL Solid + Ray + Curtain */}
-        <figure className="lg:col-span-7 border border-[var(--border-subtle)] bg-[#1E1F22] flex flex-col justify-between relative">
-          <div className="absolute top-2.5 left-2.5 z-10 px-2.5 py-1 bg-[#25272C] border border-[#383B43] text-[11px] font-tabular-mono text-[#FFFBE4] flex items-center gap-3">
+        <figure className="lg:col-span-7 min-w-0 border border-[var(--border-subtle)] bg-[#1E1F22] flex flex-col justify-between relative">
+          <div className="absolute top-2 left-2 right-2 sm:top-2.5 sm:left-2.5 sm:right-auto max-w-[calc(100%-1rem)] z-10 px-2.5 py-1 bg-[#25272C] border border-[#383B43] text-[11px] font-tabular-mono text-[#FFFBE4] flex flex-wrap items-center gap-x-3 gap-y-1">
             <span>3D Solid E, 2D Curtain &amp; 1D Ray</span>
             <span className="text-[#8D9FCE]">x</span>
             <span className="text-[#96B898]">y</span>
@@ -1265,7 +1265,7 @@ export function TripleIntegralOrderLab() {
         </figure>
 
         {/* Right: 2D Shadow Wall Projection SVG + 2-Stage Scrubber Controls */}
-        <div className="lg:col-span-5 flex flex-col justify-between gap-3">
+        <div className="lg:col-span-5 min-w-0 flex flex-col justify-between gap-3">
           <figure className="border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-3 flex flex-col items-center">
             <div className="w-full flex items-center justify-between text-xs font-tabular-mono mb-1.5">
               <span className="text-[var(--math-ink-y)] font-semibold">
@@ -1469,7 +1469,7 @@ export function TripleIntegralOrderLab() {
           </summary>
           <div className="px-4 pb-4 pt-2 border-t border-[var(--border-subtle)] space-y-2 text-sm font-math-serif text-[var(--text-secondary)] leading-relaxed">
             <p>{solid.description}</p>
-            <div className="p-3 bg-[var(--bg-panel)] border border-[var(--border-subtle)] text-[var(--text-primary)]">
+            <div className="p-3 bg-[var(--bg-panel)] border border-[var(--border-subtle)] text-[var(--text-primary)] overflow-x-auto min-w-0">
               <KaTeXMath math={solid.equationsLatex} block />
             </div>
             <ul className="space-y-1 text-xs font-tabular-mono pt-1">

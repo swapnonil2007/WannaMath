@@ -159,7 +159,7 @@ export default async function ModulePage({
           return (
             <article
               key={chapter.id}
-              className="border border-[var(--border-strong)] bg-[var(--bg-panel)] p-6 flex flex-col justify-between gap-5"
+              className="min-w-0 border border-[var(--border-strong)] bg-[var(--bg-panel)] p-6 flex flex-col justify-between gap-5"
             >
               <div className="space-y-3.5">
                 <div className="flex items-center justify-between gap-2">
@@ -221,8 +221,8 @@ export default async function ModulePage({
                 )}
               </div>
 
-              <div className="pt-3 border-t border-[var(--border-subtle)] flex items-center justify-between">
-                <span className="text-xs font-tabular-mono text-[var(--text-muted)]">
+              <div className="pt-3 border-t border-[var(--border-subtle)] flex flex-wrap items-center justify-between gap-2">
+                <span className="min-w-0 text-xs font-tabular-mono text-[var(--text-muted)]">
                   ~{chapter.estimatedMinutes} min • Prereqs:{" "}
                   {chapter.prerequisites.length > 0
                     ? chapter.prerequisites.join(", ")
@@ -231,7 +231,7 @@ export default async function ModulePage({
 
                 <SafeLink
                   href={chRoute}
-                  className="px-3.5 py-1.5 border border-[var(--border-strong)] bg-[var(--bg-canvas)] hover:bg-[var(--bg-panel-elevated)] text-xs font-tabular-mono font-medium text-[var(--text-primary)] flex items-center gap-1.5"
+                  className="px-3.5 py-1.5 border border-[var(--border-strong)] bg-[var(--bg-canvas)] hover:bg-[var(--bg-panel-elevated)] text-xs font-tabular-mono font-medium text-[var(--text-primary)] inline-flex items-center gap-1.5 shrink-0 max-w-full"
                 >
                   <span>
                     {chapter.labs.length > 0
@@ -258,7 +258,7 @@ export default async function ModulePage({
                 className="border border-[var(--border-strong)] bg-[var(--bg-canvas)] p-5 sm:p-6 space-y-5"
               >
                 <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border-subtle)] pb-3">
-                  <div className="flex items-center gap-2.5">
+                  <div className="flex flex-wrap items-center gap-2.5 min-w-0">
                     <span className="px-2 py-0.5 text-[11px] font-tabular-mono uppercase tracking-wider border border-[var(--math-ink-sweep)] text-[var(--math-ink-sweep)] bg-[var(--bg-panel)]">
                       {group.badge ?? "SUB-PARENT SECTION"}
                     </span>

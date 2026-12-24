@@ -173,7 +173,7 @@ export function FTCAccumulationLab() {
 
       {/* Sweep Slider + Transport Buttons */}
       <div className="p-3 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] flex flex-wrap items-center gap-3">
-        <div className="flex-1 min-w-[240px] space-y-1">
+        <div className="flex-1 min-w-[min(240px,100%)] space-y-1">
           <div className="flex flex-wrap items-center justify-between gap-2 text-xs font-sans">
             <span className="text-[var(--text-secondary)]">
               Upper Limit Cursor (<KaTeXMath math={`a = ${preset.anchorA.toFixed(1)}`} />)
@@ -228,7 +228,7 @@ export function FTCAccumulationLab() {
       {/* Dual Graphs */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
         {/* Left: Rate f(t) & Shaded Area */}
-        <div className="space-y-1">
+        <div className="min-w-0 space-y-1">
           <span className="text-xs font-sans font-medium text-[var(--text-primary)] block">
             1. Rate Function <KaTeXMath math="f(t)" /> &amp; Boundary Slice{" "}
             <KaTeXMath math="dA = f(x)\,dx" />
@@ -310,7 +310,7 @@ export function FTCAccumulationLab() {
         </div>
 
         {/* Right: Accumulation A(x) & Tangent Slope */}
-        <div className="space-y-1">
+        <div className="min-w-0 space-y-1">
           <span className="text-xs font-sans font-medium text-[var(--text-primary)] block">
             2. Accumulation <KaTeXMath math="A(x) = \int_a^x f(t)\,dt" /> (Slope{" "}
             <KaTeXMath math="= f(x)" />)
