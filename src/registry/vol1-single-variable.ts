@@ -162,7 +162,7 @@ export const VOL1_SINGLE_VARIABLE: VolumeMetadata = {
           accentHex: "#8D9FCE",
           keyEquationsLatex: [
             "\\lim_{x \\to a} f(x) = f(a)",
-            "f(a) < N < f(b) \\implies \\exists c \\in (a,b) : f(c) = N",
+            "\\begin{aligned}&\\text{1. } f \\text{ is continuous on } [a, b] \\\\ &\\text{2. } \\min\\!\\big(f(a), f(b)\\big) < N < \\max\\!\\big(f(a), f(b)\\big) \\\\ &\\text{3. } \\exists\\, c \\in (a, b) \\text{ such that } f(c) = N\\end{aligned}",
           ],
           engineeringContext:
             "Bisection root-finding algorithms and thermal equilibrium existence proofs.",
@@ -177,7 +177,7 @@ export const VOL1_SINGLE_VARIABLE: VolumeMetadata = {
               "When can you trace a curve across $x = a$ without lifting your pencil—and why does an unbroken curve guarantee a crossing at every height between $f(a)$ and $f(b)$?",
             briefExplanation: [
               "Continuity at $x = a$ locks three pieces together: $f(a)$ is defined, $\\lim_{x \\to a} f(x)$ exists finitely, and that limit equals the exact value $f(a)$. If any one of those three fails, the graph exhibits a removable hole, a jump step, or an infinite blow-up.",
-              "When $f$ is continuous on every point of a closed interval $[a, b]$, it cannot skip over intermediate elevations: for any target level $N$ strictly between $f(a)$ and $f(b)$, the Intermediate Value Theorem guarantees at least one $c \\in (a, b)$ with $f(c) = N$—powering bisection root-finding (and failing only when a discontinuity is mistaken for a crossing).",
+              "The Intermediate Value Theorem rests on three pieces: (1) $f$ is continuous on the closed interval $[a, b]$, (2) a target height $N$ satisfies $\\min(f(a), f(b)) < N < \\max(f(a), f(b))$, and therefore (3) there exists at least one $c \\in (a, b)$ with $f(c) = N$—powering bisection root-finding (and failing only when a discontinuity is mistaken for a crossing).",
             ],
           },
           pedagogicalRhythm: {
@@ -186,7 +186,7 @@ export const VOL1_SINGLE_VARIABLE: VolumeMetadata = {
             labInteraction:
               "Step through bisection iterations in Lab 1.1.3A across cubic, transcendental, jump-discontinuity, and vertical-asymptote curves while shrinking the bracketing interval $[a_k, b_k]$.",
             symbolicFormalizationLatex:
-              "f \\in C([a,b]) \\;\\&\\; (f(a)-N)(f(b)-N) < 0 \\implies \\exists c \\in (a,b) : f(c) = N",
+              "f \\in C([a,b]) \\;\\&\\; \\min(f(a), f(b)) < N < \\max(f(a), f(b)) \\implies \\exists\\, c \\in (a,b) : f(c) = N",
             edgeCasesAndBridge:
               "Sign flips across a jump or vertical asymptote violate the continuity hypothesis and trap bisection on non-roots; next, Module 1.2 introduces local linearity and secant-to-tangent differentiation.",
           },

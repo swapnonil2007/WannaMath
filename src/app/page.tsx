@@ -346,12 +346,17 @@ export default function HomePage() {
 
             {/* Live Site Scope Strip */}
             <dl className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 pt-2">
-              <div className="border border-[var(--border-subtle)] bg-[var(--bg-panel)] px-3 py-2.5">
+              <div className="border border-[var(--border-subtle)] bg-[var(--bg-panel)] px-3 py-2.5 min-w-0">
                 <dt className="text-[11px] font-tabular-mono uppercase text-[var(--text-muted)]">
                   Volumes
                 </dt>
-                <dd className="text-lg font-tabular-mono font-semibold text-[var(--math-ink-x)]">
-                  {allVolumes.length} Complete
+                <dd className="mt-0.5 space-y-0.5 font-tabular-mono font-semibold leading-tight">
+                  <span className="block text-sm text-[var(--math-ink-x)]">
+                    {volumes.length} Math Volumes
+                  </span>
+                  <span className="block text-xs text-[var(--math-ink-lower)]">
+                    1 Statistics Volume
+                  </span>
                 </dd>
               </div>
               <div className="border border-[var(--border-subtle)] bg-[var(--bg-panel)] px-3 py-2.5">
@@ -661,6 +666,7 @@ export default function HomePage() {
               id="books"
               maxWidth={76}
               maxHeight={52}
+              whisper="6 Math volumes & 1 Statistics volume"
               whisperAlign="left"
               className="hidden sm:inline-flex"
             />
@@ -908,7 +914,8 @@ export default function HomePage() {
       </section>
 
       <HomepageSupportSection
-        volumesCount={allVolumes.length}
+        mathVolumesCount={volumes.length}
+        statsVolumesCount={1}
         chaptersCount={totalChapters}
         labsCount={totalLabs}
         formulaSheetsCount={formulaSheets.length}

@@ -247,9 +247,12 @@ export function IVTBisectionLab() {
             Intermediate Value Theorem &amp; Bisection Bracketing Lab
           </h2>
           <p className="text-xs text-[var(--text-secondary)] font-serif">
-            Test why continuity on <KaTeXMath math="[a, b]" /> guarantees{" "}
-            <KaTeXMath math="f(c) = N" /> when <KaTeXMath math="N" /> lies between{" "}
-            <KaTeXMath math="f(a)" /> and <KaTeXMath math="f(b)" />—and how jump/asymptote traps break bisection.
+            Verify the three IVT conditions: (1){" "}
+            <KaTeXMath math="f" /> is continuous on <KaTeXMath math="[a, b]" />,
+            (2) <KaTeXMath math="\min(f(a), f(b)) < N < \max(f(a), f(b))" />,
+            guaranteeing (3) <KaTeXMath math="c \in (a, b)" /> with{" "}
+            <KaTeXMath math="f(c) = N" />—and see how jump/asymptote traps break
+            bisection.
           </p>
         </div>
       </div>

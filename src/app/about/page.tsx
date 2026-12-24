@@ -312,51 +312,62 @@ export default function AboutPage() {
           </div>
         </div>
 
-        <div className="border border-[var(--border-strong)] bg-[var(--bg-panel)] p-6 sm:p-8 space-y-5">
-          <div className="font-math-serif text-base text-[var(--text-secondary)] leading-relaxed max-w-3xl space-y-4">
-            <p>
-              The idea of wanna math came so randomly, two nights before my
-              mid-sem math exam, when one of my friends in mischief, Ankita,
-              asked me for notes. While taking the photographs, it hit me that
-              this is a very common scenario around the world two nights before
-              an exam—so what if there were a universal note? Universal,
-              all-in-one formula sheets so you don&apos;t have to wander across
-              different websites.
-            </p>
-            <p>
-              That idea evolved into mathematical visualization during my
-              late-night overthinking. As an engineering student, I understand
-              that to properly grasp any mathematical concept, you have to be
-              able to see clearly what is happening behind the scenes—the
-              equations, the matrices—when you close your eyes. If you love
-              sleeping in class like me, then that visualization part becomes a
-              bit tougher. Desmos helps here to some extent. There are great
-              YouTube channels too—my favorite is 3Blue1Brown; Grant explains
-              math how it is supposed to be explained. Still, the scarcity of
-              different interactive chapters and details across the internet is
-              huge. And with that realization, I became determined to fill that
-              gap.
-            </p>
-            <p>
-              Well, I started. And I must acknowledge the help and emotional
-              support I got from my friends: Srijan and Sagnik, my mates from
-              the Mesozoic period; Koushani (you debugged better than me);
-              Rajanyya, for your designs; Ankita (if you had not asked for
-              those notes, this idea might never have crossed my mind);
-              Devanurag, for all the hype; and finally Nandini (my pet dog),
-              because you are the cutest.
-            </p>
+        <div className="border border-[var(--border-strong)] bg-[var(--bg-panel)] p-6 sm:p-8 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center">
+          <div className="lg:col-span-9 space-y-5 min-w-0">
+            <div className="font-math-serif text-base text-[var(--text-secondary)] leading-relaxed max-w-3xl space-y-4">
+              <p>
+                The idea of wanna math came so randomly, two nights before my
+                mid-sem math exam, when one of my friends in mischief, Ankita,
+                asked me for notes. While taking the photographs, it hit me that
+                this is a very common scenario around the world two nights before
+                an exam—so what if there were a universal note? Universal,
+                all-in-one formula sheets so you don&apos;t have to wander across
+                different websites.
+              </p>
+              <p>
+                That idea evolved into mathematical visualization during my
+                late-night overthinking. As an engineering student, I understand
+                that to properly grasp any mathematical concept, you have to be
+                able to see clearly what is happening behind the scenes - the
+                equations, the matrices - when you close your eyes. If you love
+                sleeping in class like me, then that visualization part becomes a
+                bit tougher. Desmos helps here to some extent. There are great
+                YouTube channels too - my favorite is 3Blue1Brown; Grant explains
+                math how it is supposed to be explained. Still, the scarcity of
+                different interactive chapters and details across the internet is
+                huge. And with that realization, I became determined to fill that
+                gap.
+              </p>
+              <p>
+                Well, I started. And I must acknowledge the help and emotional
+                support I got from my friends: Srijan and Sagnik, my mates from
+                the Mesozoic period; Koushani (you debugged better than me);
+                Rajanyya (for your poster templates); Ankita (if you had not asked for
+                those notes, this idea might never have crossed my mind);
+                Devanurag, for all the hype; and finally Nandini (my pet dog),
+                because you are the cutest.
+              </p>
+            </div>
+
+            <div className="pt-4 border-t border-[var(--border-subtle)] flex flex-wrap items-center justify-between gap-4 max-w-3xl">
+              <p className="font-math-serif text-base font-medium text-[var(--text-primary)]">
+                Thank you all. Love you all. Love you Wanna Math.
+              </p>
+              <Doodle
+                id="dog"
+                maxWidth={76}
+                maxHeight={54}
+                whisper="Woof! — Nandini"
+                whisperAlign="right"
+              />
+            </div>
           </div>
 
-          <div className="pt-4 border-t border-[var(--border-subtle)] flex flex-wrap items-center justify-between gap-4 max-w-3xl">
-            <p className="font-math-serif text-base font-medium text-[var(--text-primary)]">
-              Thank you all. Love you all. Love you Wanna Math.
-            </p>
+          <div className="hidden lg:flex lg:col-span-3 justify-center items-center">
             <Doodle
-              id="dog"
-              maxWidth={76}
-              maxHeight={54}
-              whisper="Woof! — Nandini"
+              id="llama"
+              maxWidth={210}
+              maxHeight={235}
               whisperAlign="right"
             />
           </div>

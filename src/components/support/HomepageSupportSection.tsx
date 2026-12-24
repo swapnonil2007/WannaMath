@@ -4,14 +4,16 @@ import { ExternalLink, Star } from "lucide-react";
 import { SUPPORT_CONFIG } from "@/config/support";
 
 interface HomepageSupportSectionProps {
-  volumesCount: number;
+  mathVolumesCount: number;
+  statsVolumesCount?: number;
   chaptersCount: number;
   labsCount: number;
   formulaSheetsCount: number;
 }
 
 export function HomepageSupportSection({
-  volumesCount,
+  mathVolumesCount,
+  statsVolumesCount = 1,
   chaptersCount,
   labsCount,
   formulaSheetsCount,
@@ -32,10 +34,11 @@ export function HomepageSupportSection({
           Free forever. Powered by readers like you.
         </h2>
         <p className="font-sans text-sm sm:text-base text-[var(--text-secondary)] leading-relaxed">
-          {volumesCount} volumes, {chaptersCount} chapters, {labsCount}{" "}
-          interactive labs, and {formulaSheetsCount} formula sheets—no ads, no
-          sign-ups, no paywalls. If a visual lab just saved your semester,
-          consider supporting the project.
+          {mathVolumesCount} Math volumes, {statsVolumesCount} Statistics volume,{" "}
+          {chaptersCount} chapters, {labsCount} interactive labs, and{" "}
+          {formulaSheetsCount} formula sheets—no ads, no sign-ups, no paywalls.
+          If a visual lab just saved your semester, consider supporting the
+          project.
         </p>
       </div>
 
