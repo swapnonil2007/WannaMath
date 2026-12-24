@@ -417,7 +417,7 @@ export function SlopeFieldTracerLab() {
                       y1={toSvgY(seg.y1)}
                       x2={toSvgX(seg.x2)}
                       y2={toSvgY(seg.y2)}
-                      stroke="#FBEAA4"
+                      stroke="var(--math-plot-diff)"
                       strokeWidth="1.75"
                       strokeOpacity="0.82"
                       strokeDasharray="4 3"
@@ -496,7 +496,7 @@ export function SlopeFieldTracerLab() {
               <span>Explicit Euler (h = {eulerStepH.toFixed(2)})</span>
             </span>
             <span className="flex items-center gap-1.5">
-              <span className="w-3 h-1 bg-[#FBEAA4] inline-block" />
+              <span className="w-3 h-1 bg-[var(--math-plot-diff)] inline-block" />
               <span>Isocline (y&apos; = {isoclineSlopeC.toFixed(1)})</span>
             </span>
           </div>
@@ -536,7 +536,7 @@ export function SlopeFieldTracerLab() {
                 step={0.1}
                 value={isoclineSlopeC}
                 onChange={(e) => setIsoclineSlopeC(parseFloat(e.target.value))}
-                className="w-full accent-[#FBEAA4]"
+                className="w-full accent-[var(--math-plot-diff)]"
                 aria-label="Isocline constant slope value c"
               />
             </div>

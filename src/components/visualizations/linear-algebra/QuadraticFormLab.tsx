@@ -224,7 +224,7 @@ export function QuadraticFormLab() {
           </label>
 
           <label className="rounded-lg border border-[#35383F] bg-[#1E1F22] p-3">
-            <div className="flex justify-between font-mono text-xs text-[#FBEAA4]">
+            <div className="flex justify-between font-mono text-xs text-[var(--math-ink-diff)]">
               <span>Contour |c₀|</span>
               <span>{fmt(levelC, 1)}</span>
             </div>
@@ -235,7 +235,7 @@ export function QuadraticFormLab() {
               step={0.1}
               value={levelC}
               onChange={(e) => setLevelC(parseFloat(e.target.value))}
-              className="mt-2 w-full accent-[#FBEAA4]"
+              className="mt-2 w-full accent-[var(--math-plot-diff)]"
             />
           </label>
         </div>
@@ -306,7 +306,7 @@ export function QuadraticFormLab() {
               <div className="flex justify-between font-mono text-xs text-[#A2AAB8]">
                 <span className="text-[#8D9FCE]">q₁ (λ₁={fmt(spectral.l1)})</span>
                 <span className="text-[#96B898]">q₂ (λ₂={fmt(spectral.l2)})</span>
-                <span className="text-[#FBEAA4]">θ = {fmt(spectral.thetaDeg, 1)}°</span>
+                <span className="text-[var(--math-ink-diff)]">θ = {fmt(spectral.thetaDeg, 1)}°</span>
               </div>
             }
           />
@@ -322,7 +322,7 @@ export function QuadraticFormLab() {
                 Click anywhere to inspect <KaTeXMath math="q(\mathbf{x}) = \lambda_1 y_1^2 + \lambda_2 y_2^2" />.
               </p>
             </div>
-            <span className="rounded border border-[#D35323]/50 bg-[#1E1F22] px-2 py-0.5 font-mono text-xs tabular-nums text-[#FBEAA4]">
+            <span className="rounded border border-[#D35323]/50 bg-[#1E1F22] px-2 py-0.5 font-mono text-xs tabular-nums text-[var(--math-ink-diff)]">
               q(x) = {fmt(spectral.qVal, 2)}
             </span>
           </div>
@@ -409,13 +409,13 @@ export function QuadraticFormLab() {
                   cy={toSvgY(probe[1])}
                   r={6.5}
                   fill="#D35323"
-                  stroke="#F6F0D0"
+                  stroke="var(--math-plot-contrast)"
                   strokeWidth={1.8}
                 />
                 <text
                   x={toSvgX(probe[0]) + 8}
                   y={toSvgY(probe[1]) - 8}
-                  fill="#FBEAA4"
+                  fill="var(--math-plot-diff)"
                   fontSize="11"
                   fontFamily="monospace"
                 >
@@ -455,7 +455,7 @@ export function QuadraticFormLab() {
               {fmt(spectral.y2, 3)}]ᵀ
             </div>
             <div>
-              Cartesian xᵀAx = <span className="text-[#FBEAA4]">{fmt(spectral.qVal, 4)}</span>
+              Cartesian xᵀAx = <span className="text-[var(--math-ink-diff)]">{fmt(spectral.qVal, 4)}</span>
             </div>
             <div>
               Spectral λ₁y₁² + λ₂y₂² ={" "}

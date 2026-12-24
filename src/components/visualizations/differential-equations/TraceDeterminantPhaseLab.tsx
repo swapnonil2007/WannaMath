@@ -124,7 +124,7 @@ export function TraceDeterminantPhaseLab() {
     } else if (disc < -0.02) {
       if (Math.abs(tau) <= 0.03) {
         regimeLabel = "Neutral Center (Closed Orbits)";
-        regimeColor = "#FBEAA4";
+        regimeColor = "var(--math-plot-diff)";
       } else if (tau < 0) {
         regimeLabel = "Stable Spiral Sink";
         regimeColor = "#029091";
@@ -409,7 +409,7 @@ export function TraceDeterminantPhaseLab() {
                     y1={zeroY}
                     x2={zeroX}
                     y2={toSvgY(3.8)}
-                    stroke="#FBEAA4"
+                    stroke="var(--math-plot-diff)"
                     strokeWidth="1.75"
                     strokeDasharray="4 3"
                   />
@@ -418,7 +418,7 @@ export function TraceDeterminantPhaseLab() {
                   <path
                     d={parabPts.join(" ")}
                     fill="none"
-                    stroke="#FBEAA4"
+                    stroke="var(--math-plot-diff)"
                     strokeWidth="2"
                   />
 
@@ -445,7 +445,7 @@ export function TraceDeterminantPhaseLab() {
                     cy={toSvgY(clampDelta)}
                     r="6.5"
                     fill={analysis.regimeColor}
-                    stroke="#FBEAA4"
+                    stroke="var(--math-plot-diff)"
                     strokeWidth="2"
                   />
                 </g>
@@ -543,13 +543,13 @@ export function TraceDeterminantPhaseLab() {
                       <path
                         d={pathStr(tr.fwd)}
                         fill="none"
-                        stroke={tr.idx === 0 ? "#D35323" : "#FBEAA4"}
+                        stroke={tr.idx === 0 ? "#D35323" : "var(--math-plot-diff)"}
                         strokeWidth={tr.idx === 0 ? "2.6" : "2.0"}
                       />
                       <path
                         d={pathStr(tr.bwd)}
                         fill="none"
-                        stroke={tr.idx === 0 ? "#D35323" : "#FBEAA4"}
+                        stroke={tr.idx === 0 ? "#D35323" : "var(--math-plot-diff)"}
                         strokeOpacity="0.65"
                         strokeWidth="1.6"
                         strokeDasharray="3 3"
@@ -558,7 +558,7 @@ export function TraceDeterminantPhaseLab() {
                         cx={toSvgX(tr.seed[0])}
                         cy={toSvgY(tr.seed[1])}
                         r="4.5"
-                        fill={tr.idx === 0 ? "#D35323" : "#FBEAA4"}
+                        fill={tr.idx === 0 ? "#D35323" : "var(--math-plot-diff)"}
                         stroke="#1E1F22"
                         strokeWidth="1.5"
                       />

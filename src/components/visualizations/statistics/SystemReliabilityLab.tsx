@@ -625,7 +625,7 @@ export function SystemReliabilityLab() {
               x2={toTX(Math.min(tMax, probeT))}
               y1={padT}
               y2={toRY(0)}
-              stroke="#FBEAA4"
+              stroke="var(--math-plot-diff)"
               strokeWidth={1.4}
               strokeDasharray="3 2"
             />
@@ -634,7 +634,7 @@ export function SystemReliabilityLab() {
               cy={toRY(rSysAtProbe)}
               r={4.5}
               fill="#029091"
-              stroke="#FFFBE4"
+              stroke="var(--math-plot-contrast)"
               strokeWidth={1.2}
             />
 

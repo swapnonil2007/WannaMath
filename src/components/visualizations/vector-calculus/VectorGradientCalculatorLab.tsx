@@ -1229,7 +1229,7 @@ export function VectorGradientCalculatorLab() {
                         y1={toSvgY(s.y1)}
                         x2={toSvgX(s.x2)}
                         y2={toSvgY(s.y2)}
-                        stroke="#FBEAA4"
+                        stroke="var(--math-plot-diff)"
                         strokeWidth={2.2}
                       />
                     ))}
@@ -1254,7 +1254,7 @@ export function VectorGradientCalculatorLab() {
                             py + (ty + uy) * boxLen
                           )} ${toSvgX(px + ux * boxLen)},${toSvgY(py + uy * boxLen)}`}
                           fill="none"
-                          stroke="#FBEAA4"
+                          stroke="var(--math-plot-diff)"
                           strokeWidth={1.2}
                         />
                       </>
@@ -1295,7 +1295,7 @@ export function VectorGradientCalculatorLab() {
                       cx={toSvgX(px)}
                       cy={toSvgY(py)}
                       r={5}
-                      fill="#FBEAA4"
+                      fill="var(--math-plot-diff)"
                       stroke="#1E1F22"
                       strokeWidth={1.5}
                     />

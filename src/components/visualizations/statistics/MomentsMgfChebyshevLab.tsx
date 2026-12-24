@@ -635,7 +635,7 @@ export function MomentsMgfChebyshevLab() {
                 cx={toX(info.qProbe)}
                 cy={toYPdf(0)}
                 r={4.5}
-                fill="#FBEAA4"
+                fill="var(--math-plot-diff)"
                 stroke="#1E1F22"
                 strokeWidth={1}
               />

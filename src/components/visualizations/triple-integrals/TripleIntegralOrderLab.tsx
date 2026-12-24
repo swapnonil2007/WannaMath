@@ -1244,7 +1244,7 @@ export function TripleIntegralOrderLab() {
           <figcaption className="px-3.5 py-2.5 border-t border-[#383B43] bg-[#25272C] flex flex-wrap items-center justify-between gap-2 text-xs font-tabular-mono text-[#CCC8B8]">
             <span>
               1D Ray ({spec.innerVar}):{" "}
-              <strong className="text-[#FBEAA4]">
+              <strong className="text-[var(--math-ink-diff)]">
                 [{coords.iMin.toFixed(2)}, {coords.iMax.toFixed(2)}]
               </strong>
             </span>
@@ -1303,7 +1303,7 @@ export function TripleIntegralOrderLab() {
                 cx={shadowSvg.rayFootprint[0]}
                 cy={shadowSvg.rayFootprint[1]}
                 r={5.5}
-                fill="#FBEAA4"
+                fill="var(--math-plot-diff)"
                 stroke="#1E1F22"
                 strokeWidth="1.5"
               />

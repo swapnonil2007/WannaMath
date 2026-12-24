@@ -704,14 +704,14 @@ export function RollesTheoremLab() {
                           y1={cySvg}
                           x2={toSvgX(cVal + tangentHalfSpan * 0.9)}
                           y2={cySvg}
-                          stroke="#FBEAA4"
+                          stroke="var(--math-plot-diff)"
                           strokeWidth={2.2}
                         />
                         <circle
                           cx={cxSvg}
                           cy={cySvg}
                           r={4.5}
-                          fill="#FBEAA4"
+                          fill="var(--math-plot-diff)"
                           stroke="#1E1F22"
                           strokeWidth={1.3}
                         />

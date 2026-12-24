@@ -304,7 +304,7 @@ export function DeterminantVolumeLab() {
               {({ toSvgX, toSvgY }) => {
                 const isNeg = det2d < -1e-3;
                 const isZero = Math.abs(det2d) <= 1e-3;
-                const fillHex = isZero ? "#FBEAA4" : isNeg ? "#B95869" : "#029091";
+                const fillHex = isZero ? "var(--math-plot-diff)" : isNeg ? "#B95869" : "#029091";
 
                 return (
                   <g>

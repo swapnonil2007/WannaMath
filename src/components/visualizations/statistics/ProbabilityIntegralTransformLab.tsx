@@ -663,10 +663,10 @@ export function ProbabilityIntegralTransformLab() {
                       x2={toX(0)}
                       y1={toYPdf(0)}
                       y2={toYPdf(mixedP0)}
-                      stroke="#FBEAA4"
+                      stroke="var(--math-plot-diff)"
                       strokeWidth={3.2}
                     />
-                    <circle cx={toX(0)} cy={toYPdf(mixedP0)} r={4.5} fill="#FBEAA4" />
+                    <circle cx={toX(0)} cy={toYPdf(mixedP0)} r={4.5} fill="var(--math-plot-diff)" />
                   </g>
                 )}
               </>

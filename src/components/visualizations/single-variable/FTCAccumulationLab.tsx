@@ -300,7 +300,7 @@ export function FTCAccumulationLab() {
                     cy={toSvgY(model.currentF)}
                     r={4.5}
                     fill="#D35323"
-                    stroke="#FBEAA4"
+                    stroke="var(--math-plot-diff)"
                     strokeWidth={1.3}
                   />
                 </>
@@ -323,7 +323,7 @@ export function FTCAccumulationLab() {
             xLabel="x"
             yLabel="A(x)"
             xColor="#8D9FCE"
-            yColor="#FBEAA4"
+            yColor="var(--math-plot-diff)"
             ariaLabel="Accumulation integral A(x) with live tangent line slope f(x)"
             onSelectPoint={(wx) => {
               setIsPlaying(false);
@@ -341,7 +341,7 @@ export function FTCAccumulationLab() {
                 <>
                   <polyline
                     fill="none"
-                    stroke="#FBEAA4"
+                    stroke="var(--math-plot-diff)"
                     strokeWidth={2.4}
                     points={toPoly(model.accPts, toSvgX, toSvgY)}
                   />
@@ -359,7 +359,7 @@ export function FTCAccumulationLab() {
                     cy={toSvgY(model.currentA)}
                     r={4.8}
                     fill="#D35323"
-                    stroke="#FBEAA4"
+                    stroke="var(--math-plot-diff)"
                     strokeWidth={1.4}
                   />
                 </>

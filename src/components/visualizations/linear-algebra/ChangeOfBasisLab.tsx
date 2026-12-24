@@ -257,7 +257,7 @@ export function ChangeOfBasisLab() {
                 <line x1={toSvgX(0)} y1={toSvgY(vCoord)} x2={toSvgX(uCoord)} y2={toSvgY(vCoord)} stroke="#AAA36D" strokeDasharray="3 3" />
                 {/* Coordinate vector */}
                 <line x1={toSvgX(0)} y1={toSvgY(0)} x2={toSvgX(uCoord)} y2={toSvgY(vCoord)} stroke="#D35323" strokeWidth={2.8} />
-                <circle cx={toSvgX(uCoord)} cy={toSvgY(vCoord)} r={5} fill="#FBEAA4" stroke="#1E1F22" strokeWidth={1.4} />
+                <circle cx={toSvgX(uCoord)} cy={toSvgY(vCoord)} r={5} fill="var(--math-plot-diff)" stroke="#1E1F22" strokeWidth={1.4} />
               </g>
             )}
           </SvgCoordinatePlane2D>
@@ -345,7 +345,7 @@ export function ChangeOfBasisLab() {
                   cx={toSvgX(stats.xPhys[0])}
                   cy={toSvgY(stats.xPhys[1])}
                   r={5}
-                  fill="#FBEAA4"
+                  fill="var(--math-plot-diff)"
                   stroke="#1E1F22"
                   strokeWidth={1.4}
                 />

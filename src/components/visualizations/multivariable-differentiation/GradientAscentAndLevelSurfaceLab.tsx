@@ -736,7 +736,7 @@ export function GradientAscentAndLevelSurfaceLab() {
                           y1={toSvgY(s.y1)}
                           x2={toSvgX(s.x2)}
                           y2={toSvgY(s.y2)}
-                          stroke="#FBEAA4"
+                          stroke="var(--math-plot-diff)"
                           strokeWidth="2"
                           strokeOpacity="0.85"
                         />
@@ -799,7 +799,7 @@ export function GradientAscentAndLevelSurfaceLab() {
                         y1={txNegY}
                         x2={txPosX}
                         y2={txPosY}
-                        stroke="#FBEAA4"
+                        stroke="var(--math-plot-diff)"
                         strokeWidth="1.75"
                         strokeDasharray="3 2"
                       />
@@ -835,7 +835,7 @@ export function GradientAscentAndLevelSurfaceLab() {
                         cx={p0x}
                         cy={p0y}
                         r="5.5"
-                        fill="#FBEAA4"
+                        fill="var(--math-plot-diff)"
                         stroke="#1E1F22"
                         strokeWidth="1.75"
                       />
@@ -859,7 +859,7 @@ export function GradientAscentAndLevelSurfaceLab() {
                   <span>Discrete Step Path (η = {stepSizeEta.toFixed(2)})</span>
                 </span>
                 <span className="flex items-center gap-1.5">
-                  <span className="w-3 h-1 bg-[#FBEAA4] inline-block" />
+                  <span className="w-3 h-1 bg-[var(--math-plot-diff)] inline-block" />
                   <span>Active Contour &amp; Tangent</span>
                 </span>
               </div>
@@ -1135,7 +1135,7 @@ export function GradientAscentAndLevelSurfaceLab() {
                   <span>3D Unit Direction u</span>
                 </span>
                 <span className="flex items-center gap-1.5">
-                  <span className="w-3 h-1 bg-[#FBEAA4] inline-block" />
+                  <span className="w-3 h-1 bg-[var(--math-plot-diff)] inline-block" />
                   <span>Tangent Plane (∇F · u = 0)</span>
                 </span>
               </div>

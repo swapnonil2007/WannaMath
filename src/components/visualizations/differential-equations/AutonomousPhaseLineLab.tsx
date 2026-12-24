@@ -343,7 +343,7 @@ export function AutonomousPhaseLineLab() {
             step={0.02}
             value={safeR}
             onChange={(e) => setParamR(parseFloat(e.target.value))}
-            className="w-full accent-[#FBEAA4]"
+            className="w-full accent-[var(--math-plot-diff)]"
             aria-label="Bifurcation parameter r"
           />
           <p className="text-[11px] font-math-serif text-[var(--text-secondary)] leading-snug">
@@ -425,7 +425,7 @@ export function AutonomousPhaseLineLab() {
                     cx={toSvgX(seedY0)}
                     cy={zeroY}
                     r="5"
-                    fill="#FBEAA4"
+                    fill="var(--math-plot-diff)"
                     stroke="#1E1F22"
                     strokeWidth="1.5"
                   />
@@ -438,7 +438,7 @@ export function AutonomousPhaseLineLab() {
                         ? "#96B898"
                         : eq.kind === "unstable"
                         ? "#D35323"
-                        : "#FBEAA4";
+                        : "var(--math-plot-diff)";
                     return (
                       <g key={`eq-${idx}`}>
                         <circle
@@ -478,7 +478,7 @@ export function AutonomousPhaseLineLab() {
                           ? "#96B898"
                           : eq.kind === "unstable"
                           ? "#D35323"
-                          : "#FBEAA4",
+                          : "var(--math-plot-diff)",
                     }}
                   >
                     ({eq.kind.toUpperCase()})
@@ -534,7 +534,7 @@ export function AutonomousPhaseLineLab() {
                           ? "#96B898"
                           : eq.kind === "unstable"
                           ? "#D35323"
-                          : "#FBEAA4"
+                          : "var(--math-plot-diff)"
                       }
                       strokeWidth="1.5"
                       strokeDasharray={eq.kind === "stable" ? undefined : "5 3"}
@@ -557,14 +557,14 @@ export function AutonomousPhaseLineLab() {
                   <path
                     d={pathStr(analysis.activeTrajectory)}
                     fill="none"
-                    stroke="#FBEAA4"
+                    stroke="var(--math-plot-diff)"
                     strokeWidth="2.75"
                   />
                   <circle
                     cx={toSvgX(0)}
                     cy={toSvgY(seedY0)}
                     r="5"
-                    fill="#FBEAA4"
+                    fill="var(--math-plot-diff)"
                     stroke="#1E1F22"
                     strokeWidth="1.5"
                   />
@@ -585,7 +585,7 @@ export function AutonomousPhaseLineLab() {
               step={0.05}
               value={seedY0}
               onChange={(e) => setSeedY0(parseFloat(e.target.value))}
-              className="w-full accent-[#FBEAA4]"
+              className="w-full accent-[var(--math-plot-diff)]"
               aria-label="Initial condition y(0) = y₀"
             />
           </div>
@@ -625,7 +625,7 @@ export function AutonomousPhaseLineLab() {
                         ? "#96B898"
                         : pt.kind === "unstable"
                         ? "#D35323"
-                        : "#FBEAA4"
+                        : "var(--math-plot-diff)"
                     }
                   />
                 ))}
@@ -636,7 +636,7 @@ export function AutonomousPhaseLineLab() {
                   y1={toSvgY(yBounds[0])}
                   x2={toSvgX(safeR)}
                   y2={toSvgY(yBounds[1])}
-                  stroke="#FBEAA4"
+                  stroke="var(--math-plot-diff)"
                   strokeWidth="1.75"
                   strokeDasharray="4 3"
                 />

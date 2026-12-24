@@ -311,7 +311,7 @@ export function LagrangeMultipliersLab() {
               LAB 3.1.8 • LAGRANGE MULTIPLIERS &amp; CONSTRAINED TANGENCY
             </span>
             {activeState.isStationary && (
-              <span className="px-2 py-0.5 text-[11px] font-tabular-mono uppercase tracking-wider border border-[var(--math-ink-diff)] text-[var(--math-ink-diff)] bg-[#FBEAA4]/15">
+              <span className="px-2 py-0.5 text-[11px] font-tabular-mono uppercase tracking-wider border border-[var(--math-ink-diff)] text-[var(--math-ink-diff)] bg-[var(--math-plot-diff)]/15">
                 ★ TANGENCY ALIGNED: ∇f = λ∇g
               </span>
             )}
@@ -647,7 +647,7 @@ export function LagrangeMultipliersLab() {
                         y1={toSvgY(seg.y1)}
                         x2={toSvgX(seg.x2)}
                         y2={toSvgY(seg.y2)}
-                        stroke="#FBEAA4"
+                        stroke="var(--math-plot-diff)"
                         strokeWidth="2.3"
                       />
                     ))}
@@ -714,7 +714,7 @@ export function LagrangeMultipliersLab() {
                       cx={toSvgX(xc)}
                       cy={toSvgY(yc)}
                       r="5.5"
-                      fill="#FBEAA4"
+                      fill="var(--math-plot-diff)"
                       stroke="#1E1F22"
                       strokeWidth="1.5"
                     />
@@ -750,7 +750,7 @@ export function LagrangeMultipliersLab() {
               <button
                 type="button"
                 onClick={() => setParamT(constraintAnalysis.bestMaxT)}
-                className="flex items-center justify-center gap-1.5 px-2.5 py-2 text-xs font-tabular-mono border border-[var(--math-ink-diff)] text-[var(--math-ink-diff)] bg-[var(--bg-panel)] hover:bg-[#FBEAA4]/15"
+                className="flex items-center justify-center gap-1.5 px-2.5 py-2 text-xs font-tabular-mono border border-[var(--math-ink-diff)] text-[var(--math-ink-diff)] bg-[var(--bg-panel)] hover:bg-[var(--math-plot-diff)]/15"
               >
                 <Sparkles className="w-3.5 h-3.5" aria-hidden="true" />
                 Snap to Max (f = {constraintAnalysis.bestMaxVal.toFixed(2)})

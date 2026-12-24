@@ -325,7 +325,7 @@ export function BivariateGaussianLab() {
                 <g>
                   {/* 2-sigma and 1-sigma covariance ellipses */}
                   <path d={pathD(bivar.ellipse2)} fill="#8D9FCE" fillOpacity={0.1} stroke="#8D9FCE" strokeWidth={1.8} />
-                  <path d={pathD(bivar.ellipse1)} fill="#FBEAA4" fillOpacity={0.14} stroke="#FBEAA4" strokeWidth={2.2} />
+                  <path d={pathD(bivar.ellipse1)} fill="var(--math-plot-diff)" fillOpacity={0.14} stroke="var(--math-plot-diff)" strokeWidth={2.2} />
 
                   {/* Conditional mean regression line E[Y|X=x] */}
                   <line
@@ -354,7 +354,7 @@ export function BivariateGaussianLab() {
                     cy={toSvgY(bivar.condMeanY)}
                     r={6}
                     fill="#D35323"
-                    stroke="#F6F0D0"
+                    stroke="var(--math-plot-contrast)"
                     strokeWidth={1.6}
                   />
                 </g>
@@ -371,7 +371,7 @@ export function BivariateGaussianLab() {
             <span className="font-sans text-xs font-semibold uppercase tracking-wider text-[#EF7547]">
               Marginal f_Y(y) vs. Conditioned f_{"{Y|X}"}(y | x₀ = {fmt(sliceX0, 2)})
             </span>
-            <span className="font-mono text-xs text-[#FBEAA4]">
+            <span className="font-mono text-xs text-[var(--math-ink-diff)]">
               σ_{"{Y|X}"} = {fmt(bivar.condSigY, 3)} (vs. σ_y = {fmt(sigY, 2)})
             </span>
           </div>
@@ -402,7 +402,7 @@ export function BivariateGaussianLab() {
                     y1={pad}
                     x2={sx(bivar.condMeanY)}
                     y2={170 - pad}
-                    stroke="#FBEAA4"
+                    stroke="var(--math-plot-diff)"
                     strokeDasharray="3 3"
                   />
                 </g>
@@ -426,7 +426,7 @@ export function BivariateGaussianLab() {
               E[Y | x₀] = <span className="text-[#EF7547]">{fmt(bivar.condMeanY, 3)}</span>
             </div>
             <div>
-              Principal Axis Tilt = <span className="text-[#FBEAA4]">{fmt(bivar.thetaDeg, 1)}°</span>
+              Principal Axis Tilt = <span className="text-[var(--math-ink-diff)]">{fmt(bivar.thetaDeg, 1)}°</span>
             </div>
           </div>
         </div>

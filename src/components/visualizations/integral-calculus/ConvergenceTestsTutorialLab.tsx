@@ -294,7 +294,7 @@ export function ConvergenceTestsTutorialLab() {
                 ? "border-[var(--math-ink-y)] text-[var(--math-ink-y)] bg-[#96B898]/15"
                 : seriesData.verdict === "diverges"
                 ? "border-[var(--math-ink-sweep)] text-[var(--math-ink-sweep)] bg-[#D35323]/15"
-                : "border-[var(--math-ink-diff)] text-[var(--math-ink-diff)] bg-[#FBEAA4]/15"
+                : "border-[var(--math-ink-diff)] text-[var(--math-ink-diff)] bg-[var(--math-plot-diff)]/15"
             }`}
           >
             {seriesData.verdict === "converges" ? (
@@ -470,7 +470,7 @@ export function ConvergenceTestsTutorialLab() {
                     <path
                       d={sumPath}
                       fill="none"
-                      stroke="#FBEAA4"
+                      stroke="var(--math-plot-diff)"
                       strokeWidth="2.5"
                     />
                   )}
@@ -481,7 +481,7 @@ export function ConvergenceTestsTutorialLab() {
                       cx={toSvgX(pt.n)}
                       cy={toSvgY(pt.S)}
                       r="3"
-                      fill="#FBEAA4"
+                      fill="var(--math-plot-diff)"
                     />
                   ))}
                 </g>
@@ -503,7 +503,7 @@ export function ConvergenceTestsTutorialLab() {
                 step={activeSpec.paramStep}
                 value={paramVal}
                 onChange={(e) => setParamVal(parseFloat(e.target.value))}
-                className="w-full accent-[#FBEAA4]"
+                className="w-full accent-[var(--math-plot-diff)]"
                 aria-label={activeSpec.paramLabel}
               />
             </div>

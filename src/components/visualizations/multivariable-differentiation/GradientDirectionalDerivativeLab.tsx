@@ -595,7 +595,7 @@ export function GradientDirectionalDerivativeLab() {
                         y1={toSvgY(seg.y1)}
                         x2={toSvgX(seg.x2)}
                         y2={toSvgY(seg.y2)}
-                        stroke="#FBEAA4"
+                        stroke="var(--math-plot-diff)"
                         strokeWidth="2.3"
                       />
                     ))}
@@ -641,7 +641,7 @@ export function GradientDirectionalDerivativeLab() {
                       cx={toSvgX(safeX0)}
                       cy={toSvgY(safeY0)}
                       r="5.5"
-                      fill="#FBEAA4"
+                      fill="var(--math-plot-diff)"
                       stroke="#1E1F22"
                       strokeWidth="1.5"
                     />
@@ -691,7 +691,7 @@ export function GradientDirectionalDerivativeLab() {
                     Math.round(directionalStats.gradAngleDeg + 90) % 360
                   )
                 }
-                className="flex items-center justify-center gap-1 px-2 py-1.5 text-[11px] font-tabular-mono border border-[var(--math-ink-diff)] text-[var(--math-ink-diff)] bg-[var(--bg-panel)] hover:bg-[#FBEAA4]/15"
+                className="flex items-center justify-center gap-1 px-2 py-1.5 text-[11px] font-tabular-mono border border-[var(--math-ink-diff)] text-[var(--math-ink-diff)] bg-[var(--bg-panel)] hover:bg-[var(--math-plot-diff)]/15"
               >
                 <Minus className="w-3.5 h-3.5" aria-hidden="true" />
                 Contour (D_u=0)

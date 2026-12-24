@@ -934,7 +934,7 @@ export function RiemannVolumeLab() {
             <span>
               Inspected Column ({inspectedCell?.i ?? 0}, {inspectedCell?.j ?? 0}
               ):{" "}
-              <strong className="text-[#FBEAA4]">
+              <strong className="text-[var(--math-ink-diff)]">
                 z = {inspectedCell?.height.toFixed(3)}
               </strong>
             </span>
@@ -1015,7 +1015,7 @@ export function RiemannVolumeLab() {
                         : "#029091"
                     }
                     fillOpacity={!cell.inside ? 0 : isSelected ? 0.85 : 0.34}
-                    stroke={isSelected ? "#FBEAA4" : "#383B43"}
+                    stroke={isSelected ? "var(--math-plot-diff)" : "#383B43"}
                     strokeWidth={isSelected ? 1.6 : 0.6}
                     className={cell.inside ? "cursor-pointer" : ""}
                     onClick={() => {

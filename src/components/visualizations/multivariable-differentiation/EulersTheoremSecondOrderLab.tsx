@@ -207,7 +207,7 @@ export function EulersTheoremSecondOrderLab() {
             }}
             className={`px-2.5 py-1 text-xs font-sans border cursor-pointer ${
               mode === "direct-second-order"
-                ? "border-[var(--math-ink-diff)] bg-[#FBEAA4]/15 text-[var(--text-primary)] font-medium"
+                ? "border-[var(--math-ink-diff)] bg-[var(--math-plot-diff)]/15 text-[var(--text-primary)] font-medium"
                 : "border-[var(--border-subtle)] bg-[var(--bg-canvas)] text-[var(--text-secondary)]"
             }`}
           >
@@ -223,7 +223,7 @@ export function EulersTheoremSecondOrderLab() {
             }}
             className={`px-2.5 py-1 text-xs font-sans border cursor-pointer ${
               mode === "composite-deduction"
-                ? "border-[var(--math-ink-diff)] bg-[#FBEAA4]/15 text-[var(--text-primary)] font-medium"
+                ? "border-[var(--math-ink-diff)] bg-[var(--math-plot-diff)]/15 text-[var(--text-primary)] font-medium"
                 : "border-[var(--border-subtle)] bg-[var(--bg-canvas)] text-[var(--text-secondary)]"
             }`}
           >
@@ -253,7 +253,7 @@ export function EulersTheoremSecondOrderLab() {
                 value={degN}
                 aria-label="Degree n"
                 onChange={(e) => setDegN(parseFloat(e.target.value))}
-                className="w-full accent-[#FBEAA4]"
+                className="w-full accent-[var(--math-plot-diff)]"
               />
             </div>
 

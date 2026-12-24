@@ -495,7 +495,7 @@ export function IVTBisectionLab() {
                       <polyline
                         key={idx}
                         fill="none"
-                        stroke="#FBEAA4"
+                        stroke="var(--math-plot-diff)"
                         strokeWidth={2.2}
                         points={toPoly(seg, toSvgX, toSvgY, preset.yRange)}
                       />

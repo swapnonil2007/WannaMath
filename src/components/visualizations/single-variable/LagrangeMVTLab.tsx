@@ -744,7 +744,7 @@ export function LagrangeMVTLab() {
                           y1={toSvgY(clampY(analysis.secantYAtProbe))}
                           x2={toSvgX(probeX0)}
                           y2={toSvgY(clampY(analysis.probeY))}
-                          stroke="#FBEAA4"
+                          stroke="var(--math-plot-diff)"
                           strokeDasharray="3 3"
                           strokeWidth={1.6}
                         />
@@ -773,14 +773,14 @@ export function LagrangeMVTLab() {
                               y1={toSvgY(clampY(cy - analysis.mSec * tHalf * 0.9))}
                               x2={toSvgX(cVal + tHalf * 0.9)}
                               y2={toSvgY(clampY(cy + analysis.mSec * tHalf * 0.9))}
-                              stroke="#FBEAA4"
+                              stroke="var(--math-plot-diff)"
                               strokeWidth={2.2}
                             />
                             <circle
                               cx={toSvgX(cVal)}
                               cy={toSvgY(cy)}
                               r={4.5}
-                              fill="#FBEAA4"
+                              fill="var(--math-plot-diff)"
                               stroke="#1E1F22"
                               strokeWidth={1.3}
                             />
@@ -931,7 +931,7 @@ export function LagrangeMVTLab() {
                               y1={24}
                               x2={toSvgX(cVal)}
                               y2={auxHeight - 24}
-                              stroke="#FBEAA4"
+                              stroke="var(--math-plot-diff)"
                               strokeDasharray="3 3"
                               strokeOpacity={0.6}
                               strokeWidth={1.2}
@@ -940,7 +940,7 @@ export function LagrangeMVTLab() {
                               cx={toSvgX(cVal)}
                               cy={toSvgY(hc)}
                               r={4}
-                              fill="#FBEAA4"
+                              fill="var(--math-plot-diff)"
                               stroke="#1E1F22"
                               strokeWidth={1.2}
                             />

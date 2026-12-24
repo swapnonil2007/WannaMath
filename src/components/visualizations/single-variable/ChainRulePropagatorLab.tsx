@@ -454,7 +454,7 @@ export function ChainRulePropagatorLab() {
                 {model.compPts.length > 1 && (
                   <polyline
                     fill="none"
-                    stroke="#FBEAA4"
+                    stroke="var(--math-plot-diff)"
                     strokeWidth={2.2}
                     points={toPoly(model.compPts, toSvgX, toSvgY, preset.yRange)}
                   />
@@ -482,7 +482,7 @@ export function ChainRulePropagatorLab() {
                       cy={toSvgY(model.y0)}
                       r={4.5}
                       fill="#D35323"
-                      stroke="#FBEAA4"
+                      stroke="var(--math-plot-diff)"
                       strokeWidth={1.3}
                     />
                   </>

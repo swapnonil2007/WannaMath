@@ -609,7 +609,7 @@ export function TripleVoxelDensityLab() {
         <figure className="lg:col-span-7 min-w-0 border border-[var(--border-subtle)] bg-[#1E1F22] flex flex-col justify-between relative">
           <div className="absolute top-2 left-2 right-2 sm:top-2.5 sm:left-2.5 sm:right-auto max-w-[calc(100%-1rem)] z-10 px-2.5 py-1 bg-[#25272C] border border-[#383B43] text-[11px] font-tabular-mono text-[#FFFBE4] flex flex-wrap items-center gap-x-3 gap-y-1">
             <span>3D Voxel Lattice ΔV = Δx Δy Δz</span>
-            <span className="text-[#FBEAA4]">● Center of Mass</span>
+            <span className="text-[var(--math-ink-diff)]">● Center of Mass</span>
           </div>
 
           <div ref={mountRef} className="w-full h-[350px] cursor-grab" />

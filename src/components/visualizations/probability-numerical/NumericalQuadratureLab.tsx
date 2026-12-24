@@ -348,7 +348,7 @@ export function NumericalQuadratureLab() {
             xLabel="x"
             yLabel="f(x)"
             xColor="#8D9FCE"
-            yColor="#FBEAA4"
+            yColor="var(--math-plot-diff)"
             ariaLabel="Integrand curve with active quadrature panel approximations"
             className="w-full h-72 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] select-none"
           >
@@ -455,7 +455,7 @@ export function NumericalQuadratureLab() {
                             strokeOpacity={0.6}
                           />
                           <circle cx={toSvgX(poly.x0)} cy={toSvgY(meta.evaluate(poly.x0))} r={3} fill="#029091" />
-                          <circle cx={toSvgX(xm)} cy={toSvgY(meta.evaluate(xm))} r={2.6} fill="#FBEAA4" />
+                          <circle cx={toSvgX(xm)} cy={toSvgY(meta.evaluate(xm))} r={2.6} fill="var(--math-plot-diff)" />
                           {idx === simpsonPolys.length - 1 && (
                             <circle cx={toSvgX(poly.x2)} cy={toSvgY(meta.evaluate(poly.x2))} r={3} fill="#029091" />
                           )}
@@ -506,7 +506,7 @@ export function NumericalQuadratureLab() {
                   )}
 
                   {/* Exact integrand */}
-                  <path d={exactPath} fill="none" stroke="#FBEAA4" strokeWidth={2.2} />
+                  <path d={exactPath} fill="none" stroke="var(--math-plot-diff)" strokeWidth={2.2} />
 
                   {/* Integration bounds x = -1, x = 1 */}
                   <line x1={toSvgX(-1)} y1={14} x2={toSvgX(-1)} y2={281} stroke="#35383F" strokeDasharray="3 3" />

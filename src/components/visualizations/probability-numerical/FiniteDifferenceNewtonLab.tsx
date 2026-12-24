@@ -301,7 +301,7 @@ export function FiniteDifferenceNewtonLab() {
                     cx={toSvgX(queryX)}
                     cy={toSvgY(clampY(evalSummary.pVal))}
                     r={5}
-                    fill="#FBEAA4"
+                    fill="var(--math-plot-diff)"
                     stroke="#1E1F22"
                     strokeWidth={1.5}
                   />

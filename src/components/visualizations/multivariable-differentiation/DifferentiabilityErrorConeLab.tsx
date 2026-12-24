@@ -318,7 +318,7 @@ export function DifferentiabilityErrorConeLab() {
               value={radiusR}
               aria-label="Step radius r"
               onChange={(e) => setRadiusR(parseFloat(e.target.value))}
-              className="w-full accent-[#FBEAA4]"
+              className="w-full accent-[var(--math-plot-diff)]"
             />
           </div>
 
@@ -401,7 +401,7 @@ export function DifferentiabilityErrorConeLab() {
             height={300}
             xLabel="r"
             yLabel="|f-L|/r"
-            xColor="#FBEAA4"
+            xColor="var(--math-plot-diff)"
             yColor="#D35323"
             ariaLabel="Normalized differentiability error ratio versus radius r"
             className="w-full h-[300px] border border-[var(--border-subtle)] bg-[var(--bg-canvas)] select-none"

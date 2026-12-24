@@ -482,7 +482,7 @@ export function WronskianPhaseAreaLab() {
                     y1={32}
                     x2={probeX}
                     y2={280 - 32}
-                    stroke="#FBEAA4"
+                    stroke="var(--math-plot-diff)"
                     strokeWidth={1.5}
                     strokeDasharray="4 3"
                   />
@@ -514,7 +514,7 @@ export function WronskianPhaseAreaLab() {
                       cy={toSvgY(clampPolyY(probe.wVal))}
                       r={5}
                       fill="#D35323"
-                      stroke="#FBEAA4"
+                      stroke="var(--math-plot-diff)"
                       strokeWidth={1.5}
                     />
                   )}
@@ -587,7 +587,7 @@ export function WronskianPhaseAreaLab() {
                 probe.wVal >= 0
                   ? "rgba(251, 234, 164, 0.24)"
                   : "rgba(185, 88, 105, 0.24)";
-              const polyStroke = probe.wVal >= 0 ? "#FBEAA4" : "#B95869";
+              const polyStroke = probe.wVal >= 0 ? "var(--math-plot-diff)" : "#B95869";
 
               return (
                 <>
@@ -709,7 +709,7 @@ export function WronskianPhaseAreaLab() {
 
           <div className="flex flex-wrap items-center gap-4 text-xs font-sans text-[var(--text-secondary)]">
             <span className="inline-flex items-center gap-1.5">
-              <span className="w-3 h-3 border border-[var(--math-ink-diff)] bg-[#FBEAA4]/25 inline-block" />{" "}
+              <span className="w-3 h-3 border border-[var(--math-ink-diff)] bg-[var(--math-plot-diff)]/25 inline-block" />{" "}
               Positive Area (<KaTeXMath math="W > 0" />)
             </span>
             <span className="inline-flex items-center gap-1.5">

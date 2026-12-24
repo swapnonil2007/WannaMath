@@ -574,7 +574,7 @@ export function PartialDerivativeTangentPlaneLab() {
                       y1={toSvgY(zA)}
                       x2={toSvgX(xB)}
                       y2={toSvgY(zB)}
-                      stroke="#FBEAA4"
+                      stroke="var(--math-plot-diff)"
                       strokeWidth="2"
                       strokeDasharray="4 2"
                     />
@@ -582,7 +582,7 @@ export function PartialDerivativeTangentPlaneLab() {
                       cx={toSvgX(safeX0)}
                       cy={toSvgY(partials.f0)}
                       r="4.5"
-                      fill="#FBEAA4"
+                      fill="var(--math-plot-diff)"
                       stroke="#1E1F22"
                       strokeWidth="1.5"
                     />
@@ -639,7 +639,7 @@ export function PartialDerivativeTangentPlaneLab() {
                       y1={toSvgY(zA)}
                       x2={toSvgX(yB)}
                       y2={toSvgY(zB)}
-                      stroke="#FBEAA4"
+                      stroke="var(--math-plot-diff)"
                       strokeWidth="2"
                       strokeDasharray="4 2"
                     />
@@ -647,7 +647,7 @@ export function PartialDerivativeTangentPlaneLab() {
                       cx={toSvgX(safeY0)}
                       cy={toSvgY(partials.f0)}
                       r="4.5"
-                      fill="#FBEAA4"
+                      fill="var(--math-plot-diff)"
                       stroke="#1E1F22"
                       strokeWidth="1.5"
                     />
@@ -706,7 +706,7 @@ export function PartialDerivativeTangentPlaneLab() {
                   step={0.05}
                   value={patchRadius}
                   onChange={(e) => setPatchRadius(parseFloat(e.target.value))}
-                  className="w-24 accent-[#FBEAA4]"
+                  className="w-24 accent-[var(--math-plot-diff)]"
                   aria-label="Tangent plane patch radius"
                 />
               </div>

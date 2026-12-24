@@ -599,7 +599,7 @@ export function DirectionalDerivativeCalculatorLab() {
               <button
                 type="button"
                 onClick={setDirectionOrthogonal}
-                className="px-2 py-0.5 text-[11px] font-tabular-mono border border-[var(--math-ink-diff)]/60 text-[var(--math-ink-diff)] bg-[var(--bg-panel)] hover:bg-[#FBEAA4]/10 cursor-pointer"
+                className="px-2 py-0.5 text-[11px] font-tabular-mono border border-[var(--math-ink-diff)]/60 text-[var(--math-ink-diff)] bg-[var(--bg-panel)] hover:bg-[var(--math-plot-diff)]/10 cursor-pointer"
               >
                 Orthogonal (D_u f = 0)
               </button>
@@ -1150,7 +1150,7 @@ export function DirectionalDerivativeCalculatorLab() {
                           y1={toSvgY(s.y1)}
                           x2={toSvgX(s.x2)}
                           y2={toSvgY(s.y2)}
-                          stroke="#FBEAA4"
+                          stroke="var(--math-plot-diff)"
                           strokeWidth={2}
                         />
                       ))}
@@ -1159,7 +1159,7 @@ export function DirectionalDerivativeCalculatorLab() {
                       {rosePath.length > 0 && (
                         <path
                           d={rosePath.join(" ")}
-                          fill="#FBEAA4"
+                          fill="var(--math-plot-diff)"
                           fillOpacity={0.08}
                           stroke="#AAA36D"
                           strokeWidth={1.1}
@@ -1187,7 +1187,7 @@ export function DirectionalDerivativeCalculatorLab() {
                             y1={toSvgY(gyEnd)}
                             x2={toSvgX(projX)}
                             y2={toSvgY(projY)}
-                            stroke="#FBEAA4"
+                            stroke="var(--math-plot-diff)"
                             strokeDasharray="3 3"
                             strokeWidth={1.4}
                           />
@@ -1233,7 +1233,7 @@ export function DirectionalDerivativeCalculatorLab() {
                         cx={toSvgX(px)}
                         cy={toSvgY(py)}
                         r={4.5}
-                        fill="#FBEAA4"
+                        fill="var(--math-plot-diff)"
                         stroke="#1E1F22"
                         strokeWidth={1.4}
                       />
@@ -1290,7 +1290,7 @@ export function DirectionalDerivativeCalculatorLab() {
                             cx={toSvgX(0)}
                             cy={toSvgY(sliceProfile.f0)}
                             r={4.5}
-                            fill="#FBEAA4"
+                            fill="var(--math-plot-diff)"
                             stroke="#1E1F22"
                             strokeWidth={1.4}
                           />

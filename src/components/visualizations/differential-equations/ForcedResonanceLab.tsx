@@ -300,7 +300,7 @@ export function ForcedResonanceLab() {
                 setF0(parseFloat(e.target.value));
                 setPresetId("custom");
               }}
-              className="w-full accent-[#FBEAA4]"
+              className="w-full accent-[var(--math-plot-diff)]"
               aria-label="Forcing amplitude f₀"
             />
           </div>
@@ -367,7 +367,7 @@ export function ForcedResonanceLab() {
                     <path
                       d={ssPath}
                       fill="none"
-                      stroke="#FBEAA4"
+                      stroke="var(--math-plot-diff)"
                       strokeOpacity="0.65"
                       strokeWidth="1.5"
                       strokeDasharray="4 3"
@@ -385,7 +385,7 @@ export function ForcedResonanceLab() {
               <span>Total Waveform x(t) = x_h + x_p</span>
             </span>
             <span className="flex items-center gap-1.5">
-              <span className="w-3 h-1 bg-[#FBEAA4] inline-block" />
+              <span className="w-3 h-1 bg-[var(--math-plot-diff)] inline-block" />
               <span>Steady-State x_p(t) (when damped)</span>
             </span>
           </div>
@@ -442,7 +442,7 @@ export function ForcedResonanceLab() {
                       cx={toSvgX(Math.min(2.4, sim.rCurrent))}
                       cy={toSvgY(Math.min(sim.magPlotLim, sim.magCurrent))}
                       r="4.5"
-                      fill="#FBEAA4"
+                      fill="var(--math-plot-diff)"
                       stroke="#1E1F22"
                       strokeWidth="1.5"
                     />
@@ -508,7 +508,7 @@ export function ForcedResonanceLab() {
                       cx={toSvgX(Math.min(2.4, sim.rCurrent))}
                       cy={toSvgY(sim.phaseCurrentDeg)}
                       r="4.5"
-                      fill="#FBEAA4"
+                      fill="var(--math-plot-diff)"
                       stroke="#1E1F22"
                       strokeWidth="1.5"
                     />

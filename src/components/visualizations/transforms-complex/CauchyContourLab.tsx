@@ -318,7 +318,7 @@ export function CauchyContourLab() {
                   onClick={() => setDerivOrder(opt.n)}
                   className={`rounded border px-2.5 py-1 transition-colors ${
                     derivOrder === opt.n
-                      ? "border-[#D35323] bg-[#D35323]/20 text-[#FBEAA4]"
+                      ? "border-[#D35323] bg-[#D35323]/20 text-[var(--math-ink-diff)]"
                       : "border-[#35383F] bg-[#26282C] text-[#A2AAB8] hover:border-[#D35323]/60"
                   }`}
                 >
@@ -347,7 +347,7 @@ export function CauchyContourLab() {
           </label>
 
           <label className="rounded-lg border border-[#35383F] bg-[#1E1F22] p-3">
-            <div className="flex justify-between font-mono text-xs text-[#FBEAA4]">
+            <div className="flex justify-between font-mono text-xs text-[var(--math-ink-diff)]">
               <span>Homotopy Deform</span>
               <span>{fmt(deform, 2)}</span>
             </div>
@@ -358,7 +358,7 @@ export function CauchyContourLab() {
               step={0.05}
               value={deform}
               onChange={(e) => setDeform(parseFloat(e.target.value))}
-              className="mt-2 w-full accent-[#FBEAA4]"
+              className="mt-2 w-full accent-[var(--math-plot-diff)]"
             />
           </label>
 
@@ -478,7 +478,7 @@ export function CauchyContourLab() {
                     points={`${ax + ux},${ay + uy} ${ax - 0.6 * ux - 0.55 * uy},${ay - 0.6 * uy + 0.55 * ux} ${
                       ax - 0.6 * ux + 0.55 * uy
                     },${ay - 0.6 * uy - 0.55 * ux}`}
-                    fill="#FBEAA4"
+                    fill="var(--math-plot-diff)"
                   />
 
                   {/* Contour center */}
@@ -492,7 +492,7 @@ export function CauchyContourLab() {
                       <g key={idx}>
                         <line x1={px - 7} y1={py - 7} x2={px + 7} y2={py + 7} stroke={p.inside ? "#D35323" : "#A2AAB8"} strokeWidth={2.8} />
                         <line x1={px - 7} y1={py + 7} x2={px + 7} y2={py - 7} stroke={p.inside ? "#D35323" : "#A2AAB8"} strokeWidth={2.8} />
-                        <text x={px + 10} y={py - 8} fill={p.inside ? "#FBEAA4" : "#A2AAB8"} fontSize="11" fontFamily="monospace">
+                        <text x={px + 10} y={py - 8} fill={p.inside ? "var(--math-plot-diff)" : "#A2AAB8"} fontSize="11" fontFamily="monospace">
                           {p.label} (W={p.windNum})
                         </text>
                       </g>
@@ -529,7 +529,7 @@ export function CauchyContourLab() {
             <div className="mt-3 space-y-2">
               <div className="rounded border border-[#35383F] bg-[#1E1F22] p-2.5">
                 <span className="text-[#A2AAB8] block">Numerical ∮_C f(z) dz (480-step midpoint):</span>
-                <span className="text-base font-semibold text-[#FBEAA4]">
+                <span className="text-base font-semibold text-[var(--math-ink-diff)]">
                   {fmt(sim.integral.re, 3)} {sim.integral.im >= 0 ? "+" : "−"} {fmt(Math.abs(sim.integral.im), 3)}i
                 </span>
               </div>
@@ -588,7 +588,7 @@ export function CauchyContourLab() {
                     <span className={p.inside ? "text-[#EF7547]" : "text-[#A2AAB8]"}>
                       Pole {p.label} ({fmt(p.z.re, 1)} {p.z.im >= 0 ? "+" : "−"} {fmt(Math.abs(p.z.im), 1)}i)
                     </span>
-                    <span className={p.inside ? "text-[#FBEAA4]" : "text-[#A2AAB8]"}>
+                    <span className={p.inside ? "text-[var(--math-ink-diff)]" : "text-[#A2AAB8]"}>
                       {p.inside ? `ENCLOSED (W=${p.windNum})` : "OUTSIDE (W=0)"}
                     </span>
                   </div>

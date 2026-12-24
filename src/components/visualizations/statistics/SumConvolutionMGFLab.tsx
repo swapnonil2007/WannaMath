@@ -498,7 +498,7 @@ export function SumConvolutionMGFLab() {
                   return (
                     <>
                       <line x1={36} x2={490} y1={122} y2={122} stroke="var(--border-strong)" strokeWidth={1} />
-                      <polygon points={overlapPts.join(" ")} fill="#FBEAA4" fillOpacity={0.35} />
+                      <polygon points={overlapPts.join(" ")} fill="var(--math-plot-diff)" fillOpacity={0.35} />
                       <path d={pX} fill="none" stroke="#8D9FCE" strokeWidth={2} />
                       <path d={pY} fill="none" stroke="#96B898" strokeWidth={2} strokeDasharray="4 2" />
                       <text x={44} y={18} fontSize={9.5} fontFamily="JetBrains Mono, monospace" fill="var(--math-ink-x)">
@@ -557,7 +557,7 @@ export function SumConvolutionMGFLab() {
                               fill={active ? "#D35323" : "#029091"}
                               fillOpacity={active ? 0.55 : 0.35}
                             />
-                            <circle cx={cx} cy={toPY(theo)} r={3.4} fill="#FBEAA4" stroke="#029091" strokeWidth={1.2} />
+                            <circle cx={cx} cy={toPY(theo)} r={3.4} fill="var(--math-plot-diff)" stroke="#029091" strokeWidth={1.2} />
                             <text x={cx} y={142} textAnchor="middle" fontSize={8.5} fontFamily="JetBrains Mono, monospace" fill="var(--text-muted)">
                               {k}
                             </text>

@@ -767,9 +767,9 @@ export function DualGridMorphingAndTangentLab() {
                 {/* Parameter Patch Δu × Δv */}
                 <polygon
                   points={`${uvP00x},${uvP00y} ${uvP10x},${uvP10y} ${uvP11x},${uvP11y} ${uvP01x},${uvP01y}`}
-                  fill="#FBEAA4"
+                  fill="var(--math-plot-diff)"
                   fillOpacity="0.32"
-                  stroke="#FBEAA4"
+                  stroke="var(--math-plot-diff)"
                   strokeWidth="1.5"
                 />
 
@@ -897,9 +897,9 @@ export function DualGridMorphingAndTangentLab() {
                   <>
                     <polygon
                       points={`${xy00x},${xy00y} ${xy10x},${xy10y} ${xy11x},${xy11y} ${xy01x},${xy01y}`}
-                      fill="#FBEAA4"
+                      fill="var(--math-plot-diff)"
                       fillOpacity="0.32"
-                      stroke="#FBEAA4"
+                      stroke="var(--math-plot-diff)"
                       strokeWidth="1.5"
                     />
                     {/* Vector r_u Δu */}
@@ -1112,7 +1112,7 @@ export function DualGridMorphingAndTangentLab() {
                   value={du}
                   onChange={(e) => setDu(parseFloat(e.target.value))}
                   aria-label="Differential step delta u"
-                  className="w-full accent-[#FBEAA4]"
+                  className="w-full accent-[var(--math-plot-diff)]"
                 />
               </div>
 
@@ -1129,7 +1129,7 @@ export function DualGridMorphingAndTangentLab() {
                   value={dv}
                   onChange={(e) => setDv(parseFloat(e.target.value))}
                   aria-label="Differential step delta v"
-                  className="w-full accent-[#FBEAA4]"
+                  className="w-full accent-[var(--math-plot-diff)]"
                 />
               </div>
             </div>

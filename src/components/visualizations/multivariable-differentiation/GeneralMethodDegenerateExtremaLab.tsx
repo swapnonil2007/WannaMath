@@ -215,7 +215,7 @@ export function GeneralMethodDegenerateExtremaLab() {
               onClick={() => selectPreset(p)}
               className={`px-2.5 py-1 text-xs font-sans border transition-colors cursor-pointer ${
                 p.id === presetId
-                  ? "border-[var(--math-ink-diff)] bg-[#FBEAA4]/15 text-[var(--text-primary)] font-medium"
+                  ? "border-[var(--math-ink-diff)] bg-[var(--math-plot-diff)]/15 text-[var(--text-primary)] font-medium"
                   : "border-[var(--border-subtle)] bg-[var(--bg-panel)] text-[var(--text-secondary)] hover:border-[var(--border-strong)]"
               }`}
             >
@@ -332,7 +332,7 @@ export function GeneralMethodDegenerateExtremaLab() {
                     cx={toSvgX(0)}
                     cy={toSvgY(0)}
                     r={4}
-                    fill="#FBEAA4"
+                    fill="var(--math-plot-diff)"
                   />
                 </>
               );

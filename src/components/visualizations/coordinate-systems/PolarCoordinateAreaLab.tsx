@@ -615,7 +615,7 @@ export function PolarCoordinateAreaLab() {
               {/* Highlighted Infinitesimal Polar Wedge dA = r dr dθ */}
               <path
                 d={polarSvgData.wedgePath}
-                fill="#FBEAA4"
+                fill="var(--math-plot-diff)"
                 fillOpacity="0.45"
                 stroke="#D35323"
                 strokeWidth="2"
@@ -627,7 +627,7 @@ export function PolarCoordinateAreaLab() {
                 y1={cy}
                 x2={polarSvgData.pSvg[0]}
                 y2={polarSvgData.pSvg[1]}
-                stroke="#FBEAA4"
+                stroke="var(--math-plot-diff)"
                 strokeWidth="1.8"
               />
 
@@ -675,13 +675,13 @@ export function PolarCoordinateAreaLab() {
                 cy={polarSvgData.pSvg[1]}
                 r={4.8}
                 fill="#D35323"
-                stroke="#FFFBE4"
+                stroke="var(--math-plot-contrast)"
                 strokeWidth="1.5"
               />
               <text
                 x={polarSvgData.pSvg[0] + 7}
                 y={polarSvgData.pSvg[1] + 13}
-                fill="#FFFBE4"
+                fill="var(--math-plot-contrast)"
                 fontSize="10"
                 fontFamily="monospace"
               >

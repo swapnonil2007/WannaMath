@@ -202,7 +202,7 @@ export function GammaFunctionLab() {
                   ? "border-[var(--math-ink-upper)] text-[var(--math-ink-upper)] bg-[#B95869]/10"
                   : computed.integralConverges
                   ? "border-[var(--math-ink-y)] text-[var(--math-ink-y)] bg-[#96B898]/10"
-                  : "border-[var(--math-ink-diff)] text-[var(--math-ink-diff)] bg-[#FBEAA4]/10"
+                  : "border-[var(--math-ink-diff)] text-[var(--math-ink-diff)] bg-[var(--math-plot-diff)]/10"
               }`}
             >
               {computed.isNearPole

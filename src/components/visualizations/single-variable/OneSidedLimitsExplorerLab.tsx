@@ -664,7 +664,7 @@ export function OneSidedLimitsExplorerLab() {
               setTargetA(Number(e.target.value));
             }}
             aria-label="Target approach point a"
-            className="w-full accent-[#FBEAA4]"
+            className="w-full accent-[var(--math-plot-diff)]"
           />
         </div>
       </div>
@@ -731,7 +731,7 @@ export function OneSidedLimitsExplorerLab() {
                     y1={32}
                     x2={aSvgX}
                     y2={height - 32}
-                    stroke="#FBEAA4"
+                    stroke="var(--math-plot-diff)"
                     strokeDasharray="4 4"
                     strokeOpacity={0.75}
                     strokeWidth={1.25}

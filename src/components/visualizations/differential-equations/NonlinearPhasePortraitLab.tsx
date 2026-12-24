@@ -512,7 +512,7 @@ export function NonlinearPhasePortraitLab() {
                   <path
                     d={pathStr(analysis.activeBwd)}
                     fill="none"
-                    stroke="#FBEAA4"
+                    stroke="var(--math-plot-diff)"
                     strokeWidth="1.6"
                     strokeOpacity="0.6"
                     strokeDasharray="3 3"
@@ -531,7 +531,7 @@ export function NonlinearPhasePortraitLab() {
                       cy={toSvgY(analysis.eqPt[1])}
                       r="5.5"
                       fill="#1E1F22"
-                      stroke="#FBEAA4"
+                      stroke="var(--math-plot-diff)"
                       strokeWidth="2.2"
                     />
                   )}
@@ -669,7 +669,7 @@ export function NonlinearPhasePortraitLab() {
             </div>
 
             {analysis.nonHyperbolic && (
-              <div className="p-2.5 border border-[var(--math-ink-diff)] bg-[#FBEAA4]/10 text-xs font-math-serif text-[var(--math-ink-diff)] flex items-start gap-2">
+              <div className="p-2.5 border border-[var(--math-ink-diff)] bg-[var(--math-plot-diff)]/10 text-xs font-math-serif text-[var(--math-ink-diff)] flex items-start gap-2">
                 <ShieldAlert className="w-4 h-4 shrink-0 mt-0.5" aria-hidden="true" />
                 <span>
                   Non-hyperbolic warning: Re(λ) = 0 means Hartman–Grobman does not guarantee closed

@@ -418,7 +418,7 @@ export function JacobianIntegralPullbackLab() {
   // Discrete semantic color coding for |det J|
   const getJacobianCellColor = (absJ: number) => {
     if (absJ < 0.85) return "#8D9FCE"; // Compression (< 1)
-    if (absJ <= 1.15) return "#FBEAA4"; // Near-unit area preservation
+    if (absJ <= 1.15) return "var(--math-plot-diff)"; // Near-unit area preservation
     return "#D35323"; // Area expansion (> 1)
   };
 

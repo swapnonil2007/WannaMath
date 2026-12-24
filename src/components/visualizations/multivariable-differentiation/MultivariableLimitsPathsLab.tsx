@@ -538,7 +538,7 @@ export function MultivariableLimitsPathsLab() {
                     <polyline
                       points={pts}
                       fill="none"
-                      stroke="#FBEAA4"
+                      stroke="var(--math-plot-diff)"
                       strokeWidth={2.2}
                     />
                   )}

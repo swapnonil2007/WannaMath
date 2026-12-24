@@ -426,7 +426,7 @@ export function ComplexLimitHarmonicLab() {
                         cx={toSvgX(clamp(limitProbe.activeOut.re))}
                         cy={toSvgY(clamp(limitProbe.activeOut.im))}
                         r={5.5}
-                        fill="#FBEAA4"
+                        fill="var(--math-plot-diff)"
                         stroke="#1E1F22"
                         strokeWidth={1.5}
                       />
@@ -544,7 +544,7 @@ export function ComplexLimitHarmonicLab() {
                     cx={toSvgX(probeXY[0])}
                     cy={toSvgY(probeXY[1])}
                     r={5}
-                    fill="#FBEAA4"
+                    fill="var(--math-plot-diff)"
                     stroke="#1E1F22"
                     strokeWidth={1.5}
                   />

@@ -255,7 +255,7 @@ export function FourierSeriesGibbsLab() {
 
         <div className="mt-4 grid gap-3 md:grid-cols-3 [&>*]:min-w-0">
           <label className="rounded-lg border border-[#35383F] bg-[#1E1F22] p-3">
-            <div className="flex justify-between font-mono text-xs text-[#FBEAA4]">
+            <div className="flex justify-between font-mono text-xs text-[var(--math-ink-diff)]">
               <span>Harmonic Cutoff N</span>
               <span>N = {numHarmonics}</span>
             </div>
@@ -266,7 +266,7 @@ export function FourierSeriesGibbsLab() {
               step={1}
               value={numHarmonics}
               onChange={(e) => setNumHarmonics(parseInt(e.target.value, 10))}
-              className="mt-2 w-full accent-[#FBEAA4]"
+              className="mt-2 w-full accent-[var(--math-plot-diff)]"
             />
           </label>
 
@@ -277,7 +277,7 @@ export function FourierSeriesGibbsLab() {
                 type="button"
                 aria-pressed={isPlaying}
                 onClick={() => setIsPlaying((p) => !p)}
-                className="rounded border border-[#D35323] bg-[#D35323]/20 px-2.5 py-0.5 font-sans text-[11px] font-semibold text-[#FBEAA4]"
+                className="rounded border border-[#D35323] bg-[#D35323]/20 px-2.5 py-0.5 font-sans text-[11px] font-semibold text-[var(--math-ink-diff)]"
               >
                 {isPlaying ? "Pause" : "Spin Epicycles"}
               </button>
@@ -310,7 +310,7 @@ export function FourierSeriesGibbsLab() {
             </div>
             <div className="mt-1 flex justify-between">
               <span className="text-[#A2AAB8]">L² RMSE:</span>
-              <span className="text-[#FBEAA4]">{fmt(synth.rmse, 3)}</span>
+              <span className="text-[var(--math-ink-diff)]">{fmt(synth.rmse, 3)}</span>
             </div>
           </div>
         </div>
@@ -333,7 +333,7 @@ export function FourierSeriesGibbsLab() {
               <span className="rounded border border-[#8D9FCE]/50 bg-[#1E1F22] px-2 py-0.5 text-[#8D9FCE]">
                 Target f(t)
               </span>
-              <span className="rounded border border-[#FBEAA4]/50 bg-[#1E1F22] px-2 py-0.5 text-[#FBEAA4]">
+              <span className="rounded border border-[var(--math-plot-diff)]/50 bg-[#1E1F22] px-2 py-0.5 text-[var(--math-ink-diff)]">
                 S_N(t)
               </span>
             </div>
@@ -364,7 +364,7 @@ export function FourierSeriesGibbsLab() {
               return (
                 <g>
                   <path d={targetD} fill="none" stroke="#8D9FCE" strokeWidth={1.8} strokeDasharray="5 3" opacity={0.8} />
-                  <path d={approxD} fill="none" stroke="#FBEAA4" strokeWidth={2.5} />
+                  <path d={approxD} fill="none" stroke="var(--math-plot-diff)" strokeWidth={2.5} />
                   <line
                     x1={toSvgX(curT)}
                     y1={toSvgY(-1.4)}
@@ -379,7 +379,7 @@ export function FourierSeriesGibbsLab() {
                     cy={toSvgY(synth.currentY)}
                     r={5.5}
                     fill="#D35323"
-                    stroke="#F6F0D0"
+                    stroke="var(--math-plot-contrast)"
                     strokeWidth={1.6}
                   />
                 </g>

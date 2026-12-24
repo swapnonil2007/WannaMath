@@ -1344,8 +1344,8 @@ export function Curvilinear3DSurfacesAndElementLab() {
               onClick={() => setZoomToWedge((z) => !z)}
               className={`px-2.5 py-1 border text-[11px] flex items-center gap-1.5 cursor-pointer ${
                 zoomToWedge
-                  ? "border-[#FBEAA4] bg-[#9E360E] text-[#FFFBE4]"
-                  : "border-[#383B43] bg-[#1E1F22] text-[#FBEAA4]"
+                  ? "border-[var(--math-plot-diff)] bg-[#9E360E] text-[#FFFBE4]"
+                  : "border-[#383B43] bg-[#1E1F22] text-[var(--math-ink-diff)]"
               }`}
             >
               <Focus className="w-3.5 h-3.5" aria-hidden="true" />
@@ -1404,7 +1404,7 @@ export function Curvilinear3DSurfacesAndElementLab() {
               </span>
             </label>
 
-            <label className="flex items-center gap-1.5 cursor-pointer text-[#FBEAA4]">
+            <label className="flex items-center gap-1.5 cursor-pointer text-[var(--math-ink-diff)]">
               <input
                 type="checkbox"
                 checked={showWedgeDV}

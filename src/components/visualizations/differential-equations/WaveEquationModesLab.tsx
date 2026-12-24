@@ -652,8 +652,8 @@ export function WaveEquationModesLab() {
                       stroke="#D35323"
                       strokeWidth={2.8}
                     />
-                    <circle cx={toSvgX(0)} cy={toSvgY(0)} r={4} fill="#FBEAA4" />
-                    <circle cx={toSvgX(1)} cy={toSvgY(0)} r={4} fill="#FBEAA4" />
+                    <circle cx={toSvgX(0)} cy={toSvgY(0)} r={4} fill="var(--math-plot-diff)" />
+                    <circle cx={toSvgX(1)} cy={toSvgY(0)} r={4} fill="var(--math-plot-diff)" />
                   </g>
                 );
               }}
@@ -869,7 +869,7 @@ export function WaveEquationModesLab() {
                         y1={toSvgY(s.y1)}
                         x2={toSvgX(s.x2)}
                         y2={toSvgY(s.y2)}
-                        stroke="#FBEAA4"
+                        stroke="var(--math-plot-diff)"
                         strokeWidth={2.3}
                       />
                     ))}

@@ -357,7 +357,7 @@ export function RungeKuttaSlopeLab() {
             xLabel="t"
             yLabel="y(t)"
             xColor="#8D9FCE"
-            yColor="#FBEAA4"
+            yColor="var(--math-plot-diff)"
             ariaLabel="Global ODE solution comparing Exact, Forward Euler, Heun, and RK4"
             className="w-full h-72 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] select-none"
           >
@@ -403,7 +403,7 @@ export function RungeKuttaSlopeLab() {
                   />
 
                   {/* Exact solution */}
-                  <path d={exactPath} fill="none" stroke="#FBEAA4" strokeWidth={2.2} strokeDasharray="5 3" />
+                  <path d={exactPath} fill="none" stroke="var(--math-plot-diff)" strokeWidth={2.2} strokeDasharray="5 3" />
 
                   {/* Forward Euler */}
                   <path d={toPath((r) => r.yEuler)} fill="none" stroke="#8D9FCE" strokeWidth={1.7} />
@@ -504,7 +504,7 @@ export function RungeKuttaSlopeLab() {
                   <line x1={toSvgX(snap.tNext)} y1={16} x2={toSvgX(snap.tNext)} y2={261} stroke="#2E3138" strokeDasharray="3 3" />
 
                   {/* Exact global solution across step */}
-                  <path d={localExactPts.join(" ")} fill="none" stroke="#FBEAA4" strokeWidth={2} strokeDasharray="5 3" />
+                  <path d={localExactPts.join(" ")} fill="none" stroke="var(--math-plot-diff)" strokeWidth={2} strokeDasharray="5 3" />
 
                   {/* Trial step dashed rays from (t_n, y_n) */}
                   <line
@@ -557,7 +557,7 @@ export function RungeKuttaSlopeLab() {
                     cy={toSvgY(snap.yNextRk4)}
                     r={4.8}
                     fill="#029091"
-                    stroke="#FBEAA4"
+                    stroke="var(--math-plot-diff)"
                     strokeWidth={1.4}
                   />
                 </g>

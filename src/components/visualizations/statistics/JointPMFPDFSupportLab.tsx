@@ -458,7 +458,7 @@ export function JointPMFPDFSupportLab() {
                         y={qyPx}
                         width={Math.max(0, qxPx - mapX(contStats.xLo))}
                         height={Math.max(0, mapY(contStats.yLo) - qyPx)}
-                        fill="#FBEAA4"
+                        fill="var(--math-plot-diff)"
                         fillOpacity={0.22}
                         stroke="#AAA36D"
                         strokeDasharray="4 2"

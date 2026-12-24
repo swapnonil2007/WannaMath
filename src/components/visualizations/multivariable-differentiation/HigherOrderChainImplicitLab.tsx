@@ -435,7 +435,7 @@ export function HigherOrderChainImplicitLab() {
                       cx={toSvgX(chainStats.x)}
                       cy={toSvgY(chainStats.y)}
                       r={5}
-                      fill="#FBEAA4"
+                      fill="var(--math-plot-diff)"
                     />
                   </>
                 );

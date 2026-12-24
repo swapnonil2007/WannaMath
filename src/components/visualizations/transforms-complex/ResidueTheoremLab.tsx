@@ -263,7 +263,7 @@ export function ResidueTheoremLab() {
                 onClick={() => setUhpMode(true)}
                 className={`rounded border px-1.5 py-1 ${
                   uhpMode
-                    ? "border-[#D35323] bg-[#D35323]/20 text-[#FBEAA4]"
+                    ? "border-[#D35323] bg-[#D35323]/20 text-[var(--math-ink-diff)]"
                     : "border-[#35383F] bg-[#26282C] text-[#A2AAB8]"
                 }`}
               >
@@ -273,7 +273,7 @@ export function ResidueTheoremLab() {
           </div>
 
           <label className="rounded-lg border border-[#35383F] bg-[#1E1F22] p-3">
-            <div className="flex justify-between font-mono text-xs text-[#FBEAA4]">
+            <div className="flex justify-between font-mono text-xs text-[var(--math-ink-diff)]">
               <span>Circle Radius R</span>
               <span>{uhpMode ? "2.20 (UHP)" : fmt(radius, 2)}</span>
             </div>
@@ -285,7 +285,7 @@ export function ResidueTheoremLab() {
               disabled={uhpMode}
               value={radius}
               onChange={(e) => setRadius(parseFloat(e.target.value))}
-              className="mt-2 w-full accent-[#FBEAA4] disabled:opacity-40"
+              className="mt-2 w-full accent-[var(--math-plot-diff)] disabled:opacity-40"
             />
           </label>
 
@@ -376,7 +376,7 @@ export function ResidueTheoremLab() {
             footerSlot={
               <div className="flex justify-between font-mono text-xs text-[#A2AAB8]">
                 <span className="text-[#EF7547]">Hovering Ring: Contour C</span>
-                <span className="text-[#FBEAA4]">Height clamped at 2.8 for clarity</span>
+                <span className="text-[var(--math-ink-diff)]">Height clamped at 2.8 for clarity</span>
               </div>
             }
           />
@@ -438,12 +438,12 @@ export function ResidueTheoremLab() {
                           r={8}
                           fill={p.enclosed ? "#B95869" : "none"}
                           fillOpacity={0.25}
-                          stroke={p.enclosed ? "#FBEAA4" : "#626776"}
+                          stroke={p.enclosed ? "var(--math-plot-diff)" : "#626776"}
                           strokeWidth={1.3}
                         />
                         <line x1={px - 6} y1={py - 6} x2={px + 6} y2={py + 6} stroke={p.enclosed ? "#D35323" : "#A2AAB8"} strokeWidth={2.6} />
                         <line x1={px - 6} y1={py + 6} x2={px + 6} y2={py - 6} stroke={p.enclosed ? "#D35323" : "#A2AAB8"} strokeWidth={2.6} />
-                        <text x={px + 10} y={py - 6} fill={p.enclosed ? "#FBEAA4" : "#A2AAB8"} fontSize="11" fontFamily="monospace">
+                        <text x={px + 10} y={py - 6} fill={p.enclosed ? "var(--math-plot-diff)" : "#A2AAB8"} fontSize="11" fontFamily="monospace">
                           {p.label}
                         </text>
                       </g>
@@ -468,7 +468,7 @@ export function ResidueTheoremLab() {
                 key={idx}
                 className="flex items-center justify-between rounded border border-[#35383F] bg-[#1E1F22] px-2.5 py-1"
               >
-                <span className={p.enclosed ? "text-[#FBEAA4]" : "text-[#A2AAB8]"}>{p.label}</span>
+                <span className={p.enclosed ? "text-[var(--math-ink-diff)]" : "text-[#A2AAB8]"}>{p.label}</span>
                 <span className={p.enclosed ? "text-[#96B898]" : "text-[#626776]"}>
                   Res = {fmt(p.residue.re, 3)} {p.residue.im >= 0 ? "+" : "−"} {fmt(Math.abs(p.residue.im), 3)}i
                 </span>
@@ -489,7 +489,7 @@ export function ResidueTheoremLab() {
                 {fmt(Math.abs(evalContour.sumRes.im), 3)}i
               </span>
             </div>
-            <div className="pt-1 text-sm font-semibold text-[#FBEAA4]">
+            <div className="pt-1 text-sm font-semibold text-[var(--math-ink-diff)]">
               ∮_C f(z) dz = {fmt(evalContour.integralExact.re, 4)}{" "}
               {evalContour.integralExact.im >= 0 ? "+" : "−"} {fmt(Math.abs(evalContour.integralExact.im), 4)}i
             </div>

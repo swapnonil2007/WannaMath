@@ -327,7 +327,7 @@ export function GreensTheoremLab() {
                         cy={cy}
                         r={rLoop}
                         fill="none"
-                        stroke="#FBEAA4"
+                        stroke="var(--math-plot-diff)"
                         strokeWidth="1.3"
                         strokeDasharray="4 2"
                       />
@@ -380,7 +380,7 @@ export function GreensTheoremLab() {
                 step={1}
                 value={subN}
                 onChange={(e) => setSubN(parseInt(e.target.value, 10))}
-                className="w-full accent-[#FBEAA4]"
+                className="w-full accent-[var(--math-plot-diff)]"
                 aria-label="Subdivision resolution N"
               />
             </div>

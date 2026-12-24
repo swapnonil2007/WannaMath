@@ -633,7 +633,7 @@ export function SurfaceContourSlicerLab() {
                     cx={toSvgX(safeProbeX)}
                     cy={toSvgY(safeProbeY)}
                     r="5.5"
-                    fill="#FBEAA4"
+                    fill="var(--math-plot-diff)"
                     stroke="#1E1F22"
                     strokeWidth="1.5"
                   />

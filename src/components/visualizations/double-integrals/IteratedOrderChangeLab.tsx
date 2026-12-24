@@ -1124,7 +1124,7 @@ export function IteratedOrderChangeLab() {
           <figcaption className="px-3.5 py-2.5 border-t border-[#383B43] bg-[#25272C] flex flex-wrap items-center justify-between gap-2 text-xs font-tabular-mono text-[#CCC8B8]">
             <span>
               Outer:{" "}
-              <strong className="text-[#FBEAA4]">
+              <strong className="text-[var(--math-ink-diff)]">
                 {order === "dydx"
                   ? `x₀ = ${outerCoord.toFixed(2)}`
                   : `y₀ = ${outerCoord.toFixed(2)}`}
@@ -1223,7 +1223,7 @@ export function IteratedOrderChangeLab() {
                 cy={svgPaths.stripStart[1]}
                 r={4.2}
                 fill="#D5658B"
-                stroke="#FFFBE4"
+                stroke="var(--math-plot-contrast)"
                 strokeWidth="1.2"
               />
               <circle
@@ -1231,7 +1231,7 @@ export function IteratedOrderChangeLab() {
                 cy={svgPaths.stripEnd[1]}
                 r={4.2}
                 fill="#B95869"
-                stroke="#FFFBE4"
+                stroke="var(--math-plot-contrast)"
                 strokeWidth="1.2"
               />
 

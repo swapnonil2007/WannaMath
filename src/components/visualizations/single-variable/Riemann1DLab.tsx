@@ -487,7 +487,7 @@ export function Riemann1DLab() {
                   {analysis.curvePts.length > 1 && (
                     <polyline
                       fill="none"
-                      stroke="#FBEAA4"
+                      stroke="var(--math-plot-diff)"
                       strokeWidth={2.4}
                       points={toPoly(analysis.curvePts, toSvgX, toSvgY)}
                     />

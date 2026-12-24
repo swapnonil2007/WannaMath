@@ -343,7 +343,7 @@ export function BernoulliReductionLab() {
                   stroke="#D35323"
                   strokeWidth={2.5}
                 />
-                <circle cx={toSvgX(x0)} cy={toSvgY(y0)} r={5} fill="#FBEAA4" />
+                <circle cx={toSvgX(x0)} cy={toSvgY(y0)} r={5} fill="var(--math-plot-diff)" />
               </>
             )}
           </SvgCoordinatePlane2D>
@@ -398,7 +398,7 @@ export function BernoulliReductionLab() {
                   cx={toSvgX(x0)}
                   cy={toSvgY(Math.min(preset.vRange[1], sim.v0))}
                   r={5}
-                  fill="#FBEAA4"
+                  fill="var(--math-plot-diff)"
                 />
               </>
             )}

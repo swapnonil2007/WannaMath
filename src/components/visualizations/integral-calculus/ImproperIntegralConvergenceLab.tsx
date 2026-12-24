@@ -428,7 +428,7 @@ export function ImproperIntegralConvergenceLab() {
             onClick={() => setShowComparison((v) => !v)}
             className={`px-2.5 py-1 text-xs font-tabular-mono border cursor-pointer transition-colors ${
               showComparison
-                ? "border-[var(--math-ink-diff)] text-[var(--math-ink-diff)] bg-[#FBEAA4]/10 font-semibold"
+                ? "border-[var(--math-ink-diff)] text-[var(--math-ink-diff)] bg-[var(--math-plot-diff)]/10 font-semibold"
                 : "border-[var(--border-subtle)] bg-[var(--bg-panel)] text-[var(--text-muted)] hover:text-[var(--text-primary)]"
             }`}
           >
@@ -531,7 +531,7 @@ export function ImproperIntegralConvergenceLab() {
                 step={0.05}
                 value={pExponent}
                 onChange={(e) => setPExponent(parseFloat(e.target.value))}
-                className="w-full accent-[#FBEAA4]"
+                className="w-full accent-[var(--math-plot-diff)]"
                 aria-label="Exponent p"
               />
             </div>
@@ -599,7 +599,7 @@ export function ImproperIntegralConvergenceLab() {
                     <path
                       d={compD}
                       fill="none"
-                      stroke="#FBEAA4"
+                      stroke="var(--math-plot-diff)"
                       strokeWidth="2"
                       strokeDasharray="5 3"
                     />
@@ -691,7 +691,7 @@ export function ImproperIntegralConvergenceLab() {
                     <path
                       d={trajD}
                       fill="none"
-                      stroke="#FBEAA4"
+                      stroke="var(--math-plot-diff)"
                       strokeWidth="2.4"
                     />
                   )}

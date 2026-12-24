@@ -405,7 +405,7 @@ export function SubstitutionIBPLab() {
                       />
                       <polyline
                         fill="none"
-                        stroke="#FBEAA4"
+                        stroke="var(--math-plot-diff)"
                         strokeWidth={2.5}
                         points={toPoly(curvePts, toSvgX, toSvgY)}
                       />

@@ -516,7 +516,7 @@ export function DivCurlProbeLab() {
                       height={Math.abs(by1 - by0)}
                       fill={localAnalysis.divF >= 0 ? "#D35323" : "#029091"}
                       fillOpacity="0.22"
-                      stroke="#FBEAA4"
+                      stroke="var(--math-plot-diff)"
                       strokeWidth="2"
                     />
 
@@ -526,7 +526,7 @@ export function DivCurlProbeLab() {
                       y1={cy}
                       x2={cx + wheelR}
                       y2={cy}
-                      stroke="#FBEAA4"
+                      stroke="var(--math-plot-diff)"
                       strokeWidth="2"
                     />
                     <line
@@ -534,7 +534,7 @@ export function DivCurlProbeLab() {
                       y1={cy - wheelR}
                       x2={cx}
                       y2={cy + wheelR}
-                      stroke="#FBEAA4"
+                      stroke="var(--math-plot-diff)"
                       strokeWidth="2"
                     />
                     <circle
@@ -616,7 +616,7 @@ export function DivCurlProbeLab() {
                 step={0.02}
                 value={boxRadius}
                 onChange={(e) => setBoxRadius(parseFloat(e.target.value))}
-                className="w-full accent-[#FBEAA4]"
+                className="w-full accent-[var(--math-plot-diff)]"
                 aria-label="Probe box half-width h"
               />
             </div>

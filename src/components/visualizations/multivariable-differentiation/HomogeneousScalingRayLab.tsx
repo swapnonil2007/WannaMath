@@ -363,7 +363,7 @@ export function HomogeneousScalingRayLab() {
             height={290}
             xLabel="scale t"
             yLabel="f(tx₀, ty₀)"
-            xColor="#FBEAA4"
+            xColor="var(--math-plot-diff)"
             yColor="#D35323"
             ariaLabel="Homogeneous ray scaling profile"
             className="w-full h-[290px] border border-[var(--border-subtle)] bg-[var(--bg-canvas)] select-none"

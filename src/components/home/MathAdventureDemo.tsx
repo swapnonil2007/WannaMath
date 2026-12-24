@@ -1407,7 +1407,7 @@ export function MathAdventureDemo() {
                           cx={mapX(bar.sampleX, intPreset.a, intPreset.b)}
                           cy={yTop}
                           r="3"
-                          fill="#FBEAA4"
+                          fill="var(--math-plot-diff)"
                           stroke="#1E1F22"
                           strokeWidth="1"
                         />
@@ -1456,7 +1456,7 @@ export function MathAdventureDemo() {
                   Area Slices ({slices})
                 </span>
                 <span className="inline-flex items-center gap-1.5">
-                  <span className="w-2.5 h-2.5 bg-[#FBEAA4] border border-[#1E1F22] inline-block" aria-hidden="true" />
+                  <span className="w-2.5 h-2.5 bg-[var(--math-plot-diff)] border border-[#1E1F22] inline-block" aria-hidden="true" />
                   Sample Height f(x*)
                 </span>
                 <span>Rule: {method}</span>

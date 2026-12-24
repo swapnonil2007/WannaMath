@@ -716,7 +716,7 @@ export function CauchyMVTLab() {
                         cx={toSvgX(gx)}
                         cy={toSvgY(fy)}
                         r={5}
-                        fill="#FBEAA4"
+                        fill="var(--math-plot-diff)"
                         stroke="#1E1F22"
                         strokeWidth={1.3}
                       />
@@ -845,7 +845,7 @@ export function CauchyMVTLab() {
                       y1={32}
                       x2={toSvgX(cc)}
                       y2={height - 32}
-                      stroke="#FBEAA4"
+                      stroke="var(--math-plot-diff)"
                       strokeWidth={1.8}
                     />
                   ))}

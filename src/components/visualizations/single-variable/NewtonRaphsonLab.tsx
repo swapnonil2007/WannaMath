@@ -298,7 +298,7 @@ export function NewtonRaphsonLab() {
                   {model.curvePts.length > 1 && (
                     <polyline
                       fill="none"
-                      stroke="#FBEAA4"
+                      stroke="var(--math-plot-diff)"
                       strokeWidth={2.2}
                       points={toPoly(model.curvePts, toSvgX, toSvgY)}
                     />
@@ -352,7 +352,7 @@ export function NewtonRaphsonLab() {
                         cx={toSvgX(xNext)}
                         cy={toSvgY(model.fNext)}
                         r={4.2}
-                        fill="#FBEAA4"
+                        fill="var(--math-plot-diff)"
                       />
                     </>
                   )}
@@ -415,7 +415,7 @@ export function NewtonRaphsonLab() {
                 {model.curvePts.length > 1 && (
                   <polyline
                     fill="none"
-                    stroke="#FBEAA4"
+                    stroke="var(--math-plot-diff)"
                     strokeWidth={2.2}
                     points={toPoly(model.curvePts, toSvgX, toSvgY)}
                   />

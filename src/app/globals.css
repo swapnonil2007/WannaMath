@@ -53,6 +53,8 @@
   --math-ink-diff-light: #6d5810;
   --math-ink-grid-light: #5e582a;
   --math-ink-earth-light: #764a1f;
+  --math-plot-diff-light: #8a6200;
+  --math-plot-contrast-light: #1e1f22;
 
   /* Dark Mode (Drafting Grid Slate — Matching Reference Background) Raw Tokens */
   --bg-canvas-dark: #1e1f22;
@@ -78,6 +80,8 @@
   --math-ink-diff-dark: #fbeaa4;
   --math-ink-grid-dark: #b2ab75;
   --math-ink-earth-dark: #d5995e;
+  --math-plot-diff-dark: #fbeaa4;
+  --math-plot-contrast-dark: #f6f0d0;
 
   /* Semantic Math Tokens (Consistent Across All Visualizations & Swatches) */
   --math-var-x: #8d9fce;
@@ -112,6 +116,8 @@
   --math-ink-diff: var(--math-ink-diff-light);
   --math-ink-grid: var(--math-ink-grid-light);
   --math-ink-earth: var(--math-ink-earth-light);
+  --math-plot-diff: var(--math-plot-diff-light);
+  --math-plot-contrast: var(--math-plot-contrast-light);
 
   /* Fallback for browsers without light-dark() support */
   @media (prefers-color-scheme: dark) {
@@ -137,6 +143,8 @@
     --math-ink-diff: var(--math-ink-diff-dark);
     --math-ink-grid: var(--math-ink-grid-dark);
     --math-ink-earth: var(--math-ink-earth-dark);
+    --math-plot-diff: var(--math-plot-diff-dark);
+    --math-plot-contrast: var(--math-plot-contrast-dark);
   }
 
   /* Modern light-dark() automatic resolution */
@@ -204,6 +212,14 @@
       var(--math-ink-earth-light),
       var(--math-ink-earth-dark)
     );
+    --math-plot-diff: light-dark(
+      var(--math-plot-diff-light),
+      var(--math-plot-diff-dark)
+    );
+    --math-plot-contrast: light-dark(
+      var(--math-plot-contrast-light),
+      var(--math-plot-contrast-dark)
+    );
   }
 
   /* Mandatory viewport-wide color-scheme declaration */
@@ -234,6 +250,8 @@
     --math-ink-diff: var(--math-ink-diff-dark);
     --math-ink-grid: var(--math-ink-grid-dark);
     --math-ink-earth: var(--math-ink-earth-dark);
+    --math-plot-diff: var(--math-plot-diff-dark);
+    --math-plot-contrast: var(--math-plot-contrast-dark);
   }
 
   &:has(> head > meta[name="color-scheme"][content="light"]) {
@@ -260,6 +278,8 @@
     --math-ink-diff: var(--math-ink-diff-light);
     --math-ink-grid: var(--math-ink-grid-light);
     --math-ink-earth: var(--math-ink-earth-light);
+    --math-plot-diff: var(--math-plot-diff-light);
+    --math-plot-contrast: var(--math-plot-contrast-light);
   }
 
   accent-color: var(--accent-color);
@@ -364,6 +384,112 @@ body {
   --math-ink-diff: var(--math-ink-diff-dark);
   --math-ink-grid: var(--math-ink-grid-dark);
   --math-ink-earth: var(--math-ink-earth-dark);
+  --math-plot-diff: var(--math-plot-diff-dark);
+  --math-plot-contrast: var(--math-plot-contrast-dark);
+}
+
+/* Restore theme-adaptive math inks on adaptive surfaces nested inside always-dark cards */
+.bg-\[var\(--bg-canvas\)\],
+.bg-\[var\(--bg-panel\)\] {
+  --math-ink-x: var(--math-ink-x-light);
+  --math-ink-y: var(--math-ink-y-light);
+  --math-ink-z: var(--math-ink-z-light);
+  --math-ink-upper: var(--math-ink-upper-light);
+  --math-ink-lower: var(--math-ink-lower-light);
+  --math-ink-sweep: var(--math-ink-sweep-light);
+  --math-ink-diff: var(--math-ink-diff-light);
+  --math-ink-grid: var(--math-ink-grid-light);
+  --math-ink-earth: var(--math-ink-earth-light);
+  --math-plot-diff: var(--math-plot-diff-light);
+  --math-plot-contrast: var(--math-plot-contrast-light);
+}
+
+@media (prefers-color-scheme: dark) {
+  .bg-\[var\(--bg-canvas\)\],
+  .bg-\[var\(--bg-panel\)\] {
+    --math-ink-x: var(--math-ink-x-dark);
+    --math-ink-y: var(--math-ink-y-dark);
+    --math-ink-z: var(--math-ink-z-dark);
+    --math-ink-upper: var(--math-ink-upper-dark);
+    --math-ink-lower: var(--math-ink-lower-dark);
+    --math-ink-sweep: var(--math-ink-sweep-dark);
+    --math-ink-diff: var(--math-ink-diff-dark);
+    --math-ink-grid: var(--math-ink-grid-dark);
+    --math-ink-earth: var(--math-ink-earth-dark);
+    --math-plot-diff: var(--math-plot-diff-dark);
+    --math-plot-contrast: var(--math-plot-contrast-dark);
+  }
+}
+
+@supports (color: light-dark(white, black)) {
+  .bg-\[var\(--bg-canvas\)\],
+  .bg-\[var\(--bg-panel\)\] {
+    --math-ink-x: light-dark(var(--math-ink-x-light), var(--math-ink-x-dark));
+    --math-ink-y: light-dark(var(--math-ink-y-light), var(--math-ink-y-dark));
+    --math-ink-z: light-dark(var(--math-ink-z-light), var(--math-ink-z-dark));
+    --math-ink-upper: light-dark(
+      var(--math-ink-upper-light),
+      var(--math-ink-upper-dark)
+    );
+    --math-ink-lower: light-dark(
+      var(--math-ink-lower-light),
+      var(--math-ink-lower-dark)
+    );
+    --math-ink-sweep: light-dark(
+      var(--math-ink-sweep-light),
+      var(--math-ink-sweep-dark)
+    );
+    --math-ink-diff: light-dark(
+      var(--math-ink-diff-light),
+      var(--math-ink-diff-dark)
+    );
+    --math-ink-grid: light-dark(
+      var(--math-ink-grid-light),
+      var(--math-ink-grid-dark)
+    );
+    --math-ink-earth: light-dark(
+      var(--math-ink-earth-light),
+      var(--math-ink-earth-dark)
+    );
+    --math-plot-diff: light-dark(
+      var(--math-plot-diff-light),
+      var(--math-plot-diff-dark)
+    );
+    --math-plot-contrast: light-dark(
+      var(--math-plot-contrast-light),
+      var(--math-plot-contrast-dark)
+    );
+  }
+}
+
+html:has(> head > meta[name="color-scheme"][content="dark"]) .bg-\[var\(--bg-canvas\)\],
+html:has(> head > meta[name="color-scheme"][content="dark"]) .bg-\[var\(--bg-panel\)\] {
+  --math-ink-x: var(--math-ink-x-dark);
+  --math-ink-y: var(--math-ink-y-dark);
+  --math-ink-z: var(--math-ink-z-dark);
+  --math-ink-upper: var(--math-ink-upper-dark);
+  --math-ink-lower: var(--math-ink-lower-dark);
+  --math-ink-sweep: var(--math-ink-sweep-dark);
+  --math-ink-diff: var(--math-ink-diff-dark);
+  --math-ink-grid: var(--math-ink-grid-dark);
+  --math-ink-earth: var(--math-ink-earth-dark);
+  --math-plot-diff: var(--math-plot-diff-dark);
+  --math-plot-contrast: var(--math-plot-contrast-dark);
+}
+
+html:has(> head > meta[name="color-scheme"][content="light"]) .bg-\[var\(--bg-canvas\)\],
+html:has(> head > meta[name="color-scheme"][content="light"]) .bg-\[var\(--bg-panel\)\] {
+  --math-ink-x: var(--math-ink-x-light);
+  --math-ink-y: var(--math-ink-y-light);
+  --math-ink-z: var(--math-ink-z-light);
+  --math-ink-upper: var(--math-ink-upper-light);
+  --math-ink-lower: var(--math-ink-lower-light);
+  --math-ink-sweep: var(--math-ink-sweep-light);
+  --math-ink-diff: var(--math-ink-diff-light);
+  --math-ink-grid: var(--math-ink-grid-light);
+  --math-ink-earth: var(--math-ink-earth-light);
+  --math-plot-diff: var(--math-plot-diff-light);
+  --math-plot-contrast: var(--math-plot-contrast-light);
 }
 
 /* Keep below-fold layout stable across mobile and desktop viewports */
@@ -377,6 +503,12 @@ body {
 .katex {
   font-size: 1.06em;
   color: inherit;
+}
+
+.katex [style*="color:#fbeaa4" i],
+.katex [style*="color: #fbeaa4" i],
+.katex [style*="rgb(251, 234, 164)"] {
+  color: var(--math-ink-diff) !important;
 }
 
 .katex-display {

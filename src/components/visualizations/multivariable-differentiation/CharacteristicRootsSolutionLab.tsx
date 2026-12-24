@@ -457,7 +457,7 @@ export function CharacteristicRootsSolutionLab() {
             value={dy0}
             onChange={(e) => setDy0(Number(e.target.value))}
             aria-label="Initial derivative y'(0)"
-            className="w-full accent-[#FBEAA4]"
+            className="w-full accent-[var(--math-plot-diff)]"
           />
         </div>
       </div>
@@ -600,7 +600,7 @@ export function CharacteristicRootsSolutionLab() {
                     cy={toSvgY(Math.max(-3.4, Math.min(3.4, root1Y)))}
                     r={6}
                     fill="#D35323"
-                    stroke="#FBEAA4"
+                    stroke="var(--math-plot-diff)"
                     strokeWidth={1.6}
                   />
                   {/* Root 2 */}
@@ -609,7 +609,7 @@ export function CharacteristicRootsSolutionLab() {
                     cy={toSvgY(Math.max(-3.4, Math.min(3.4, root2Y)))}
                     r={6}
                     fill="#8D9FCE"
-                    stroke="#FBEAA4"
+                    stroke="var(--math-plot-diff)"
                     strokeWidth={1.6}
                   />
                 </>
@@ -702,7 +702,7 @@ export function CharacteristicRootsSolutionLab() {
                 {showLimitMorph && sampled.morphLimitPts.length > 1 && (
                   <polyline
                     fill="none"
-                    stroke="#FBEAA4"
+                    stroke="var(--math-plot-diff)"
                     strokeWidth={1.6}
                     strokeDasharray="3 3"
                     points={toPoly(sampled.morphLimitPts, toSvgX, toSvgY)}
@@ -786,7 +786,7 @@ export function CharacteristicRootsSolutionLab() {
                   cy={toSvgY(Math.max(-5.4, Math.min(5.4, dy0)))}
                   r={4.8}
                   fill="#D35323"
-                  stroke="#FBEAA4"
+                  stroke="var(--math-plot-diff)"
                   strokeWidth={1.5}
                 />
               </>

@@ -331,7 +331,7 @@ export function EigenvectorCompassLab() {
                 onClick={() => setIsSweeping((s) => !s)}
                 className={`rounded border px-2.5 py-0.5 font-sans text-xs font-medium ${
                   isSweeping
-                    ? "border-[#D35323] bg-[#D35323]/20 text-[#FBEAA4]"
+                    ? "border-[#D35323] bg-[#D35323]/20 text-[var(--math-ink-diff)]"
                     : "border-[#35383F] bg-[#26282C] text-[#F6F0D0] hover:border-[#8D9FCE]"
                 }`}
               >
@@ -365,7 +365,7 @@ export function EigenvectorCompassLab() {
             {eigen.kind === "complex" ? (
               <div className="mt-2 space-y-1 font-mono text-xs text-[#DF7E90]">
                 <div>Complex Conjugate Pair (Δ = {fmt(eigen.disc)} &lt; 0):</div>
-                <div className="text-[#FBEAA4]">
+                <div className="text-[var(--math-ink-diff)]">
                   λ = {fmt(eigen.trace / 2)} ± {fmt(eigen.complexPart)}i
                 </div>
                 <p className="font-sans text-[11px] text-[#A2AAB8]">
@@ -477,7 +477,7 @@ export function EigenvectorCompassLab() {
                     strokeLinecap="round"
                   />
                   <circle cx={avxSvg} cy={avySvg} r={5} fill={state.isCollinear ? "#029091" : "#D35323"} />
-                  <text x={avxSvg + 8} y={avySvg - 6} fill="#FBEAA4" fontSize="12" fontFamily="monospace">
+                  <text x={avxSvg + 8} y={avySvg - 6} fill="var(--math-plot-diff)" fontSize="12" fontFamily="monospace">
                     Av ({fmt(state.avx, 2)}, {fmt(state.avy, 2)})
                   </text>
 
@@ -491,7 +491,7 @@ export function EigenvectorCompassLab() {
                     strokeWidth={2.8}
                     strokeLinecap="round"
                   />
-                  <circle cx={vxSvg} cy={vySvg} r={5.5} fill="#8D9FCE" stroke="#F6F0D0" strokeWidth={1.5} />
+                  <circle cx={vxSvg} cy={vySvg} r={5.5} fill="#8D9FCE" stroke="var(--math-plot-contrast)" strokeWidth={1.5} />
                   <text x={vxSvg + 8} y={vySvg + 14} fill="#8D9FCE" fontSize="12" fontFamily="monospace">
                     v
                   </text>
@@ -562,17 +562,17 @@ export function EigenvectorCompassLab() {
                       y1={zeroY}
                       x2={rqX}
                       y2={sy(rqVal)}
-                      stroke="#FBEAA4"
+                      stroke="var(--math-plot-diff)"
                       strokeDasharray="3 3"
                       strokeWidth={1.3}
                     />
-                    <circle cx={rqX} cy={zeroY} r={4.5} fill="#FBEAA4" />
+                    <circle cx={rqX} cy={zeroY} r={4.5} fill="var(--math-plot-diff)" />
 
                     {/* Real Eigenvalue Roots */}
                     {eigen.lambdasReal &&
                       eigen.lambdasReal.map((lam, idx) => (
                         <g key={idx}>
-                          <circle cx={sx(lam)} cy={zeroY} r={6} fill="#029091" stroke="#F6F0D0" strokeWidth={1.5} />
+                          <circle cx={sx(lam)} cy={zeroY} r={6} fill="#029091" stroke="var(--math-plot-contrast)" strokeWidth={1.5} />
                           <text
                             x={sx(lam)}
                             y={zeroY - 11}
@@ -600,7 +600,7 @@ export function EigenvectorCompassLab() {
             <div className="grid grid-cols-2 gap-3">
               <div>
                 <span className="text-[#A2AAB8] block">Rayleigh Quotient vᵀAv</span>
-                <span className="text-base font-semibold text-[#FBEAA4]">{fmt(state.rayleigh, 3)}</span>
+                <span className="text-base font-semibold text-[var(--math-ink-diff)]">{fmt(state.rayleigh, 3)}</span>
               </div>
               <div>
                 <span className="text-[#A2AAB8] block">Output Stretch ‖Av‖₂</span>

@@ -369,7 +369,7 @@ export function EpsilonDeltaCorridorLab() {
                   cy={toSvgY(candidateL)}
                   r={4.5}
                   fill="#1E1F22"
-                  stroke="#FBEAA4"
+                  stroke="var(--math-plot-diff)"
                   strokeWidth={1.8}
                 />
                 <circle
@@ -509,7 +509,7 @@ export function EpsilonDeltaCorridorLab() {
               value={targetA}
               onChange={(e) => setTargetA(Number(e.target.value))}
               aria-label="Target point a"
-              className="w-full accent-[#FBEAA4]"
+              className="w-full accent-[var(--math-plot-diff)]"
             />
           </div>
 

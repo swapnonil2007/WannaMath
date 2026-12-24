@@ -565,7 +565,7 @@ export function LineIntegralWorkLab() {
                       y1={toSvgY(cur.y)}
                       x2={toSvgX(cur.x + (fx / fMag) * fLen)}
                       y2={toSvgY(cur.y + (fy / fMag) * fLen)}
-                      stroke="#FBEAA4"
+                      stroke="var(--math-plot-diff)"
                       strokeWidth="2.6"
                     />
 
@@ -576,7 +576,7 @@ export function LineIntegralWorkLab() {
                       cx={toSvgX(cur.x)}
                       cy={toSvgY(cur.y)}
                       r="5.5"
-                      fill="#FBEAA4"
+                      fill="var(--math-plot-diff)"
                       stroke="#1E1F22"
                       strokeWidth="1.5"
                     />
@@ -617,7 +617,7 @@ export function LineIntegralWorkLab() {
                 step={0.01}
                 value={particleT}
                 onChange={(e) => setParticleT(parseFloat(e.target.value))}
-                className="w-full accent-[#FBEAA4]"
+                className="w-full accent-[var(--math-plot-diff)]"
                 aria-label="Particle position t"
               />
             </div>

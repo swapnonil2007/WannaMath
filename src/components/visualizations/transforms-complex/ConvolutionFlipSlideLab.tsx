@@ -176,14 +176,14 @@ export function ConvolutionFlipSlideLab() {
       <div className="grid gap-3 md:grid-cols-3 rounded-xl border border-[#35383F] bg-[#26282C] p-2.5 [&>*]:min-w-0">
         <div className="rounded-lg border border-[#35383F] bg-[#1E1F22] px-3 py-2 md:col-span-2">
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <span className="font-mono text-xs text-[#FBEAA4]">
+            <span className="font-mono text-xs text-[var(--math-ink-diff)]">
               Evaluation Time Shift t = {fmt(tVal, 2)} s
             </span>
             <button
               type="button"
               aria-pressed={isPlaying}
               onClick={() => setIsPlaying((p) => !p)}
-              className="rounded border border-[#D35323] bg-[#D35323]/20 px-3 py-0.5 font-sans text-xs font-semibold text-[#FBEAA4]"
+              className="rounded border border-[#D35323] bg-[#D35323]/20 px-3 py-0.5 font-sans text-xs font-semibold text-[var(--math-ink-diff)]"
             >
               {isPlaying ? "Pause Slide" : "Animate Slide"}
             </button>
@@ -205,7 +205,7 @@ export function ConvolutionFlipSlideLab() {
 
         <div className="rounded-lg border border-[#35383F] bg-[#1E1F22] px-3 py-2 font-mono text-xs tabular-nums flex flex-col justify-center">
           <span className="font-sans text-[11px] font-semibold text-[#EF7547] block">Overlap Area = Output y(t)</span>
-          <span className="mt-0.5 block text-base font-semibold text-[#FBEAA4]">
+          <span className="mt-0.5 block text-base font-semibold text-[var(--math-ink-diff)]">
             y({fmt(tVal, 2)}) = {fmt(sim.currentY, 4)}
           </span>
         </div>
@@ -266,7 +266,7 @@ export function ConvolutionFlipSlideLab() {
                     y1={toSvgY(-1.0)}
                     x2={toSvgX(tVal)}
                     y2={toSvgY(1.4)}
-                    stroke="#FBEAA4"
+                    stroke="var(--math-plot-diff)"
                     strokeDasharray="3 3"
                     strokeWidth={1.5}
                   />
@@ -314,7 +314,7 @@ export function ConvolutionFlipSlideLab() {
               return (
                 <g>
                   <path d={fullD} fill="none" stroke="#4B505C" strokeWidth={1.8} strokeDasharray="4 4" />
-                  {activeD && <path d={activeD} fill="none" stroke="#FBEAA4" strokeWidth={3} />}
+                  {activeD && <path d={activeD} fill="none" stroke="var(--math-plot-diff)" strokeWidth={3} />}
                   <line
                     x1={toSvgX(tVal)}
                     y1={toSvgY(0)}
@@ -328,7 +328,7 @@ export function ConvolutionFlipSlideLab() {
                     cy={toSvgY(sim.currentY)}
                     r={6.5}
                     fill="#D35323"
-                    stroke="#F6F0D0"
+                    stroke="var(--math-plot-contrast)"
                     strokeWidth={1.8}
                   />
                 </g>

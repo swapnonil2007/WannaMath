@@ -447,7 +447,7 @@ export function SpreadBoxplotBesselLab() {
                         y={boxMidY - boxHalfH}
                         width={Math.max(2, q3X - q1X)}
                         height={boxHalfH * 2}
-                        fill="#FBEAA4"
+                        fill="var(--math-plot-diff)"
                         fillOpacity={0.28}
                         stroke="#AAA36D"
                         strokeWidth={2}

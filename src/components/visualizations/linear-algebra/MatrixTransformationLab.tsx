@@ -405,7 +405,7 @@ export function MatrixTransformationLab() {
                     <circle cx={toSvgX(a2[0])} cy={toSvgY(a2[1])} r={4.5} fill="#96B898" />
 
                     {/* Input x (dashed Cream) -> Output Ax (Persimmon) */}
-                    <line x1={toSvgX(0)} y1={toSvgY(0)} x2={toSvgX(probeX[0])} y2={toSvgY(probeX[1])} stroke="#FBEAA4" strokeDasharray="3 3" strokeWidth={1.5} />
+                    <line x1={toSvgX(0)} y1={toSvgY(0)} x2={toSvgX(probeX[0])} y2={toSvgY(probeX[1])} stroke="var(--math-plot-diff)" strokeDasharray="3 3" strokeWidth={1.5} />
                     <line x1={toSvgX(0)} y1={toSvgY(0)} x2={toSvgX(mappedProbe[0])} y2={toSvgY(mappedProbe[1])} stroke="#D35323" strokeWidth={2.8} />
                     <circle cx={toSvgX(mappedProbe[0])} cy={toSvgY(mappedProbe[1])} r={4.5} fill="#D35323" />
                   </g>

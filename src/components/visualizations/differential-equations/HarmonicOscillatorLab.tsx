@@ -235,7 +235,7 @@ export function HarmonicOscillatorLab() {
             style={{
               color:
                 sim.regime === "Undamped"
-                  ? "#FBEAA4"
+                  ? "var(--math-plot-diff)"
                   : sim.regime === "Underdamped"
                   ? "#8D9FCE"
                   : sim.regime === "Critically Damped"
@@ -350,7 +350,7 @@ export function HarmonicOscillatorLab() {
               step={0.1}
               value={x0}
               onChange={(e) => setX0(parseFloat(e.target.value))}
-              className="w-full accent-[#FBEAA4]"
+              className="w-full accent-[var(--math-plot-diff)]"
               aria-label="Initial position x(0)"
             />
           </div>
@@ -458,7 +458,7 @@ export function HarmonicOscillatorLab() {
                     y1={toSvgY(-3.5)}
                     x2={zeroX}
                     y2={toSvgY(3.5)}
-                    stroke="#FBEAA4"
+                    stroke="var(--math-plot-diff)"
                     strokeOpacity="0.45"
                     strokeDasharray="3 3"
                   />
@@ -567,7 +567,7 @@ export function HarmonicOscillatorLab() {
                     y1={toSvgY(-2.6)}
                     x2={toSvgX(probeT)}
                     y2={toSvgY(2.6)}
-                    stroke="#FBEAA4"
+                    stroke="var(--math-plot-diff)"
                     strokeWidth="1.2"
                     strokeDasharray="3 3"
                   />
@@ -575,7 +575,7 @@ export function HarmonicOscillatorLab() {
                     cx={toSvgX(probeT)}
                     cy={toSvgY(clampY(sim.probeState.x))}
                     r="5"
-                    fill="#FBEAA4"
+                    fill="var(--math-plot-diff)"
                     stroke="#1E1F22"
                     strokeWidth="1.5"
                   />
@@ -643,7 +643,7 @@ export function HarmonicOscillatorLab() {
                     cx={toSvgX(Math.max(-2.45, Math.min(2.45, sim.probeState.x)))}
                     cy={toSvgY(Math.max(-4.4, Math.min(4.4, sim.probeState.v)))}
                     r="5"
-                    fill="#FBEAA4"
+                    fill="var(--math-plot-diff)"
                     stroke="#1E1F22"
                     strokeWidth="1.5"
                   />

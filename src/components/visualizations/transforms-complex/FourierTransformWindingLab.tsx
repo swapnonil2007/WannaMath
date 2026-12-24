@@ -219,7 +219,7 @@ export function FourierTransformWindingLab() {
               type="button"
               aria-pressed={isSweeping}
               onClick={() => setIsSweeping((s) => !s)}
-              className="rounded border border-[#D35323] bg-[#D35323]/20 px-2 py-0.5 font-sans text-[11px] font-semibold text-[#FBEAA4]"
+              className="rounded border border-[#D35323] bg-[#D35323]/20 px-2 py-0.5 font-sans text-[11px] font-semibold text-[var(--math-ink-diff)]"
             >
               {isSweeping ? "Pause" : "Sweep ω"}
             </button>
@@ -264,7 +264,7 @@ export function FourierTransformWindingLab() {
             <span className="text-[#28B7B8]">Bandwidth Δω:</span>
             <span>{fmt(ft.deltaW, 3)} rad/s</span>
           </div>
-          <div className="flex justify-between text-[#FBEAA4]">
+          <div className="flex justify-between text-[var(--math-ink-diff)]">
             <span>Δt · Δω (≥ 0.5):</span>
             <span>{fmt(ft.uncertaintyProduct, 3)}</span>
           </div>
@@ -329,8 +329,8 @@ export function FourierTransformWindingLab() {
               return (
                 <g>
                   <path d={coilD} fill="none" stroke="#8D9FCE" strokeWidth={1.6} opacity={0.85} />
-                  <line x1={ox} y1={oy} x2={cx} y2={cy} stroke="#FBEAA4" strokeWidth={3} />
-                  <circle cx={cx} cy={cy} r={6} fill="#D35323" stroke="#F6F0D0" strokeWidth={1.6} />
+                  <line x1={ox} y1={oy} x2={cx} y2={cy} stroke="var(--math-plot-diff)" strokeWidth={3} />
+                  <circle cx={cx} cy={cy} r={6} fill="#D35323" stroke="var(--math-plot-contrast)" strokeWidth={1.6} />
                 </g>
               );
             }}
@@ -379,7 +379,7 @@ export function FourierTransformWindingLab() {
                     cy={toSvgY(ft.magAtOmega)}
                     r={6}
                     fill="#D35323"
-                    stroke="#F6F0D0"
+                    stroke="var(--math-plot-contrast)"
                     strokeWidth={1.6}
                   />
                 </g>
@@ -393,7 +393,7 @@ export function FourierTransformWindingLab() {
         <div className="text-sm text-[#F6F0D0]">
           <KaTeXMath math={preset.fnLatex} />
         </div>
-        <div className="font-mono text-xs tabular-nums text-[#FBEAA4]">
+        <div className="font-mono text-xs tabular-nums text-[var(--math-ink-diff)]">
           f̂({fmt(omega, 2)}) = {fmt(ft.reIntegral, 3)} {ft.imIntegral >= 0 ? "+" : "−"}{" "}
           {fmt(Math.abs(ft.imIntegral), 3)}i &nbsp;|&nbsp; |f̂({fmt(omega, 2)})| = {fmt(ft.magAtOmega, 3)}
         </div>

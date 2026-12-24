@@ -349,14 +349,14 @@ export function FourSubspacesLab() {
                   y1={toSvgY(0)}
                   x2={toSvgX(analysis.xEffective[0])}
                   y2={toSvgY(analysis.xEffective[1])}
-                  stroke="#FBEAA4"
+                  stroke="var(--math-plot-diff)"
                   strokeWidth={2.8}
                 />
                 <circle
                   cx={toSvgX(analysis.xEffective[0])}
                   cy={toSvgY(analysis.xEffective[1])}
                   r={5}
-                  fill="#FBEAA4"
+                  fill="var(--math-plot-diff)"
                   stroke="#1E1F22"
                   strokeWidth={1.4}
                 />
@@ -411,7 +411,7 @@ export function FourSubspacesLab() {
                       y1={toSvgY(-5 * analysis.lnHat[1])}
                       x2={toSvgX(5 * analysis.lnHat[0])}
                       y2={toSvgY(5 * analysis.lnHat[1])}
-                      stroke="#FBEAA4"
+                      stroke="var(--math-plot-diff)"
                       strokeDasharray="5 4"
                       strokeWidth={1.6}
                       strokeOpacity={0.65}

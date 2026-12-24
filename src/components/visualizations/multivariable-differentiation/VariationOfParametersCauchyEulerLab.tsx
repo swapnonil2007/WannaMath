@@ -451,7 +451,7 @@ export function VariationOfParametersCauchyEulerLab() {
                     {variationData.checkPts.length > 1 && (
                       <polyline
                         fill="none"
-                        stroke="#FBEAA4"
+                        stroke="var(--math-plot-diff)"
                         strokeWidth={1.6}
                         strokeDasharray="4 3"
                         points={toPoly(variationData.checkPts, toSvgX, toSvgY, [
@@ -659,7 +659,7 @@ export function VariationOfParametersCauchyEulerLab() {
                       y1={32}
                       x2={toSvgX(xProbe)}
                       y2={280 - 32}
-                      stroke="#FBEAA4"
+                      stroke="var(--math-plot-diff)"
                       strokeDasharray="4 3"
                     />
                     {cauchyModel.xCurve1.length > 1 && (
@@ -708,7 +708,7 @@ export function VariationOfParametersCauchyEulerLab() {
                       y1={32}
                       x2={toSvgX(cauchyModel.tProbe)}
                       y2={285 - 32}
-                      stroke="#FBEAA4"
+                      stroke="var(--math-plot-diff)"
                       strokeDasharray="4 3"
                     />
                     {cauchyModel.tCurve1.length > 1 && (

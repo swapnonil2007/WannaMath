@@ -210,7 +210,7 @@ export function ConformalMappingLab() {
             <span className="text-[#EF7547]">
               z₀ = {fmt(probe[0])} {probe[1] >= 0 ? "+" : "-"} {fmt(Math.abs(probe[1]))}i
             </span>
-            <span className="text-[#FBEAA4]">
+            <span className="text-[var(--math-ink-diff)]">
               w₀ = {fmt(analysis.w0[0])} {analysis.w0[1] >= 0 ? "+" : "-"} {fmt(Math.abs(analysis.w0[1]))}i
             </span>
             <span
@@ -288,7 +288,7 @@ export function ConformalMappingLab() {
                   {/* Local orthogonal tangent arrows dx, dy at probe */}
                   <line x1={px} y1={py} x2={toSvgX(probe[0] + d)} y2={py} stroke="#8D9FCE" strokeWidth={2.8} />
                   <line x1={px} y1={py} x2={px} y2={toSvgY(probe[1] + d)} stroke="#96B898" strokeWidth={2.8} />
-                  <circle cx={px} cy={py} r={6} fill="#D35323" stroke="#F6F0D0" strokeWidth={1.6} />
+                  <circle cx={px} cy={py} r={6} fill="#D35323" stroke="var(--math-plot-contrast)" strokeWidth={1.6} />
                 </g>
               );
             }}
@@ -365,7 +365,7 @@ export function ConformalMappingLab() {
                     y1={wy}
                     x2={toSvgX(txEnd[0])}
                     y2={toSvgY(txEnd[1])}
-                    stroke="#FBEAA4"
+                    stroke="var(--math-plot-diff)"
                     strokeWidth={2.8}
                   />
                   <line
@@ -376,7 +376,7 @@ export function ConformalMappingLab() {
                     stroke="#D5658B"
                     strokeWidth={2.8}
                   />
-                  <circle cx={wx} cy={wy} r={6} fill="#D35323" stroke="#F6F0D0" strokeWidth={1.6} />
+                  <circle cx={wx} cy={wy} r={6} fill="#D35323" stroke="var(--math-plot-contrast)" strokeWidth={1.6} />
                 </g>
               );
             }}
@@ -404,10 +404,10 @@ export function ConformalMappingLab() {
           </p>
           <div className="mt-2.5 space-y-1.5">
             <div>
-              uₓ − vᵧ = <span className="text-[#FBEAA4]">{fmt(analysis.ux - analysis.vy, 4)}</span>
+              uₓ − vᵧ = <span className="text-[var(--math-ink-diff)]">{fmt(analysis.ux - analysis.vy, 4)}</span>
             </div>
             <div>
-              uᵧ + vₓ = <span className="text-[#FBEAA4]">{fmt(analysis.uy + analysis.vx, 4)}</span>
+              uᵧ + vₓ = <span className="text-[var(--math-ink-diff)]">{fmt(analysis.uy + analysis.vx, 4)}</span>
             </div>
             <div>
               Intersection ∠(∂w/∂x, ∂w/∂y) ={" "}
@@ -424,7 +424,7 @@ export function ConformalMappingLab() {
           </p>
           <div className="mt-2.5 space-y-1.5">
             <div>
-              Linear Scale |f&apos;(z₀)| ≈ <span className="text-[#FBEAA4]">{fmt(analysis.scaleFactor, 3)}</span>
+              Linear Scale |f&apos;(z₀)| ≈ <span className="text-[var(--math-ink-diff)]">{fmt(analysis.scaleFactor, 3)}</span>
             </div>
             <div>
               Area Jacobian det(J) = <span className="text-[#96B898]">{fmt(analysis.detJ, 3)}</span>

@@ -444,7 +444,7 @@ export function VectorFieldStreamlineExplorerLab() {
             onClick={() => setShowContours((v) => !v)}
             className={`px-2.5 py-1 text-xs font-tabular-mono border transition-colors flex items-center gap-1.5 ${
               showContours
-                ? "border-[var(--math-ink-diff)] bg-[#FBEAA4]/15 text-[var(--math-ink-diff)]"
+                ? "border-[var(--math-ink-diff)] bg-[var(--math-plot-diff)]/15 text-[var(--math-ink-diff)]"
                 : "border-[var(--border-subtle)] bg-[var(--bg-canvas)] text-[var(--text-muted)]"
             }`}
           >
@@ -576,7 +576,7 @@ export function VectorFieldStreamlineExplorerLab() {
                         y1={toSvgY(s.y1)}
                         x2={toSvgX(s.x2)}
                         y2={toSvgY(s.y2)}
-                        stroke="#FBEAA4"
+                        stroke="var(--math-plot-diff)"
                         strokeOpacity="0.32"
                         strokeWidth="1.2"
                         strokeDasharray="3 3"
@@ -624,7 +624,7 @@ export function VectorFieldStreamlineExplorerLab() {
                   {/* User Seeded Streamlines */}
                   {fieldData.userStreamlines.map((st) => {
                     const isPrimary = st.idx === 0;
-                    const color = isPrimary ? "#D35323" : "#FBEAA4";
+                    const color = isPrimary ? "#D35323" : "var(--math-plot-diff)";
                     return (
                       <g key={`ust-${st.idx}`}>
                         <path

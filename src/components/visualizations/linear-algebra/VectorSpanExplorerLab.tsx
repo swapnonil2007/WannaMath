@@ -461,7 +461,7 @@ export function VectorSpanExplorerLab() {
                           cy={toSvgY(clickedTarget[1])}
                           r={6}
                           fill="none"
-                          stroke="#FBEAA4"
+                          stroke="var(--math-plot-diff)"
                           strokeWidth={1.8}
                         />
                       )}

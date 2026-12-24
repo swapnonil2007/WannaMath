@@ -360,7 +360,7 @@ export function TaylorLaurentAnnulusLab() {
                     ))}
 
                     {/* Probe point z */}
-                    <circle cx={toSvgX(probeZ.re)} cy={toSvgY(probeZ.im)} r={5.5} fill="#FBEAA4" stroke="#1E1F22" strokeWidth={1.5} />
+                    <circle cx={toSvgX(probeZ.re)} cy={toSvgY(probeZ.im)} r={5.5} fill="var(--math-plot-diff)" stroke="#1E1F22" strokeWidth={1.5} />
                   </g>
                 );
               }}
@@ -452,7 +452,7 @@ export function TaylorLaurentAnnulusLab() {
                       cx={toSvgX(singDeg)}
                       cy={toSvgY(activeSample.logMod)}
                       r={5}
-                      fill="#FBEAA4"
+                      fill="var(--math-plot-diff)"
                       stroke="#1E1F22"
                       strokeWidth={1.5}
                     />

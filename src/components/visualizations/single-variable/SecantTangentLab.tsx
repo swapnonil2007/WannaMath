@@ -420,7 +420,7 @@ export function SecantTangentLab() {
               xLabel="x"
               yLabel="f(x)"
               xColor="#8D9FCE"
-              yColor="#FBEAA4"
+              yColor="var(--math-plot-diff)"
               ariaLabel="Secant chord and tangent line on curve"
               onSelectPoint={(wx) => setX0(Number(wx.toFixed(2)))}
               className="w-full h-[290px] border border-[var(--border-subtle)] bg-[var(--bg-panel)] select-none"
@@ -433,7 +433,7 @@ export function SecantTangentLab() {
                   {metrics.fPts.length > 1 && (
                     <polyline
                       fill="none"
-                      stroke="#FBEAA4"
+                      stroke="var(--math-plot-diff)"
                       strokeWidth={2.2}
                       points={toPoly(metrics.fPts, toSvgX, toSvgY, preset.yRange)}
                     />
@@ -522,7 +522,7 @@ export function SecantTangentLab() {
                   {pts.length > 1 && (
                     <polyline
                       fill="none"
-                      stroke="#FBEAA4"
+                      stroke="var(--math-plot-diff)"
                       strokeWidth={2.5}
                       points={toPoly(pts, toSvgX, toSvgY, zoomYRange)}
                     />
@@ -586,7 +586,7 @@ export function SecantTangentLab() {
                     )}
                     r={4.8}
                     fill="#029091"
-                    stroke="#FBEAA4"
+                    stroke="var(--math-plot-diff)"
                     strokeWidth={1.5}
                   />
                 )}

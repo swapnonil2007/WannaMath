@@ -377,7 +377,7 @@ export function TaylorCurvatureLab() {
                     )
                   )}
                   r={4.8}
-                  fill="#FBEAA4"
+                  fill="var(--math-plot-diff)"
                   stroke="#1E1F22"
                   strokeWidth={1.4}
                 />
@@ -418,7 +418,7 @@ export function TaylorCurvatureLab() {
                   cx={toSvgX(centerA)}
                   cy={toSvgY(0)}
                   r={4.5}
-                  fill="#FBEAA4"
+                  fill="var(--math-plot-diff)"
                 />
               </>
             )}

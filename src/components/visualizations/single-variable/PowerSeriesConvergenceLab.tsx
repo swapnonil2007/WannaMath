@@ -321,7 +321,7 @@ export function PowerSeriesConvergenceLab() {
                   y1={32}
                   x2={toSvgX(probeX)}
                   y2={295 - 32}
-                  stroke="#FBEAA4"
+                  stroke="var(--math-plot-diff)"
                   strokeDasharray="3 3"
                 />
               </>
@@ -381,7 +381,7 @@ export function PowerSeriesConvergenceLab() {
                         cy={toSvgY(py)}
                         r={5}
                         fill="#B95869"
-                        stroke="#FBEAA4"
+                        stroke="var(--math-plot-diff)"
                         strokeWidth={1.4}
                       />
                       <text
@@ -400,7 +400,7 @@ export function PowerSeriesConvergenceLab() {
                       cx={toSvgX(probeX)}
                       cy={cy}
                       r={4.2}
-                      fill="#FBEAA4"
+                      fill="var(--math-plot-diff)"
                     />
                   )}
                 </>

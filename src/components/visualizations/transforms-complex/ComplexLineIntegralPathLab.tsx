@@ -301,7 +301,7 @@ export function ComplexLineIntegralPathLab() {
                 <text x={toSvgX(zA.re) + 7} y={toSvgY(zA.im) - 6} fill="var(--text-primary)" fontSize="11" fontFamily="var(--font-mono)">
                   z_A
                 </text>
-                <circle cx={toSvgX(zB.re)} cy={toSvgY(zB.im)} r={5.5} fill="#FBEAA4" stroke="#1E1F22" strokeWidth={1.5} />
+                <circle cx={toSvgX(zB.re)} cy={toSvgY(zB.im)} r={5.5} fill="var(--math-plot-diff)" stroke="#1E1F22" strokeWidth={1.5} />
                 <text x={toSvgX(zB.re) + 7} y={toSvgY(zB.im) - 6} fill="var(--text-primary)" fontSize="11" fontFamily="var(--font-mono)">
                   z_B
                 </text>

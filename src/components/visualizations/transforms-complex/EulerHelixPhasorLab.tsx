@@ -219,7 +219,7 @@ export function EulerHelixPhasorLab() {
               </p>
             </div>
             <div className="flex gap-1.5 font-sans text-[11px]">
-              <span className="rounded border border-[#FBEAA4]/50 bg-[#1E1F22] px-2 py-0.5 text-[#FBEAA4]">Helix</span>
+              <span className="rounded border border-[var(--math-plot-diff)]/50 bg-[#1E1F22] px-2 py-0.5 text-[var(--math-ink-diff)]">Helix</span>
               <span className="rounded border border-[#8D9FCE]/50 bg-[#1E1F22] px-2 py-0.5 text-[#8D9FCE]">Re</span>
               <span className="rounded border border-[#96B898]/50 bg-[#1E1F22] px-2 py-0.5 text-[#96B898]">Im</span>
             </div>
@@ -231,7 +231,7 @@ export function EulerHelixPhasorLab() {
               type="button"
               aria-pressed={isPlaying}
               onClick={() => setIsPlaying((p) => !p)}
-              className="rounded border border-[#D35323] bg-[#D35323]/20 px-2.5 py-0.5 font-sans text-xs font-semibold text-[#FBEAA4] shrink-0"
+              className="rounded border border-[#D35323] bg-[#D35323]/20 px-2.5 py-0.5 font-sans text-xs font-semibold text-[var(--math-ink-diff)] shrink-0"
             >
               {isPlaying ? "Pause" : "Play"}
             </button>
@@ -246,9 +246,9 @@ export function EulerHelixPhasorLab() {
                 setT0(parseFloat(e.target.value));
               }}
               aria-label="Time t₀"
-              className="w-full accent-[#FBEAA4]"
+              className="w-full accent-[var(--math-plot-diff)]"
             />
-            <span className="font-mono text-xs text-[#FBEAA4] shrink-0 tabular-nums">
+            <span className="font-mono text-xs text-[var(--math-ink-diff)] shrink-0 tabular-nums">
               t₀ = {fmt(t0, 2)} s
             </span>
           </div>
@@ -338,7 +338,7 @@ export function EulerHelixPhasorLab() {
               <div className="flex flex-wrap justify-between gap-2 font-mono text-xs text-[#A2AAB8]">
                 <span className="text-[#8D9FCE]">Re={fmt(helixData.re0, 2)}</span>
                 <span className="text-[#96B898]">Im={fmt(helixData.im0, 2)}</span>
-                <span className="text-[#FBEAA4]">
+                <span className="text-[var(--math-ink-diff)]">
                   |z(t₀)|={fmt(helixData.env0, 2)} ∠ {fmt(helixData.phaseDeg, 1)}°
                 </span>
               </div>
@@ -424,7 +424,7 @@ export function EulerHelixPhasorLab() {
                 return (
                   <g>
                     <path d={unitCircle} fill="none" stroke="#4B505C" strokeDasharray="4 4" strokeWidth={1.3} />
-                    {spiralPts && <path d={spiralPts} fill="none" stroke="#FBEAA4" strokeWidth={1.8} opacity={0.75} />}
+                    {spiralPts && <path d={spiralPts} fill="none" stroke="var(--math-plot-diff)" strokeWidth={1.8} opacity={0.75} />}
 
                     {/* Re and Im projections */}
                     <line x1={rx} y1={oy} x2={rx} y2={iy} stroke="#96B898" strokeDasharray="4 3" strokeWidth={1.5} />
@@ -432,8 +432,8 @@ export function EulerHelixPhasorLab() {
 
                     {/* Phasor vector */}
                     <line x1={ox} y1={oy} x2={rx} y2={iy} stroke="#D35323" strokeWidth={3} strokeLinecap="round" />
-                    <circle cx={rx} cy={iy} r={6} fill="#D35323" stroke="#F6F0D0" strokeWidth={1.6} />
-                    <text x={rx + 8} y={iy - 8} fill="#FBEAA4" fontSize="11" fontFamily="monospace">
+                    <circle cx={rx} cy={iy} r={6} fill="#D35323" stroke="var(--math-plot-contrast)" strokeWidth={1.6} />
+                    <text x={rx + 8} y={iy - 8} fill="var(--math-plot-diff)" fontSize="11" fontFamily="monospace">
                       {fmt(helixData.re0, 2)} {helixData.im0 >= 0 ? "+" : "-"} {fmt(Math.abs(helixData.im0), 2)}i
                     </text>
                   </g>
@@ -498,13 +498,13 @@ export function EulerHelixPhasorLab() {
                     cy={toSvgY(multData.zProd[1])}
                     r={6.5}
                     fill="#D35323"
-                    stroke="#F6F0D0"
+                    stroke="var(--math-plot-contrast)"
                     strokeWidth={1.6}
                   />
                   <text
                     x={toSvgX(multData.zProd[0]) + 8}
                     y={toSvgY(multData.zProd[1]) - 8}
-                    fill="#FBEAA4"
+                    fill="var(--math-plot-diff)"
                     fontSize="11"
                     fontFamily="monospace"
                   >

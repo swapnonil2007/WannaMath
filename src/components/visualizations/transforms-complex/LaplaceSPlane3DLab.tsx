@@ -242,7 +242,7 @@ export function LaplaceSPlane3DLab() {
             <span className="font-sans text-xs font-semibold text-[#F6F0D0]">ROC & BIBO Stability</span>
             <span
               className={`mt-1 font-mono text-xs font-semibold ${
-                transfer.biboStable ? "text-[#96B898]" : transfer.marginal ? "text-[#FBEAA4]" : "text-[#DF7E90]"
+                transfer.biboStable ? "text-[#96B898]" : transfer.marginal ? "text-[var(--math-ink-diff)]" : "text-[#DF7E90]"
               }`}
             >
               {transfer.biboStable
@@ -307,7 +307,7 @@ export function LaplaceSPlane3DLab() {
             }}
             footerSlot={
               <div className="flex justify-between font-mono text-xs text-[#A2AAB8]">
-                <span className="text-[#FBEAA4]">Gold Curve: jω Slice (σ = 0)</span>
+                <span className="text-[var(--math-ink-diff)]">Gold Curve: jω Slice (σ = 0)</span>
                 <span className="text-[#EF7547]">Poles at {fmt(sigmaP)} ± {fmt(omegaP)}i</span>
               </div>
             }
@@ -378,7 +378,7 @@ export function LaplaceSPlane3DLab() {
                     y1={topY}
                     x2={toSvgX(0)}
                     y2={botY}
-                    stroke="#FBEAA4"
+                    stroke="var(--math-plot-diff)"
                     strokeWidth={1.8}
                     opacity={0.75}
                   />
@@ -412,7 +412,7 @@ export function LaplaceSPlane3DLab() {
       {/* Bottom Row: Bode Frequency Gain & Impulse Response h(t) */}
       <div className="grid gap-5 lg:grid-cols-2">
         <div className="rounded-xl border border-[#35383F] bg-[#26282C] p-4">
-          <p className="font-sans text-xs font-semibold uppercase tracking-wider text-[#FBEAA4]">
+          <p className="font-sans text-xs font-semibold uppercase tracking-wider text-[var(--math-ink-diff)]">
             Bode Frequency Response Slice |H(iω)| (ω ≥ 0)
           </p>
           <svg
@@ -432,7 +432,7 @@ export function LaplaceSPlane3DLab() {
                 <g>
                   <line x1={pad} y1={190 - pad} x2={460 - pad} y2={190 - pad} stroke="#4B505C" />
                   <line x1={pad} y1={pad} x2={pad} y2={190 - pad} stroke="#4B505C" />
-                  <path d={d} fill="none" stroke="#FBEAA4" strokeWidth={2.4} />
+                  <path d={d} fill="none" stroke="var(--math-plot-diff)" strokeWidth={2.4} />
                   {omegaP > 0 && (
                     <line
                       x1={sx(omegaP)}

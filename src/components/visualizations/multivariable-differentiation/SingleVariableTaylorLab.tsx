@@ -275,7 +275,7 @@ export function SingleVariableTaylorLab() {
               onClick={() => selectPreset(p)}
               className={`px-2.5 py-1 text-xs font-sans border transition-colors cursor-pointer ${
                 presetId === p.id
-                  ? "border-[var(--math-ink-diff)] bg-[#FBEAA4]/15 text-[var(--text-primary)] font-medium"
+                  ? "border-[var(--math-ink-diff)] bg-[var(--math-plot-diff)]/15 text-[var(--text-primary)] font-medium"
                   : "border-[var(--border-subtle)] bg-[var(--bg-panel)] text-[var(--text-secondary)] hover:border-[var(--border-strong)]"
               }`}
             >
@@ -436,7 +436,7 @@ export function SingleVariableTaylorLab() {
                         y2={toSvgY(
                           Math.max(yRange[0], Math.min(yRange[1], data.tAtProbe))
                         )}
-                        stroke="#FBEAA4"
+                        stroke="var(--math-plot-diff)"
                         strokeWidth={2.2}
                       />
                       <circle
@@ -509,7 +509,7 @@ export function SingleVariableTaylorLab() {
                       cx={toSvgX(probeX)}
                       cy={toSvgY(Math.min(2.45, data.remAtProbe))}
                       r={4.8}
-                      fill="#FBEAA4"
+                      fill="var(--math-plot-diff)"
                     />
                   )}
                 </>

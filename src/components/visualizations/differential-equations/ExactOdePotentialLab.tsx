@@ -556,7 +556,7 @@ export function ExactOdePotentialLab() {
                         cy={pySvg}
                         r={6}
                         fill="#D35323"
-                        stroke="#FFFBE4"
+                        stroke="var(--math-plot-contrast)"
                         strokeWidth={1.8}
                       />
                     </g>

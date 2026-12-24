@@ -217,7 +217,7 @@ export function LeastSquaresProjectionLab() {
                   <span className="font-sans text-xs font-semibold text-[#F6F0D0]">
                     Sample #{idx + 1} {isSelected ? "(Click Canvas Target)" : ""}
                   </span>
-                  <span className="font-mono text-xs tabular-nums text-[#FBEAA4]">
+                  <span className="font-mono text-xs tabular-nums text-[var(--math-ink-diff)]">
                     ({fmt(pt.t, 1)}, {fmt(pt.y, 1)})
                   </span>
                 </div>
@@ -401,7 +401,7 @@ export function LeastSquaresProjectionLab() {
                   <span className="text-[#AAA36D]">a₁=[1,1,1]ᵀ</span>{" "}
                   <span className="text-[#96B898]">a₂=t</span>
                 </span>
-                <span className="tabular-nums text-[#FBEAA4]">
+                <span className="tabular-nums text-[var(--math-ink-diff)]">
                   ‖e‖₂ = {fmt(solve.normE, 3)} | p·e = {fmt(solve.dotPE, 4)}
                 </span>
               </div>
@@ -422,7 +422,7 @@ export function LeastSquaresProjectionLab() {
                 <KaTeXMath math="e_i = y_i - \hat{y}_i" />.
               </p>
             </div>
-            <span className="rounded border border-[#FBEAA4]/40 bg-[#1E1F22] px-2 py-0.5 font-mono text-xs tabular-nums text-[#FBEAA4]">
+            <span className="rounded border border-[var(--math-plot-diff)]/40 bg-[#1E1F22] px-2 py-0.5 font-mono text-xs tabular-nums text-[var(--math-ink-diff)]">
               SSE = {fmt(solve.sse, 3)}
             </span>
           </div>
@@ -491,13 +491,13 @@ export function LeastSquaresProjectionLab() {
                           cy={syData}
                           r={isSelected ? 7.5 : 6}
                           fill={isSelected ? "#D5658B" : "#8D9FCE"}
-                          stroke="#F6F0D0"
+                          stroke="var(--math-plot-contrast)"
                           strokeWidth={isSelected ? 2.2 : 1.5}
                         />
                         <text
                           x={sx + 9}
                           y={syData - 7}
-                          fill="#F6F0D0"
+                          fill="var(--math-plot-contrast)"
                           fontSize="11"
                           fontFamily="monospace"
                         >
@@ -548,7 +548,7 @@ export function LeastSquaresProjectionLab() {
               <span className="text-[#EF7547]">e = b − p</span> = [{fmt(solve.e[0], 2)}, {fmt(solve.e[1], 2)},{" "}
               {fmt(solve.e[2], 2)}]ᵀ
             </div>
-            <div className="pt-1 text-[#FBEAA4]">
+            <div className="pt-1 text-[var(--math-ink-diff)]">
               RMSE = {fmt(solve.rmse, 3)} | ‖e‖₂² = {fmt(solve.sse, 3)}
             </div>
           </div>
@@ -570,7 +570,7 @@ export function LeastSquaresProjectionLab() {
               a₂ᵀ e = ∑ tᵢ eᵢ = <span className="text-[#96B898]">{fmt(solve.dotA2E, 5)}</span>
             </div>
             <div>
-              ‖Aᵀ e‖₂ = <span className="text-[#FBEAA4]">{fmt(solve.orthoResidualNorm, 6)}</span>
+              ‖Aᵀ e‖₂ = <span className="text-[var(--math-ink-diff)]">{fmt(solve.orthoResidualNorm, 6)}</span>
             </div>
           </div>
         </div>

@@ -494,7 +494,7 @@ export function LinearOdeIntegratingFactorLab() {
                   cx={toSvgX(x0)}
                   cy={toSvgY(y0)}
                   r={5.5}
-                  fill="#FBEAA4"
+                  fill="var(--math-plot-diff)"
                   stroke="#D35323"
                   strokeWidth={1.6}
                 />
@@ -519,7 +519,7 @@ export function LinearOdeIntegratingFactorLab() {
             xLabel="x"
             yLabel="μ(x)"
             xColor="#8D9FCE"
-            yColor="#FBEAA4"
+            yColor="var(--math-plot-diff)"
             ariaLabel="Integrating factor and weighted forcing plot"
             className="w-full h-[275px] select-none"
           >
@@ -535,7 +535,7 @@ export function LinearOdeIntegratingFactorLab() {
                   <polyline
                     points={muStr}
                     fill="none"
-                    stroke="#FBEAA4"
+                    stroke="var(--math-plot-diff)"
                     strokeWidth={2.2}
                   />
                   <polyline

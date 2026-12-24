@@ -471,7 +471,7 @@ export function DivCurlDecompositionLab() {
 
           <div className="flex flex-wrap gap-4 text-[11px] font-tabular-mono text-[var(--text-secondary)]">
             <span className="flex items-center gap-1.5">
-              <span className="w-3 h-1 bg-[#FBEAA4] inline-block" />
+              <span className="w-3 h-1 bg-[var(--math-plot-diff)] inline-block" />
               <span>3D Curl Axis ω = ∇×F</span>
             </span>
             <span className="flex items-center gap-1.5">

@@ -535,7 +535,7 @@ export function MultipleRegression3DRegularizationLab() {
               cy={toCy(model.b2)}
               r={5.5}
               fill="#D35323"
-              stroke="#FFFBE4"
+              stroke="var(--math-plot-contrast)"
               strokeWidth={1.4}
             />
           </svg>

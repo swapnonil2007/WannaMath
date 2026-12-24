@@ -296,14 +296,14 @@ export function SVDThreeStageLab() {
           {/* 3-Stage Stepper Controls */}
           <div className="rounded-lg border border-[#35383F] bg-[#1E1F22] p-3 md:col-span-2">
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <span className="font-sans text-xs font-semibold text-[#FBEAA4]">{stageLabel}</span>
+              <span className="font-sans text-xs font-semibold text-[var(--math-ink-diff)]">{stageLabel}</span>
               <button
                 type="button"
                 aria-pressed={showRank1}
                 onClick={() => setShowRank1((s) => !s)}
                 className={`rounded border px-2.5 py-0.5 font-sans text-xs font-medium ${
                   showRank1
-                    ? "border-[#FBEAA4] bg-[#FBEAA4]/15 text-[#FBEAA4]"
+                    ? "border-[var(--math-plot-diff)] bg-[var(--math-plot-diff)]/15 text-[var(--math-ink-diff)]"
                     : "border-[#35383F] bg-[#26282C] text-[#A2AAB8]"
                 }`}
               >
@@ -363,7 +363,7 @@ export function SVDThreeStageLab() {
               <span className="rounded border border-[#96B898]/50 bg-[#1E1F22] px-2 py-0.5 text-[#96B898]">
                 σ₂ axis
               </span>
-              <span className="rounded border border-[#FBEAA4]/50 bg-[#1E1F22] px-2 py-0.5 text-[#FBEAA4]">
+              <span className="rounded border border-[var(--math-plot-diff)]/50 bg-[#1E1F22] px-2 py-0.5 text-[var(--math-ink-diff)]">
                 Rank-1 A₁
               </span>
             </div>
@@ -399,7 +399,7 @@ export function SVDThreeStageLab() {
 
                   {/* Optional Rank-1 A_1 image line */}
                   {showRank1 && (
-                    <path d={rank1Path} fill="none" stroke="#FBEAA4" strokeWidth={2.5} strokeDasharray="6 4" opacity={0.85} />
+                    <path d={rank1Path} fill="none" stroke="var(--math-plot-diff)" strokeWidth={2.5} strokeDasharray="6 4" opacity={0.85} />
                   )}
 
                   {/* Active transformed circle / ellipse */}
@@ -466,12 +466,12 @@ export function SVDThreeStageLab() {
               </div>
               <div>
                 <span className="text-[#A2AAB8] block">Rank-1 Energy σ₁²/(σ₁²+σ₂²)</span>
-                <span className="text-sm text-[#FBEAA4]">{fmt(svd.energyRatio * 100, 1)}%</span>
+                <span className="text-sm text-[var(--math-ink-diff)]">{fmt(svd.energyRatio * 100, 1)}%</span>
               </div>
             </div>
             <div className="mt-3 border-t border-[#35383F] pt-2.5 text-[11px] text-[#A2AAB8]">
               Approximation error ‖A − σ₁ u₁ v₁ᵀ‖₂ = σ₂ ={" "}
-              <span className="text-[#FBEAA4]">{fmt(svd.sigma2, 3)}</span>
+              <span className="text-[var(--math-ink-diff)]">{fmt(svd.sigma2, 3)}</span>
             </div>
           </div>
         </div>

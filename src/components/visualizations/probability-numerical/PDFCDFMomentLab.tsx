@@ -330,7 +330,7 @@ export function PDFCDFMomentLab() {
           </label>
 
           <label className="rounded-lg border border-[#35383F] bg-[#1E1F22] p-3">
-            <div className="flex justify-between font-mono text-xs text-[#FBEAA4]">
+            <div className="flex justify-between font-mono text-xs text-[var(--math-ink-diff)]">
               <span>Upper Quantile b</span>
               <span>{fmt(boundB, 2)}</span>
             </div>
@@ -341,7 +341,7 @@ export function PDFCDFMomentLab() {
               step={0.02}
               value={boundB}
               onChange={(e) => setBoundB(parseFloat(e.target.value))}
-              className="mt-2 w-full accent-[#FBEAA4]"
+              className="mt-2 w-full accent-[var(--math-plot-diff)]"
             />
           </label>
         </div>
@@ -360,7 +360,7 @@ export function PDFCDFMomentLab() {
                 <KaTeXMath math="\mathbb{E}[X]" />.
               </p>
             </div>
-            <span className="rounded border border-[#FBEAA4]/50 bg-[#1E1F22] px-2 py-0.5 font-mono text-xs tabular-nums text-[#FBEAA4]">
+            <span className="rounded border border-[var(--math-plot-diff)]/50 bg-[#1E1F22] px-2 py-0.5 font-mono text-xs tabular-nums text-[var(--math-ink-diff)]">
               P(a ≤ X ≤ b) = {(stats.probMass * 100).toFixed(2)}%
             </span>
           </div>
@@ -400,7 +400,7 @@ export function PDFCDFMomentLab() {
 
               return (
                 <g>
-                  {shadeD && <path d={shadeD} fill="#FBEAA4" fillOpacity={0.32} stroke="none" />}
+                  {shadeD && <path d={shadeD} fill="var(--math-plot-diff)" fillOpacity={0.32} stroke="none" />}
                   <path d={pdfD} fill="none" stroke="#8D9FCE" strokeWidth={2.6} />
 
                   {/* Interval boundary lines */}
@@ -417,7 +417,7 @@ export function PDFCDFMomentLab() {
                     y1={myBase}
                     x2={toSvgX(bVal)}
                     y2={toSvgY(stats.pdf(bVal))}
-                    stroke="#FBEAA4"
+                    stroke="var(--math-plot-diff)"
                     strokeWidth={2}
                   />
 
@@ -476,9 +476,9 @@ export function PDFCDFMomentLab() {
 
                   {/* Vertical height difference F(b) - F(a) */}
                   <line x1={xa} y1={ya} x2={xb} y2={ya} stroke="#D35323" strokeDasharray="3 3" strokeWidth={1.4} />
-                  <line x1={xb} y1={ya} x2={xb} y2={yb} stroke="#FBEAA4" strokeWidth={3} />
-                  <circle cx={xa} cy={ya} r={5} fill="#D35323" stroke="#F6F0D0" strokeWidth={1.4} />
-                  <circle cx={xb} cy={yb} r={5.5} fill="#FBEAA4" stroke="#1E1F22" strokeWidth={1.5} />
+                  <line x1={xb} y1={ya} x2={xb} y2={yb} stroke="var(--math-plot-diff)" strokeWidth={3} />
+                  <circle cx={xa} cy={ya} r={5} fill="#D35323" stroke="var(--math-plot-contrast)" strokeWidth={1.4} />
+                  <circle cx={xb} cy={yb} r={5.5} fill="var(--math-plot-diff)" stroke="#1E1F22" strokeWidth={1.5} />
                 </g>
               );
             }}
@@ -515,7 +515,7 @@ export function PDFCDFMomentLab() {
         </div>
 
         <div className="rounded-xl border border-[#35383F] bg-[#26282C] p-4 font-mono text-xs tabular-nums text-[#D6DAE2]">
-          <span className="font-sans text-xs font-semibold uppercase tracking-wider text-[#FBEAA4] block">
+          <span className="font-sans text-xs font-semibold uppercase tracking-wider text-[var(--math-ink-diff)] block">
             Interval CDF Readout
           </span>
           <div className="mt-2 space-y-1">
@@ -523,9 +523,9 @@ export function PDFCDFMomentLab() {
               F({fmt(aVal, 2)}) = <span className="text-[#EF7547]">{fmt(stats.fa, 4)}</span>
             </div>
             <div>
-              F({fmt(bVal, 2)}) = <span className="text-[#FBEAA4]">{fmt(stats.fb, 4)}</span>
+              F({fmt(bVal, 2)}) = <span className="text-[var(--math-ink-diff)]">{fmt(stats.fb, 4)}</span>
             </div>
-            <div className="font-semibold text-[#FBEAA4]">
+            <div className="font-semibold text-[var(--math-ink-diff)]">
               P({fmt(aVal, 2)} ≤ X ≤ {fmt(bVal, 2)}) = {fmt(stats.probMass, 4)}
             </div>
           </div>

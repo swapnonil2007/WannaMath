@@ -386,7 +386,7 @@ export function RandomVariablesCdfLab() {
                   onClick={() => setMixedPreset(p.id)}
                   className={`px-2 py-0.5 border text-[11px] font-tabular-mono cursor-pointer ${
                     mixedPreset === p.id
-                      ? "border-[var(--math-ink-diff)] bg-[#FBEAA4]/20 text-[var(--text-primary)] font-semibold"
+                      ? "border-[var(--math-ink-diff)] bg-[var(--math-plot-diff)]/20 text-[var(--text-primary)] font-semibold"
                       : "border-[var(--border-subtle)] bg-[var(--bg-panel)] text-[var(--text-secondary)]"
                   }`}
                 >
@@ -439,7 +439,7 @@ export function RandomVariablesCdfLab() {
               value={p0}
               onChange={(e) => setP0(Number(e.target.value))}
               aria-label="Mixed distribution point mass weight p0"
-              className="w-full accent-[#FBEAA4] cursor-pointer"
+              className="w-full accent-[var(--math-plot-diff)] cursor-pointer"
             />
             <span className="text-[10px] font-tabular-mono text-[var(--text-muted)] block">
               Continuous share = {(1 - p0).toFixed(2)}
@@ -501,7 +501,7 @@ export function RandomVariablesCdfLab() {
               value={intervalB}
               onChange={(e) => setIntervalB(Number(e.target.value))}
               aria-label="Interval upper endpoint b"
-              className="w-full accent-[#FBEAA4] cursor-pointer"
+              className="w-full accent-[var(--math-plot-diff)] cursor-pointer"
             />
           </div>
           <span className="text-[10px] font-tabular-mono text-[var(--text-muted)] block">
@@ -562,7 +562,7 @@ export function RandomVariablesCdfLab() {
 
             {/* Shaded continuous interval mass */}
             {shadePath && (
-              <polygon points={shadePath} fill="#FBEAA4" fillOpacity={0.3} />
+              <polygon points={shadePath} fill="var(--math-plot-diff)" fillOpacity={0.3} />
             )}
 
             {/* Continuous PDF */}
@@ -582,14 +582,14 @@ export function RandomVariablesCdfLab() {
                     x2={jx}
                     y1={toYDensity(0)}
                     y2={jyTop}
-                    stroke={inClosed ? "#FBEAA4" : "#8D9FCE"}
+                    stroke={inClosed ? "var(--math-plot-diff)" : "#8D9FCE"}
                     strokeWidth={3}
                   />
                   <circle
                     cx={jx}
                     cy={jyTop}
                     r={4.5}
-                    fill={inClosed ? "#FBEAA4" : "#8D9FCE"}
+                    fill={inClosed ? "var(--math-plot-diff)" : "#8D9FCE"}
                   />
                   <text
                     x={jx}
@@ -690,7 +690,7 @@ export function RandomVariablesCdfLab() {
                     x2={jx}
                     y1={yLo}
                     y2={yHi}
-                    stroke={isProbed ? "#FBEAA4" : "var(--border-strong)"}
+                    stroke={isProbed ? "var(--math-plot-diff)" : "var(--border-strong)"}
                     strokeWidth={isProbed ? 3 : 1.2}
                     strokeDasharray={isProbed ? undefined : "2 2"}
                   />

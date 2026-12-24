@@ -328,7 +328,7 @@ export function PartialSumSeriesLab() {
                   {model.envPts.length > 1 && (
                     <polyline
                       fill="none"
-                      stroke="#FBEAA4"
+                      stroke="var(--math-plot-diff)"
                       strokeWidth={2}
                       points={model.envPts
                         .map(

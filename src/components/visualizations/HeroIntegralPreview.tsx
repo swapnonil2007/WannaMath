@@ -677,7 +677,7 @@ export function HeroIntegralPreview() {
           <div className="px-3 py-2 border-t border-[#383B43] bg-[#25272C] flex flex-wrap items-center justify-between gap-2 text-xs font-tabular-mono text-[#CCC8B8]">
             <span>
               Active Slice:{" "}
-              <strong className="text-[#FBEAA4]">
+              <strong className="text-[var(--math-ink-diff)]">
                 {order === "dydx"
                   ? `x = ${slicePos.toFixed(2)}`
                   : `y = ${slicePos.toFixed(2)}`}
