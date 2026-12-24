@@ -271,13 +271,13 @@ export function CauchyContourLab() {
   return (
     <div className="space-y-5">
       {/* Control Ribbon */}
-      <div className="rounded-xl border border-[#35383F] bg-[#26282C] p-4">
+      <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-panel)] p-4">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
-            <p className="font-sans text-xs font-semibold uppercase tracking-wider text-[#DF7E90]">
+            <p className="font-sans text-xs font-semibold uppercase tracking-wider text-[var(--math-ink-upper)]">
               Cauchy Contour Winding & Homotopy Lab
             </p>
-            <p className="mt-1 font-serif text-sm text-[#D6DAE2]">{preset.description}</p>
+            <p className="mt-1 font-serif text-sm text-[var(--text-secondary)]">{preset.description}</p>
           </div>
           <div className="flex flex-wrap gap-2">
             {PRESETS.map((p) => (
@@ -288,8 +288,8 @@ export function CauchyContourLab() {
                 onClick={() => applyPreset(p)}
                 className={`rounded-lg border px-3 py-1.5 font-sans text-xs font-medium transition-colors ${
                   presetId === p.id
-                    ? "border-[#B95869] bg-[#B95869]/15 text-[#F6F0D0]"
-                    : "border-[#35383F] bg-[#1E1F22] text-[#A2AAB8] hover:border-[#B95869]/60 hover:text-[#F6F0D0]"
+                    ? "border-[#B95869] bg-[#B95869]/15 text-[var(--text-primary)]"
+                    : "border-[var(--border-subtle)] bg-[var(--bg-canvas)] text-[var(--text-muted)] hover:border-[#B95869]/60 hover:text-[var(--text-primary)]"
                 }`}
               >
                 {p.label}
@@ -299,8 +299,8 @@ export function CauchyContourLab() {
         </div>
 
         {preset.supportsDerivOrder && (
-          <div className="mt-3 flex flex-wrap items-center justify-between gap-2 rounded-lg border border-[#35383F] bg-[#1E1F22] px-3 py-2">
-            <span className="font-sans text-xs font-semibold text-[#EF7547]">
+          <div className="mt-3 flex flex-wrap items-center justify-between gap-2 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-3 py-2">
+            <span className="font-sans text-xs font-semibold text-[var(--math-ink-sweep)]">
               Cauchy Generalized Derivative Order:
             </span>
             <div className="flex flex-wrap gap-1.5 font-mono text-xs">
@@ -319,7 +319,7 @@ export function CauchyContourLab() {
                   className={`rounded border px-2.5 py-1 transition-colors ${
                     derivOrder === opt.n
                       ? "border-[#D35323] bg-[#D35323]/20 text-[var(--math-ink-diff)]"
-                      : "border-[#35383F] bg-[#26282C] text-[#A2AAB8] hover:border-[#D35323]/60"
+                      : "border-[var(--border-subtle)] bg-[var(--bg-panel)] text-[var(--text-muted)] hover:border-[#D35323]/60"
                   }`}
                 >
                   {opt.label}
@@ -330,8 +330,8 @@ export function CauchyContourLab() {
         )}
 
         <div className="mt-4 grid gap-3 md:grid-cols-4">
-          <label className="rounded-lg border border-[#35383F] bg-[#1E1F22] p-3">
-            <div className="flex justify-between font-mono text-xs text-[#28B7B8]">
+          <label className="rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-3">
+            <div className="flex justify-between font-mono text-xs text-[var(--math-ink-z)]">
               <span>Radius R</span>
               <span>{fmt(radius, 2)}</span>
             </div>
@@ -346,7 +346,7 @@ export function CauchyContourLab() {
             />
           </label>
 
-          <label className="rounded-lg border border-[#35383F] bg-[#1E1F22] p-3">
+          <label className="rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-3">
             <div className="flex justify-between font-mono text-xs text-[var(--math-ink-diff)]">
               <span>Homotopy Deform</span>
               <span>{fmt(deform, 2)}</span>
@@ -362,8 +362,8 @@ export function CauchyContourLab() {
             />
           </label>
 
-          <div className="rounded-lg border border-[#35383F] bg-[#1E1F22] p-3">
-            <span className="font-sans text-xs font-semibold text-[#8D9FCE]">Orientation & Winding</span>
+          <div className="rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-3">
+            <span className="font-sans text-xs font-semibold text-[var(--math-ink-x)]">Orientation & Winding</span>
             <div className="mt-2 grid grid-cols-3 gap-1.5 font-mono text-xs">
               {[
                 { w: 1, lbl: "+1 CCW" },
@@ -377,8 +377,8 @@ export function CauchyContourLab() {
                   onClick={() => setWinding(opt.w)}
                   className={`rounded border py-1 ${
                     winding === opt.w
-                      ? "border-[#029091] bg-[#029091]/20 text-[#F6F0D0]"
-                      : "border-[#35383F] bg-[#26282C] text-[#A2AAB8]"
+                      ? "border-[#029091] bg-[#029091]/20 text-[var(--text-primary)]"
+                      : "border-[var(--border-subtle)] bg-[var(--bg-panel)] text-[var(--text-muted)]"
                   }`}
                 >
                   {opt.lbl}
@@ -387,8 +387,8 @@ export function CauchyContourLab() {
             </div>
           </div>
 
-          <div className="rounded-lg border border-[#35383F] bg-[#1E1F22] p-3">
-            <span className="font-sans text-xs font-semibold text-[#EF7547]">
+          <div className="rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-3">
+            <span className="font-sans text-xs font-semibold text-[var(--math-ink-sweep)]">
               {preset.useMovableZ0 ? "Pole z₀ Coordinates" : "Fixed Poles"}
             </span>
             {preset.useMovableZ0 ? (
@@ -400,7 +400,7 @@ export function CauchyContourLab() {
                   max={2.2}
                   value={z0.re}
                   onChange={(e) => setZ0((p) => ({ ...p, re: parseFloat(e.target.value) || 0 }))}
-                  className="rounded border border-[#35383F] bg-[#26282C] px-2 py-1 text-[#F6F0D0]"
+                  className="rounded border border-[var(--border-subtle)] bg-[var(--bg-panel)] px-2 py-1 text-[var(--text-primary)]"
                   aria-label="Pole z₀ real part"
                 />
                 <input
@@ -410,12 +410,12 @@ export function CauchyContourLab() {
                   max={2.2}
                   value={z0.im}
                   onChange={(e) => setZ0((p) => ({ ...p, im: parseFloat(e.target.value) || 0 }))}
-                  className="rounded border border-[#35383F] bg-[#26282C] px-2 py-1 text-[#F6F0D0]"
+                  className="rounded border border-[var(--border-subtle)] bg-[var(--bg-panel)] px-2 py-1 text-[var(--text-primary)]"
                   aria-label="Pole z₀ imaginary part"
                 />
               </div>
             ) : (
-              <p className="mt-2 font-mono text-xs text-[#A2AAB8]">
+              <p className="mt-2 font-mono text-xs text-[var(--text-muted)]">
                 {preset.poles.length === 0
                   ? "No poles (Entire on ℂ)"
                   : preset.poles.map((p) => p.label).join(", ")}
@@ -427,17 +427,17 @@ export function CauchyContourLab() {
 
       {/* Main Contour Canvas + Live Integral Readout */}
       <div className="grid gap-5 lg:grid-cols-2">
-        <div className="rounded-xl border border-[#35383F] bg-[#26282C] p-4">
+        <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-panel)] p-4">
           <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
             <div>
-              <h3 className="font-sans text-sm font-semibold text-[#F6F0D0]">
+              <h3 className="font-sans text-sm font-semibold text-[var(--text-primary)]">
                 Interactive Complex Contour <KaTeXMath math="C \subset \mathbb{C}" />
               </h3>
-              <p className="font-sans text-xs text-[#A2AAB8]">
+              <p className="font-sans text-xs text-[var(--text-muted)]">
                 Click anywhere on the <KaTeXMath math="z" />-plane to move the contour center across poles.
               </p>
             </div>
-            <span className="rounded border border-[#029091]/50 bg-[#1E1F22] px-2 py-0.5 font-mono text-xs text-[#28B7B8]">
+            <span className="rounded border border-[#029091]/50 bg-[var(--bg-canvas)] px-2 py-0.5 font-mono text-xs text-[var(--math-ink-z)]">
               Center ({fmt(center[0], 1)}, {fmt(center[1], 1)})
             </span>
           </div>
@@ -490,9 +490,9 @@ export function CauchyContourLab() {
                     const py = toSvgY(p.z.im);
                     return (
                       <g key={idx}>
-                        <line x1={px - 7} y1={py - 7} x2={px + 7} y2={py + 7} stroke={p.inside ? "#D35323" : "#A2AAB8"} strokeWidth={2.8} />
-                        <line x1={px - 7} y1={py + 7} x2={px + 7} y2={py - 7} stroke={p.inside ? "#D35323" : "#A2AAB8"} strokeWidth={2.8} />
-                        <text x={px + 10} y={py - 8} fill={p.inside ? "var(--math-plot-diff)" : "#A2AAB8"} fontSize="11" fontFamily="monospace">
+                        <line x1={px - 7} y1={py - 7} x2={px + 7} y2={py + 7} stroke={p.inside ? "#D35323" : "var(--text-muted)"} strokeWidth={2.8} />
+                        <line x1={px - 7} y1={py + 7} x2={px + 7} y2={py - 7} stroke={p.inside ? "#D35323" : "var(--text-muted)"} strokeWidth={2.8} />
+                        <text x={px + 10} y={py - 8} fill={p.inside ? "var(--math-plot-diff)" : "var(--text-muted)"} fontSize="11" fontFamily="monospace">
                           {p.label} (W={p.windNum})
                         </text>
                       </g>
@@ -506,11 +506,11 @@ export function CauchyContourLab() {
 
         {/* Right: Integral Verification Cards */}
         <div className="space-y-4">
-          <div className="rounded-xl border border-[#35383F] bg-[#26282C] p-4">
-            <p className="font-sans text-xs font-semibold uppercase tracking-wider text-[#DF7E90]">
+          <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-panel)] p-4">
+            <p className="font-sans text-xs font-semibold uppercase tracking-wider text-[var(--math-ink-upper)]">
               Active Integrand
             </p>
-            <div className="mt-2 text-sm text-[#F6F0D0]">
+            <div className="mt-2 text-sm text-[var(--text-primary)]">
               <KaTeXMath
                 block
                 math={
@@ -522,26 +522,26 @@ export function CauchyContourLab() {
             </div>
           </div>
 
-          <div className="rounded-xl border border-[#35383F] bg-[#26282C] p-4 font-mono text-xs tabular-nums text-[#D6DAE2]">
-            <p className="font-sans text-xs font-semibold uppercase tracking-wider text-[#28B7B8]">
+          <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-panel)] p-4 font-mono text-xs tabular-nums text-[var(--text-secondary)]">
+            <p className="font-sans text-xs font-semibold uppercase tracking-wider text-[var(--math-ink-z)]">
               Numerical Loop Quadrature vs. Exact Cauchy Theorem
             </p>
             <div className="mt-3 space-y-2">
-              <div className="rounded border border-[#35383F] bg-[#1E1F22] p-2.5">
-                <span className="text-[#A2AAB8] block">Numerical ∮_C f(z) dz (480-step midpoint):</span>
+              <div className="rounded border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-2.5">
+                <span className="text-[var(--text-muted)] block">Numerical ∮_C f(z) dz (480-step midpoint):</span>
                 <span className="text-base font-semibold text-[var(--math-ink-diff)]">
                   {fmt(sim.integral.re, 3)} {sim.integral.im >= 0 ? "+" : "−"} {fmt(Math.abs(sim.integral.im), 3)}i
                 </span>
               </div>
-              <div className="rounded border border-[#35383F] bg-[#1E1F22] p-2.5">
-                <span className="text-[#A2AAB8] block">Exact Cauchy Prediction (2πi · Σ W · Res):</span>
-                <span className="text-base font-semibold text-[#28B7B8]">
+              <div className="rounded border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-2.5">
+                <span className="text-[var(--text-muted)] block">Exact Cauchy Prediction (2πi · Σ W · Res):</span>
+                <span className="text-base font-semibold text-[var(--math-ink-z)]">
                   {fmt(sim.exactTotal.re, 3)} {sim.exactTotal.im >= 0 ? "+" : "−"} {fmt(Math.abs(sim.exactTotal.im), 3)}i
                 </span>
               </div>
               {sim.exactDeriv && (
-                <div className="rounded border border-[#35383F] bg-[#1E1F22] p-2.5">
-                  <span className="text-[#A2AAB8] block">
+                <div className="rounded border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-2.5">
+                  <span className="text-[var(--text-muted)] block">
                     {activeDerivOrder === 0
                       ? "Recovered f(z₀)"
                       : activeDerivOrder === 1
@@ -551,17 +551,17 @@ export function CauchyContourLab() {
                   </span>
                   {sim.recoveredDeriv ? (
                     <div className="mt-1 space-y-0.5">
-                      <span className="text-sm font-semibold text-[#EF7547] block">
+                      <span className="text-sm font-semibold text-[var(--math-ink-sweep)] block">
                         Loop: {fmt(sim.recoveredDeriv.re, 3)} {sim.recoveredDeriv.im >= 0 ? "+" : "−"}{" "}
                         {fmt(Math.abs(sim.recoveredDeriv.im), 3)}i
                       </span>
-                      <span className="text-xs text-[#96B898] block">
+                      <span className="text-xs text-[var(--math-ink-y)] block">
                         Exact: {fmt(sim.exactDeriv.re, 3)} {sim.exactDeriv.im >= 0 ? "+" : "−"}{" "}
                         {fmt(Math.abs(sim.exactDeriv.im), 3)}i
                       </span>
                     </div>
                   ) : (
-                    <span className="mt-1 text-xs text-[#A2AAB8] block">
+                    <span className="mt-1 text-xs text-[var(--text-muted)] block">
                       Pole z₀ outside C (W = 0) — click near z₀ to enclose it.
                     </span>
                   )}
@@ -570,12 +570,12 @@ export function CauchyContourLab() {
             </div>
           </div>
 
-          <div className="rounded-xl border border-[#35383F] bg-[#26282C] p-4">
-            <p className="font-sans text-xs font-semibold uppercase tracking-wider text-[#AAA36D]">
+          <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-panel)] p-4">
+            <p className="font-sans text-xs font-semibold uppercase tracking-wider text-[var(--math-ink-grid)]">
               Enclosed Pole Inventory
             </p>
             {sim.poleStatus.length === 0 ? (
-              <p className="mt-2 font-serif text-xs text-[#96B898]">
+              <p className="mt-2 font-serif text-xs text-[var(--math-ink-y)]">
                 Zero singularities on ℂ: any closed contour yields 0 by Cauchy&apos;s Theorem.
               </p>
             ) : (
@@ -583,12 +583,12 @@ export function CauchyContourLab() {
                 {sim.poleStatus.map((p, idx) => (
                   <div
                     key={idx}
-                    className="flex items-center justify-between rounded border border-[#35383F] bg-[#1E1F22] px-3 py-1.5"
+                    className="flex items-center justify-between rounded border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-3 py-1.5"
                   >
-                    <span className={p.inside ? "text-[#EF7547]" : "text-[#A2AAB8]"}>
+                    <span className={p.inside ? "text-[var(--math-ink-sweep)]" : "text-[var(--text-muted)]"}>
                       Pole {p.label} ({fmt(p.z.re, 1)} {p.z.im >= 0 ? "+" : "−"} {fmt(Math.abs(p.z.im), 1)}i)
                     </span>
-                    <span className={p.inside ? "text-[var(--math-ink-diff)]" : "text-[#A2AAB8]"}>
+                    <span className={p.inside ? "text-[var(--math-ink-diff)]" : "text-[var(--text-muted)]"}>
                       {p.inside ? `ENCLOSED (W=${p.windNum})` : "OUTSIDE (W=0)"}
                     </span>
                   </div>

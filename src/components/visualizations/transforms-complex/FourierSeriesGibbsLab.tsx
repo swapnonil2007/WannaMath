@@ -214,13 +214,13 @@ export function FourierSeriesGibbsLab() {
   return (
     <div ref={labContainerRef} className="space-y-5">
       {/* Control Header */}
-      <div className="rounded-xl border border-[#35383F] bg-[#26282C] p-4">
+      <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-panel)] p-4">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
-            <p className="font-sans text-xs font-semibold uppercase tracking-wider text-[#96B898]">
+            <p className="font-sans text-xs font-semibold uppercase tracking-wider text-[var(--math-ink-y)]">
               Fourier Series Harmonic Synthesizer & Gibbs Inspector
             </p>
-            <p className="mt-1 font-serif text-sm text-[#D6DAE2]">{preset.description}</p>
+            <p className="mt-1 font-serif text-sm text-[var(--text-secondary)]">{preset.description}</p>
           </div>
           <div className="flex flex-col items-start lg:items-end gap-2 min-w-0 max-w-full">
             <LabShareExportBar
@@ -242,8 +242,8 @@ export function FourierSeriesGibbsLab() {
                 onClick={() => setPresetId(p.id)}
                 className={`rounded-lg border px-3 py-1.5 font-sans text-xs font-medium transition-colors ${
                   presetId === p.id
-                    ? "border-[#96B898] bg-[#96B898]/15 text-[#F6F0D0]"
-                    : "border-[#35383F] bg-[#1E1F22] text-[#A2AAB8] hover:border-[#96B898]/60 hover:text-[#F6F0D0]"
+                    ? "border-[#96B898] bg-[#96B898]/15 text-[var(--text-primary)]"
+                    : "border-[var(--border-subtle)] bg-[var(--bg-canvas)] text-[var(--text-muted)] hover:border-[#96B898]/60 hover:text-[var(--text-primary)]"
                 }`}
               >
                 {p.label}
@@ -254,7 +254,7 @@ export function FourierSeriesGibbsLab() {
         </div>
 
         <div className="mt-4 grid gap-3 md:grid-cols-3 [&>*]:min-w-0">
-          <label className="rounded-lg border border-[#35383F] bg-[#1E1F22] p-3">
+          <label className="rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-3">
             <div className="flex justify-between font-mono text-xs text-[var(--math-ink-diff)]">
               <span>Harmonic Cutoff N</span>
               <span>N = {numHarmonics}</span>
@@ -270,8 +270,8 @@ export function FourierSeriesGibbsLab() {
             />
           </label>
 
-          <div className="rounded-lg border border-[#35383F] bg-[#1E1F22] p-3">
-            <div className="flex items-center justify-between font-mono text-xs text-[#28B7B8]">
+          <div className="rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-3">
+            <div className="flex items-center justify-between font-mono text-xs text-[var(--math-ink-z)]">
               <span>Epicycle Phase t = {fmt(wrapPi(phaseT), 2)}</span>
               <button
                 type="button"
@@ -297,19 +297,19 @@ export function FourierSeriesGibbsLab() {
             />
           </div>
 
-          <div className="rounded-lg border border-[#35383F] bg-[#1E1F22] p-3 font-mono text-xs tabular-nums">
+          <div className="rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-3 font-mono text-xs tabular-nums">
             <div className="flex justify-between">
-              <span className="text-[#A2AAB8]">Parseval Energy:</span>
-              <span className="text-[#96B898]">{fmt(synth.parsevalPct, 1)}%</span>
+              <span className="text-[var(--text-muted)]">Parseval Energy:</span>
+              <span className="text-[var(--math-ink-y)]">{fmt(synth.parsevalPct, 1)}%</span>
             </div>
             <div className="mt-1 flex justify-between">
-              <span className="text-[#A2AAB8]">Gibbs Overshoot:</span>
-              <span className={preset.hasJump ? "text-[#EF7547]" : "text-[#28B7B8]"}>
+              <span className="text-[var(--text-muted)]">Gibbs Overshoot:</span>
+              <span className={preset.hasJump ? "text-[var(--math-ink-sweep)]" : "text-[var(--math-ink-z)]"}>
                 {fmt(synth.peakOvershootPct, 2)}%
               </span>
             </div>
             <div className="mt-1 flex justify-between">
-              <span className="text-[#A2AAB8]">L² RMSE:</span>
+              <span className="text-[var(--text-muted)]">L² RMSE:</span>
               <span className="text-[var(--math-ink-diff)]">{fmt(synth.rmse, 3)}</span>
             </div>
           </div>
@@ -318,22 +318,22 @@ export function FourierSeriesGibbsLab() {
 
       {/* Main Dual View: Waveform Overlay + Epicycle / Spectrum */}
       <div className="grid gap-5 lg:grid-cols-3">
-        <div className="rounded-xl border border-[#35383F] bg-[#26282C] p-4 lg:col-span-2 min-w-0">
+        <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-panel)] p-4 lg:col-span-2 min-w-0">
           <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
             <div>
-              <h3 className="font-sans text-sm font-semibold text-[#F6F0D0]">
+              <h3 className="font-sans text-sm font-semibold text-[var(--text-primary)]">
                 Partial Sum Approximation <KaTeXMath math={`S_{${numHarmonics}}(t)`} /> vs. Target{" "}
                 <KaTeXMath math="f(t)" />
               </h3>
-              <p className="font-sans text-xs text-[#A2AAB8]">
+              <p className="font-sans text-xs text-[var(--text-muted)]">
                 Click anywhere on the waveform to lock the rotating epicycles to phase <KaTeXMath math="t" />.
               </p>
             </div>
             <div className="flex gap-2 font-sans text-[11px]">
-              <span className="rounded border border-[#8D9FCE]/50 bg-[#1E1F22] px-2 py-0.5 text-[#8D9FCE]">
+              <span className="rounded border border-[#8D9FCE]/50 bg-[var(--bg-canvas)] px-2 py-0.5 text-[var(--math-ink-x)]">
                 Target f(t)
               </span>
-              <span className="rounded border border-[var(--math-plot-diff)]/50 bg-[#1E1F22] px-2 py-0.5 text-[var(--math-ink-diff)]">
+              <span className="rounded border border-[var(--math-plot-diff)]/50 bg-[var(--bg-canvas)] px-2 py-0.5 text-[var(--math-ink-diff)]">
                 S_N(t)
               </span>
             </div>
@@ -390,8 +390,8 @@ export function FourierSeriesGibbsLab() {
 
         {/* Right: Epicycle Vector Chain + Harmonic Spectrum */}
         <div className="space-y-4 min-w-0">
-          <div className="rounded-xl border border-[#35383F] bg-[#26282C] p-4">
-            <h3 className="font-sans text-xs font-semibold uppercase tracking-wider text-[#28B7B8]">
+          <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-panel)] p-4">
+            <h3 className="font-sans text-xs font-semibold uppercase tracking-wider text-[var(--math-ink-z)]">
               Rotating Epicycles (Top 14 Modes)
             </h3>
             <SvgCoordinatePlane2D
@@ -418,7 +418,7 @@ export function FourierSeriesGibbsLab() {
                             cy={toSvgY(prev.y)}
                             r={rPx}
                             fill="none"
-                            stroke="#4B505C"
+                            stroke="var(--border-strong)"
                             strokeWidth={1}
                           />
                           <line
@@ -446,15 +446,15 @@ export function FourierSeriesGibbsLab() {
             </SvgCoordinatePlane2D>
           </div>
 
-          <div className="rounded-xl border border-[#35383F] bg-[#26282C] p-4">
-            <p className="font-sans text-xs font-semibold uppercase tracking-wider text-[#8D9FCE]">
+          <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-panel)] p-4">
+            <p className="font-sans text-xs font-semibold uppercase tracking-wider text-[var(--math-ink-x)]">
               Harmonic Amplitude Spectrum |c_n|
             </p>
             <svg
               role="img"
               aria-label="Bar chart of Fourier harmonic amplitude spectrum |c_n| highlighting active modes up to N"
               viewBox="0 0 300 120"
-              className="mt-2 w-full rounded border border-[#35383F] bg-[#1E1F22]"
+              className="mt-2 w-full rounded border border-[var(--border-subtle)] bg-[var(--bg-canvas)]"
             >
               {(() => {
                 const maxAmp = Math.max(0.5, ...synth.spectrumBars.map((b) => b.amp));
@@ -478,7 +478,7 @@ export function FourierSeriesGibbsLab() {
         </div>
       </div>
 
-      <div className="rounded-xl border border-[#35383F] bg-[#26282C] p-4 overflow-x-auto min-w-0">
+      <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-panel)] p-4 overflow-x-auto min-w-0">
         <KaTeXMath block math={preset.formulaLatex} />
       </div>
     </div>

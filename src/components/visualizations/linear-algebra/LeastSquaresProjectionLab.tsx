@@ -165,13 +165,13 @@ export function LeastSquaresProjectionLab() {
   return (
     <div className="space-y-5">
       {/* Control Ribbon */}
-      <div className="rounded-xl border border-[#35383F] bg-[#26282C] p-4">
+      <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-panel)] p-4">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
-            <p className="font-sans text-xs font-semibold uppercase tracking-wider text-[#AAA36D]">
+            <p className="font-sans text-xs font-semibold uppercase tracking-wider text-[var(--math-ink-grid)]">
               Least-Squares & Column-Space Geometry
             </p>
-            <p className="mt-1 font-serif text-sm text-[#D6DAE2]">
+            <p className="mt-1 font-serif text-sm text-[var(--text-secondary)]">
               Fit <KaTeXMath math="y = c + d\,t" /> to three observations in 2D and watch the target vector{" "}
               <KaTeXMath math="\mathbf{b} \in \mathbb{R}^3" /> project orthogonally onto{" "}
               <KaTeXMath math="C(A) = \text{span}(\mathbf{1}, \mathbf{t})" />.
@@ -188,8 +188,8 @@ export function LeastSquaresProjectionLab() {
                   onClick={() => applyPreset(preset)}
                   className={`rounded-lg border px-3 py-1.5 font-sans text-xs font-medium transition-colors ${
                     active
-                      ? "border-[#8D9FCE] bg-[#8D9FCE]/15 text-[#F6F0D0]"
-                      : "border-[#35383F] bg-[#1E1F22] text-[#A2AAB8] hover:border-[#8D9FCE]/60 hover:text-[#F6F0D0]"
+                      ? "border-[#8D9FCE] bg-[#8D9FCE]/15 text-[var(--text-primary)]"
+                      : "border-[var(--border-subtle)] bg-[var(--bg-canvas)] text-[var(--text-muted)] hover:border-[#8D9FCE]/60 hover:text-[var(--text-primary)]"
                   }`}
                 >
                   {preset.label}
@@ -209,12 +209,12 @@ export function LeastSquaresProjectionLab() {
                 onClick={() => setActiveIndex(idx)}
                 className={`cursor-pointer rounded-lg border p-3 transition-colors ${
                   isSelected
-                    ? "border-[#D35323] bg-[#1E1F22]"
-                    : "border-[#35383F] bg-[#1E1F22]/70 hover:border-[#8D9FCE]/50"
+                    ? "border-[#D35323] bg-[var(--bg-canvas)]"
+                    : "border-[var(--border-subtle)] bg-[var(--bg-canvas)]/70 hover:border-[#8D9FCE]/50"
                 }`}
               >
                 <div className="flex items-center justify-between">
-                  <span className="font-sans text-xs font-semibold text-[#F6F0D0]">
+                  <span className="font-sans text-xs font-semibold text-[var(--text-primary)]">
                     Sample #{idx + 1} {isSelected ? "(Click Canvas Target)" : ""}
                   </span>
                   <span className="font-mono text-xs tabular-nums text-[var(--math-ink-diff)]">
@@ -222,8 +222,8 @@ export function LeastSquaresProjectionLab() {
                   </span>
                 </div>
                 <div className="mt-2.5 space-y-2">
-                  <label className="flex items-center justify-between gap-2 font-sans text-xs text-[#A2AAB8]">
-                    <span className="w-14 font-mono text-[#8D9FCE]">t_{idx + 1} = {fmt(pt.t, 1)}</span>
+                  <label className="flex items-center justify-between gap-2 font-sans text-xs text-[var(--text-muted)]">
+                    <span className="w-14 font-mono text-[var(--math-ink-x)]">t_{idx + 1} = {fmt(pt.t, 1)}</span>
                     <input
                       type="range"
                       min={-2.2}
@@ -234,8 +234,8 @@ export function LeastSquaresProjectionLab() {
                       className="w-full accent-[#8D9FCE]"
                     />
                   </label>
-                  <label className="flex items-center justify-between gap-2 font-sans text-xs text-[#A2AAB8]">
-                    <span className="w-14 font-mono text-[#E37CA0]">y_{idx + 1} = {fmt(pt.y, 1)}</span>
+                  <label className="flex items-center justify-between gap-2 font-sans text-xs text-[var(--text-muted)]">
+                    <span className="w-14 font-mono text-[var(--math-ink-lower)]">y_{idx + 1} = {fmt(pt.y, 1)}</span>
                     <input
                       type="range"
                       min={-2.5}
@@ -256,25 +256,25 @@ export function LeastSquaresProjectionLab() {
       {/* Synchronized Dual Viewport: 3D Subspace Projection + 2D Regression Line */}
       <div className="grid gap-5 lg:grid-cols-2">
         {/* 3D Subspace Projection Stage */}
-        <div className="rounded-xl border border-[#35383F] bg-[#26282C] p-4">
+        <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-panel)] p-4">
           <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
             <div>
-              <h3 className="font-sans text-sm font-semibold text-[#F6F0D0]">
+              <h3 className="font-sans text-sm font-semibold text-[var(--text-primary)]">
                 3D Column Space <KaTeXMath math="C(A) \subset \mathbb{R}^3" />
               </h3>
-              <p className="font-sans text-xs text-[#A2AAB8]">
+              <p className="font-sans text-xs text-[var(--text-muted)]">
                 Orthogonal shadow <KaTeXMath math="\mathbf{p} = A\hat{\mathbf{x}}" /> minimizes residual distance{" "}
                 <KaTeXMath math="\|\mathbf{b} - \mathbf{p}\|_2" />.
               </p>
             </div>
             <div className="flex flex-wrap gap-2 font-sans text-[11px]">
-              <span className="rounded border border-[#8D9FCE]/50 bg-[#1E1F22] px-2 py-0.5 text-[#8D9FCE]">
+              <span className="rounded border border-[#8D9FCE]/50 bg-[var(--bg-canvas)] px-2 py-0.5 text-[var(--math-ink-x)]">
                 b (target)
               </span>
-              <span className="rounded border border-[#029091]/50 bg-[#1E1F22] px-2 py-0.5 text-[#28B7B8]">
+              <span className="rounded border border-[#029091]/50 bg-[var(--bg-canvas)] px-2 py-0.5 text-[var(--math-ink-z)]">
                 p = Ax̂
               </span>
-              <span className="rounded border border-[#D35323]/50 bg-[#1E1F22] px-2 py-0.5 text-[#EF7547]">
+              <span className="rounded border border-[#D35323]/50 bg-[var(--bg-canvas)] px-2 py-0.5 text-[var(--math-ink-sweep)]">
                 e = b − p
               </span>
             </div>
@@ -396,10 +396,10 @@ export function LeastSquaresProjectionLab() {
               }
             }}
             footerSlot={
-              <div className="flex flex-wrap items-center justify-between gap-2 font-mono text-xs text-[#A2AAB8]">
+              <div className="flex flex-wrap items-center justify-between gap-2 font-mono text-xs text-[var(--text-muted)]">
                 <span>
-                  <span className="text-[#AAA36D]">a₁=[1,1,1]ᵀ</span>{" "}
-                  <span className="text-[#96B898]">a₂=t</span>
+                  <span className="text-[var(--math-ink-grid)]">a₁=[1,1,1]ᵀ</span>{" "}
+                  <span className="text-[var(--math-ink-y)]">a₂=t</span>
                 </span>
                 <span className="tabular-nums text-[var(--math-ink-diff)]">
                   ‖e‖₂ = {fmt(solve.normE, 3)} | p·e = {fmt(solve.dotPE, 4)}
@@ -410,19 +410,19 @@ export function LeastSquaresProjectionLab() {
         </div>
 
         {/* 2D Data Space & Best-Fit Line */}
-        <div className="rounded-xl border border-[#35383F] bg-[#26282C] p-4">
+        <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-panel)] p-4">
           <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
             <div>
-              <h3 className="font-sans text-sm font-semibold text-[#F6F0D0]">
+              <h3 className="font-sans text-sm font-semibold text-[var(--text-primary)]">
                 2D Data Space & Least-Squares Line{" "}
                 <KaTeXMath math={`\\hat{y} = ${fmt(solve.cHat)} ${solve.dHat >= 0 ? "+" : "-"} ${fmt(Math.abs(solve.dHat))}\\,t`} />
               </h3>
-              <p className="font-sans text-xs text-[#A2AAB8]">
+              <p className="font-sans text-xs text-[var(--text-muted)]">
                 Click anywhere on the plane to move Sample #{activeIndex + 1}; vertical segments equal{" "}
                 <KaTeXMath math="e_i = y_i - \hat{y}_i" />.
               </p>
             </div>
-            <span className="rounded border border-[var(--math-plot-diff)]/40 bg-[#1E1F22] px-2 py-0.5 font-mono text-xs tabular-nums text-[var(--math-ink-diff)]">
+            <span className="rounded border border-[var(--math-plot-diff)]/40 bg-[var(--bg-canvas)] px-2 py-0.5 font-mono text-xs tabular-nums text-[var(--math-ink-diff)]">
               SSE = {fmt(solve.sse, 3)}
             </span>
           </div>
@@ -515,37 +515,37 @@ export function LeastSquaresProjectionLab() {
 
       {/* Live Normal Equations & Orthogonality Verification */}
       <div className="grid gap-4 md:grid-cols-3">
-        <div className="rounded-xl border border-[#35383F] bg-[#26282C] p-4">
-          <p className="font-sans text-xs font-semibold uppercase tracking-wider text-[#8D9FCE]">
+        <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-panel)] p-4">
+          <p className="font-sans text-xs font-semibold uppercase tracking-wider text-[var(--math-ink-x)]">
             1. Normal Equations Matrix
           </p>
-          <div className="mt-2 overflow-x-auto text-sm text-[#F6F0D0]">
+          <div className="mt-2 overflow-x-auto text-sm text-[var(--text-primary)]">
             <KaTeXMath
               block
               math={`\\begin{bmatrix} ${fmt(solve.ata00, 0)} & ${fmt(solve.ata01, 2)} \\\\ ${fmt(solve.ata01, 2)} & ${fmt(solve.ata11, 2)} \\end{bmatrix} \\begin{bmatrix} c \\\\ d \\end{bmatrix} = \\begin{bmatrix} ${fmt(solve.atb0, 2)} \\\\ ${fmt(solve.atb1, 2)} \\end{bmatrix}`}
             />
           </div>
           {solve.singular && (
-            <p className="mt-2 font-sans text-xs text-[#DF7E90]">
+            <p className="mt-2 font-sans text-xs text-[var(--math-ink-upper)]">
               All tᵢ are identical — columns of A are linearly dependent; slope d is underdetermined.
             </p>
           )}
         </div>
 
-        <div className="rounded-xl border border-[#35383F] bg-[#26282C] p-4">
-          <p className="font-sans text-xs font-semibold uppercase tracking-wider text-[#28B7B8]">
+        <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-panel)] p-4">
+          <p className="font-sans text-xs font-semibold uppercase tracking-wider text-[var(--math-ink-z)]">
             2. Optimal Solution & Projection
           </p>
-          <div className="mt-2 space-y-1.5 font-mono text-xs tabular-nums text-[#D6DAE2]">
+          <div className="mt-2 space-y-1.5 font-mono text-xs tabular-nums text-[var(--text-secondary)]">
             <div>
-              <span className="text-[#28B7B8]">x̂ = [c, d]ᵀ</span> = [{fmt(solve.cHat, 3)}, {fmt(solve.dHat, 3)}]ᵀ
+              <span className="text-[var(--math-ink-z)]">x̂ = [c, d]ᵀ</span> = [{fmt(solve.cHat, 3)}, {fmt(solve.dHat, 3)}]ᵀ
             </div>
             <div>
-              <span className="text-[#28B7B8]">p = A x̂</span> = [{fmt(solve.p[0], 2)}, {fmt(solve.p[1], 2)},{" "}
+              <span className="text-[var(--math-ink-z)]">p = A x̂</span> = [{fmt(solve.p[0], 2)}, {fmt(solve.p[1], 2)},{" "}
               {fmt(solve.p[2], 2)}]ᵀ
             </div>
             <div>
-              <span className="text-[#EF7547]">e = b − p</span> = [{fmt(solve.e[0], 2)}, {fmt(solve.e[1], 2)},{" "}
+              <span className="text-[var(--math-ink-sweep)]">e = b − p</span> = [{fmt(solve.e[0], 2)}, {fmt(solve.e[1], 2)},{" "}
               {fmt(solve.e[2], 2)}]ᵀ
             </div>
             <div className="pt-1 text-[var(--math-ink-diff)]">
@@ -554,20 +554,20 @@ export function LeastSquaresProjectionLab() {
           </div>
         </div>
 
-        <div className="rounded-xl border border-[#35383F] bg-[#26282C] p-4">
-          <p className="font-sans text-xs font-semibold uppercase tracking-wider text-[#EF7547]">
+        <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-panel)] p-4">
+          <p className="font-sans text-xs font-semibold uppercase tracking-wider text-[var(--math-ink-sweep)]">
             3. Left-Nullspace Orthogonality
           </p>
-          <p className="mt-1 font-serif text-xs text-[#A2AAB8]">
+          <p className="mt-1 font-serif text-xs text-[var(--text-muted)]">
             Since <KaTeXMath math="\mathbf{e} \in N(A^T) = C(A)^\perp" />, every column dot product with{" "}
             <KaTeXMath math="\mathbf{e}" /> vanishes identically:
           </p>
-          <div className="mt-2 space-y-1 font-mono text-xs tabular-nums text-[#F6F0D0]">
+          <div className="mt-2 space-y-1 font-mono text-xs tabular-nums text-[var(--text-primary)]">
             <div>
-              a₁ᵀ e = ∑ eᵢ = <span className="text-[#96B898]">{fmt(solve.dotA1E, 5)}</span>
+              a₁ᵀ e = ∑ eᵢ = <span className="text-[var(--math-ink-y)]">{fmt(solve.dotA1E, 5)}</span>
             </div>
             <div>
-              a₂ᵀ e = ∑ tᵢ eᵢ = <span className="text-[#96B898]">{fmt(solve.dotA2E, 5)}</span>
+              a₂ᵀ e = ∑ tᵢ eᵢ = <span className="text-[var(--math-ink-y)]">{fmt(solve.dotA2E, 5)}</span>
             </div>
             <div>
               ‖Aᵀ e‖₂ = <span className="text-[var(--math-ink-diff)]">{fmt(solve.orthoResidualNorm, 6)}</span>

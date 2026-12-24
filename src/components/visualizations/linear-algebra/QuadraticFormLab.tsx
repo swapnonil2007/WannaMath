@@ -134,13 +134,13 @@ export function QuadraticFormLab() {
   return (
     <div className="space-y-5">
       {/* Control Ribbon */}
-      <div className="rounded-xl border border-[#35383F] bg-[#26282C] p-4">
+      <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-panel)] p-4">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
-            <p className="font-sans text-xs font-semibold uppercase tracking-wider text-[#28B7B8]">
+            <p className="font-sans text-xs font-semibold uppercase tracking-wider text-[var(--math-ink-z)]">
               Spectral Principal-Axis Diagonalizer
             </p>
-            <p className="mt-1 font-serif text-sm text-[#D6DAE2]">
+            <p className="mt-1 font-serif text-sm text-[var(--text-secondary)]">
               Any symmetric matrix <KaTeXMath math="A = Q\Lambda Q^T" /> eliminates its{" "}
               <KaTeXMath math="2bxy" /> cross-term in the orthogonal eigenbasis{" "}
               <KaTeXMath math="(\mathbf{q}_1, \mathbf{q}_2)" />.
@@ -155,8 +155,8 @@ export function QuadraticFormLab() {
                 onClick={() => applyPreset(p)}
                 className={`rounded-lg border px-3 py-1.5 font-sans text-xs font-medium transition-colors ${
                   activePresetId === p.id
-                    ? "border-[#029091] bg-[#029091]/15 text-[#F6F0D0]"
-                    : "border-[#35383F] bg-[#1E1F22] text-[#A2AAB8] hover:border-[#029091]/60 hover:text-[#F6F0D0]"
+                    ? "border-[#029091] bg-[#029091]/15 text-[var(--text-primary)]"
+                    : "border-[var(--border-subtle)] bg-[var(--bg-canvas)] text-[var(--text-muted)] hover:border-[#029091]/60 hover:text-[var(--text-primary)]"
                 }`}
               >
                 {p.label}
@@ -166,8 +166,8 @@ export function QuadraticFormLab() {
         </div>
 
         <div className="mt-4 grid gap-4 md:grid-cols-4">
-          <label className="rounded-lg border border-[#35383F] bg-[#1E1F22] p-3">
-            <div className="flex justify-between font-mono text-xs text-[#8D9FCE]">
+          <label className="rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-3">
+            <div className="flex justify-between font-mono text-xs text-[var(--math-ink-x)]">
               <span>a (x² weight)</span>
               <span>{fmt(a, 1)}</span>
             </div>
@@ -185,8 +185,8 @@ export function QuadraticFormLab() {
             />
           </label>
 
-          <label className="rounded-lg border border-[#35383F] bg-[#1E1F22] p-3">
-            <div className="flex justify-between font-mono text-xs text-[#EF7547]">
+          <label className="rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-3">
+            <div className="flex justify-between font-mono text-xs text-[var(--math-ink-sweep)]">
               <span>b (xy coupling)</span>
               <span>{fmt(b, 1)}</span>
             </div>
@@ -204,8 +204,8 @@ export function QuadraticFormLab() {
             />
           </label>
 
-          <label className="rounded-lg border border-[#35383F] bg-[#1E1F22] p-3">
-            <div className="flex justify-between font-mono text-xs text-[#96B898]">
+          <label className="rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-3">
+            <div className="flex justify-between font-mono text-xs text-[var(--math-ink-y)]">
               <span>c (y² weight)</span>
               <span>{fmt(c, 1)}</span>
             </div>
@@ -223,7 +223,7 @@ export function QuadraticFormLab() {
             />
           </label>
 
-          <label className="rounded-lg border border-[#35383F] bg-[#1E1F22] p-3">
+          <label className="rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-3">
             <div className="flex justify-between font-mono text-xs text-[var(--math-ink-diff)]">
               <span>Contour |c₀|</span>
               <span>{fmt(levelC, 1)}</span>
@@ -243,13 +243,13 @@ export function QuadraticFormLab() {
 
       {/* Synchronized 3D Surface & 2D Principal Contours */}
       <div className="grid gap-5 lg:grid-cols-2">
-        <div className="rounded-xl border border-[#35383F] bg-[#26282C] p-4">
+        <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-panel)] p-4">
           <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
             <div>
-              <h3 className="font-sans text-sm font-semibold text-[#F6F0D0]">
+              <h3 className="font-sans text-sm font-semibold text-[var(--text-primary)]">
                 3D Quadratic Surface <KaTeXMath math="z = \mathbf{x}^T A \mathbf{x}" />
               </h3>
-              <p className="font-sans text-xs text-[#A2AAB8]">
+              <p className="font-sans text-xs text-[var(--text-muted)]">
                 Principal curvatures <KaTeXMath math="\lambda_1, \lambda_2" /> follow the orthogonal eigenvectors{" "}
                 <KaTeXMath math="\mathbf{q}_1, \mathbf{q}_2" />.
               </p>
@@ -303,26 +303,26 @@ export function QuadraticFormLab() {
               group.add(new THREE.Line(stemGeom, stemMat));
             }}
             footerSlot={
-              <div className="flex justify-between font-mono text-xs text-[#A2AAB8]">
-                <span className="text-[#8D9FCE]">q₁ (λ₁={fmt(spectral.l1)})</span>
-                <span className="text-[#96B898]">q₂ (λ₂={fmt(spectral.l2)})</span>
+              <div className="flex justify-between font-mono text-xs text-[var(--text-muted)]">
+                <span className="text-[var(--math-ink-x)]">q₁ (λ₁={fmt(spectral.l1)})</span>
+                <span className="text-[var(--math-ink-y)]">q₂ (λ₂={fmt(spectral.l2)})</span>
                 <span className="text-[var(--math-ink-diff)]">θ = {fmt(spectral.thetaDeg, 1)}°</span>
               </div>
             }
           />
         </div>
 
-        <div className="rounded-xl border border-[#35383F] bg-[#26282C] p-4">
+        <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-panel)] p-4">
           <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
             <div>
-              <h3 className="font-sans text-sm font-semibold text-[#F6F0D0]">
+              <h3 className="font-sans text-sm font-semibold text-[var(--text-primary)]">
                 2D Level Contours & Principal Frame <KaTeXMath math="Q = [\mathbf{q}_1 \mid \mathbf{q}_2]" />
               </h3>
-              <p className="font-sans text-xs text-[#A2AAB8]">
+              <p className="font-sans text-xs text-[var(--text-muted)]">
                 Click anywhere to inspect <KaTeXMath math="q(\mathbf{x}) = \lambda_1 y_1^2 + \lambda_2 y_2^2" />.
               </p>
             </div>
-            <span className="rounded border border-[#D35323]/50 bg-[#1E1F22] px-2 py-0.5 font-mono text-xs tabular-nums text-[var(--math-ink-diff)]">
+            <span className="rounded border border-[#D35323]/50 bg-[var(--bg-canvas)] px-2 py-0.5 font-mono text-xs tabular-nums text-[var(--math-ink-diff)]">
               q(x) = {fmt(spectral.qVal, 2)}
             </span>
           </div>
@@ -429,11 +429,11 @@ export function QuadraticFormLab() {
 
       {/* Decoupled Spectral Equation Card */}
       <div className="grid gap-4 md:grid-cols-2">
-        <div className="rounded-xl border border-[#35383F] bg-[#26282C] p-4">
-          <p className="font-sans text-xs font-semibold uppercase tracking-wider text-[#8D9FCE]">
+        <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-panel)] p-4">
+          <p className="font-sans text-xs font-semibold uppercase tracking-wider text-[var(--math-ink-x)]">
             Coupled Cartesian Form vs. Diagonalized Form
           </p>
-          <div className="mt-2 space-y-2 text-sm text-[#F6F0D0]">
+          <div className="mt-2 space-y-2 text-sm text-[var(--text-primary)]">
             <KaTeXMath
               block
               math={`q(x,y) = ${fmt(a, 1)}x^2 ${b >= 0 ? "+" : "-"} ${fmt(2 * Math.abs(b), 1)}xy ${c >= 0 ? "+" : "-"} ${fmt(Math.abs(c), 1)}y^2`}
@@ -445,8 +445,8 @@ export function QuadraticFormLab() {
           </div>
         </div>
 
-        <div className="rounded-xl border border-[#35383F] bg-[#26282C] p-4 font-mono text-xs tabular-nums text-[#D6DAE2]">
-          <p className="font-sans text-xs font-semibold uppercase tracking-wider text-[#28B7B8]">
+        <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-panel)] p-4 font-mono text-xs tabular-nums text-[var(--text-secondary)]">
+          <p className="font-sans text-xs font-semibold uppercase tracking-wider text-[var(--math-ink-z)]">
             Live Eigen-Coordinate Equivalence Check
           </p>
           <div className="mt-2.5 space-y-1.5">
@@ -459,12 +459,12 @@ export function QuadraticFormLab() {
             </div>
             <div>
               Spectral λ₁y₁² + λ₂y₂² ={" "}
-              <span className="text-[#28B7B8]">
+              <span className="text-[var(--math-ink-z)]">
                 {fmt(spectral.l1 * spectral.y1 * spectral.y1 + spectral.l2 * spectral.y2 * spectral.y2, 4)}
               </span>
             </div>
             <div>
-              Principal Rotation θ = <span className="text-[#8D9FCE]">{fmt(spectral.thetaDeg, 2)}°</span>
+              Principal Rotation θ = <span className="text-[var(--math-ink-x)]">{fmt(spectral.thetaDeg, 2)}°</span>
             </div>
           </div>
         </div>

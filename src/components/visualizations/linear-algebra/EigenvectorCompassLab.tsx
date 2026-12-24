@@ -244,13 +244,13 @@ export function EigenvectorCompassLab() {
   return (
     <div ref={labContainerRef} className="space-y-5">
       {/* Control Header */}
-      <div className="rounded-xl border border-[#35383F] bg-[#26282C] p-4">
+      <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-panel)] p-4">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
-            <p className="font-sans text-xs font-semibold uppercase tracking-wider text-[#28B7B8]">
+            <p className="font-sans text-xs font-semibold uppercase tracking-wider text-[var(--math-ink-z)]">
               Invariant Eigendirection Compass
             </p>
-            <p className="mt-1 font-serif text-sm text-[#D6DAE2]">
+            <p className="mt-1 font-serif text-sm text-[var(--text-secondary)]">
               Sweep <KaTeXMath math="\mathbf{v}(\theta) = [\cos\theta,\sin\theta]^T" /> around the unit circle until{" "}
               <KaTeXMath math="A\mathbf{v}" /> points cleanly along the same line as <KaTeXMath math="\mathbf{v}" />.
             </p>
@@ -281,8 +281,8 @@ export function EigenvectorCompassLab() {
                 }}
                 className={`rounded-lg border px-3 py-1.5 font-sans text-xs font-medium transition-colors ${
                   activePresetId === p.id
-                    ? "border-[#029091] bg-[#029091]/15 text-[#F6F0D0]"
-                    : "border-[#35383F] bg-[#1E1F22] text-[#A2AAB8] hover:border-[#029091]/60 hover:text-[#F6F0D0]"
+                    ? "border-[#029091] bg-[#029091]/15 text-[var(--text-primary)]"
+                    : "border-[var(--border-subtle)] bg-[var(--bg-canvas)] text-[var(--text-muted)] hover:border-[#029091]/60 hover:text-[var(--text-primary)]"
                 }`}
               >
                 {p.label}
@@ -294,15 +294,15 @@ export function EigenvectorCompassLab() {
 
         <div className="mt-4 grid gap-4 md:grid-cols-3">
           {/* Matrix Editor */}
-          <div className="rounded-lg border border-[#35383F] bg-[#1E1F22] p-3">
+          <div className="rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-3">
             <div className="mb-2 flex items-center justify-between">
-              <span className="font-sans text-xs font-semibold text-[#F6F0D0]">Matrix A Entries</span>
-              <span className="font-mono text-xs text-[#AAA36D]">tr={fmt(eigen.trace)}, det={fmt(eigen.det)}</span>
+              <span className="font-sans text-xs font-semibold text-[var(--text-primary)]">Matrix A Entries</span>
+              <span className="font-mono text-xs text-[var(--math-ink-grid)]">tr={fmt(eigen.trace)}, det={fmt(eigen.det)}</span>
             </div>
             <div className="grid grid-cols-2 gap-2">
               {([0, 1, 2, 3] as const).map((idx) => (
-                <label key={idx} className="flex items-center justify-between gap-1.5 rounded border border-[#35383F] bg-[#26282C] px-2 py-1">
-                  <span className="font-mono text-[11px] text-[#A2AAB8]">
+                <label key={idx} className="flex items-center justify-between gap-1.5 rounded border border-[var(--border-subtle)] bg-[var(--bg-panel)] px-2 py-1">
+                  <span className="font-mono text-[11px] text-[var(--text-muted)]">
                     a{idx < 2 ? `₁${idx + 1}` : `₂${idx - 1}`}
                   </span>
                   <input
@@ -312,7 +312,7 @@ export function EigenvectorCompassLab() {
                     max={3}
                     value={matrix[idx]}
                     onChange={(e) => updateEntry(idx, parseFloat(e.target.value) || 0)}
-                    className="w-14 bg-transparent text-right font-mono text-xs tabular-nums text-[#F6F0D0] focus:outline-none"
+                    className="w-14 bg-transparent text-right font-mono text-xs tabular-nums text-[var(--text-primary)] focus:outline-none"
                   />
                 </label>
               ))}
@@ -320,9 +320,9 @@ export function EigenvectorCompassLab() {
           </div>
 
           {/* Angle Compass Scrubber */}
-          <div className="rounded-lg border border-[#35383F] bg-[#1E1F22] p-3">
+          <div className="rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-3">
             <div className="flex items-center justify-between">
-              <span className="font-sans text-xs font-semibold text-[#8D9FCE]">
+              <span className="font-sans text-xs font-semibold text-[var(--math-ink-x)]">
                 Probe Angle θ = {fmt(thetaDeg, 1)}°
               </span>
               <button
@@ -332,7 +332,7 @@ export function EigenvectorCompassLab() {
                 className={`rounded border px-2.5 py-0.5 font-sans text-xs font-medium ${
                   isSweeping
                     ? "border-[#D35323] bg-[#D35323]/20 text-[var(--math-ink-diff)]"
-                    : "border-[#35383F] bg-[#26282C] text-[#F6F0D0] hover:border-[#8D9FCE]"
+                    : "border-[var(--border-subtle)] bg-[var(--bg-panel)] text-[var(--text-primary)] hover:border-[#8D9FCE]"
                 }`}
               >
                 {isSweeping ? "Pause Sweep" : "Auto-Sweep"}
@@ -351,24 +351,24 @@ export function EigenvectorCompassLab() {
               className="mt-3 w-full accent-[#8D9FCE]"
               aria-label="Input unit vector angle θ (degrees)"
             />
-            <div className="mt-2 flex items-center justify-between font-mono text-[11px] text-[#A2AAB8]">
+            <div className="mt-2 flex items-center justify-between font-mono text-[11px] text-[var(--text-muted)]">
               <span>|v × Av| = {fmt(state.perpNorm, 3)}</span>
-              <span className={state.isCollinear ? "font-semibold text-[#28B7B8]" : "text-[#EF7547]"}>
+              <span className={state.isCollinear ? "font-semibold text-[var(--math-ink-z)]" : "text-[var(--math-ink-sweep)]"}>
                 {state.isCollinear ? "COLLINEAR (EIGENVECTOR)" : "ROTATED"}
               </span>
             </div>
           </div>
 
           {/* Snap-to-Eigenvector Quick Triggers */}
-          <div className="rounded-lg border border-[#35383F] bg-[#1E1F22] p-3">
-            <span className="font-sans text-xs font-semibold text-[#F6F0D0]">Eigenvalue Classification</span>
+          <div className="rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-3">
+            <span className="font-sans text-xs font-semibold text-[var(--text-primary)]">Eigenvalue Classification</span>
             {eigen.kind === "complex" ? (
-              <div className="mt-2 space-y-1 font-mono text-xs text-[#DF7E90]">
+              <div className="mt-2 space-y-1 font-mono text-xs text-[var(--math-ink-upper)]">
                 <div>Complex Conjugate Pair (Δ = {fmt(eigen.disc)} &lt; 0):</div>
                 <div className="text-[var(--math-ink-diff)]">
                   λ = {fmt(eigen.trace / 2)} ± {fmt(eigen.complexPart)}i
                 </div>
-                <p className="font-sans text-[11px] text-[#A2AAB8]">
+                <p className="font-sans text-[11px] text-[var(--text-muted)]">
                   Zero real invariant rays exist: every vector rotates continuously.
                 </p>
               </div>
@@ -379,10 +379,10 @@ export function EigenvectorCompassLab() {
                     key={i}
                     type="button"
                     onClick={() => snapToEigenvector(ev.angle)}
-                    className="flex w-full items-center justify-between rounded border border-[#35383F] bg-[#26282C] px-2.5 py-1 text-left font-mono text-xs hover:border-[#029091]"
+                    className="flex w-full items-center justify-between rounded border border-[var(--border-subtle)] bg-[var(--bg-panel)] px-2.5 py-1 text-left font-mono text-xs hover:border-[#029091]"
                   >
-                    <span className="text-[#28B7B8]">Snap λ{i + 1} = {fmt(ev.lambda, 2)}</span>
-                    <span className="text-[#A2AAB8]">
+                    <span className="text-[var(--math-ink-z)]">Snap λ{i + 1} = {fmt(ev.lambda, 2)}</span>
+                    <span className="text-[var(--text-muted)]">
                       v = [{fmt(ev.vec[0], 2)}, {fmt(ev.vec[1], 2)}]ᵀ
                     </span>
                   </button>
@@ -396,20 +396,20 @@ export function EigenvectorCompassLab() {
       {/* Main Dual Visualization */}
       <div className="grid gap-5 lg:grid-cols-2">
         {/* Left: Unit Circle & Vector Compass */}
-        <div className="rounded-xl border border-[#35383F] bg-[#26282C] p-4">
+        <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-panel)] p-4">
           <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
             <div>
-              <h3 className="font-sans text-sm font-semibold text-[#F6F0D0]">
+              <h3 className="font-sans text-sm font-semibold text-[var(--text-primary)]">
                 2D Vector Action Compass: <KaTeXMath math="\mathbf{v}" /> vs. <KaTeXMath math="A\mathbf{v}" />
               </h3>
-              <p className="font-sans text-xs text-[#A2AAB8]">
+              <p className="font-sans text-xs text-[var(--text-muted)]">
                 Click anywhere on the plane to aim <KaTeXMath math="\mathbf{v}(\theta)" />.
               </p>
             </div>
             <div className="flex gap-2 font-sans text-[11px]">
-              <span className="rounded border border-[#8D9FCE]/50 bg-[#1E1F22] px-2 py-0.5 text-[#8D9FCE]">v</span>
-              <span className="rounded border border-[#D35323]/50 bg-[#1E1F22] px-2 py-0.5 text-[#EF7547]">Av</span>
-              <span className="rounded border border-[#029091]/50 bg-[#1E1F22] px-2 py-0.5 text-[#28B7B8]">
+              <span className="rounded border border-[#8D9FCE]/50 bg-[var(--bg-canvas)] px-2 py-0.5 text-[var(--math-ink-x)]">v</span>
+              <span className="rounded border border-[#D35323]/50 bg-[var(--bg-canvas)] px-2 py-0.5 text-[var(--math-ink-sweep)]">Av</span>
+              <span className="rounded border border-[#029091]/50 bg-[var(--bg-canvas)] px-2 py-0.5 text-[var(--math-ink-z)]">
                 Eigenrays
               </span>
             </div>
@@ -503,19 +503,19 @@ export function EigenvectorCompassLab() {
 
         {/* Right: Characteristic Polynomial & Rayleigh Readout */}
         <div className="space-y-4">
-          <div className="rounded-xl border border-[#35383F] bg-[#26282C] p-4">
+          <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-panel)] p-4">
             <div className="mb-2 flex items-center justify-between">
               <div>
-                <h3 className="font-sans text-sm font-semibold text-[#F6F0D0]">
+                <h3 className="font-sans text-sm font-semibold text-[var(--text-primary)]">
                   Characteristic Polynomial <KaTeXMath math="p(\lambda) = \det(A - \lambda I)" />
                 </h3>
-                <p className="font-sans text-xs text-[#A2AAB8]">
+                <p className="font-sans text-xs text-[var(--text-muted)]">
                   Real roots <KaTeXMath math="p(\lambda)=0" /> correspond to invariant scaling factors along eigenrays.
                 </p>
               </div>
             </div>
 
-            <div className="mt-2 rounded border border-[#35383F] bg-[#1E1F22] p-2">
+            <div className="mt-2 rounded border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-2">
               <KaTeXMath
                 block
                 math={`\\det(A - \\lambda I) = \\lambda^2 ${eigen.trace >= 0 ? "-" : "+"} ${fmt(Math.abs(eigen.trace), 2)}\\lambda ${eigen.det >= 0 ? "+" : "-"} ${fmt(Math.abs(eigen.det), 2)} = 0`}
@@ -526,7 +526,7 @@ export function EigenvectorCompassLab() {
               role="img"
               aria-label="Characteristic polynomial p(lambda) parabola plot with real eigenvalue roots and interactive Rayleigh quotient marker"
               viewBox="0 0 460 230"
-              className="mt-3 w-full rounded-lg border border-[#35383F] bg-[#1E1F22]"
+              className="mt-3 w-full rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-canvas)]"
             >
               {(() => {
                 const pad = 34;
@@ -547,10 +547,10 @@ export function EigenvectorCompassLab() {
                   <g>
                     {/* Axes */}
                     {zeroY >= pad && zeroY <= 230 - pad && (
-                      <line x1={pad} y1={zeroY} x2={460 - pad} y2={zeroY} stroke="#4B505C" strokeWidth={1.2} />
+                      <line x1={pad} y1={zeroY} x2={460 - pad} y2={zeroY} stroke="var(--border-strong)" strokeWidth={1.2} />
                     )}
                     {zeroX >= pad && zeroX <= 460 - pad && (
-                      <line x1={zeroX} y1={pad} x2={zeroX} y2={230 - pad} stroke="#4B505C" strokeWidth={1.2} />
+                      <line x1={zeroX} y1={pad} x2={zeroX} y2={230 - pad} stroke="var(--border-strong)" strokeWidth={1.2} />
                     )}
 
                     {/* Parabola */}
@@ -586,7 +586,7 @@ export function EigenvectorCompassLab() {
                         </g>
                       ))}
 
-                    <text x={460 - pad} y={zeroY + 14} textAnchor="end" fill="#A2AAB8" fontSize="11">
+                    <text x={460 - pad} y={zeroY + 14} textAnchor="end" fill="var(--text-muted)" fontSize="11">
                       λ
                     </text>
                   </g>
@@ -596,23 +596,23 @@ export function EigenvectorCompassLab() {
           </div>
 
           {/* Numeric Invariant Summary */}
-          <div className="rounded-xl border border-[#35383F] bg-[#26282C] p-4 font-mono text-xs tabular-nums text-[#D6DAE2]">
+          <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-panel)] p-4 font-mono text-xs tabular-nums text-[var(--text-secondary)]">
             <div className="grid grid-cols-2 gap-3">
               <div>
-                <span className="text-[#A2AAB8] block">Rayleigh Quotient vᵀAv</span>
+                <span className="text-[var(--text-muted)] block">Rayleigh Quotient vᵀAv</span>
                 <span className="text-base font-semibold text-[var(--math-ink-diff)]">{fmt(state.rayleigh, 3)}</span>
               </div>
               <div>
-                <span className="text-[#A2AAB8] block">Output Stretch ‖Av‖₂</span>
-                <span className="text-base font-semibold text-[#EF7547]">{fmt(state.normAv, 3)}</span>
+                <span className="text-[var(--text-muted)] block">Output Stretch ‖Av‖₂</span>
+                <span className="text-base font-semibold text-[var(--math-ink-sweep)]">{fmt(state.normAv, 3)}</span>
               </div>
               <div>
-                <span className="text-[#A2AAB8] block">Trace = λ₁ + λ₂</span>
-                <span className="text-sm text-[#8D9FCE]">{fmt(eigen.trace, 3)}</span>
+                <span className="text-[var(--text-muted)] block">Trace = λ₁ + λ₂</span>
+                <span className="text-sm text-[var(--math-ink-x)]">{fmt(eigen.trace, 3)}</span>
               </div>
               <div>
-                <span className="text-[#A2AAB8] block">Determinant = λ₁ · λ₂</span>
-                <span className="text-sm text-[#96B898]">{fmt(eigen.det, 3)}</span>
+                <span className="text-[var(--text-muted)] block">Determinant = λ₁ · λ₂</span>
+                <span className="text-sm text-[var(--math-ink-y)]">{fmt(eigen.det, 3)}</span>
               </div>
             </div>
           </div>

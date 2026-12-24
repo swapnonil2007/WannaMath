@@ -173,13 +173,13 @@ export function ConformalMappingLab() {
   return (
     <div className="space-y-5">
       {/* Control Header */}
-      <div className="rounded-xl border border-[#35383F] bg-[#26282C] p-4">
+      <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-panel)] p-4">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
-            <p className="font-sans text-xs font-semibold uppercase tracking-wider text-[#E37CA0]">
+            <p className="font-sans text-xs font-semibold uppercase tracking-wider text-[var(--math-ink-lower)]">
               Cauchy–Riemann & Conformal Mapping Lab
             </p>
-            <p className="mt-1 font-serif text-sm text-[#D6DAE2]">{activeMap.description}</p>
+            <p className="mt-1 font-serif text-sm text-[var(--text-secondary)]">{activeMap.description}</p>
           </div>
           <div className="flex flex-wrap gap-2">
             {MAPPINGS.map((m) => (
@@ -191,9 +191,9 @@ export function ConformalMappingLab() {
                 className={`rounded-lg border px-3 py-1.5 font-sans text-xs font-medium transition-colors ${
                   mappingId === m.id
                     ? m.analytic
-                      ? "border-[#029091] bg-[#029091]/15 text-[#F6F0D0]"
-                      : "border-[#B95869] bg-[#B95869]/15 text-[#F6F0D0]"
-                    : "border-[#35383F] bg-[#1E1F22] text-[#A2AAB8] hover:border-[#D5658B]/60 hover:text-[#F6F0D0]"
+                      ? "border-[#029091] bg-[#029091]/15 text-[var(--text-primary)]"
+                      : "border-[#B95869] bg-[#B95869]/15 text-[var(--text-primary)]"
+                    : "border-[var(--border-subtle)] bg-[var(--bg-canvas)] text-[var(--text-muted)] hover:border-[#D5658B]/60 hover:text-[var(--text-primary)]"
                 }`}
               >
                 {m.label}
@@ -202,12 +202,12 @@ export function ConformalMappingLab() {
           </div>
         </div>
 
-        <div className="mt-3 flex flex-wrap items-center justify-between gap-3 rounded-lg border border-[#35383F] bg-[#1E1F22] px-3 py-2">
-          <div className="text-sm text-[#F6F0D0]">
+        <div className="mt-3 flex flex-wrap items-center justify-between gap-3 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-3 py-2">
+          <div className="text-sm text-[var(--text-primary)]">
             <KaTeXMath math={activeMap.formulaLatex} />
           </div>
           <div className="flex flex-wrap items-center gap-3 font-mono text-xs tabular-nums">
-            <span className="text-[#EF7547]">
+            <span className="text-[var(--math-ink-sweep)]">
               z₀ = {fmt(probe[0])} {probe[1] >= 0 ? "+" : "-"} {fmt(Math.abs(probe[1]))}i
             </span>
             <span className="text-[var(--math-ink-diff)]">
@@ -216,8 +216,8 @@ export function ConformalMappingLab() {
             <span
               className={`rounded border px-2 py-0.5 font-sans font-semibold ${
                 analysis.crResidual < 0.02
-                  ? "border-[#029091] text-[#28B7B8]"
-                  : "border-[#B95869] text-[#DF7E90]"
+                  ? "border-[#029091] text-[var(--math-ink-z)]"
+                  : "border-[#B95869] text-[var(--math-ink-upper)]"
               }`}
             >
               {analysis.crResidual < 0.02 ? `Conformal ∠ = ${fmt(analysis.angleDeg, 1)}°` : `Sheared ∠ = ${fmt(analysis.angleDeg, 1)}°`}
@@ -229,19 +229,19 @@ export function ConformalMappingLab() {
       {/* Synchronized Dual 2D Planes: Input z-Plane -> Output w-Plane */}
       <div className="grid gap-5 lg:grid-cols-2">
         {/* Left: Input z-plane */}
-        <div className="rounded-xl border border-[#35383F] bg-[#26282C] p-4">
+        <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-panel)] p-4">
           <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
             <div>
-              <h3 className="font-sans text-sm font-semibold text-[#F6F0D0]">
+              <h3 className="font-sans text-sm font-semibold text-[var(--text-primary)]">
                 Domain <KaTeXMath math="z = x + iy" /> Plane
               </h3>
-              <p className="font-sans text-xs text-[#A2AAB8]">
+              <p className="font-sans text-xs text-[var(--text-muted)]">
                 Click anywhere in the <KaTeXMath math="z" />-plane to inspect its conformal image frame.
               </p>
             </div>
             <div className="flex gap-2 font-sans text-[11px]">
-              <span className="rounded border border-[#8D9FCE]/50 bg-[#1E1F22] px-2 py-0.5 text-[#8D9FCE]">x = c</span>
-              <span className="rounded border border-[#96B898]/50 bg-[#1E1F22] px-2 py-0.5 text-[#96B898]">y = c</span>
+              <span className="rounded border border-[#8D9FCE]/50 bg-[var(--bg-canvas)] px-2 py-0.5 text-[var(--math-ink-x)]">x = c</span>
+              <span className="rounded border border-[#96B898]/50 bg-[var(--bg-canvas)] px-2 py-0.5 text-[var(--math-ink-y)]">y = c</span>
             </div>
           </div>
 
@@ -296,13 +296,13 @@ export function ConformalMappingLab() {
         </div>
 
         {/* Right: Output w-plane */}
-        <div className="rounded-xl border border-[#35383F] bg-[#26282C] p-4">
+        <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-panel)] p-4">
           <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
             <div>
-              <h3 className="font-sans text-sm font-semibold text-[#F6F0D0]">
+              <h3 className="font-sans text-sm font-semibold text-[var(--text-primary)]">
                 Codomain <KaTeXMath math="w = u + iv = f(z)" /> Plane
               </h3>
-              <p className="font-sans text-xs text-[#A2AAB8]">
+              <p className="font-sans text-xs text-[var(--text-muted)]">
                 Images of orthogonal <KaTeXMath math="x" />- and <KaTeXMath math="y" />-grid curves intersect at{" "}
                 <KaTeXMath math={`${fmt(analysis.angleDeg, 1)}^\\circ`} />.
               </p>
@@ -386,11 +386,11 @@ export function ConformalMappingLab() {
 
       {/* Live Cauchy-Riemann Jacobian Matrix Card */}
       <div className="grid gap-4 md:grid-cols-3">
-        <div className="rounded-xl border border-[#35383F] bg-[#26282C] p-4">
-          <p className="font-sans text-xs font-semibold uppercase tracking-wider text-[#8D9FCE]">
+        <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-panel)] p-4">
+          <p className="font-sans text-xs font-semibold uppercase tracking-wider text-[var(--math-ink-x)]">
             Real 2×2 Jacobian Matrix at z₀
           </p>
-          <div className="mt-2 text-sm text-[#F6F0D0]">
+          <div className="mt-2 text-sm text-[var(--text-primary)]">
             <KaTeXMath
               block
               math={`J_f = \\begin{bmatrix} u_x & u_y \\\\ v_x & v_y \\end{bmatrix} = \\begin{bmatrix} ${fmt(analysis.ux)} & ${fmt(analysis.uy)} \\\\ ${fmt(analysis.vx)} & ${fmt(analysis.vy)} \\end{bmatrix}`}
@@ -398,8 +398,8 @@ export function ConformalMappingLab() {
           </div>
         </div>
 
-        <div className="rounded-xl border border-[#35383F] bg-[#26282C] p-4 font-mono text-xs tabular-nums text-[#D6DAE2]">
-          <p className="font-sans text-xs font-semibold uppercase tracking-wider text-[#28B7B8]">
+        <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-panel)] p-4 font-mono text-xs tabular-nums text-[var(--text-secondary)]">
+          <p className="font-sans text-xs font-semibold uppercase tracking-wider text-[var(--math-ink-z)]">
             Cauchy–Riemann Test
           </p>
           <div className="mt-2.5 space-y-1.5">
@@ -411,15 +411,15 @@ export function ConformalMappingLab() {
             </div>
             <div>
               Intersection ∠(∂w/∂x, ∂w/∂y) ={" "}
-              <span className={analysis.crResidual < 0.02 ? "text-[#28B7B8]" : "text-[#DF7E90]"}>
+              <span className={analysis.crResidual < 0.02 ? "text-[var(--math-ink-z)]" : "text-[var(--math-ink-upper)]"}>
                 {fmt(analysis.angleDeg, 2)}°
               </span>
             </div>
           </div>
         </div>
 
-        <div className="rounded-xl border border-[#35383F] bg-[#26282C] p-4 font-mono text-xs tabular-nums text-[#D6DAE2]">
-          <p className="font-sans text-xs font-semibold uppercase tracking-wider text-[#E37CA0]">
+        <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-panel)] p-4 font-mono text-xs tabular-nums text-[var(--text-secondary)]">
+          <p className="font-sans text-xs font-semibold uppercase tracking-wider text-[var(--math-ink-lower)]">
             Local Ampliﬁcation |f&apos;(z₀)|
           </p>
           <div className="mt-2.5 space-y-1.5">
@@ -427,9 +427,9 @@ export function ConformalMappingLab() {
               Linear Scale |f&apos;(z₀)| ≈ <span className="text-[var(--math-ink-diff)]">{fmt(analysis.scaleFactor, 3)}</span>
             </div>
             <div>
-              Area Jacobian det(J) = <span className="text-[#96B898]">{fmt(analysis.detJ, 3)}</span>
+              Area Jacobian det(J) = <span className="text-[var(--math-ink-y)]">{fmt(analysis.detJ, 3)}</span>
             </div>
-            <div className="font-sans text-[11px] text-[#A2AAB8]">
+            <div className="font-sans text-[11px] text-[var(--text-muted)]">
               For analytic functions, det(J) = uₓ² + vₓ² = |f&apos;(z)|².
             </div>
           </div>

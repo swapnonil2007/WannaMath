@@ -217,13 +217,13 @@ export function SVDThreeStageLab() {
   return (
     <div ref={labContainerRef} className="space-y-5">
       {/* Control Ribbon */}
-      <div className="rounded-xl border border-[#35383F] bg-[#26282C] p-4">
+      <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-panel)] p-4">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
-            <p className="font-sans text-xs font-semibold uppercase tracking-wider text-[#28B7B8]">
+            <p className="font-sans text-xs font-semibold uppercase tracking-wider text-[var(--math-ink-z)]">
               Three-Stage SVD Factorization Stepper
             </p>
-            <p className="mt-1 font-serif text-sm text-[#D6DAE2]">
+            <p className="mt-1 font-serif text-sm text-[var(--text-secondary)]">
               Factor any matrix <KaTeXMath math="A = U\Sigma V^T" /> into input rotation (<KaTeXMath math="V^T" />),
               orthogonal axis stretch (<KaTeXMath math="\Sigma" />), and output rotation (<KaTeXMath math="U" />).
             </p>
@@ -255,8 +255,8 @@ export function SVDThreeStageLab() {
                 }}
                 className={`rounded-lg border px-3 py-1.5 font-sans text-xs font-medium transition-colors ${
                   activePresetId === p.id
-                    ? "border-[#029091] bg-[#029091]/15 text-[#F6F0D0]"
-                    : "border-[#35383F] bg-[#1E1F22] text-[#A2AAB8] hover:border-[#029091]/60 hover:text-[#F6F0D0]"
+                    ? "border-[#029091] bg-[#029091]/15 text-[var(--text-primary)]"
+                    : "border-[var(--border-subtle)] bg-[var(--bg-canvas)] text-[var(--text-muted)] hover:border-[#029091]/60 hover:text-[var(--text-primary)]"
                 }`}
               >
                 {p.label}
@@ -268,15 +268,15 @@ export function SVDThreeStageLab() {
 
         <div className="mt-4 grid gap-4 md:grid-cols-3 [&>*]:min-w-0">
           {/* Matrix Editor */}
-          <div className="rounded-lg border border-[#35383F] bg-[#1E1F22] p-3">
-            <span className="font-sans text-xs font-semibold text-[#F6F0D0]">Matrix A Entries</span>
+          <div className="rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-3">
+            <span className="font-sans text-xs font-semibold text-[var(--text-primary)]">Matrix A Entries</span>
             <div className="mt-2 grid grid-cols-2 gap-2">
               {([0, 1, 2, 3] as const).map((idx) => (
                 <label
                   key={idx}
-                  className="flex items-center justify-between gap-1.5 rounded border border-[#35383F] bg-[#26282C] px-2 py-1"
+                  className="flex items-center justify-between gap-1.5 rounded border border-[var(--border-subtle)] bg-[var(--bg-panel)] px-2 py-1"
                 >
-                  <span className="font-mono text-[11px] text-[#A2AAB8]">
+                  <span className="font-mono text-[11px] text-[var(--text-muted)]">
                     a{idx < 2 ? `₁${idx + 1}` : `₂${idx - 1}`}
                   </span>
                   <input
@@ -286,7 +286,7 @@ export function SVDThreeStageLab() {
                     max={2.5}
                     value={matrix[idx]}
                     onChange={(e) => updateEntry(idx, parseFloat(e.target.value) || 0)}
-                    className="w-14 bg-transparent text-right font-mono text-xs tabular-nums text-[#F6F0D0] focus:outline-none"
+                    className="w-14 bg-transparent text-right font-mono text-xs tabular-nums text-[var(--text-primary)] focus:outline-none"
                   />
                 </label>
               ))}
@@ -294,7 +294,7 @@ export function SVDThreeStageLab() {
           </div>
 
           {/* 3-Stage Stepper Controls */}
-          <div className="rounded-lg border border-[#35383F] bg-[#1E1F22] p-3 md:col-span-2">
+          <div className="rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-3 md:col-span-2">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <span className="font-sans text-xs font-semibold text-[var(--math-ink-diff)]">{stageLabel}</span>
               <button
@@ -304,7 +304,7 @@ export function SVDThreeStageLab() {
                 className={`rounded border px-2.5 py-0.5 font-sans text-xs font-medium ${
                   showRank1
                     ? "border-[var(--math-plot-diff)] bg-[var(--math-plot-diff)]/15 text-[var(--math-ink-diff)]"
-                    : "border-[#35383F] bg-[#26282C] text-[#A2AAB8]"
+                    : "border-[var(--border-subtle)] bg-[var(--bg-panel)] text-[var(--text-muted)]"
                 }`}
               >
                 {showRank1 ? "Hide Rank-1 σ₁u₁v₁ᵀ" : "Show Rank-1 σ₁u₁v₁ᵀ"}
@@ -325,8 +325,8 @@ export function SVDThreeStageLab() {
                   onClick={() => setStage(btn.val)}
                   className={`rounded border py-1 font-sans text-xs font-medium ${
                     Math.abs(stage - btn.val) < 0.12
-                      ? "border-[#029091] bg-[#029091]/20 text-[#F6F0D0]"
-                      : "border-[#35383F] bg-[#26282C] text-[#A2AAB8] hover:text-[#F6F0D0]"
+                      ? "border-[#029091] bg-[#029091]/20 text-[var(--text-primary)]"
+                      : "border-[var(--border-subtle)] bg-[var(--bg-panel)] text-[var(--text-muted)] hover:text-[var(--text-primary)]"
                   }`}
                 >
                   {btn.label}
@@ -351,19 +351,19 @@ export function SVDThreeStageLab() {
       {/* Main Stage + Spectral Factors */}
       <div className="grid gap-5 lg:grid-cols-2 [&>*]:min-w-0">
         {/* Left: Deforming Unit Circle & Orthogonal Basis Vectors */}
-        <div className="rounded-xl border border-[#35383F] bg-[#26282C] p-4">
+        <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-panel)] p-4">
           <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
-            <h3 className="font-sans text-sm font-semibold text-[#F6F0D0]">
+            <h3 className="font-sans text-sm font-semibold text-[var(--text-primary)]">
               Geometric Action <KaTeXMath math="S^1 \longrightarrow A(S^1)" />
             </h3>
             <div className="flex gap-2 font-sans text-[11px]">
-              <span className="rounded border border-[#8D9FCE]/50 bg-[#1E1F22] px-2 py-0.5 text-[#8D9FCE]">
+              <span className="rounded border border-[#8D9FCE]/50 bg-[var(--bg-canvas)] px-2 py-0.5 text-[var(--math-ink-x)]">
                 σ₁ axis
               </span>
-              <span className="rounded border border-[#96B898]/50 bg-[#1E1F22] px-2 py-0.5 text-[#96B898]">
+              <span className="rounded border border-[#96B898]/50 bg-[var(--bg-canvas)] px-2 py-0.5 text-[var(--math-ink-y)]">
                 σ₂ axis
               </span>
-              <span className="rounded border border-[var(--math-plot-diff)]/50 bg-[#1E1F22] px-2 py-0.5 text-[var(--math-ink-diff)]">
+              <span className="rounded border border-[var(--math-plot-diff)]/50 bg-[var(--bg-canvas)] px-2 py-0.5 text-[var(--math-ink-diff)]">
                 Rank-1 A₁
               </span>
             </div>
@@ -395,7 +395,7 @@ export function SVDThreeStageLab() {
               return (
                 <g>
                   {/* Reference unit circle */}
-                  <path d={refUnitPath} fill="none" stroke="#4B505C" strokeDasharray="4 4" strokeWidth={1.2} />
+                  <path d={refUnitPath} fill="none" stroke="var(--border-strong)" strokeDasharray="4 4" strokeWidth={1.2} />
 
                   {/* Optional Rank-1 A_1 image line */}
                   {showRank1 && (
@@ -433,11 +433,11 @@ export function SVDThreeStageLab() {
 
         {/* Right: Exact U Σ Vᵀ Factors & Low-Rank Energy Readout */}
         <div className="space-y-4">
-          <div className="rounded-xl border border-[#35383F] bg-[#26282C] p-4">
-            <p className="font-sans text-xs font-semibold uppercase tracking-wider text-[#28B7B8]">
+          <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-panel)] p-4">
+            <p className="font-sans text-xs font-semibold uppercase tracking-wider text-[var(--math-ink-z)]">
               Exact SVD Matrix Factors
             </p>
-            <div className="mt-3 overflow-x-auto min-w-0 text-xs text-[#F6F0D0]">
+            <div className="mt-3 overflow-x-auto min-w-0 text-xs text-[var(--text-primary)]">
               <KaTeXMath
                 block
                 math={`A = \\underbrace{\\begin{bmatrix} ${fmt(svd.u1[0])} & ${fmt(svd.u2[0])} \\\\ ${fmt(svd.u1[1])} & ${fmt(svd.u2[1])} \\end{bmatrix}}_{U} \\underbrace{\\begin{bmatrix} ${fmt(svd.sigma1)} & 0 \\\\ 0 & ${fmt(svd.sigma2)} \\end{bmatrix}}_{\\Sigma} \\underbrace{\\begin{bmatrix} ${fmt(svd.v1[0])} & ${fmt(svd.v1[1])} \\\\ ${fmt(svd.v2[0])} & ${fmt(svd.v2[1])} \\end{bmatrix}}_{V^T}`}
@@ -445,31 +445,31 @@ export function SVDThreeStageLab() {
             </div>
           </div>
 
-          <div className="rounded-xl border border-[#35383F] bg-[#26282C] p-4 font-mono text-xs tabular-nums text-[#D6DAE2]">
-            <p className="font-sans text-xs font-semibold uppercase tracking-wider text-[#AAA36D]">
+          <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-panel)] p-4 font-mono text-xs tabular-nums text-[var(--text-secondary)]">
+            <p className="font-sans text-xs font-semibold uppercase tracking-wider text-[var(--math-ink-grid)]">
               Singular Spectrum & Compression Readout
             </p>
             <div className="mt-3 grid grid-cols-2 gap-3">
               <div>
-                <span className="text-[#A2AAB8] block">Major Stretch σ₁</span>
-                <span className="text-base font-semibold text-[#8D9FCE]">{fmt(svd.sigma1, 3)}</span>
+                <span className="text-[var(--text-muted)] block">Major Stretch σ₁</span>
+                <span className="text-base font-semibold text-[var(--math-ink-x)]">{fmt(svd.sigma1, 3)}</span>
               </div>
               <div>
-                <span className="text-[#A2AAB8] block">Minor Stretch σ₂</span>
-                <span className="text-base font-semibold text-[#96B898]">{fmt(svd.sigma2, 3)}</span>
+                <span className="text-[var(--text-muted)] block">Minor Stretch σ₂</span>
+                <span className="text-base font-semibold text-[var(--math-ink-y)]">{fmt(svd.sigma2, 3)}</span>
               </div>
               <div>
-                <span className="text-[#A2AAB8] block">Condition κ(A) = σ₁/σ₂</span>
-                <span className="text-sm text-[#EF7547]">
+                <span className="text-[var(--text-muted)] block">Condition κ(A) = σ₁/σ₂</span>
+                <span className="text-sm text-[var(--math-ink-sweep)]">
                   {svd.sigma2 > 1e-4 ? fmt(svd.sigma1 / svd.sigma2, 2) : "∞ (Singular)"}
                 </span>
               </div>
               <div>
-                <span className="text-[#A2AAB8] block">Rank-1 Energy σ₁²/(σ₁²+σ₂²)</span>
+                <span className="text-[var(--text-muted)] block">Rank-1 Energy σ₁²/(σ₁²+σ₂²)</span>
                 <span className="text-sm text-[var(--math-ink-diff)]">{fmt(svd.energyRatio * 100, 1)}%</span>
               </div>
             </div>
-            <div className="mt-3 border-t border-[#35383F] pt-2.5 text-[11px] text-[#A2AAB8]">
+            <div className="mt-3 border-t border-[var(--border-subtle)] pt-2.5 text-[11px] text-[var(--text-muted)]">
               Approximation error ‖A − σ₁ u₁ v₁ᵀ‖₂ = σ₂ ={" "}
               <span className="text-[var(--math-ink-diff)]">{fmt(svd.sigma2, 3)}</span>
             </div>

@@ -470,10 +470,10 @@ export function PolarCoordinateAreaLab() {
       {/* Main Split Workspace: Left 2D Polar/Cartesian Radar Canvas + Right Zoomed Wedge Magnifier & Sliders */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 items-stretch">
         {/* Left: Interactive 2D Polar & Cartesian Coordinate Plane */}
-        <figure className="lg:col-span-7 border border-[var(--border-subtle)] bg-[#1E1F22] p-3 flex flex-col justify-between">
-          <div className="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-[#383B43] text-xs font-tabular-mono text-[#FFFBE4]">
+        <figure className="lg:col-span-7 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-3 flex flex-col justify-between">
+          <div className="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-[var(--border-subtle)] text-xs font-tabular-mono text-[var(--text-primary)]">
             <span>2D Polar (r, θ) &amp; Cartesian (x, y) Coordinate Plane</span>
-            <label className="flex items-center gap-1.5 cursor-pointer text-[#CCC8B8]">
+            <label className="flex items-center gap-1.5 cursor-pointer text-[var(--text-secondary)]">
               <input
                 type="checkbox"
                 checked={showCartesianGrid}
@@ -499,7 +499,7 @@ export function PolarCoordinateAreaLab() {
                       y1={15}
                       x2={cx + g * scale}
                       y2={245}
-                      stroke="#2D3038"
+                      stroke="var(--border-subtle)"
                       strokeWidth="0.8"
                     />
                     <line
@@ -507,7 +507,7 @@ export function PolarCoordinateAreaLab() {
                       y1={cy - g * scale}
                       x2={305}
                       y2={cy - g * scale}
-                      stroke="#2D3038"
+                      stroke="var(--border-subtle)"
                       strokeWidth="0.8"
                     />
                   </React.Fragment>
@@ -521,14 +521,14 @@ export function PolarCoordinateAreaLab() {
                     cy={cy}
                     r={rad * scale}
                     fill="none"
-                    stroke="#3E414B"
+                    stroke="var(--border-strong)" strokeOpacity="0.55"
                     strokeDasharray="3 3"
                     strokeWidth="0.9"
                   />
                   <text
                     x={cx + rad * scale + 2}
                     y={cy + 11}
-                    fill="#AAA36D"
+                    fill="var(--math-ink-grid)"
                     fontSize="8.5"
                     fontFamily="monospace"
                   >
@@ -549,7 +549,7 @@ export function PolarCoordinateAreaLab() {
                     y1={cy}
                     x2={xEnd}
                     y2={yEnd}
-                    stroke="#363942"
+                    stroke="var(--border-subtle)"
                     strokeWidth="0.75"
                   />
                 );

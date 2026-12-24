@@ -198,13 +198,13 @@ export function ResidueTheoremLab() {
   return (
     <div className="space-y-5">
       {/* Control Header */}
-      <div className="rounded-xl border border-[#35383F] bg-[#26282C] p-4">
+      <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-panel)] p-4">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
-            <p className="font-sans text-xs font-semibold uppercase tracking-wider text-[#DF7E90]">
+            <p className="font-sans text-xs font-semibold uppercase tracking-wider text-[var(--math-ink-upper)]">
               3D Pole Landscape |f(z)| & Residue Summing Lab
             </p>
-            <p className="mt-1 font-serif text-sm text-[#D6DAE2]">{preset.note}</p>
+            <p className="mt-1 font-serif text-sm text-[var(--text-secondary)]">{preset.note}</p>
           </div>
           <div className="flex flex-wrap gap-2">
             {PRESETS.map((p) => (
@@ -215,8 +215,8 @@ export function ResidueTheoremLab() {
                 onClick={() => applyPreset(p)}
                 className={`rounded-lg border px-3 py-1.5 font-sans text-xs font-medium transition-colors ${
                   presetId === p.id
-                    ? "border-[#B95869] bg-[#B95869]/15 text-[#F6F0D0]"
-                    : "border-[#35383F] bg-[#1E1F22] text-[#A2AAB8] hover:border-[#B95869]/60 hover:text-[#F6F0D0]"
+                    ? "border-[#B95869] bg-[#B95869]/15 text-[var(--text-primary)]"
+                    : "border-[var(--border-subtle)] bg-[var(--bg-canvas)] text-[var(--text-muted)] hover:border-[#B95869]/60 hover:text-[var(--text-primary)]"
                 }`}
               >
                 {p.label}
@@ -226,8 +226,8 @@ export function ResidueTheoremLab() {
         </div>
 
         <div className="mt-4 grid gap-3 md:grid-cols-3">
-          <div className="rounded-lg border border-[#35383F] bg-[#1E1F22] p-3">
-            <span className="font-sans text-xs font-semibold text-[#28B7B8]">Contour Mode</span>
+          <div className="rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-3">
+            <span className="font-sans text-xs font-semibold text-[var(--math-ink-z)]">Contour Mode</span>
             <div className="mt-2 grid grid-cols-3 gap-1.5 font-sans text-xs">
               <button
                 type="button"
@@ -235,8 +235,8 @@ export function ResidueTheoremLab() {
                 onClick={() => setUhpMode(false)}
                 className={`rounded border px-1.5 py-1 ${
                   !uhpMode && !isUnitCircle
-                    ? "border-[#029091] bg-[#029091]/20 text-[#F6F0D0]"
-                    : "border-[#35383F] bg-[#26282C] text-[#A2AAB8]"
+                    ? "border-[#029091] bg-[#029091]/20 text-[var(--text-primary)]"
+                    : "border-[var(--border-subtle)] bg-[var(--bg-panel)] text-[var(--text-muted)]"
                 }`}
               >
                 Circle C
@@ -251,8 +251,8 @@ export function ResidueTheoremLab() {
                 }}
                 className={`rounded border px-1.5 py-1 ${
                   isUnitCircle
-                    ? "border-[#8D9FCE] bg-[#8D9FCE]/20 text-[#F6F0D0]"
-                    : "border-[#35383F] bg-[#26282C] text-[#A2AAB8]"
+                    ? "border-[#8D9FCE] bg-[#8D9FCE]/20 text-[var(--text-primary)]"
+                    : "border-[var(--border-subtle)] bg-[var(--bg-panel)] text-[var(--text-muted)]"
                 }`}
               >
                 Unit |z|=1
@@ -264,7 +264,7 @@ export function ResidueTheoremLab() {
                 className={`rounded border px-1.5 py-1 ${
                   uhpMode
                     ? "border-[#D35323] bg-[#D35323]/20 text-[var(--math-ink-diff)]"
-                    : "border-[#35383F] bg-[#26282C] text-[#A2AAB8]"
+                    : "border-[var(--border-subtle)] bg-[var(--bg-panel)] text-[var(--text-muted)]"
                 }`}
               >
                 UHP Arc
@@ -272,7 +272,7 @@ export function ResidueTheoremLab() {
             </div>
           </div>
 
-          <label className="rounded-lg border border-[#35383F] bg-[#1E1F22] p-3">
+          <label className="rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-3">
             <div className="flex justify-between font-mono text-xs text-[var(--math-ink-diff)]">
               <span>Circle Radius R</span>
               <span>{uhpMode ? "2.20 (UHP)" : fmt(radius, 2)}</span>
@@ -289,14 +289,14 @@ export function ResidueTheoremLab() {
             />
           </label>
 
-          <div className="rounded-lg border border-[#35383F] bg-[#1E1F22] p-3 font-mono text-xs">
+          <div className="rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-3 font-mono text-xs">
             <div className="flex items-center justify-between gap-2">
-              <span className="font-sans font-semibold text-[#E37CA0]">Active Equation</span>
+              <span className="font-sans font-semibold text-[var(--math-ink-lower)]">Active Equation</span>
               {preset.integralTypeBadge && (
-                <span className="font-mono text-[10px] text-[#8D9FCE]">{preset.integralTypeBadge}</span>
+                <span className="font-mono text-[10px] text-[var(--math-ink-x)]">{preset.integralTypeBadge}</span>
               )}
             </div>
-            <div className="mt-1 overflow-x-auto text-[#F6F0D0]">
+            <div className="mt-1 overflow-x-auto text-[var(--text-primary)]">
               <KaTeXMath math={preset.formulaLatex} />
             </div>
           </div>
@@ -305,13 +305,13 @@ export function ResidueTheoremLab() {
 
       {/* Synchronized 3D Surface + 2D Contour Map */}
       <div className="grid gap-5 lg:grid-cols-2">
-        <div className="rounded-xl border border-[#35383F] bg-[#26282C] p-4">
+        <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-panel)] p-4">
           <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
             <div>
-              <h3 className="font-sans text-sm font-semibold text-[#F6F0D0]">
+              <h3 className="font-sans text-sm font-semibold text-[var(--text-primary)]">
                 3D Modulus Surface <KaTeXMath math="z = |f(x + iy)|" />
               </h3>
-              <p className="font-sans text-xs text-[#A2AAB8]">
+              <p className="font-sans text-xs text-[var(--text-muted)]">
                 Poles erupt upward as infinite towers inside the elevated contour loop <KaTeXMath math="C" />.
               </p>
             </div>
@@ -374,21 +374,21 @@ export function ResidueTheoremLab() {
               );
             }}
             footerSlot={
-              <div className="flex justify-between font-mono text-xs text-[#A2AAB8]">
-                <span className="text-[#EF7547]">Hovering Ring: Contour C</span>
+              <div className="flex justify-between font-mono text-xs text-[var(--text-muted)]">
+                <span className="text-[var(--math-ink-sweep)]">Hovering Ring: Contour C</span>
                 <span className="text-[var(--math-ink-diff)]">Height clamped at 2.8 for clarity</span>
               </div>
             }
           />
         </div>
 
-        <div className="rounded-xl border border-[#35383F] bg-[#26282C] p-4">
+        <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-panel)] p-4">
           <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
             <div>
-              <h3 className="font-sans text-sm font-semibold text-[#F6F0D0]">
+              <h3 className="font-sans text-sm font-semibold text-[var(--text-primary)]">
                 2D Pole Encloser <KaTeXMath math="\mathbb{C}" />
               </h3>
-              <p className="font-sans text-xs text-[#A2AAB8]">
+              <p className="font-sans text-xs text-[var(--text-muted)]">
                 Click anywhere in 2D circle mode to capture different pole combinations.
               </p>
             </div>
@@ -438,12 +438,12 @@ export function ResidueTheoremLab() {
                           r={8}
                           fill={p.enclosed ? "#B95869" : "none"}
                           fillOpacity={0.25}
-                          stroke={p.enclosed ? "var(--math-plot-diff)" : "#626776"}
+                          stroke={p.enclosed ? "var(--math-plot-diff)" : "var(--text-muted)"}
                           strokeWidth={1.3}
                         />
-                        <line x1={px - 6} y1={py - 6} x2={px + 6} y2={py + 6} stroke={p.enclosed ? "#D35323" : "#A2AAB8"} strokeWidth={2.6} />
-                        <line x1={px - 6} y1={py + 6} x2={px + 6} y2={py - 6} stroke={p.enclosed ? "#D35323" : "#A2AAB8"} strokeWidth={2.6} />
-                        <text x={px + 10} y={py - 6} fill={p.enclosed ? "var(--math-plot-diff)" : "#A2AAB8"} fontSize="11" fontFamily="monospace">
+                        <line x1={px - 6} y1={py - 6} x2={px + 6} y2={py + 6} stroke={p.enclosed ? "#D35323" : "var(--text-muted)"} strokeWidth={2.6} />
+                        <line x1={px - 6} y1={py + 6} x2={px + 6} y2={py - 6} stroke={p.enclosed ? "#D35323" : "var(--text-muted)"} strokeWidth={2.6} />
+                        <text x={px + 10} y={py - 6} fill={p.enclosed ? "var(--math-plot-diff)" : "var(--text-muted)"} fontSize="11" fontFamily="monospace">
                           {p.label}
                         </text>
                       </g>
@@ -458,18 +458,18 @@ export function ResidueTheoremLab() {
 
       {/* Residue Sum & Real Improper Integral Cards */}
       <div className="grid gap-4 md:grid-cols-3">
-        <div className="rounded-xl border border-[#35383F] bg-[#26282C] p-4 font-mono text-xs tabular-nums">
-          <p className="font-sans text-xs font-semibold uppercase tracking-wider text-[#DF7E90]">
+        <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-panel)] p-4 font-mono text-xs tabular-nums">
+          <p className="font-sans text-xs font-semibold uppercase tracking-wider text-[var(--math-ink-upper)]">
             Per-Pole Laurent Residues
           </p>
           <div className="mt-2 space-y-1.5">
             {evalContour.insidePoles.map((p, idx) => (
               <div
                 key={idx}
-                className="flex items-center justify-between rounded border border-[#35383F] bg-[#1E1F22] px-2.5 py-1"
+                className="flex items-center justify-between rounded border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-2.5 py-1"
               >
-                <span className={p.enclosed ? "text-[var(--math-ink-diff)]" : "text-[#A2AAB8]"}>{p.label}</span>
-                <span className={p.enclosed ? "text-[#96B898]" : "text-[#626776]"}>
+                <span className={p.enclosed ? "text-[var(--math-ink-diff)]" : "text-[var(--text-muted)]"}>{p.label}</span>
+                <span className={p.enclosed ? "text-[var(--math-ink-y)]" : "text-[var(--text-muted)]"}>
                   Res = {fmt(p.residue.re, 3)} {p.residue.im >= 0 ? "+" : "−"} {fmt(Math.abs(p.residue.im), 3)}i
                 </span>
               </div>
@@ -477,14 +477,14 @@ export function ResidueTheoremLab() {
           </div>
         </div>
 
-        <div className="rounded-xl border border-[#35383F] bg-[#26282C] p-4 font-mono text-xs tabular-nums text-[#D6DAE2]">
-          <p className="font-sans text-xs font-semibold uppercase tracking-wider text-[#28B7B8]">
+        <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-panel)] p-4 font-mono text-xs tabular-nums text-[var(--text-secondary)]">
+          <p className="font-sans text-xs font-semibold uppercase tracking-wider text-[var(--math-ink-z)]">
             Residue Theorem Total
           </p>
           <div className="mt-2.5 space-y-1.5">
             <div>
               Σ Enclosed Residues ={" "}
-              <span className="text-[#8D9FCE]">
+              <span className="text-[var(--math-ink-x)]">
                 {fmt(evalContour.sumRes.re, 3)} {evalContour.sumRes.im >= 0 ? "+" : "−"}{" "}
                 {fmt(Math.abs(evalContour.sumRes.im), 3)}i
               </span>
@@ -496,11 +496,11 @@ export function ResidueTheoremLab() {
           </div>
         </div>
 
-        <div className="rounded-xl border border-[#35383F] bg-[#26282C] p-4">
-          <p className="font-sans text-xs font-semibold uppercase tracking-wider text-[#AAA36D]">
+        <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-panel)] p-4">
+          <p className="font-sans text-xs font-semibold uppercase tracking-wider text-[var(--math-ink-grid)]">
             Improper Real Integral Application
           </p>
-          <div className="mt-2 overflow-x-auto text-xs text-[#F6F0D0]">
+          <div className="mt-2 overflow-x-auto text-xs text-[var(--text-primary)]">
             <KaTeXMath block math={preset.realIntegralLatex} />
           </div>
         </div>

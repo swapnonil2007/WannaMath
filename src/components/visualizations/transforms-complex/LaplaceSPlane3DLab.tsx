@@ -134,13 +134,13 @@ export function LaplaceSPlane3DLab() {
   return (
     <div className="space-y-5">
       {/* Control Ribbon */}
-      <div className="rounded-xl border border-[#35383F] bg-[#26282C] p-4">
+      <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-panel)] p-4">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
-            <p className="font-sans text-xs font-semibold uppercase tracking-wider text-[#28B7B8]">
+            <p className="font-sans text-xs font-semibold uppercase tracking-wider text-[var(--math-ink-z)]">
               Laplace s-Plane Pole–Zero Architect
             </p>
-            <p className="mt-1 font-serif text-sm text-[#D6DAE2]">
+            <p className="mt-1 font-serif text-sm text-[var(--text-secondary)]">
               Drag conjugate poles <KaTeXMath math="p_{1,2} = \sigma_p \pm i\omega_p" /> to sculpt the 3D surface{" "}
               <KaTeXMath math="|H(\sigma + i\omega)|" /> and its <KaTeXMath math="\sigma = 0" /> Bode slice.
             </p>
@@ -154,8 +154,8 @@ export function LaplaceSPlane3DLab() {
                 onClick={() => applyPreset(p)}
                 className={`rounded-lg border px-3 py-1.5 font-sans text-xs font-medium transition-colors ${
                   activePresetId === p.id
-                    ? "border-[#029091] bg-[#029091]/15 text-[#F6F0D0]"
-                    : "border-[#35383F] bg-[#1E1F22] text-[#A2AAB8] hover:border-[#029091]/60 hover:text-[#F6F0D0]"
+                    ? "border-[#029091] bg-[#029091]/15 text-[var(--text-primary)]"
+                    : "border-[var(--border-subtle)] bg-[var(--bg-canvas)] text-[var(--text-muted)] hover:border-[#029091]/60 hover:text-[var(--text-primary)]"
                 }`}
               >
                 {p.label}
@@ -165,8 +165,8 @@ export function LaplaceSPlane3DLab() {
         </div>
 
         <div className="mt-4 grid gap-3 md:grid-cols-4">
-          <label className="rounded-lg border border-[#35383F] bg-[#1E1F22] p-3">
-            <div className="flex justify-between font-mono text-xs text-[#EF7547]">
+          <label className="rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-3">
+            <div className="flex justify-between font-mono text-xs text-[var(--math-ink-sweep)]">
               <span>Pole Real σ_p</span>
               <span>{fmt(sigmaP, 2)}</span>
             </div>
@@ -184,8 +184,8 @@ export function LaplaceSPlane3DLab() {
             />
           </label>
 
-          <label className="rounded-lg border border-[#35383F] bg-[#1E1F22] p-3">
-            <div className="flex justify-between font-mono text-xs text-[#96B898]">
+          <label className="rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-3">
+            <div className="flex justify-between font-mono text-xs text-[var(--math-ink-y)]">
               <span>Pole Freq ω_p</span>
               <span>±{fmt(omegaP, 2)}</span>
             </div>
@@ -203,9 +203,9 @@ export function LaplaceSPlane3DLab() {
             />
           </label>
 
-          <div className="rounded-lg border border-[#35383F] bg-[#1E1F22] p-3">
+          <div className="rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-3">
             <div className="flex items-center justify-between">
-              <span className="font-sans text-xs font-semibold text-[#8D9FCE]">Real Zero z₀</span>
+              <span className="font-sans text-xs font-semibold text-[var(--math-ink-x)]">Real Zero z₀</span>
               <button
                 type="button"
                 aria-pressed={hasZero}
@@ -215,8 +215,8 @@ export function LaplaceSPlane3DLab() {
                 }}
                 className={`rounded border px-2 py-0.5 font-sans text-[11px] ${
                   hasZero
-                    ? "border-[#8D9FCE] bg-[#8D9FCE]/20 text-[#F6F0D0]"
-                    : "border-[#35383F] bg-[#26282C] text-[#A2AAB8]"
+                    ? "border-[#8D9FCE] bg-[#8D9FCE]/20 text-[var(--text-primary)]"
+                    : "border-[var(--border-subtle)] bg-[var(--bg-panel)] text-[var(--text-muted)]"
                 }`}
               >
                 {hasZero ? `Active (${fmt(zeroSigma, 1)})` : "Off"}
@@ -238,11 +238,11 @@ export function LaplaceSPlane3DLab() {
             />
           </div>
 
-          <div className="rounded-lg border border-[#35383F] bg-[#1E1F22] p-3 flex flex-col justify-between">
-            <span className="font-sans text-xs font-semibold text-[#F6F0D0]">ROC & BIBO Stability</span>
+          <div className="rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-3 flex flex-col justify-between">
+            <span className="font-sans text-xs font-semibold text-[var(--text-primary)]">ROC & BIBO Stability</span>
             <span
               className={`mt-1 font-mono text-xs font-semibold ${
-                transfer.biboStable ? "text-[#96B898]" : transfer.marginal ? "text-[var(--math-ink-diff)]" : "text-[#DF7E90]"
+                transfer.biboStable ? "text-[var(--math-ink-y)]" : transfer.marginal ? "text-[var(--math-ink-diff)]" : "text-[var(--math-ink-upper)]"
               }`}
             >
               {transfer.biboStable
@@ -257,13 +257,13 @@ export function LaplaceSPlane3DLab() {
 
       {/* Top Row: 3D Tent Surface + Clickable 2D s-Plane */}
       <div className="grid gap-5 lg:grid-cols-2">
-        <div className="rounded-xl border border-[#35383F] bg-[#26282C] p-4">
+        <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-panel)] p-4">
           <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
             <div>
-              <h3 className="font-sans text-sm font-semibold text-[#F6F0D0]">
+              <h3 className="font-sans text-sm font-semibold text-[var(--text-primary)]">
                 3D Laplace Magnitude Tent <KaTeXMath math="|H(\sigma + i\omega)|" />
               </h3>
-              <p className="font-sans text-xs text-[#A2AAB8]">
+              <p className="font-sans text-xs text-[var(--text-muted)]">
                 Gold ridge marks the <KaTeXMath math="\sigma = 0" /> imaginary axis (<KaTeXMath math="j\omega" /> Bode slice).
               </p>
             </div>
@@ -306,22 +306,22 @@ export function LaplaceSPlane3DLab() {
               );
             }}
             footerSlot={
-              <div className="flex justify-between font-mono text-xs text-[#A2AAB8]">
+              <div className="flex justify-between font-mono text-xs text-[var(--text-muted)]">
                 <span className="text-[var(--math-ink-diff)]">Gold Curve: jω Slice (σ = 0)</span>
-                <span className="text-[#EF7547]">Poles at {fmt(sigmaP)} ± {fmt(omegaP)}i</span>
+                <span className="text-[var(--math-ink-sweep)]">Poles at {fmt(sigmaP)} ± {fmt(omegaP)}i</span>
               </div>
             }
           />
         </div>
 
         {/* Clickable 2D s-Plane + ROC Shading */}
-        <div className="rounded-xl border border-[#35383F] bg-[#26282C] p-4">
+        <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-panel)] p-4">
           <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
             <div>
-              <h3 className="font-sans text-sm font-semibold text-[#F6F0D0]">
+              <h3 className="font-sans text-sm font-semibold text-[var(--text-primary)]">
                 2D <KaTeXMath math="s" />-Plane & Region of Convergence (ROC)
               </h3>
-              <p className="font-sans text-xs text-[#A2AAB8]">
+              <p className="font-sans text-xs text-[var(--text-muted)]">
                 Click anywhere on the plane to relocate conjugate poles <KaTeXMath math="\sigma_p \pm i\omega_p" />.
               </p>
             </div>
@@ -397,7 +397,7 @@ export function LaplaceSPlane3DLab() {
                       cx={toSvgX(zeroSigma)}
                       cy={toSvgY(0)}
                       r={6.5}
-                      fill="#1E1F22"
+                      fill="var(--bg-canvas)"
                       stroke="#8D9FCE"
                       strokeWidth={2.6}
                     />
@@ -411,7 +411,7 @@ export function LaplaceSPlane3DLab() {
 
       {/* Bottom Row: Bode Frequency Gain & Impulse Response h(t) */}
       <div className="grid gap-5 lg:grid-cols-2">
-        <div className="rounded-xl border border-[#35383F] bg-[#26282C] p-4">
+        <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-panel)] p-4">
           <p className="font-sans text-xs font-semibold uppercase tracking-wider text-[var(--math-ink-diff)]">
             Bode Frequency Response Slice |H(iω)| (ω ≥ 0)
           </p>
@@ -419,7 +419,7 @@ export function LaplaceSPlane3DLab() {
             role="img"
             aria-label="Bode magnitude frequency response curve |H(i omega)| along the imaginary axis for omega >= 0"
             viewBox="0 0 460 190"
-            className="mt-2 w-full rounded-lg border border-[#35383F] bg-[#1E1F22]"
+            className="mt-2 w-full rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-canvas)]"
           >
             {(() => {
               const pad = 28;
@@ -430,8 +430,8 @@ export function LaplaceSPlane3DLab() {
                 .join(" ");
               return (
                 <g>
-                  <line x1={pad} y1={190 - pad} x2={460 - pad} y2={190 - pad} stroke="#4B505C" />
-                  <line x1={pad} y1={pad} x2={pad} y2={190 - pad} stroke="#4B505C" />
+                  <line x1={pad} y1={190 - pad} x2={460 - pad} y2={190 - pad} stroke="var(--border-strong)" />
+                  <line x1={pad} y1={pad} x2={pad} y2={190 - pad} stroke="var(--border-strong)" />
                   <path d={d} fill="none" stroke="var(--math-plot-diff)" strokeWidth={2.4} />
                   {omegaP > 0 && (
                     <line
@@ -444,7 +444,7 @@ export function LaplaceSPlane3DLab() {
                       opacity={0.7}
                     />
                   )}
-                  <text x={460 - pad} y={190 - 8} textAnchor="end" fill="#A2AAB8" fontSize="11">
+                  <text x={460 - pad} y={190 - 8} textAnchor="end" fill="var(--text-muted)" fontSize="11">
                     ω (rad/s)
                   </text>
                 </g>
@@ -453,15 +453,15 @@ export function LaplaceSPlane3DLab() {
           </svg>
         </div>
 
-        <div className="rounded-xl border border-[#35383F] bg-[#26282C] p-4">
-          <p className="font-sans text-xs font-semibold uppercase tracking-wider text-[#96B898]">
+        <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-panel)] p-4">
+          <p className="font-sans text-xs font-semibold uppercase tracking-wider text-[var(--math-ink-y)]">
             Time-Domain Impulse Response h(t) = ℒ⁻¹{"{H(s)}"}
           </p>
           <svg
             role="img"
             aria-label="Time-domain impulse response curve h(t) = L^{-1}{H(s)} showing BIBO decay or exponential growth"
             viewBox="0 0 460 190"
-            className="mt-2 w-full rounded-lg border border-[#35383F] bg-[#1E1F22]"
+            className="mt-2 w-full rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-canvas)]"
           >
             {(() => {
               const pad = 28;
@@ -474,10 +474,10 @@ export function LaplaceSPlane3DLab() {
                 .join(" ");
               return (
                 <g>
-                  <line x1={pad} y1={95} x2={460 - pad} y2={95} stroke="#4B505C" />
-                  <line x1={pad} y1={pad} x2={pad} y2={190 - pad} stroke="#4B505C" />
+                  <line x1={pad} y1={95} x2={460 - pad} y2={95} stroke="var(--border-strong)" />
+                  <line x1={pad} y1={pad} x2={pad} y2={190 - pad} stroke="var(--border-strong)" />
                   <path d={d} fill="none" stroke={transfer.biboStable ? "#96B898" : "#B95869"} strokeWidth={2.4} />
-                  <text x={460 - pad} y={190 - 8} textAnchor="end" fill="#A2AAB8" fontSize="11">
+                  <text x={460 - pad} y={190 - 8} textAnchor="end" fill="var(--text-muted)" fontSize="11">
                     t (seconds)
                   </text>
                 </g>

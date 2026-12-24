@@ -140,13 +140,13 @@ export function ConvolutionFlipSlideLab() {
   return (
     <div className="space-y-3">
       {/* Control Header (Presets) */}
-      <div className="rounded-xl border border-[#35383F] bg-[#26282C] p-3">
+      <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-panel)] p-3">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div>
-            <p className="font-sans text-xs font-semibold uppercase tracking-wider text-[#8D9FCE]">
+            <p className="font-sans text-xs font-semibold uppercase tracking-wider text-[var(--math-ink-x)]">
               Flip-and-Slide Convolution Accumulator
             </p>
-            <p className="mt-0.5 font-serif text-xs text-[#D6DAE2]">{preset.description}</p>
+            <p className="mt-0.5 font-serif text-xs text-[var(--text-secondary)]">{preset.description}</p>
           </div>
           <div className="flex flex-wrap gap-1.5">
             {PRESETS.map((p) => (
@@ -161,8 +161,8 @@ export function ConvolutionFlipSlideLab() {
                 }}
                 className={`rounded-lg border px-2.5 py-1 font-sans text-xs font-medium transition-colors ${
                   presetId === p.id
-                    ? "border-[#8D9FCE] bg-[#8D9FCE]/15 text-[#F6F0D0]"
-                    : "border-[#35383F] bg-[#1E1F22] text-[#A2AAB8] hover:border-[#8D9FCE]/60 hover:text-[#F6F0D0]"
+                    ? "border-[#8D9FCE] bg-[#8D9FCE]/15 text-[var(--text-primary)]"
+                    : "border-[var(--border-subtle)] bg-[var(--bg-canvas)] text-[var(--text-muted)] hover:border-[#8D9FCE]/60 hover:text-[var(--text-primary)]"
                 }`}
               >
                 {p.label}
@@ -173,8 +173,8 @@ export function ConvolutionFlipSlideLab() {
       </div>
 
       {/* Canvas-Adjacent Transport & Time Shift Toolbar */}
-      <div className="grid gap-3 md:grid-cols-3 rounded-xl border border-[#35383F] bg-[#26282C] p-2.5 [&>*]:min-w-0">
-        <div className="rounded-lg border border-[#35383F] bg-[#1E1F22] px-3 py-2 md:col-span-2">
+      <div className="grid gap-3 md:grid-cols-3 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-panel)] p-2.5 [&>*]:min-w-0">
+        <div className="rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-3 py-2 md:col-span-2">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <span className="font-mono text-xs text-[var(--math-ink-diff)]">
               Evaluation Time Shift t = {fmt(tVal, 2)} s
@@ -203,8 +203,8 @@ export function ConvolutionFlipSlideLab() {
           />
         </div>
 
-        <div className="rounded-lg border border-[#35383F] bg-[#1E1F22] px-3 py-2 font-mono text-xs tabular-nums flex flex-col justify-center">
-          <span className="font-sans text-[11px] font-semibold text-[#EF7547] block">Overlap Area = Output y(t)</span>
+        <div className="rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-3 py-2 font-mono text-xs tabular-nums flex flex-col justify-center">
+          <span className="font-sans text-[11px] font-semibold text-[var(--math-ink-sweep)] block">Overlap Area = Output y(t)</span>
           <span className="mt-0.5 block text-base font-semibold text-[var(--math-ink-diff)]">
             y({fmt(tVal, 2)}) = {fmt(sim.currentY, 4)}
           </span>
@@ -213,22 +213,22 @@ export function ConvolutionFlipSlideLab() {
 
       {/* Synchronized Left (τ sliding) + Right (Output y(t)) */}
       <div className="grid gap-4 lg:grid-cols-2 [&>*]:min-w-0">
-        <div className="rounded-xl border border-[#35383F] bg-[#26282C] p-3">
+        <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-panel)] p-3">
           <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
             <div>
-              <h3 className="font-sans text-sm font-semibold text-[#F6F0D0]">
+              <h3 className="font-sans text-sm font-semibold text-[var(--text-primary)]">
                 Moving Dummy Variable <KaTeXMath math="\tau" />: Flip & Slide
               </h3>
-              <p className="font-sans text-[11px] text-[#A2AAB8]">
+              <p className="font-sans text-[11px] text-[var(--text-muted)]">
                 Shaded orange region equals <KaTeXMath math="x(\tau)\,h(t - \tau)" />.
               </p>
             </div>
             <div className="flex gap-1.5 font-sans text-[11px]">
-              <span className="rounded border border-[#8D9FCE]/50 bg-[#1E1F22] px-2 py-0.5 text-[#8D9FCE]">x(τ)</span>
-              <span className="rounded border border-[#96B898]/50 bg-[#1E1F22] px-2 py-0.5 text-[#96B898]">
+              <span className="rounded border border-[#8D9FCE]/50 bg-[var(--bg-canvas)] px-2 py-0.5 text-[var(--math-ink-x)]">x(τ)</span>
+              <span className="rounded border border-[#96B898]/50 bg-[var(--bg-canvas)] px-2 py-0.5 text-[var(--math-ink-y)]">
                 h(t−τ)
               </span>
-              <span className="rounded border border-[#D35323]/50 bg-[#1E1F22] px-2 py-0.5 text-[#EF7547]">
+              <span className="rounded border border-[#D35323]/50 bg-[var(--bg-canvas)] px-2 py-0.5 text-[var(--math-ink-sweep)]">
                 Product
               </span>
             </div>
@@ -242,7 +242,7 @@ export function ConvolutionFlipSlideLab() {
             xLabel="τ"
             yLabel="Amp"
             ariaLabel="Convolution Flip and Slide Dummy Axis"
-            className="w-full h-[300px] border border-[#35383F] bg-[#1E1F22] select-none"
+            className="w-full h-[300px] border border-[var(--border-subtle)] bg-[var(--bg-canvas)] select-none"
           >
             {({ toSvgX, toSvgY }) => {
               const pathFrom = (pts: Array<[number, number]>) =>
@@ -276,13 +276,13 @@ export function ConvolutionFlipSlideLab() {
           </SvgCoordinatePlane2D>
         </div>
 
-        <div className="rounded-xl border border-[#35383F] bg-[#26282C] p-3">
+        <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-panel)] p-3">
           <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
             <div>
-              <h3 className="font-sans text-sm font-semibold text-[#F6F0D0]">
+              <h3 className="font-sans text-sm font-semibold text-[var(--text-primary)]">
                 Accumulated Convolution Output <KaTeXMath math="y(t) = (x * h)(t)" />
               </h3>
-              <p className="font-sans text-[11px] text-[#A2AAB8]">
+              <p className="font-sans text-[11px] text-[var(--text-muted)]">
                 Height at <KaTeXMath math="t" /> equals the total signed orange area on the left.
               </p>
             </div>
@@ -296,7 +296,7 @@ export function ConvolutionFlipSlideLab() {
             xLabel="t"
             yLabel="y(t)"
             ariaLabel="Convolution Accumulated Output"
-            className="w-full h-[300px] border border-[#35383F] bg-[#1E1F22] cursor-crosshair select-none"
+            className="w-full h-[300px] border border-[var(--border-subtle)] bg-[var(--bg-canvas)] cursor-crosshair select-none"
             onSelectPoint={(t) => {
               setIsPlaying(false);
               setTVal(Math.max(0, Math.min(6.5, Math.round(t * 20) / 20)));
@@ -313,7 +313,7 @@ export function ConvolutionFlipSlideLab() {
 
               return (
                 <g>
-                  <path d={fullD} fill="none" stroke="#4B505C" strokeWidth={1.8} strokeDasharray="4 4" />
+                  <path d={fullD} fill="none" stroke="var(--border-strong)" strokeWidth={1.8} strokeDasharray="4 4" />
                   {activeD && <path d={activeD} fill="none" stroke="var(--math-plot-diff)" strokeWidth={3} />}
                   <line
                     x1={toSvgX(tVal)}
@@ -340,27 +340,27 @@ export function ConvolutionFlipSlideLab() {
 
       {/* Time-Frequency Duality Formula Strip */}
       <div className="grid gap-3 md:grid-cols-3 [&>*]:min-w-0">
-        <div className="rounded-xl border border-[#35383F] bg-[#26282C] p-2.5">
-          <span className="font-sans text-[11px] font-semibold uppercase tracking-wider text-[#8D9FCE] block">
+        <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-panel)] p-2.5">
+          <span className="font-sans text-[11px] font-semibold uppercase tracking-wider text-[var(--math-ink-x)] block">
             Input Signal x(τ)
           </span>
-          <div className="mt-1 overflow-x-auto min-w-0 text-xs text-[#F6F0D0]">
+          <div className="mt-1 overflow-x-auto min-w-0 text-xs text-[var(--text-primary)]">
             <KaTeXMath block math={preset.xLabelLatex} />
           </div>
         </div>
-        <div className="rounded-xl border border-[#35383F] bg-[#26282C] p-2.5">
-          <span className="font-sans text-[11px] font-semibold uppercase tracking-wider text-[#96B898] block">
+        <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-panel)] p-2.5">
+          <span className="font-sans text-[11px] font-semibold uppercase tracking-wider text-[var(--math-ink-y)] block">
             Impulse Kernel h(τ)
           </span>
-          <div className="mt-1 overflow-x-auto min-w-0 text-xs text-[#F6F0D0]">
+          <div className="mt-1 overflow-x-auto min-w-0 text-xs text-[var(--text-primary)]">
             <KaTeXMath block math={preset.hLabelLatex} />
           </div>
         </div>
-        <div className="rounded-xl border border-[#35383F] bg-[#26282C] p-2.5">
-          <span className="font-sans text-[11px] font-semibold uppercase tracking-wider text-[#28B7B8] block">
+        <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-panel)] p-2.5">
+          <span className="font-sans text-[11px] font-semibold uppercase tracking-wider text-[var(--math-ink-z)] block">
             Laplace Convolution Theorem
           </span>
-          <div className="mt-1 overflow-x-auto min-w-0 text-xs text-[#F6F0D0]">
+          <div className="mt-1 overflow-x-auto min-w-0 text-xs text-[var(--text-primary)]">
             <KaTeXMath block math={preset.sDomainLatex} />
           </div>
         </div>

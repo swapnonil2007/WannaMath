@@ -222,13 +222,13 @@ export function PDFCDFMomentLab() {
   return (
     <div ref={labContainerRef} className="space-y-5">
       {/* Control Ribbon */}
-      <div className="rounded-xl border border-[#35383F] bg-[#26282C] p-4">
+      <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-panel)] p-4">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
-            <p className="font-sans text-xs font-semibold uppercase tracking-wider text-[#AAA36D]">
+            <p className="font-sans text-xs font-semibold uppercase tracking-wider text-[var(--math-ink-grid)]">
               Continuous Density, CDF & Moment Calculator
             </p>
-            <p className="mt-1 font-serif text-sm text-[#D6DAE2]">{meta.description}</p>
+            <p className="mt-1 font-serif text-sm text-[var(--text-secondary)]">{meta.description}</p>
           </div>
           <div className="flex flex-col items-start lg:items-end gap-2">
             <LabShareExportBar
@@ -252,8 +252,8 @@ export function PDFCDFMomentLab() {
                 onClick={() => selectDist(d.id)}
                 className={`rounded-lg border px-3 py-1.5 font-sans text-xs font-medium transition-colors ${
                   distId === d.id
-                    ? "border-[#AAA36D] bg-[#AAA36D]/20 text-[#F6F0D0]"
-                    : "border-[#35383F] bg-[#1E1F22] text-[#A2AAB8] hover:border-[#AAA36D]/60 hover:text-[#F6F0D0]"
+                    ? "border-[#AAA36D] bg-[#AAA36D]/20 text-[var(--text-primary)]"
+                    : "border-[var(--border-subtle)] bg-[var(--bg-canvas)] text-[var(--text-muted)] hover:border-[#AAA36D]/60 hover:text-[var(--text-primary)]"
                 }`}
               >
                 {d.label}
@@ -264,8 +264,8 @@ export function PDFCDFMomentLab() {
         </div>
 
         <div className="mt-4 grid gap-3 md:grid-cols-4">
-          <label className="rounded-lg border border-[#35383F] bg-[#1E1F22] p-3">
-            <div className="flex justify-between font-mono text-xs text-[#8D9FCE]">
+          <label className="rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-3">
+            <div className="flex justify-between font-mono text-xs text-[var(--math-ink-x)]">
               <span>
                 {distId === "gaussian"
                   ? "Mean μ"
@@ -288,8 +288,8 @@ export function PDFCDFMomentLab() {
             />
           </label>
 
-          <label className="rounded-lg border border-[#35383F] bg-[#1E1F22] p-3">
-            <div className="flex justify-between font-mono text-xs text-[#96B898]">
+          <label className="rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-3">
+            <div className="flex justify-between font-mono text-xs text-[var(--math-ink-y)]">
               <span>
                 {distId === "gaussian"
                   ? "Std Dev σ"
@@ -313,8 +313,8 @@ export function PDFCDFMomentLab() {
             />
           </label>
 
-          <label className="rounded-lg border border-[#35383F] bg-[#1E1F22] p-3">
-            <div className="flex justify-between font-mono text-xs text-[#EF7547]">
+          <label className="rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-3">
+            <div className="flex justify-between font-mono text-xs text-[var(--math-ink-sweep)]">
               <span>Lower Quantile a</span>
               <span>{fmt(boundA, 2)}</span>
             </div>
@@ -329,7 +329,7 @@ export function PDFCDFMomentLab() {
             />
           </label>
 
-          <label className="rounded-lg border border-[#35383F] bg-[#1E1F22] p-3">
+          <label className="rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-3">
             <div className="flex justify-between font-mono text-xs text-[var(--math-ink-diff)]">
               <span>Upper Quantile b</span>
               <span>{fmt(boundB, 2)}</span>
@@ -349,18 +349,18 @@ export function PDFCDFMomentLab() {
 
       {/* Dual Synchronized Plots: PDF & CDF */}
       <div className="grid gap-5 lg:grid-cols-2">
-        <div className="rounded-xl border border-[#35383F] bg-[#26282C] p-4">
+        <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-panel)] p-4">
           <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
             <div>
-              <h3 className="font-sans text-sm font-semibold text-[#F6F0D0]">
+              <h3 className="font-sans text-sm font-semibold text-[var(--text-primary)]">
                 Probability Density <KaTeXMath math="f_X(x)" /> & Shaded Mass
               </h3>
-              <p className="font-sans text-xs text-[#A2AAB8]">
+              <p className="font-sans text-xs text-[var(--text-muted)]">
                 Click plane to snap upper quantile <KaTeXMath math="b" />; triangle marks fulcrum{" "}
                 <KaTeXMath math="\mathbb{E}[X]" />.
               </p>
             </div>
-            <span className="rounded border border-[var(--math-plot-diff)]/50 bg-[#1E1F22] px-2 py-0.5 font-mono text-xs tabular-nums text-[var(--math-ink-diff)]">
+            <span className="rounded border border-[var(--math-plot-diff)]/50 bg-[var(--bg-canvas)] px-2 py-0.5 font-mono text-xs tabular-nums text-[var(--math-ink-diff)]">
               P(a ≤ X ≤ b) = {(stats.probMass * 100).toFixed(2)}%
             </span>
           </div>
@@ -432,13 +432,13 @@ export function PDFCDFMomentLab() {
           </SvgCoordinatePlane2D>
         </div>
 
-        <div className="rounded-xl border border-[#35383F] bg-[#26282C] p-4">
+        <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-panel)] p-4">
           <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
             <div>
-              <h3 className="font-sans text-sm font-semibold text-[#F6F0D0]">
+              <h3 className="font-sans text-sm font-semibold text-[var(--text-primary)]">
                 Cumulative Distribution <KaTeXMath math="F_X(x) = P(X \le x)" />
               </h3>
-              <p className="font-sans text-xs text-[#A2AAB8]">
+              <p className="font-sans text-xs text-[var(--text-muted)]">
                 Vertical rise <KaTeXMath math="F_X(b) - F_X(a)" /> equals shaded area on left.
               </p>
             </div>
@@ -469,7 +469,7 @@ export function PDFCDFMomentLab() {
                     y1={toSvgY(1)}
                     x2={toSvgX(meta.xRange[1])}
                     y2={toSvgY(1)}
-                    stroke="#4B505C"
+                    stroke="var(--border-strong)"
                     strokeDasharray="4 4"
                   />
                   <path d={cdfD} fill="none" stroke="#96B898" strokeWidth={2.6} />
@@ -488,39 +488,39 @@ export function PDFCDFMomentLab() {
 
       {/* Live Formula & Moment Readouts */}
       <div className="grid gap-4 md:grid-cols-3">
-        <div className="rounded-xl border border-[#35383F] bg-[#26282C] p-4">
-          <span className="font-sans text-xs font-semibold uppercase tracking-wider text-[#8D9FCE] block">
+        <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-panel)] p-4">
+          <span className="font-sans text-xs font-semibold uppercase tracking-wider text-[var(--math-ink-x)] block">
             Probability Density Law
           </span>
-          <div className="mt-2 overflow-x-auto text-xs text-[#F6F0D0]">
+          <div className="mt-2 overflow-x-auto text-xs text-[var(--text-primary)]">
             <KaTeXMath block math={meta.formulaLatex} />
           </div>
         </div>
 
-        <div className="rounded-xl border border-[#35383F] bg-[#26282C] p-4 font-mono text-xs tabular-nums text-[#D6DAE2]">
-          <span className="font-sans text-xs font-semibold uppercase tracking-wider text-[#AAA36D] block">
+        <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-panel)] p-4 font-mono text-xs tabular-nums text-[var(--text-secondary)]">
+          <span className="font-sans text-xs font-semibold uppercase tracking-wider text-[var(--math-ink-grid)] block">
             Expectation & Spread Moments
           </span>
           <div className="mt-2 space-y-1">
             <div>
-              Mean E[X] = <span className="text-[#AAA36D]">{fmt(stats.mean, 4)}</span>
+              Mean E[X] = <span className="text-[var(--math-ink-grid)]">{fmt(stats.mean, 4)}</span>
             </div>
             <div>
-              Variance Var(X) = <span className="text-[#8D9FCE]">{fmt(stats.stdDev * stats.stdDev, 4)}</span>
+              Variance Var(X) = <span className="text-[var(--math-ink-x)]">{fmt(stats.stdDev * stats.stdDev, 4)}</span>
             </div>
             <div>
-              Std Dev σ = <span className="text-[#96B898]">{fmt(stats.stdDev, 4)}</span>
+              Std Dev σ = <span className="text-[var(--math-ink-y)]">{fmt(stats.stdDev, 4)}</span>
             </div>
           </div>
         </div>
 
-        <div className="rounded-xl border border-[#35383F] bg-[#26282C] p-4 font-mono text-xs tabular-nums text-[#D6DAE2]">
+        <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-panel)] p-4 font-mono text-xs tabular-nums text-[var(--text-secondary)]">
           <span className="font-sans text-xs font-semibold uppercase tracking-wider text-[var(--math-ink-diff)] block">
             Interval CDF Readout
           </span>
           <div className="mt-2 space-y-1">
             <div>
-              F({fmt(aVal, 2)}) = <span className="text-[#EF7547]">{fmt(stats.fa, 4)}</span>
+              F({fmt(aVal, 2)}) = <span className="text-[var(--math-ink-sweep)]">{fmt(stats.fa, 4)}</span>
             </div>
             <div>
               F({fmt(bVal, 2)}) = <span className="text-[var(--math-ink-diff)]">{fmt(stats.fb, 4)}</span>

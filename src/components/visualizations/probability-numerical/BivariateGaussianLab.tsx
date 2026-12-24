@@ -101,13 +101,13 @@ export function BivariateGaussianLab() {
   return (
     <div className="space-y-5">
       {/* Control Ribbon */}
-      <div className="rounded-xl border border-[#35383F] bg-[#26282C] p-4">
+      <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-panel)] p-4">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
-            <p className="font-sans text-xs font-semibold uppercase tracking-wider text-[#96B898]">
+            <p className="font-sans text-xs font-semibold uppercase tracking-wider text-[var(--math-ink-y)]">
               Bivariate Joint Density, Marginals & Conditional Slice Lab
             </p>
-            <p className="mt-1 font-serif text-sm text-[#D6DAE2]">
+            <p className="mt-1 font-serif text-sm text-[var(--text-secondary)]">
               Vary correlation <KaTeXMath math="\rho" /> to tilt the 3D bell & covariance ellipse while slicing
               conditional density <KaTeXMath math="f_{Y|X}(y \mid x_0)" /> at <KaTeXMath math="x = x_0" />.
             </p>
@@ -125,8 +125,8 @@ export function BivariateGaussianLab() {
                 onClick={() => setRho(p.r)}
                 className={`rounded-lg border px-3 py-1.5 font-sans text-xs font-medium ${
                   Math.abs(rho - p.r) < 0.04
-                    ? "border-[#96B898] bg-[#96B898]/15 text-[#F6F0D0]"
-                    : "border-[#35383F] bg-[#1E1F22] text-[#A2AAB8] hover:border-[#96B898]/60 hover:text-[#F6F0D0]"
+                    ? "border-[#96B898] bg-[#96B898]/15 text-[var(--text-primary)]"
+                    : "border-[var(--border-subtle)] bg-[var(--bg-canvas)] text-[var(--text-muted)] hover:border-[#96B898]/60 hover:text-[var(--text-primary)]"
                 }`}
               >
                 {p.lbl}
@@ -136,8 +136,8 @@ export function BivariateGaussianLab() {
         </div>
 
         <div className="mt-4 grid gap-3 md:grid-cols-4">
-          <label className="rounded-lg border border-[#35383F] bg-[#1E1F22] p-3">
-            <div className="flex justify-between font-mono text-xs text-[#E37CA0]">
+          <label className="rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-3">
+            <div className="flex justify-between font-mono text-xs text-[var(--math-ink-lower)]">
               <span>Correlation ρ</span>
               <span>{fmt(rho, 2)}</span>
             </div>
@@ -152,8 +152,8 @@ export function BivariateGaussianLab() {
             />
           </label>
 
-          <label className="rounded-lg border border-[#35383F] bg-[#1E1F22] p-3">
-            <div className="flex justify-between font-mono text-xs text-[#8D9FCE]">
+          <label className="rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-3">
+            <div className="flex justify-between font-mono text-xs text-[var(--math-ink-x)]">
               <span>Spread σ_x</span>
               <span>{fmt(sigX, 2)}</span>
             </div>
@@ -168,8 +168,8 @@ export function BivariateGaussianLab() {
             />
           </label>
 
-          <label className="rounded-lg border border-[#35383F] bg-[#1E1F22] p-3">
-            <div className="flex justify-between font-mono text-xs text-[#96B898]">
+          <label className="rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-3">
+            <div className="flex justify-between font-mono text-xs text-[var(--math-ink-y)]">
               <span>Spread σ_y</span>
               <span>{fmt(sigY, 2)}</span>
             </div>
@@ -184,8 +184,8 @@ export function BivariateGaussianLab() {
             />
           </label>
 
-          <label className="rounded-lg border border-[#35383F] bg-[#1E1F22] p-3">
-            <div className="flex justify-between font-mono text-xs text-[#EF7547]">
+          <label className="rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-3">
+            <div className="flex justify-between font-mono text-xs text-[var(--math-ink-sweep)]">
               <span>Condition Slice x₀</span>
               <span>{fmt(sliceX0, 2)}</span>
             </div>
@@ -204,13 +204,13 @@ export function BivariateGaussianLab() {
 
       {/* Synchronized 3D Bell + 2D Confidence Ellipse */}
       <div className="grid gap-5 lg:grid-cols-2">
-        <div className="rounded-xl border border-[#35383F] bg-[#26282C] p-4">
+        <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-panel)] p-4">
           <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
             <div>
-              <h3 className="font-sans text-sm font-semibold text-[#F6F0D0]">
+              <h3 className="font-sans text-sm font-semibold text-[var(--text-primary)]">
                 3D Joint Bell <KaTeXMath math="f_{X,Y}(x,y)" /> & Marginal Walls
               </h3>
-              <p className="font-sans text-xs text-[#A2AAB8]">
+              <p className="font-sans text-xs text-[var(--text-muted)]">
                 Back walls project <KaTeXMath math="f_X(x), f_Y(y)" />; orange trace slices{" "}
                 <KaTeXMath math="x = x_0" />.
               </p>
@@ -281,23 +281,23 @@ export function BivariateGaussianLab() {
               );
             }}
             footerSlot={
-              <div className="flex justify-between font-mono text-xs text-[#A2AAB8]">
-                <span className="text-[#8D9FCE]">Wall: f_X(x)</span>
-                <span className="text-[#96B898]">Wall: f_Y(y)</span>
-                <span className="text-[#EF7547]">Slice: x = {fmt(sliceX0, 1)}</span>
+              <div className="flex justify-between font-mono text-xs text-[var(--text-muted)]">
+                <span className="text-[var(--math-ink-x)]">Wall: f_X(x)</span>
+                <span className="text-[var(--math-ink-y)]">Wall: f_Y(y)</span>
+                <span className="text-[var(--math-ink-sweep)]">Slice: x = {fmt(sliceX0, 1)}</span>
               </div>
             }
           />
         </div>
 
         {/* 2D Covariance Confidence Ellipses */}
-        <div className="rounded-xl border border-[#35383F] bg-[#26282C] p-4">
+        <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-panel)] p-4">
           <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
             <div>
-              <h3 className="font-sans text-sm font-semibold text-[#F6F0D0]">
+              <h3 className="font-sans text-sm font-semibold text-[var(--text-primary)]">
                 2D Covariance Ellipses (<KaTeXMath math="1\sigma, 2\sigma" />) & Regression Line
               </h3>
-              <p className="font-sans text-xs text-[#A2AAB8]">
+              <p className="font-sans text-xs text-[var(--text-muted)]">
                 Click anywhere on the plane to set slice <KaTeXMath math="x_0" />.
               </p>
             </div>
@@ -366,9 +366,9 @@ export function BivariateGaussianLab() {
 
       {/* Conditional Density Comparison + Covariance Matrix Cards */}
       <div className="grid gap-4 lg:grid-cols-3">
-        <div className="rounded-xl border border-[#35383F] bg-[#26282C] p-4 lg:col-span-2">
+        <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-panel)] p-4 lg:col-span-2">
           <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
-            <span className="font-sans text-xs font-semibold uppercase tracking-wider text-[#EF7547]">
+            <span className="font-sans text-xs font-semibold uppercase tracking-wider text-[var(--math-ink-sweep)]">
               Marginal f_Y(y) vs. Conditioned f_{"{Y|X}"}(y | x₀ = {fmt(sliceX0, 2)})
             </span>
             <span className="font-mono text-xs text-[var(--math-ink-diff)]">
@@ -379,7 +379,7 @@ export function BivariateGaussianLab() {
             role="img"
             aria-label="Comparison plot of marginal distribution f_Y(y) and conditional slice f_{Y|X}(y given x_0) showing variance reduction and conditional mean shift"
             viewBox="0 0 600 170"
-            className="w-full rounded-lg border border-[#35383F] bg-[#1E1F22]"
+            className="w-full rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-canvas)]"
           >
             {(() => {
               const pad = 26;
@@ -394,7 +394,7 @@ export function BivariateGaussianLab() {
                 .join(" ");
               return (
                 <g>
-                  <line x1={pad} y1={170 - pad} x2={600 - pad} y2={170 - pad} stroke="#4B505C" />
+                  <line x1={pad} y1={170 - pad} x2={600 - pad} y2={170 - pad} stroke="var(--border-strong)" />
                   <path d={margD} fill="none" stroke="#96B898" strokeWidth={1.8} strokeDasharray="5 3" />
                   <path d={condD} fill="none" stroke="#D35323" strokeWidth={2.5} />
                   <line
@@ -411,11 +411,11 @@ export function BivariateGaussianLab() {
           </svg>
         </div>
 
-        <div className="rounded-xl border border-[#35383F] bg-[#26282C] p-4 font-mono text-xs tabular-nums text-[#D6DAE2]">
-          <span className="font-sans text-xs font-semibold uppercase tracking-wider text-[#8D9FCE] block">
+        <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-panel)] p-4 font-mono text-xs tabular-nums text-[var(--text-secondary)]">
+          <span className="font-sans text-xs font-semibold uppercase tracking-wider text-[var(--math-ink-x)] block">
             Covariance Matrix Σ & Slice Stats
           </span>
-          <div className="mt-2 text-xs text-[#F6F0D0]">
+          <div className="mt-2 text-xs text-[var(--text-primary)]">
             <KaTeXMath
               block
               math={`\\Sigma = \\begin{bmatrix} ${fmt(sigX * sigX, 2)} & ${fmt(rho * sigX * sigY, 2)} \\\\ ${fmt(rho * sigX * sigY, 2)} & ${fmt(sigY * sigY, 2)} \\end{bmatrix}`}
@@ -423,7 +423,7 @@ export function BivariateGaussianLab() {
           </div>
           <div className="mt-2 space-y-1">
             <div>
-              E[Y | x₀] = <span className="text-[#EF7547]">{fmt(bivar.condMeanY, 3)}</span>
+              E[Y | x₀] = <span className="text-[var(--math-ink-sweep)]">{fmt(bivar.condMeanY, 3)}</span>
             </div>
             <div>
               Principal Axis Tilt = <span className="text-[var(--math-ink-diff)]">{fmt(bivar.thetaDeg, 1)}°</span>

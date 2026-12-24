@@ -375,6 +375,11 @@ body {
 .bg-\[\#25272C\],
 .bg-\[\#26282C\],
 .bg-\[\#35383F\] {
+  --border-subtle: var(--border-subtle-dark);
+  --border-strong: var(--border-strong-dark);
+  --text-primary: var(--text-primary-dark);
+  --text-secondary: var(--text-secondary-dark);
+  --text-muted: var(--text-muted-dark);
   --math-ink-x: var(--math-ink-x-dark);
   --math-ink-y: var(--math-ink-y-dark);
   --math-ink-z: var(--math-ink-z-dark);
@@ -391,6 +396,11 @@ body {
 /* Restore theme-adaptive math inks on adaptive surfaces nested inside always-dark cards */
 .bg-\[var\(--bg-canvas\)\],
 .bg-\[var\(--bg-panel\)\] {
+  --border-subtle: var(--border-subtle-light);
+  --border-strong: var(--border-strong-light);
+  --text-primary: var(--text-primary-light);
+  --text-secondary: var(--text-secondary-light);
+  --text-muted: var(--text-muted-light);
   --math-ink-x: var(--math-ink-x-light);
   --math-ink-y: var(--math-ink-y-light);
   --math-ink-z: var(--math-ink-z-light);
@@ -407,6 +417,11 @@ body {
 @media (prefers-color-scheme: dark) {
   .bg-\[var\(--bg-canvas\)\],
   .bg-\[var\(--bg-panel\)\] {
+    --border-subtle: var(--border-subtle-dark);
+    --border-strong: var(--border-strong-dark);
+    --text-primary: var(--text-primary-dark);
+    --text-secondary: var(--text-secondary-dark);
+    --text-muted: var(--text-muted-dark);
     --math-ink-x: var(--math-ink-x-dark);
     --math-ink-y: var(--math-ink-y-dark);
     --math-ink-z: var(--math-ink-z-dark);
@@ -424,6 +439,23 @@ body {
 @supports (color: light-dark(white, black)) {
   .bg-\[var\(--bg-canvas\)\],
   .bg-\[var\(--bg-panel\)\] {
+    --border-subtle: light-dark(
+      var(--border-subtle-light),
+      var(--border-subtle-dark)
+    );
+    --border-strong: light-dark(
+      var(--border-strong-light),
+      var(--border-strong-dark)
+    );
+    --text-primary: light-dark(
+      var(--text-primary-light),
+      var(--text-primary-dark)
+    );
+    --text-secondary: light-dark(
+      var(--text-secondary-light),
+      var(--text-secondary-dark)
+    );
+    --text-muted: light-dark(var(--text-muted-light), var(--text-muted-dark));
     --math-ink-x: light-dark(var(--math-ink-x-light), var(--math-ink-x-dark));
     --math-ink-y: light-dark(var(--math-ink-y-light), var(--math-ink-y-dark));
     --math-ink-z: light-dark(var(--math-ink-z-light), var(--math-ink-z-dark));
@@ -464,6 +496,11 @@ body {
 
 html:has(> head > meta[name="color-scheme"][content="dark"]) .bg-\[var\(--bg-canvas\)\],
 html:has(> head > meta[name="color-scheme"][content="dark"]) .bg-\[var\(--bg-panel\)\] {
+  --border-subtle: var(--border-subtle-dark);
+  --border-strong: var(--border-strong-dark);
+  --text-primary: var(--text-primary-dark);
+  --text-secondary: var(--text-secondary-dark);
+  --text-muted: var(--text-muted-dark);
   --math-ink-x: var(--math-ink-x-dark);
   --math-ink-y: var(--math-ink-y-dark);
   --math-ink-z: var(--math-ink-z-dark);
@@ -479,6 +516,11 @@ html:has(> head > meta[name="color-scheme"][content="dark"]) .bg-\[var\(--bg-pan
 
 html:has(> head > meta[name="color-scheme"][content="light"]) .bg-\[var\(--bg-canvas\)\],
 html:has(> head > meta[name="color-scheme"][content="light"]) .bg-\[var\(--bg-panel\)\] {
+  --border-subtle: var(--border-subtle-light);
+  --border-strong: var(--border-strong-light);
+  --text-primary: var(--text-primary-light);
+  --text-secondary: var(--text-secondary-light);
+  --text-muted: var(--text-muted-light);
   --math-ink-x: var(--math-ink-x-light);
   --math-ink-y: var(--math-ink-y-light);
   --math-ink-z: var(--math-ink-z-light);
@@ -509,6 +551,18 @@ html:has(> head > meta[name="color-scheme"][content="light"]) .bg-\[var\(--bg-pa
 .katex [style*="color: #fbeaa4" i],
 .katex [style*="rgb(251, 234, 164)"] {
   color: var(--math-ink-diff) !important;
+}
+
+.katex [style*="color:#8d9fce" i],
+.katex [style*="color: #8d9fce" i],
+.katex [style*="rgb(141, 159, 206)"] {
+  color: var(--math-ink-x) !important;
+}
+
+.katex [style*="color:#96b898" i],
+.katex [style*="color: #96b898" i],
+.katex [style*="rgb(150, 184, 152)"] {
+  color: var(--math-ink-y) !important;
 }
 
 .katex-display {
