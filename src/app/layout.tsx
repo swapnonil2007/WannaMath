@@ -123,7 +123,7 @@ export default function RootLayout({
       className={`${newsreader.variable} ${ibmPlexSans.variable} ${jetbrainsMono.variable}`}
     >
       <head>
-        <meta name="color-scheme" content="light dark" />
+        <meta name="color-scheme" content="light dark" suppressHydrationWarning />
         <script
           dangerouslySetInnerHTML={{
             __html: `try{document.querySelector('meta[name="color-scheme"]').content=localStorage.getItem("color-scheme")??"light dark";}catch(e){}`,

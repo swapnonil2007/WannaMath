@@ -19,6 +19,11 @@ import {
 } from "@/components/math/UnifiedMathFormulaBar";
 import { compileMathExpression } from "@/lib/mathParser";
 import {
+  attachWebGLContextListeners,
+  createSafeWebGLRenderer,
+  WebGLFallbackNotice,
+} from "@/components/visualizations/primitives/webglSafe";
+import {
   createDemandDrivenRenderLoop,
   type DemandDrivenRenderLoopHandle,
 } from "@/components/visualizations/primitives/demandRenderLoop";
@@ -201,6 +206,9 @@ const PRESETS: DomainPreset[] = [
 export function IteratedOrderChangeLab() {
   const mountRef = useRef<HTMLDivElement | null>(null);
   const renderLoopRef = useRef<DemandDrivenRenderLoopHandle | null>(null);
+  const [webglState, setWebglState] = useState<"ok" | "unavailable" | "lost">(
+    "ok"
+  );
   const sceneObjectsRef = useRef<{
     surfaceGroup: THREE.Group;
     sliceGroup: THREE.Group;
@@ -418,6 +426,12 @@ export function IteratedOrderChangeLab() {
     const container = mountRef.current;
     if (!container) return;
 
+    const renderer = createSafeWebGLRenderer({ antialias: true });
+    if (!renderer) {
+      setWebglState("unavailable");
+      return;
+    }
+
     const width = container.clientWidth || 560;
     const height = container.clientHeight || 350;
 
@@ -427,7 +441,6 @@ export function IteratedOrderChangeLab() {
     const camera = new THREE.PerspectiveCamera(40, width / height, 0.1, 100);
     camera.position.set(2.55, 2.05, 2.55);
 
-    const renderer = new THREE.WebGLRenderer({ antialias: true });
     renderer.setSize(width, height);
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
     container.innerHTML = "";
@@ -491,6 +504,15 @@ export function IteratedOrderChangeLab() {
     });
     renderLoopRef.current = renderLoop;
 
+    const detachContextListeners = attachWebGLContextListeners(
+      renderer,
+      () => setWebglState("lost"),
+      () => {
+        setWebglState("ok");
+        renderLoop.requestRender(3);
+      }
+    );
+
     const handleResize = () => {
       if (!container) return;
       const w = container.clientWidth || 560;
@@ -503,6 +525,7 @@ export function IteratedOrderChangeLab() {
     window.addEventListener("resize", handleResize);
 
     return () => {
+      detachContextListeners();
       window.removeEventListener("resize", handleResize);
       renderLoop.dispose();
       renderLoopRef.current = null;
@@ -1119,7 +1142,18 @@ export function IteratedOrderChangeLab() {
             <span className="text-[#28B7B8]">z</span>
           </div>
 
-          <div ref={mountRef} className="w-full h-[350px] cursor-grab" />
+          <div
+            ref={mountRef}
+            className={
+              webglState === "ok" ? "w-full h-[350px] cursor-grab" : "hidden"
+            }
+          />
+          {webglState !== "ok" && (
+            <WebGLFallbackNotice
+              heightClassName="h-[350px]"
+              contextLost={webglState === "lost"}
+            />
+          )}
 
           <figcaption className="px-3.5 py-2.5 border-t border-[#383B43] bg-[#25272C] flex flex-wrap items-center justify-between gap-2 text-xs font-tabular-mono text-[#CCC8B8]">
             <span>

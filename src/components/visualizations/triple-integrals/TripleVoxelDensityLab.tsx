@@ -14,6 +14,11 @@ import {
   createDemandDrivenRenderLoop,
   type DemandDrivenRenderLoopHandle,
 } from "@/components/visualizations/primitives/demandRenderLoop";
+import {
+  attachWebGLContextListeners,
+  createSafeWebGLRenderer,
+  WebGLFallbackNotice,
+} from "@/components/visualizations/primitives/webglSafe";
 
 type VoxelSolidId = "tetrahedron" | "quarter-sphere" | "parabolic-tunnel" | "custom";
 type DensityId = "uniform" | "stratified" | "radial-core" | "outer-heavy" | "custom";
@@ -102,6 +107,9 @@ export function TripleVoxelDensityLab() {
   const mountRef = useRef<HTMLDivElement | null>(null);
   const voxelGroupRef = useRef<THREE.Group | null>(null);
   const renderLoopRef = useRef<DemandDrivenRenderLoopHandle | null>(null);
+  const [webglState, setWebglState] = useState<"ok" | "unavailable" | "lost">(
+    "ok"
+  );
 
   const [solidId, setSolidId] = useState<VoxelSolidId>("quarter-sphere");
   const [xMinExpr, setXMinExpr] = useState<string>(
@@ -264,6 +272,12 @@ export function TripleVoxelDensityLab() {
     const container = mountRef.current;
     if (!container) return;
 
+    const renderer = createSafeWebGLRenderer({ antialias: true });
+    if (!renderer) {
+      setWebglState("unavailable");
+      return;
+    }
+
     const width = container.clientWidth || 560;
     const height = container.clientHeight || 350;
 
@@ -273,7 +287,6 @@ export function TripleVoxelDensityLab() {
     const camera = new THREE.PerspectiveCamera(40, width / height, 0.1, 100);
     camera.position.set(2.55, 2.05, 2.55);
 
-    const renderer = new THREE.WebGLRenderer({ antialias: true });
     renderer.setSize(width, height);
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
     container.innerHTML = "";
@@ -325,6 +338,15 @@ export function TripleVoxelDensityLab() {
     });
     renderLoopRef.current = renderLoop;
 
+    const detachContextListeners = attachWebGLContextListeners(
+      renderer,
+      () => setWebglState("lost"),
+      () => {
+        setWebglState("ok");
+        renderLoop.requestRender(3);
+      }
+    );
+
     const handleResize = () => {
       if (!container) return;
       const w = container.clientWidth || 560;
@@ -337,6 +359,7 @@ export function TripleVoxelDensityLab() {
     window.addEventListener("resize", handleResize);
 
     return () => {
+      detachContextListeners();
       window.removeEventListener("resize", handleResize);
       renderLoop.dispose();
       renderLoopRef.current = null;
@@ -612,7 +635,18 @@ export function TripleVoxelDensityLab() {
             <span className="text-[var(--math-ink-diff)]">● Center of Mass</span>
           </div>
 
-          <div ref={mountRef} className="w-full h-[350px] cursor-grab" />
+          <div
+            ref={mountRef}
+            className={
+              webglState === "ok" ? "w-full h-[350px] cursor-grab" : "hidden"
+            }
+          />
+          {webglState !== "ok" && (
+            <WebGLFallbackNotice
+              heightClassName="h-[350px]"
+              contextLost={webglState === "lost"}
+            />
+          )}
 
           <figcaption className="px-3.5 py-2 border-t border-[#383B43] bg-[#25272C] flex flex-wrap items-center justify-between gap-2 text-xs font-tabular-mono text-[#CCC8B8]">
             <span>Active Voxels: {voxelData.activeCount}</span>

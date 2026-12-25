@@ -1,9 +1,11 @@
 "use client";
 
-import { lazy, Suspense } from "react";
+import { Suspense } from "react";
 import { LabLoadingSkeleton } from "@/components/visualizations/LabLoadingSkeleton";
+import { LabErrorBoundary } from "@/components/visualizations/LabErrorBoundary";
+import { lazyWithRetry } from "@/lib/lazyWithRetry";
 
-const MathAdventureDemo = lazy(() =>
+const MathAdventureDemo = lazyWithRetry(() =>
   import("@/components/home/MathAdventureDemo").then((mod) => ({
     default: mod.MathAdventureDemo,
   }))
@@ -11,15 +13,20 @@ const MathAdventureDemo = lazy(() =>
 
 export function MathAdventureDemoLoader() {
   return (
-    <Suspense
-      fallback={
-        <LabLoadingSkeleton
-          title="Interactive 4-Stop Math Adventure"
-          heightClass="min-h-[480px]"
-        />
-      }
+    <LabErrorBoundary
+      labName="Interactive 4-Stop Math Adventure"
+      minHeightClass="min-h-[420px]"
     >
-      <MathAdventureDemo />
-    </Suspense>
+      <Suspense
+        fallback={
+          <LabLoadingSkeleton
+            title="Interactive 4-Stop Math Adventure"
+            heightClass="min-h-[480px]"
+          />
+        }
+      >
+        <MathAdventureDemo />
+      </Suspense>
+    </LabErrorBoundary>
   );
 }

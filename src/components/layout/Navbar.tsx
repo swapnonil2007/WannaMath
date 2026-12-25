@@ -67,10 +67,18 @@ export function Navbar({
       }
     };
 
-    mql.addEventListener("change", handleMediaChange);
+    if (typeof mql.addEventListener === "function") {
+      mql.addEventListener("change", handleMediaChange);
+    } else if (typeof mql.addListener === "function") {
+      mql.addListener(handleMediaChange);
+    }
     window.addEventListener("storage", handleStorageChange);
     return () => {
-      mql.removeEventListener("change", handleMediaChange);
+      if (typeof mql.removeEventListener === "function") {
+        mql.removeEventListener("change", handleMediaChange);
+      } else if (typeof mql.removeListener === "function") {
+        mql.removeListener(handleMediaChange);
+      }
       window.removeEventListener("storage", handleStorageChange);
     };
   }, []);

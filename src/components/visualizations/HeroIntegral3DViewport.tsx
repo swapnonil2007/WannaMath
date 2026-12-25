@@ -1,12 +1,17 @@
 "use client";
 
-import React, { useEffect, useRef } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import * as THREE from "three";
 import { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js";
 import {
   createDemandDrivenRenderLoop,
   type DemandDrivenRenderLoopHandle,
 } from "@/components/visualizations/primitives/demandRenderLoop";
+import {
+  attachWebGLContextListeners,
+  createSafeWebGLRenderer,
+  WebGLFallbackNotice,
+} from "@/components/visualizations/primitives/webglSafe";
 
 function disposeThreeGroupChildren(group: THREE.Group | null) {
   if (!group) return;
@@ -53,10 +58,19 @@ export function HeroIntegral3DViewport({
   const surfaceGroupRef = useRef<THREE.Group | null>(null);
   const sliceGroupRef = useRef<THREE.Group | null>(null);
   const renderLoopRef = useRef<DemandDrivenRenderLoopHandle | null>(null);
+  const [webglState, setWebglState] = useState<"ok" | "unavailable" | "lost">(
+    "ok"
+  );
 
   useEffect(() => {
     const container = mountRef.current;
     if (!container) return;
+
+    const renderer = createSafeWebGLRenderer({ antialias: true });
+    if (!renderer) {
+      setWebglState("unavailable");
+      return;
+    }
 
     const width = container.clientWidth || 520;
     const height = container.clientHeight || 360;
@@ -68,7 +82,6 @@ export function HeroIntegral3DViewport({
     const camera = new THREE.PerspectiveCamera(40, width / height, 0.1, 100);
     camera.position.set(2.35, 1.95, 2.35);
 
-    const renderer = new THREE.WebGLRenderer({ antialias: true });
     renderer.setSize(width, height);
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
     container.replaceChildren(renderer.domElement);
@@ -126,6 +139,15 @@ export function HeroIntegral3DViewport({
     });
     renderLoopRef.current = renderLoop;
 
+    const detachContextListeners = attachWebGLContextListeners(
+      renderer,
+      () => setWebglState("lost"),
+      () => {
+        setWebglState("ok");
+        renderLoop.requestRender(3);
+      }
+    );
+
     const handleResize = () => {
       const w = container.clientWidth || 520;
       const h = container.clientHeight || 360;
@@ -137,6 +159,7 @@ export function HeroIntegral3DViewport({
     window.addEventListener("resize", handleResize);
 
     return () => {
+      detachContextListeners();
       window.removeEventListener("resize", handleResize);
       renderLoop.dispose();
       renderLoopRef.current = null;
@@ -362,5 +385,18 @@ export function HeroIntegral3DViewport({
     renderLoopRef.current?.requestRender(2);
   }, [order, slicePos, evalYBounds, evalXBounds, evalF]);
 
-  return <div ref={mountRef} className="w-full h-full" />;
+  return (
+    <>
+      <div
+        ref={mountRef}
+        className={webglState === "ok" ? "w-full h-full" : "hidden"}
+      />
+      {webglState !== "ok" && (
+        <WebGLFallbackNotice
+          heightClassName="h-full min-h-[300px]"
+          contextLost={webglState === "lost"}
+        />
+      )}
+    </>
+  );
 }

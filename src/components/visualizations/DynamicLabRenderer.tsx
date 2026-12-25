@@ -1,17 +1,20 @@
 "use client";
 
 import {
-  lazy,
   Suspense,
   type ComponentType,
   type LazyExoticComponent,
 } from "react";
 import { LabLoadingSkeleton } from "@/components/visualizations/LabLoadingSkeleton";
+import { LabErrorBoundary } from "@/components/visualizations/LabErrorBoundary";
+import { lazyWithRetry } from "@/lib/lazyWithRetry";
 
 function lazyLab(
   loader: () => Promise<ComponentType>
 ): LazyExoticComponent<ComponentType> {
-  return lazy(() => loader().then((Component) => ({ default: Component })));
+  return lazyWithRetry(() =>
+    loader().then((Component) => ({ default: Component }))
+  );
 }
 
 const LAB_COMPONENTS = {
@@ -609,8 +612,10 @@ export type LabComponentName = keyof typeof LAB_COMPONENTS;
 export function DynamicLabRenderer({ name }: { name: LabComponentName }) {
   const LabComponent = LAB_COMPONENTS[name];
   return (
-    <Suspense fallback={<LabLoadingSkeleton />}>
-      <LabComponent />
-    </Suspense>
+    <LabErrorBoundary labName={name}>
+      <Suspense fallback={<LabLoadingSkeleton />}>
+        <LabComponent />
+      </Suspense>
+    </LabErrorBoundary>
   );
 }

@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useRef } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import * as THREE from "three";
 import { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js";
 import { Download, RotateCcw } from "lucide-react";
@@ -14,6 +14,11 @@ import {
   type DemandDrivenRenderLoopHandle,
 } from "./demandRenderLoop";
 import { downloadWebglDataUrlWithAttribution } from "./plotExport";
+import {
+  attachWebGLContextListeners,
+  createSafeWebGLRenderer,
+  WebGLFallbackNotice,
+} from "./webglSafe";
 
 export interface ThreeOrbitViewportProps {
   /** Height className, e.g., "h-[380px] sm:h-[430px]" */
@@ -60,6 +65,9 @@ export function ThreeOrbitViewport({
   const mountRef = useRef<HTMLDivElement | null>(null);
   const dynamicGroupRef = useRef<THREE.Group | null>(null);
   const renderLoopRef = useRef<DemandDrivenRenderLoopHandle | null>(null);
+  const [webglState, setWebglState] = useState<"ok" | "unavailable" | "lost">(
+    "ok"
+  );
   const sceneContextRef = useRef<{
     scene: THREE.Scene;
     camera: THREE.PerspectiveCamera;
@@ -70,6 +78,12 @@ export function ThreeOrbitViewport({
   useEffect(() => {
     const container = mountRef.current;
     if (!container) return;
+
+    const renderer = createSafeWebGLRenderer({ antialias: true });
+    if (!renderer) {
+      setWebglState("unavailable");
+      return;
+    }
 
     const width = container.clientWidth || 640;
     const height = container.clientHeight || 420;
@@ -84,7 +98,6 @@ export function ThreeOrbitViewport({
       cameraPosition[2]
     );
 
-    const renderer = new THREE.WebGLRenderer({ antialias: true });
     renderer.setSize(width, height);
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
     container.innerHTML = "";
@@ -124,6 +137,15 @@ export function ThreeOrbitViewport({
     });
     renderLoopRef.current = renderLoop;
 
+    const detachContextListeners = attachWebGLContextListeners(
+      renderer,
+      () => setWebglState("lost"),
+      () => {
+        setWebglState("ok");
+        renderLoop.requestRender(3);
+      }
+    );
+
     const handleResize = () => {
       if (!container) return;
       const w = container.clientWidth || 640;
@@ -141,6 +163,7 @@ export function ThreeOrbitViewport({
     resizeObserver?.observe(container);
 
     return () => {
+      detachContextListeners();
       renderLoop.dispose();
       renderLoopRef.current = null;
       window.removeEventListener("resize", handleResize);
@@ -194,40 +217,55 @@ export function ThreeOrbitViewport({
   return (
     <div className="border border-[var(--border-subtle)] bg-[#18191C] relative overflow-hidden">
       {/* Top Overlay Header */}
-      <div className="absolute top-2 left-2 right-2 sm:top-3 sm:left-3 sm:right-3 z-10 flex flex-wrap items-center justify-between gap-1.5 sm:gap-2 pointer-events-none">
-        <div className="px-2 py-0.5 sm:px-2.5 sm:py-1 bg-[#1E1F22]/90 border border-[#383B43] text-[11px] sm:text-xs font-tabular-mono text-[#FFFBE4] flex flex-wrap items-center gap-1.5 sm:gap-2.5 min-w-0 max-w-full">
-          <span className="min-w-0 break-words">{titleBadge}</span>
-          <span className="text-[#8D9FCE]">x</span>
-          <span className="text-[#96B898]">y</span>
-          <span className="text-[#28B7B8]">z</span>
-        </div>
+      {webglState === "ok" && (
+        <div className="absolute top-2 left-2 right-2 sm:top-3 sm:left-3 sm:right-3 z-10 flex flex-wrap items-center justify-between gap-1.5 sm:gap-2 pointer-events-none">
+          <div className="px-2 py-0.5 sm:px-2.5 sm:py-1 bg-[#1E1F22]/90 border border-[#383B43] text-[11px] sm:text-xs font-tabular-mono text-[#FFFBE4] flex flex-wrap items-center gap-1.5 sm:gap-2.5 min-w-0 max-w-full">
+            <span className="min-w-0 break-words">{titleBadge}</span>
+            <span className="text-[#8D9FCE]">x</span>
+            <span className="text-[#96B898]">y</span>
+            <span className="text-[#28B7B8]">z</span>
+          </div>
 
-        <div className="flex flex-wrap items-center gap-1.5 sm:gap-2 pointer-events-auto max-w-full">
-          {headerRightSlot}
-          <button
-            type="button"
-            onClick={handleExportPng}
-            aria-label="Export 3D plot as PNG"
-            className="print-hide px-2 py-0.5 sm:px-2.5 sm:py-1 bg-[#1E1F22]/90 border border-[#383B43] hover:border-[#28B7B8] text-[11px] sm:text-xs font-tabular-mono text-[#C9C5B5] hover:text-[#FFFBE4] flex items-center gap-1 cursor-pointer shrink-0"
-            title="Export 3D viewport as PNG"
-          >
-            <Download className="w-3 h-3 text-[#28B7B8]" aria-hidden="true" />
-            <span>PNG</span>
-          </button>
-          <button
-            type="button"
-            onClick={handleResetCamera}
-            className="print-hide px-2 py-0.5 sm:px-2.5 sm:py-1 bg-[#1E1F22]/90 border border-[#383B43] hover:border-[#8D9FCE] text-[11px] sm:text-xs font-tabular-mono text-[#C9C5B5] hover:text-[#FFFBE4] flex items-center gap-1 cursor-pointer shrink-0"
-            title="Reset 3D camera orientation"
-          >
-            <RotateCcw className="w-3 h-3" aria-hidden="true" />
-            <span>Reset View</span>
-          </button>
+          <div className="flex flex-wrap items-center gap-1.5 sm:gap-2 pointer-events-auto max-w-full">
+            {headerRightSlot}
+            <button
+              type="button"
+              onClick={handleExportPng}
+              aria-label="Export 3D plot as PNG"
+              className="print-hide px-2 py-0.5 sm:px-2.5 sm:py-1 bg-[#1E1F22]/90 border border-[#383B43] hover:border-[#28B7B8] text-[11px] sm:text-xs font-tabular-mono text-[#C9C5B5] hover:text-[#FFFBE4] flex items-center gap-1 cursor-pointer shrink-0"
+              title="Export 3D viewport as PNG"
+            >
+              <Download className="w-3 h-3 text-[#28B7B8]" aria-hidden="true" />
+              <span>PNG</span>
+            </button>
+            <button
+              type="button"
+              onClick={handleResetCamera}
+              className="print-hide px-2 py-0.5 sm:px-2.5 sm:py-1 bg-[#1E1F22]/90 border border-[#383B43] hover:border-[#8D9FCE] text-[11px] sm:text-xs font-tabular-mono text-[#C9C5B5] hover:text-[#FFFBE4] flex items-center gap-1 cursor-pointer shrink-0"
+              title="Reset 3D camera orientation"
+            >
+              <RotateCcw className="w-3 h-3" aria-hidden="true" />
+              <span>Reset View</span>
+            </button>
+          </div>
         </div>
-      </div>
+      )}
 
       {/* WebGL Canvas Mount */}
-      <div ref={mountRef} className={`w-full ${heightClassName} cursor-grab active:cursor-grabbing`} />
+      <div
+        ref={mountRef}
+        className={
+          webglState === "ok"
+            ? `w-full ${heightClassName} cursor-grab active:cursor-grabbing`
+            : "hidden"
+        }
+      />
+      {webglState !== "ok" && (
+        <WebGLFallbackNotice
+          heightClassName={heightClassName}
+          contextLost={webglState === "lost"}
+        />
+      )}
 
       {/* Bottom Telemetry Strip */}
       {footerSlot && (

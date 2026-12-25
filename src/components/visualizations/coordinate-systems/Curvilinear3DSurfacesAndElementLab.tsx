@@ -19,6 +19,11 @@ import {
 } from "@/components/math/UnifiedMathFormulaBar";
 import { compileMathExpression } from "@/lib/mathParser";
 import {
+  attachWebGLContextListeners,
+  createSafeWebGLRenderer,
+  WebGLFallbackNotice,
+} from "@/components/visualizations/primitives/webglSafe";
+import {
   createDemandDrivenRenderLoop,
   type DemandDrivenRenderLoopHandle,
 } from "@/components/visualizations/primitives";
@@ -121,6 +126,9 @@ const REGION_PRESETS: CurvilinearRegionPreset[] = [
 export function Curvilinear3DSurfacesAndElementLab() {
   const mountRef = useRef<HTMLDivElement | null>(null);
   const renderLoopRef = useRef<DemandDrivenRenderLoopHandle | null>(null);
+  const [webglState, setWebglState] = useState<"ok" | "unavailable" | "lost">(
+    "ok"
+  );
   const sceneRefs = useRef<{
     surfacesGroup: THREE.Group;
     wedgeGroup: THREE.Group;
@@ -450,6 +458,12 @@ export function Curvilinear3DSurfacesAndElementLab() {
     const container = mountRef.current;
     if (!container) return;
 
+    const renderer = createSafeWebGLRenderer({ antialias: true });
+    if (!renderer) {
+      setWebglState("unavailable");
+      return;
+    }
+
     const width = container.clientWidth || 560;
     const height = container.clientHeight || 350;
 
@@ -460,7 +474,6 @@ export function Curvilinear3DSurfacesAndElementLab() {
     const camera = new THREE.PerspectiveCamera(40, width / height, 0.1, 100);
     camera.position.set(2.65, 2.15, 2.65);
 
-    const renderer = new THREE.WebGLRenderer({ antialias: true });
     renderer.setSize(width, height);
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
     container.innerHTML = "";
@@ -523,6 +536,15 @@ export function Curvilinear3DSurfacesAndElementLab() {
     renderLoopRef.current = renderLoop;
     renderLoop.requestRender(3);
 
+    const detachContextListeners = attachWebGLContextListeners(
+      renderer,
+      () => setWebglState("lost"),
+      () => {
+        setWebglState("ok");
+        renderLoop.requestRender(3);
+      }
+    );
+
     const handleResize = () => {
       if (!container) return;
       const w = container.clientWidth || 560;
@@ -535,6 +557,7 @@ export function Curvilinear3DSurfacesAndElementLab() {
     window.addEventListener("resize", handleResize);
 
     return () => {
+      detachContextListeners();
       window.removeEventListener("resize", handleResize);
       renderLoop.dispose();
       renderLoopRef.current = null;
@@ -1355,7 +1378,18 @@ export function Curvilinear3DSurfacesAndElementLab() {
             </button>
           </div>
 
-          <div ref={mountRef} className="w-full h-[350px] cursor-grab" />
+          <div
+            ref={mountRef}
+            className={
+              webglState === "ok" ? "w-full h-[350px] cursor-grab" : "hidden"
+            }
+          />
+          {webglState !== "ok" && (
+            <WebGLFallbackNotice
+              heightClassName="h-[350px]"
+              contextLost={webglState === "lost"}
+            />
+          )}
 
           {/* Surface Visibility Toggles Bar */}
           <figcaption className="px-3.5 py-2.5 border-t border-[#383B43] bg-[#25272C] flex flex-wrap items-center justify-between gap-2 text-xs font-tabular-mono text-[#CCC8B8]">

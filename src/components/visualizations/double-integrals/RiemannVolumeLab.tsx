@@ -15,6 +15,11 @@ import {
   type DemandDrivenRenderLoopHandle,
 } from "@/components/visualizations/primitives/demandRenderLoop";
 import {
+  attachWebGLContextListeners,
+  createSafeWebGLRenderer,
+  WebGLFallbackNotice,
+} from "@/components/visualizations/primitives/webglSafe";
+import {
   LabShareExportBar,
   parseParamEnum,
   parseParamInt,
@@ -156,6 +161,9 @@ export function RiemannVolumeLab() {
   const prismGroupRef = useRef<THREE.Group | null>(null);
   const surfaceGroupRef = useRef<THREE.Group | null>(null);
   const renderLoopRef = useRef<DemandDrivenRenderLoopHandle | null>(null);
+  const [webglState, setWebglState] = useState<"ok" | "unavailable" | "lost">(
+    "ok"
+  );
 
   const [surfaceId, setSurfaceId] = useState<SurfaceId>("paraboloid");
   const [surfaceExpr, setSurfaceExpr] = useState<string>(
@@ -392,6 +400,12 @@ export function RiemannVolumeLab() {
     const container = mountRef.current;
     if (!container) return;
 
+    const renderer = createSafeWebGLRenderer({ antialias: true });
+    if (!renderer) {
+      setWebglState("unavailable");
+      return;
+    }
+
     const width = container.clientWidth || 560;
     const height = container.clientHeight || 350;
 
@@ -401,7 +415,6 @@ export function RiemannVolumeLab() {
     const camera = new THREE.PerspectiveCamera(40, width / height, 0.1, 100);
     camera.position.set(2.85, 2.45, 2.85);
 
-    const renderer = new THREE.WebGLRenderer({ antialias: true });
     renderer.setSize(width, height);
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
     container.innerHTML = "";
@@ -457,6 +470,15 @@ export function RiemannVolumeLab() {
     });
     renderLoopRef.current = renderLoop;
 
+    const detachContextListeners = attachWebGLContextListeners(
+      renderer,
+      () => setWebglState("lost"),
+      () => {
+        setWebglState("ok");
+        renderLoop.requestRender(3);
+      }
+    );
+
     const handleResize = () => {
       if (!container) return;
       const w = container.clientWidth || 560;
@@ -469,6 +491,7 @@ export function RiemannVolumeLab() {
     window.addEventListener("resize", handleResize);
 
     return () => {
+      detachContextListeners();
       window.removeEventListener("resize", handleResize);
       renderLoop.dispose();
       renderLoopRef.current = null;
@@ -928,7 +951,18 @@ export function RiemannVolumeLab() {
             <span className="text-[#28B7B8]">z</span>
           </div>
 
-          <div ref={mountRef} className="w-full h-[350px] cursor-grab" />
+          <div
+            ref={mountRef}
+            className={
+              webglState === "ok" ? "w-full h-[350px] cursor-grab" : "hidden"
+            }
+          />
+          {webglState !== "ok" && (
+            <WebGLFallbackNotice
+              heightClassName="h-[350px]"
+              contextLost={webglState === "lost"}
+            />
+          )}
 
           <figcaption className="px-3.5 py-2.5 border-t border-[#383B43] bg-[#25272C] flex flex-wrap items-center justify-between gap-2 text-xs font-tabular-mono text-[#CCC8B8]">
             <span>

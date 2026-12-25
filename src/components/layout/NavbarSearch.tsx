@@ -89,12 +89,22 @@ export function NavbarSearch({
       const dlg = dialogRef.current;
       if (!dlg) return;
 
-      if (typeof dlg.showPopover === "function") {
-        if (!dlg.matches(":popover-open")) {
-          dlg.showPopover();
+      try {
+        if (typeof dlg.showPopover === "function") {
+          if (!dlg.matches(":popover-open")) {
+            dlg.showPopover();
+          }
+        } else if (!dlg.open) {
+          dlg.show();
         }
-      } else if (!dlg.open) {
-        dlg.show();
+      } catch {
+        try {
+          if (!dlg.open) {
+            dlg.show();
+          }
+        } catch {
+          // ignore unsupported dialog/popover errors on restricted WebViews
+        }
       }
 
       setIsOpen(true);
@@ -115,12 +125,22 @@ export function NavbarSearch({
     const dlg = dialogRef.current;
     if (!dlg) return;
 
-    if (typeof dlg.hidePopover === "function") {
-      if (dlg.matches(":popover-open")) {
-        dlg.hidePopover();
+    try {
+      if (typeof dlg.hidePopover === "function") {
+        if (dlg.matches(":popover-open")) {
+          dlg.hidePopover();
+        }
+      } else if (dlg.open) {
+        dlg.close();
       }
-    } else if (dlg.open) {
-      dlg.close();
+    } catch {
+      try {
+        if (dlg.open) {
+          dlg.close();
+        }
+      } catch {
+        // ignore unsupported dialog/popover errors on restricted WebViews
+      }
     }
     setIsOpen(false);
   }, [clearCloseTimer]);

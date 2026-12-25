@@ -1,9 +1,11 @@
 "use client";
 
-import { lazy, Suspense } from "react";
+import { Suspense } from "react";
 import { LabLoadingSkeleton } from "@/components/visualizations/LabLoadingSkeleton";
+import { LabErrorBoundary } from "@/components/visualizations/LabErrorBoundary";
+import { lazyWithRetry } from "@/lib/lazyWithRetry";
 
-const HeroIntegralPreview = lazy(() =>
+const HeroIntegralPreview = lazyWithRetry(() =>
   import("@/components/visualizations/HeroIntegralPreview").then((mod) => ({
     default: mod.HeroIntegralPreview,
   }))
@@ -11,15 +13,20 @@ const HeroIntegralPreview = lazy(() =>
 
 export function HeroIntegralPreviewLoader() {
   return (
-    <Suspense
-      fallback={
-        <LabLoadingSkeleton
-          title="2D/3D Riemann Preview"
-          heightClass="min-h-[540px]"
-        />
-      }
+    <LabErrorBoundary
+      labName="2D/3D Riemann Preview"
+      minHeightClass="min-h-[420px]"
     >
-      <HeroIntegralPreview />
-    </Suspense>
+      <Suspense
+        fallback={
+          <LabLoadingSkeleton
+            title="2D/3D Riemann Preview"
+            heightClass="min-h-[540px]"
+          />
+        }
+      >
+        <HeroIntegralPreview />
+      </Suspense>
+    </LabErrorBoundary>
   );
 }
