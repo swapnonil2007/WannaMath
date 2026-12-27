@@ -63,7 +63,7 @@ On-page SEO/GEO makes Wanna Math machine-readable and eligible; **off-page entit
    - Verify `https://wannamath.app` in **Bing Webmaster Tools** (feeds Bing + **ChatGPT Search** + Copilot) and run `node scripts/submit-indexnow.mjs` after each production deployment.
 2. **GitHub & Creator Entity Consistency:**
    - Set the GitHub repository Homepage URL to `https://wannamath.app` and add repository topics: `math-visualization`, `interactive-mathematics`, `calculus`, `linear-algebra`, `multivariable-calculus`, `differential-equations`, `statistics`, `threejs`, `katex`, `open-source-textbook`.
-   - Keep `sameAs` links aligned across GitHub, LinkedIn, `spotmybusiness.in`, and Schema.org `Person`/`EducationalOrganization`.
+   - Keep `sameAs` links aligned across GitHub and Schema.org `Person`/`EducationalOrganization`.
 3. **High-Trust STEM Directories & Community Launches:**
    - Submit Wanna Math to **[Explorable Explanations (`explorabl.es`)](https://explorabl.es/)** and relevant curated GitHub lists (`awesome-math`, `awesome-visualization`, `awesome-education`).
    - Share authentic deep-dive demos (linking direct flagship chapters + `/visualizations`) on **Hacker News (`Show HN`)**, **`r/learnmath`**, **`r/math`**, **`r/statistics`**, **`r/EngineeringStudents`**, and **`r/dataisbeautiful`**.

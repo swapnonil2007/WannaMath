@@ -11,7 +11,6 @@ import {
 } from "lucide-react";
 import { getAdaptiveAccentInk } from "@/lib/accentInk";
 import { stripMathDelimiters } from "@/lib/mathText";
-import { Doodle } from "@/components/doodles/Doodle";
 import type { TocVolumeItem } from "@/registry/types";
 
 export function StatisticsSidebar({ volume }: { volume: TocVolumeItem }) {
@@ -62,11 +61,6 @@ export function StatisticsSidebar({ volume }: { volume: TocVolumeItem }) {
     }
   };
 
-  const totalChapters = volume.modules.reduce(
-    (sum, mod) => sum + mod.chapters.length,
-    0
-  );
-
   return (
     <>
       <button
@@ -97,23 +91,10 @@ export function StatisticsSidebar({ volume }: { volume: TocVolumeItem }) {
         >
           {/* Drawer Header */}
           <div className="p-4 border-b border-[var(--border-subtle)] bg-[var(--bg-canvas)] flex items-center justify-between gap-3">
-            <div className="flex items-center gap-3 min-w-0">
-              <div className="min-w-0">
-                <span className="text-[10px] font-tabular-mono uppercase tracking-wider text-[var(--math-ink-x)] block">
-                  Browse {volume.modules.length} Modules • {totalChapters} Chapters
-                </span>
-                <h2 className="font-math-serif text-lg font-semibold text-[var(--text-primary)]">
-                  Statistics &amp; Inference (S.1–S.{volume.modules.length})
-                </h2>
-              </div>
-              <Doodle
-                id="dice"
-                maxWidth={44}
-                maxHeight={30}
-                lowPriority
-                showWhisper={false}
-                className="hidden min-[380px]:inline-flex"
-              />
+            <div className="min-w-0">
+              <h2 className="font-math-serif text-lg font-semibold text-[var(--text-primary)]">
+                Statistics (Vol. S)
+              </h2>
             </div>
 
             <button
@@ -253,13 +234,13 @@ export function StatisticsSidebar({ volume }: { volume: TocVolumeItem }) {
           </nav>
 
           {/* Drawer Footer */}
-          <div className="p-3.5 border-t border-[var(--border-subtle)] bg-[var(--bg-canvas)] flex flex-wrap items-center justify-between gap-2 text-xs font-tabular-mono">
-            <span className="min-w-0 text-[var(--text-muted)]">
-              {volume.modules.length} Modules • {totalChapters} Chapters
+          <div className="p-3.5 border-t border-[var(--border-subtle)] bg-[var(--bg-canvas)] flex flex-wrap items-center justify-between gap-2 text-xs">
+            <span className="font-tabular-mono text-[var(--text-muted)]">
+              Modules S.1–S.{volume.modules.length}
             </span>
             <SafeLink
               href={`/${volume.slug}`}
-              className="shrink-0 text-[var(--math-ink-x)] hover:underline"
+              className="shrink-0 font-sans font-medium text-[var(--math-ink-x)] hover:underline underline-offset-4"
             >
               Statistics Index →
             </SafeLink>

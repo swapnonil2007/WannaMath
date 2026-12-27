@@ -9,7 +9,7 @@ export const VOL_STATISTICS: VolumeMetadata = {
   accentToken: "--math-var-x",
   accentHex: "#8D9FCE",
   description:
-    "A complete first-principles journey through probability and statistics: from exploratory data analysis, Kolmogorov axioms, Bayes' theorem, and mixed random variables through special discrete/continuous laws, reliability, transformations, joint and bivariate normal distributions, sampling distributions, estimation, hypothesis testing, ANOVA, regression, and Bayesian updating.",
+    "Exploratory data analysis, probability laws, sampling distributions, confidence intervals, hypothesis testing, ANOVA, and regression.",
   engineeringApplications: [
     "Exploratory Data Analysis (EDA), Quality Control & Anomaly Detection",
     "Reliability Engineering, Hazard Modeling & Sensor Noise Transformations",
@@ -137,7 +137,7 @@ export const VOL_STATISTICS: VolumeMetadata = {
         {
           id: "S.1.3",
           slug: "dispersion-variance-iqr-boxplots",
-          title: "Spread, Variance ($n - 1$ Bessel's Correction), Boxplots & Skewness",
+          title: "Spread, Variance (n − 1 Bessel's Correction), Boxplots & Skewness",
           subtitle:
             "Measure consistency and risk with deviation squares, interquartile boxplots, and a live sampling simulator proving why sample variance divides by n − 1.",
           status: "published",
@@ -376,7 +376,7 @@ export const VOL_STATISTICS: VolumeMetadata = {
         {
           id: "S.3.2",
           slug: "expectation-moments-mgf-chebyshev",
-          title: "Expectation, Moments, MGFs ($M_X(t)$), Quantiles & Chebyshev's Inequality",
+          title: "Expectation, Moments, MGFs (Mₓ(t)), Quantiles & Chebyshev's Inequality",
           subtitle:
             "Generate every finite moment from derivatives of $M_X(t)$ at zero, bound unknown tails with Chebyshev's inequality, and meet Cauchy's missing moments.",
           status: "published",
@@ -551,7 +551,7 @@ export const VOL_STATISTICS: VolumeMetadata = {
         {
           id: "S.4.3",
           slug: "normal-distribution-z-scores-qq-plots",
-          title: "The Normal Distribution, $Z$-Scores, 68–95–99.7 Rule & Q-Q Diagnostics",
+          title: "The Normal Distribution, Z-Scores, 68–95–99.7 Rule & Q-Q Diagnostics",
           subtitle:
             "Turn any Normal measurement into unitless standard deviations from the mean—and learn to spot fat tails or skew on a Q-Q plot.",
           status: "published",
@@ -605,7 +605,7 @@ export const VOL_STATISTICS: VolumeMetadata = {
         {
           id: "S.4.4",
           slug: "system-reliability-series-parallel",
-          title: "Reliability Engineering: Survival, Hazard Rate, Series, Parallel & $k$-out-of-$n$ Systems",
+          title: "Reliability Engineering: Survival, Hazard Rate, Series, Parallel & k-out-of-n Systems",
           subtitle:
             "Compute system survival $R_{\\text{sys}}(t)$, hazard rates, and Mean Time To Failure across series chains, parallel backups, and $k$-out-of-$n$ voting arrays.",
           status: "published",
@@ -670,7 +670,7 @@ export const VOL_STATISTICS: VolumeMetadata = {
         {
           id: "S.5.1",
           slug: "distribution-of-function-cdf-jacobian",
-          title: "Distribution of $Y = g(X)$: CDF Method, Monotone & Many-to-One Branch Transformations",
+          title: "Distribution of Y = g(X): CDF Method, Monotone & Many-to-One Branch Transformations",
           subtitle:
             "Follow how stretching, folding, and flat plateaus in $y = g(x)$ reshape probability density—and sum across every preimage branch $g(x_i) = y$.",
           status: "published",
@@ -965,7 +965,7 @@ export const VOL_STATISTICS: VolumeMetadata = {
         {
           id: "S.7.1",
           slug: "bivariate-jacobian-transformations",
-          title: "2D Random-Vector Jacobian Transformations $(U, V) = g(X, Y)$",
+          title: "2D Random-Vector Jacobian Transformations (U, V) = g(X, Y)",
           subtitle:
             "See the Jacobian determinant $|\\det \\partial(x,y)/\\partial(u,v)|$ as the exact area-stretching ratio warping $(X,Y)$ patches into $(U,V)$.",
           status: "published",
@@ -1138,7 +1138,7 @@ export const VOL_STATISTICS: VolumeMetadata = {
         {
           id: "S.8.2",
           slug: "normal-sampling-distributions-t-chi2-f",
-          title: "Normal Sampling Laws: $\\bar{X} \\perp S^2$, $(n-1)S^2/\\sigma^2 \\sim \\chi^2_{n-1}$, Student's $t$, $\\chi^2$ & Fisher's $F$",
+          title: "Normal Sampling Laws: X̄ ⊥ S², (n − 1)S²/σ² ~ χ²ₙ₋₁, Student's t, χ² & Fisher's F",
           subtitle:
             "See how Cochran's theorem makes $\\bar{X}$ and $S^2$ independent in Normal samples—generating exact $\\chi^2$, Student's $t$, and Fisher's $F$ sampling laws.",
           status: "published",
@@ -1257,7 +1257,7 @@ export const VOL_STATISTICS: VolumeMetadata = {
         {
           id: "S.9.2",
           slug: "normal-confidence-intervals-means-variances",
-          title: "1-Sample & 2-Sample Normal Confidence Intervals: Means ($\\mu$, $\\mu_1-\\mu_2$) & Variances ($\\sigma^2$, $\\sigma_1^2/\\sigma_2^2$)",
+          title: "1-Sample & 2-Sample Normal Confidence Intervals: Means (μ, μ₁ − μ₂) & Variances (σ², σ₁²/σ₂²)",
           subtitle:
             "Simulate 100 repeated intervals for 1-sample and 2-sample means and asymmetric $\\chi^2$/$F$ variance intervals—watching intervals dance around fixed truth.",
           status: "published",
@@ -1430,7 +1430,7 @@ export const VOL_STATISTICS: VolumeMetadata = {
         {
           id: "S.10.2",
           slug: "normal-mean-tests-one-two-sample",
-          title: "1-Sample & 2-Sample Normal Mean Tests: $Z$, Student's $t$, Paired $t$ & Welch's $t$",
+          title: "1-Sample & 2-Sample Normal Mean Tests: Z, Student's t, Paired t & Welch's t",
           subtitle:
             "Compare 1-sample $Z$ vs. $t$ tests, watch paired differences cancel baseline noise, and see why Welch's unpooled $t$-test outperforms fragile variance pooling.",
           status: "published",
@@ -1484,7 +1484,7 @@ export const VOL_STATISTICS: VolumeMetadata = {
         {
           id: "S.10.3",
           slug: "variance-and-proportion-hypothesis-tests",
-          title: "1- & 2-Sample Variance Tests ($\\chi^2$, $F$) & Proportion $Z$-Tests",
+          title: "1- & 2-Sample Variance Tests (χ², F) & Proportion Z-Tests",
           subtitle:
             "Test precision specs with $\\chi^2 = (n-1)s^2/\\sigma_0^2$, compare two process variances with $F = s_1^2/s_2^2$, and run 1- and 2-sample pooled proportion $Z$-tests.",
           status: "published",
@@ -1656,7 +1656,7 @@ export const VOL_STATISTICS: VolumeMetadata = {
         {
           id: "S.11.1",
           slug: "correlation-ols-linear-regression",
-          title: "Correlation ($r$), OLS Linear Regression, $R^2$ & Anscombe's Quartet",
+          title: "Correlation (r), OLS Linear Regression, R² & Anscombe's Quartet",
           subtitle:
             "Draw literal squared residuals to see what Least Squares minimizes—and load Anscombe's Quartet to prove why summary numbers never replace plotting.",
           status: "published",
@@ -1764,7 +1764,7 @@ export const VOL_STATISTICS: VolumeMetadata = {
         {
           id: "S.11.3",
           slug: "bayesian-updating-bootstrap-mcmc",
-          title: "Bayesian Conjugate Updating (Prior $\\to$ Posterior) & Bootstrap Resampling",
+          title: "Bayesian Conjugate Updating (Prior → Posterior) & Bootstrap Resampling",
           subtitle:
             "Watch prior beliefs update smoothly into posteriors as new data arrives—and compute confidence intervals on messy data via computer resampling.",
           status: "published",

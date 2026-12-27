@@ -3,7 +3,6 @@
 import React, { useCallback, useEffect, useId, useMemo, useRef, useState } from "react";
 import { SafeLink } from "@/components/navigation/SafeLink";
 import {
-  ArrowLeft,
   ArrowRight,
   FileText,
   Pause,
@@ -20,7 +19,6 @@ interface AdventureStopMeta {
   id: AdventureStopId;
   number: string;
   shortTitle: string;
-  teaser: string;
   accentHex: string;
   headline: string;
   subtitle: string;
@@ -29,43 +27,39 @@ interface AdventureStopMeta {
 const ADVENTURE_STOPS: AdventureStopMeta[] = [
   {
     id: "limits",
-    number: "01",
+    number: "1.",
     shortTitle: "Limits",
-    teaser: "Sneaking up on 0/0",
     accentHex: "#8D9FCE",
-    headline: "Watch Left & Right Probes Converge on a Missing Point",
+    headline: "Left and Right Approach Near a Discontinuity",
     subtitle:
-      "Even when a function breaks at x = a, sneaking up from both sides reveals the hidden height.",
+      "Even when a function is undefined at x = a, approaching from both sides shows whether the limit exists.",
   },
   {
     id: "derivatives",
-    number: "02",
+    number: "2.",
     shortTitle: "Derivatives",
-    teaser: "Secant snapping to tangent",
     accentHex: "#D35323",
-    headline: "Collapse Step Size h to Turn Average Change Into Instant Speed",
+    headline: "Secant Slope Approaching the Tangent",
     subtitle:
-      "Slide h toward zero and watch the orange secant cord lock onto the green tangent line.",
+      "Decrease the step size h toward zero to see the average rate of change converge to f'(x₀).",
   },
   {
     id: "integrals",
-    number: "03",
-    shortTitle: "Integrals",
-    teaser: "Slices becoming smooth area",
+    number: "3.",
+    shortTitle: "Riemann Sums",
     accentHex: "#029091",
-    headline: "Refine Discrete Rectangles Until Error Vanishes Into Exact Area",
+    headline: "Riemann Sums Approximating Definite Area",
     subtitle:
-      "Compare Left, Midpoint, and Right sampling as slices N multiply under the curve.",
+      "Compare Left, Midpoint, and Right rectangles as the number of partitions N increases.",
   },
   {
     id: "statistics",
-    number: "04",
-    shortTitle: "Chance & Waves",
-    teaser: "Order from randomness (CLT)",
+    number: "4.",
+    shortTitle: "Central Limit Theorem",
     accentHex: "#D5658B",
-    headline: "Draw Uniform Chaos and Watch the Bell Curve Emerge Automatically",
+    headline: "Distribution of Sample Means from Uniform Draws",
     subtitle:
-      "Even flat uniform rolls turn into a tight Gaussian peak as soon as you average n draws together.",
+      "Average n independent uniform draws and observe the histogram tighten around the normal curve.",
   },
 ];
 
@@ -283,7 +277,7 @@ const INT_PRESETS: Record<IntPresetId, IntPreset> = {
   },
   exp: {
     id: "exp",
-    label: "Growth Curve 0.6e^{0.45x}",
+    label: "Growth Curve 0.6e⁰·⁴⁵ˣ",
     a: 0,
     b: 3,
     yMax: 2.6,
@@ -564,22 +558,15 @@ export function MathAdventureDemo() {
 
   const activeIndex = ADVENTURE_STOPS.findIndex((s) => s.id === activeStop);
   const stopMeta = ADVENTURE_STOPS[activeIndex];
-  const prevStop = activeIndex > 0 ? ADVENTURE_STOPS[activeIndex - 1] : null;
-  const nextStop =
-    activeIndex < ADVENTURE_STOPS.length - 1
-      ? ADVENTURE_STOPS[activeIndex + 1]
-      : null;
-
-  const activeAccentInk = getAdaptiveAccentInk(stopMeta.accentHex);
 
   return (
     <div className="border border-[var(--border-strong)] bg-[var(--bg-panel)]">
-      {/* Top Row: Semantic Single-Row Horizontally Scrollable Adventure Stepper */}
-      <div className="border-b border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-3 pt-2.5">
+      {/* Top Row: Clean 4-Tab Bar */}
+      <div className="border-b border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-3 pt-2">
         <div
           role="tablist"
-          aria-label="Math adventure stops"
-          className="flex flex-nowrap overflow-x-auto gap-1.5 pb-0.5"
+          aria-label="Interactive math sandbox tabs"
+          className="flex flex-nowrap overflow-x-auto gap-1"
         >
           {ADVENTURE_STOPS.map((stop, idx) => {
             const isSelected = stop.id === activeStop;
@@ -597,34 +584,22 @@ export function MathAdventureDemo() {
                 tabIndex={isSelected ? 0 : -1}
                 onClick={() => switchStop(stop.id)}
                 onKeyDown={(e) => handleTabKeyDown(e, idx)}
-                className={`flex-none px-3.5 py-2 text-left border border-b-[3px] transition-colors cursor-pointer flex items-center gap-2.5 ${
+                className={`flex-none px-3.5 py-2 text-left border border-b-2 transition-colors cursor-pointer inline-flex items-center gap-2 whitespace-nowrap text-xs sm:text-sm font-sans ${
                   isSelected
-                    ? "border-[var(--border-strong)] bg-[var(--bg-panel)] text-[var(--text-primary)]"
-                    : "border-transparent border-b-transparent bg-transparent text-[var(--text-secondary)] hover:bg-[var(--bg-panel)] hover:text-[var(--text-primary)]"
+                    ? "border-[var(--border-strong)] bg-[var(--bg-panel)] text-[var(--text-primary)] font-semibold"
+                    : "border-transparent bg-transparent text-[var(--text-secondary)] hover:bg-[var(--bg-panel)] hover:text-[var(--text-primary)] font-medium"
                 }`}
                 style={{
                   borderBottomColor: isSelected ? stop.accentHex : "transparent",
                 }}
               >
                 <span
-                  className="w-2.5 h-2.5 shrink-0 inline-block"
-                  style={{ backgroundColor: stop.accentHex }}
-                  aria-hidden="true"
-                />
-                <span className="flex flex-col leading-tight">
-                  <span className="text-xs font-sans font-semibold whitespace-nowrap">
-                    <span
-                      className="font-tabular-mono mr-1.5"
-                      style={{ color: isSelected ? tabInk : undefined }}
-                    >
-                      {stop.number}
-                    </span>
-                    {stop.shortTitle}
-                  </span>
-                  <span className="text-[11px] font-sans text-[var(--text-muted)] whitespace-nowrap hidden sm:inline">
-                    {stop.teaser}
-                  </span>
+                  className="font-tabular-mono text-xs"
+                  style={{ color: isSelected ? tabInk : undefined }}
+                >
+                  {stop.number}
                 </span>
+                <span>{stop.shortTitle}</span>
               </button>
             );
           })}
@@ -638,22 +613,14 @@ export function MathAdventureDemo() {
         tabIndex={0}
         className="p-4 sm:p-5 space-y-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--math-ink-x)]"
       >
-        {/* Stop Headline & Contextual Summary */}
-        <div className="flex flex-wrap items-start justify-between gap-3 border-b border-[var(--border-subtle)] pb-3">
-          <div className="space-y-1 max-w-2xl min-w-0">
-            <span
-              className="text-[11px] font-tabular-mono uppercase tracking-wider font-semibold block"
-              style={{ color: activeAccentInk }}
-            >
-              STOP {stopMeta.number} OF 04 · INTERACTIVE DEMO
-            </span>
-            <h3 className="font-math-serif text-xl sm:text-2xl font-semibold text-[var(--text-primary)]">
-              {stopMeta.headline}
-            </h3>
-            <p className="font-math-serif text-sm text-[var(--text-secondary)]">
-              {stopMeta.subtitle}
-            </p>
-          </div>
+        {/* Panel Headline & Summary */}
+        <div className="border-b border-[var(--border-subtle)] pb-3 space-y-1 max-w-2xl">
+          <h3 className="font-math-serif text-xl sm:text-2xl font-semibold text-[var(--text-primary)]">
+            {stopMeta.headline}
+          </h3>
+          <p className="font-math-serif text-sm text-[var(--text-secondary)]">
+            {stopMeta.subtitle}
+          </p>
         </div>
 
         {/* ================================================================ */}
@@ -853,8 +820,8 @@ export function MathAdventureDemo() {
               <div className="space-y-3">
                 {/* Presets */}
                 <div className="space-y-1.5">
-                  <span className="text-[11px] font-tabular-mono uppercase tracking-wider text-[var(--text-muted)] block">
-                    Pick a Scenario
+                  <span className="text-xs font-sans font-medium text-[var(--text-secondary)] block">
+                    Scenario
                   </span>
                   <div className="flex flex-wrap gap-1.5">
                     {(Object.values(LIMIT_PRESETS) as LimitPreset[]).map((p) => {
@@ -946,7 +913,7 @@ export function MathAdventureDemo() {
                 {/* Telemetry Readout */}
                 <div className="grid grid-cols-1 min-[360px]:grid-cols-3 gap-2">
                   <div className="min-w-0 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-2">
-                    <span className="text-[10px] font-tabular-mono uppercase text-[var(--text-muted)] block">
+                    <span className="text-[11px] font-sans text-[var(--text-muted)] block">
                       Left f(a−δ)
                     </span>
                     <span className="text-sm font-tabular-mono font-semibold text-[var(--math-ink-x)]">
@@ -954,7 +921,7 @@ export function MathAdventureDemo() {
                     </span>
                   </div>
                   <div className="min-w-0 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-2">
-                    <span className="text-[10px] font-tabular-mono uppercase text-[var(--text-muted)] block">
+                    <span className="text-[11px] font-sans text-[var(--text-muted)] block">
                       Right f(a+δ)
                     </span>
                     <span className="text-sm font-tabular-mono font-semibold text-[var(--math-ink-sweep)]">
@@ -962,8 +929,8 @@ export function MathAdventureDemo() {
                     </span>
                   </div>
                   <div className="min-w-0 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-2">
-                    <span className="text-[10px] font-tabular-mono uppercase text-[var(--text-muted)] block">
-                      True Limit L
+                    <span className="text-[11px] font-sans text-[var(--text-muted)] block">
+                      True limit L
                     </span>
                     <span
                       className="text-sm font-tabular-mono font-semibold"
@@ -1164,8 +1131,8 @@ export function MathAdventureDemo() {
             <div className="lg:col-span-5 min-w-0 flex flex-col justify-between gap-3">
               <div className="space-y-3">
                 <div className="space-y-1.5">
-                  <span className="text-[11px] font-tabular-mono uppercase tracking-wider text-[var(--text-muted)] block">
-                    Pick a Curve
+                  <span className="text-xs font-sans font-medium text-[var(--text-secondary)] block">
+                    Function
                   </span>
                   <div className="flex flex-wrap gap-1.5">
                     {(Object.values(DERIV_PRESETS) as DerivPreset[]).map((p) => {
@@ -1284,15 +1251,15 @@ export function MathAdventureDemo() {
 
                 <div className="grid grid-cols-1 min-[360px]:grid-cols-3 gap-2">
                   <div className="min-w-0 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-2">
-                    <span className="text-[10px] font-tabular-mono uppercase text-[var(--text-muted)] block">
-                      Secant Slope
+                    <span className="text-[11px] font-sans text-[var(--text-muted)] block">
+                      Secant slope
                     </span>
                     <span className="text-sm font-tabular-mono font-semibold text-[var(--math-ink-sweep)]">
                       {secantSlope.toFixed(3)}
                     </span>
                   </div>
                   <div className="min-w-0 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-2">
-                    <span className="text-[10px] font-tabular-mono uppercase text-[var(--text-muted)] block">
+                    <span className="text-[11px] font-sans text-[var(--text-muted)] block">
                       True f&apos;(x₀)
                     </span>
                     <span className="text-sm font-tabular-mono font-semibold text-[var(--math-ink-y)]">
@@ -1300,8 +1267,8 @@ export function MathAdventureDemo() {
                     </span>
                   </div>
                   <div className="min-w-0 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-2">
-                    <span className="text-[10px] font-tabular-mono uppercase text-[var(--text-muted)] block">
-                      Slope Gap
+                    <span className="text-[11px] font-sans text-[var(--text-muted)] block">
+                      Slope gap
                     </span>
                     <span className="text-sm font-tabular-mono font-semibold text-[var(--text-primary)]">
                       {slopeGap.toFixed(3)}
@@ -1466,8 +1433,8 @@ export function MathAdventureDemo() {
             <div className="lg:col-span-5 min-w-0 flex flex-col justify-between gap-3">
               <div className="space-y-3">
                 <div className="space-y-1.5">
-                  <span className="text-[11px] font-tabular-mono uppercase tracking-wider text-[var(--text-muted)] block">
-                    Pick a Curve
+                  <span className="text-xs font-sans font-medium text-[var(--text-secondary)] block">
+                    Function
                   </span>
                   <div className="flex flex-wrap gap-1.5">
                     {(Object.values(INT_PRESETS) as IntPreset[]).map((p) => {
@@ -1584,24 +1551,24 @@ export function MathAdventureDemo() {
 
                 <div className="grid grid-cols-1 min-[360px]:grid-cols-3 gap-2">
                   <div className="min-w-0 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-2">
-                    <span className="text-[10px] font-tabular-mono uppercase text-[var(--text-muted)] block">
-                      Riemann Sum
+                    <span className="text-[11px] font-sans text-[var(--text-muted)] block">
+                      Riemann sum
                     </span>
                     <span className="text-sm font-tabular-mono font-semibold text-[var(--math-ink-z)]">
                       {intBars.riemannSum.toFixed(4)}
                     </span>
                   </div>
                   <div className="min-w-0 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-2">
-                    <span className="text-[10px] font-tabular-mono uppercase text-[var(--text-muted)] block">
-                      Exact Area
+                    <span className="text-[11px] font-sans text-[var(--text-muted)] block">
+                      Exact area
                     </span>
                     <span className="text-sm font-tabular-mono font-semibold text-[var(--math-ink-x)]">
                       {intPreset.exact.toFixed(4)}
                     </span>
                   </div>
                   <div className="min-w-0 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-2">
-                    <span className="text-[10px] font-tabular-mono uppercase text-[var(--text-muted)] block">
-                      Rel. Error
+                    <span className="text-[11px] font-sans text-[var(--text-muted)] block">
+                      Rel. error
                     </span>
                     <span className="text-sm font-tabular-mono font-semibold text-[var(--text-primary)]">
                       {intBars.relErrPct.toFixed(2)}%
@@ -1762,8 +1729,8 @@ export function MathAdventureDemo() {
             <div className="lg:col-span-5 min-w-0 flex flex-col justify-between gap-3">
               <div className="space-y-3">
                 <div className="space-y-1.5">
-                  <span className="text-[11px] font-tabular-mono uppercase tracking-wider text-[var(--text-muted)] block">
-                    How Many Rolls Averaged Together (n)?
+                  <span className="text-xs font-sans font-medium text-[var(--text-secondary)] block">
+                    Sample size n
                   </span>
                   <div className="flex flex-wrap gap-1.5">
                     {[1, 2, 5, 12].map((nVal) => {
@@ -1867,24 +1834,24 @@ export function MathAdventureDemo() {
 
                 <div className="grid grid-cols-1 min-[360px]:grid-cols-3 gap-2">
                   <div className="min-w-0 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-2">
-                    <span className="text-[10px] font-tabular-mono uppercase text-[var(--text-muted)] block">
-                      Total Samples
+                    <span className="text-[11px] font-sans text-[var(--text-muted)] block">
+                      Total samples
                     </span>
                     <span className="text-sm font-tabular-mono font-semibold text-[var(--math-ink-lower)]">
                       {cltStats.total}
                     </span>
                   </div>
                   <div className="min-w-0 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-2">
-                    <span className="text-[10px] font-tabular-mono uppercase text-[var(--text-muted)] block">
-                      Observed Mean
+                    <span className="text-[11px] font-sans text-[var(--text-muted)] block">
+                      Observed mean
                     </span>
                     <span className="text-sm font-tabular-mono font-semibold text-[var(--math-ink-sweep)]">
                       {cltStats.empMean.toFixed(2)}
                     </span>
                   </div>
                   <div className="min-w-0 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-2">
-                    <span className="text-[10px] font-tabular-mono uppercase text-[var(--text-muted)] block">
-                      Std. Error
+                    <span className="text-[11px] font-sans text-[var(--text-muted)] block">
+                      Std. error
                     </span>
                     <span className="text-sm font-tabular-mono font-semibold text-[var(--math-ink-z)]">
                       {cltStats.empSd.toFixed(2)}
@@ -1911,48 +1878,6 @@ export function MathAdventureDemo() {
             </div>
           </div>
         )}
-
-        {/* Bottom Adventure Step Footer Bar */}
-        <div className="pt-3 border-t border-[var(--border-subtle)] flex flex-wrap items-center justify-between gap-2">
-          <button
-            type="button"
-            disabled={!prevStop}
-            onClick={() => prevStop && switchStop(prevStop.id)}
-            className={`px-3 py-1.5 border text-xs font-sans inline-flex items-center gap-1.5 ${
-              prevStop
-                ? "border-[var(--border-subtle)] bg-[var(--bg-canvas)] hover:bg-[var(--bg-panel-elevated)] text-[var(--text-primary)] cursor-pointer"
-                : "border-[var(--border-subtle)] bg-transparent text-[var(--text-muted)] opacity-50 cursor-not-allowed"
-            }`}
-          >
-            <ArrowLeft className="w-3.5 h-3.5" aria-hidden="true" />
-            <span>{prevStop ? `Back: ${prevStop.shortTitle}` : "Start of Tour"}</span>
-          </button>
-
-          <span className="text-xs font-tabular-mono text-[var(--text-muted)]">
-            Adventure Stop {stopMeta.number} of 04
-          </span>
-
-          {nextStop ? (
-            <button
-              type="button"
-              onClick={() => switchStop(nextStop.id)}
-              className="px-3.5 py-1.5 border border-[var(--border-strong)] bg-[var(--bg-canvas)] hover:bg-[var(--bg-panel-elevated)] text-xs font-sans font-semibold text-[var(--text-primary)] inline-flex items-center gap-1.5 cursor-pointer"
-            >
-              <span>
-                Next Stop {nextStop.number}: {nextStop.shortTitle}
-              </span>
-              <ArrowRight className="w-3.5 h-3.5" style={{ color: getAdaptiveAccentInk(nextStop.accentHex) }} aria-hidden="true" />
-            </button>
-          ) : (
-            <SafeLink
-              href="/roadmap"
-              className="px-3.5 py-1.5 border border-[var(--border-strong)] bg-[#016869] text-[#FFFBE4] text-xs font-sans font-semibold inline-flex items-center gap-1.5 hover:opacity-95"
-            >
-              <span>Explore All 116 Chapters</span>
-              <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
-            </SafeLink>
-          )}
-        </div>
       </div>
     </div>
   );

@@ -11,7 +11,6 @@ import {
 } from "lucide-react";
 import { getAdaptiveAccentInk } from "@/lib/accentInk";
 import { stripMathDelimiters } from "@/lib/mathText";
-import { Doodle } from "@/components/doodles/Doodle";
 import type { TocVolumeItem } from "@/registry/types";
 
 export function TextbookSidebar({ volumes }: { volumes: TocVolumeItem[] }) {
@@ -89,23 +88,10 @@ export function TextbookSidebar({ volumes }: { volumes: TocVolumeItem[] }) {
         >
           {/* Drawer Header */}
           <div className="p-4 border-b border-[var(--border-subtle)] bg-[var(--bg-canvas)] flex items-center justify-between gap-3">
-            <div className="flex items-center gap-3 min-w-0">
-              <div className="min-w-0">
-                <span className="text-[10px] font-tabular-mono uppercase tracking-wider text-[var(--math-ink-z)] block">
-                  Browse 6 Volumes • 85 Chapters
-                </span>
-                <h2 className="font-math-serif text-lg font-semibold text-[var(--text-primary)]">
-                  Engineering Math Volumes I–VI
-                </h2>
-              </div>
-              <Doodle
-                id="butterfly"
-                maxWidth={38}
-                maxHeight={34}
-                lowPriority
-                showWhisper={false}
-                className="hidden min-[380px]:inline-flex"
-              />
+            <div className="min-w-0">
+              <h2 className="font-math-serif text-lg font-semibold text-[var(--text-primary)]">
+                Engineering Math (Vol. I–VI)
+              </h2>
             </div>
 
             <button
@@ -268,22 +254,15 @@ export function TextbookSidebar({ volumes }: { volumes: TocVolumeItem[] }) {
           </nav>
 
           {/* Drawer Footer */}
-          <div className="p-3.5 border-t border-[var(--border-subtle)] bg-[var(--bg-canvas)] flex flex-wrap items-center justify-between gap-2 text-xs font-tabular-mono">
-            <span className="min-w-0 text-[var(--text-muted)]">
-              {volumes.length} Volumes •{" "}
-              {volumes.reduce((sum, v) => sum + v.modules.length, 0)} Modules •{" "}
-              {volumes.reduce(
-                (sum, v) =>
-                  sum + v.modules.reduce((ms, m) => ms + m.chapters.length, 0),
-                0
-              )}{" "}
-              Chapters
+          <div className="p-3.5 border-t border-[var(--border-subtle)] bg-[var(--bg-canvas)] flex flex-wrap items-center justify-between gap-2 text-xs">
+            <span className="font-tabular-mono text-[var(--text-muted)]">
+              Vol. I–VI
             </span>
             <SafeLink
               href="/roadmap"
-              className="shrink-0 text-[var(--math-ink-diff)] hover:underline"
+              className="shrink-0 font-sans font-medium text-[var(--math-ink-x)] hover:underline underline-offset-4"
             >
-              Full Matrix →
+              All Topics →
             </SafeLink>
           </div>
         </div>

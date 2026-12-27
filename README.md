@@ -1,6 +1,6 @@
 # wanna math (`WannaMath`)
 
-> **Math ain't scary (not anymore)** - Interactive Engineering Mathematics & Statistics Playground (`v2.0`)
+> Interactive Engineering Mathematics & Statistics Web Textbook
 
 An open-source, interactive **7-Volume Engineering Mathematics & Statistics Textbook Platform** (6 Core Engineering Math Volumes + 1 Companion Statistics Volume) built to make university-level mathematics intuitive, visual, and fast to grasp for students and engineers. Every chapter pairs box-free intuitive prose and traditional $\KaTeX$ symbolic notation with pure Server-Component written lessons, synchronized 2D SVG plots, 3D WebGL viewports, and verified formula reference sheets inside a structured **Volume → Module → Chapter → Lab** architecture across **`352` statically generated routes** (`https://wannamath.app`).
 
@@ -175,6 +175,4 @@ Contributions, bug fixes, visual polish, and new interactive laboratories are we
 
 Developed by **Swapnonil Nath** - 1st-year UG B.Tech in Ocean Engineering and Naval Architecture at IIT Kharagpur.
 
-- Website: [spotmybusiness.in](https://spotmybusiness.in)
 - GitHub: [@swapnonil2007](https://github.com/swapnonil2007)
-- LinkedIn: [Swapnonil Nath](https://www.linkedin.com/in/swapnonil-nath-gmb-expert/)

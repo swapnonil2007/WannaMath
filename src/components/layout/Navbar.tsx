@@ -9,7 +9,7 @@ import { StatisticsSidebar } from "@/components/layout/StatisticsSidebar";
 import { NavbarSearch } from "@/components/layout/NavbarSearch";
 import { WannaMathLogo } from "@/components/brand/WannaMathLogo";
 import { CHRISTMAS_THEME_ENABLED } from "@/config/seasonal";
-import { BRAND_DISPLAY_NAME, BRAND_TAGLINE } from "@/lib/seo/siteConfig";
+import { BRAND_DISPLAY_NAME } from "@/lib/seo/siteConfig";
 import type { TocVolumeItem } from "@/registry/types";
 
 export function Navbar({
@@ -244,9 +244,6 @@ export function Navbar({
           <div className="min-w-0 flex flex-col justify-center">
             <span className="font-math-serif text-base sm:text-xl font-semibold tracking-tight text-[var(--text-primary)] block leading-none">
               {BRAND_DISPLAY_NAME}
-            </span>
-            <span className="text-[10px] sm:text-[11px] font-sans font-medium tracking-normal text-[var(--text-muted)] block mt-0.5 leading-[1.2] sm:whitespace-nowrap">
-              {BRAND_TAGLINE}
             </span>
           </div>
         </SafeLink>

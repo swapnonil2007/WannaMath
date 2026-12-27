@@ -51,7 +51,7 @@ function getCreatorNode(includeImage = false) {
             "1st-Year UG, B.Tech in Ocean Engineering and Naval Architecture at IIT Kharagpur; creator of Wanna Math.",
         }
       : {}),
-    sameAs: [CREATOR.githubUrl, CREATOR.linkedinUrl, CREATOR.websiteUrl],
+    sameAs: [CREATOR.githubUrl],
   };
 }
 
@@ -176,7 +176,7 @@ export function buildHomeJsonLd(
       {
         "@type": ["Course", "LearningResource"],
         "@id": courseId,
-        name: `Wanna Math — ${volumes.length}-Volume Interactive Engineering Mathematics & Statistics Textbook`,
+        name: `Wanna Math: ${volumes.length}-Volume Interactive Engineering Mathematics & Statistics Textbook`,
         alternateName: [
           "Wanna Math",
           "Interactive Math Visualizations",
@@ -290,7 +290,7 @@ export function buildAboutJsonLd() {
         url: aboutUrl,
         name: "About wanna math",
         description:
-          "About wanna math — an open-source interactive 7-volume engineering mathematics and statistics resource (116 chapters, 135 2D/3D labs, 22 formula sheets) created by Swapnonil Nath (IIT Kharagpur).",
+          "About wanna math: an open-source interactive 7-volume engineering mathematics and statistics resource (116 chapters, 135 2D/3D labs, 22 formula sheets) created by Swapnonil Nath (IIT Kharagpur).",
         isPartOf: { "@id": WEBSITE_ID },
         datePublished: CONTENT_LAST_MODIFIED,
         dateModified: CONTENT_LAST_MODIFIED,

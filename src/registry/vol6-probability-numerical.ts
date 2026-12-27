@@ -9,7 +9,7 @@ export const VOL6_PROBABILITY_NUMERICAL: VolumeMetadata = {
   accentToken: "--math-grid-accent",
   accentHex: "#AAA36D",
   description:
-    "Stochastic modeling and computational engineering mathematics: continuous probability densities, bivariate joint distributions, covariance ellipses, Jacobi/Gauss–Seidel linear solvers, transcendental root finding, finite-difference/Lagrange interpolation, Gauss–Legendre quadrature, and Runge–Kutta ODE solvers.",
+    "Continuous/joint distributions alongside iterative linear solvers, root-finding, quadrature, and Runge-Kutta stepping.",
   engineeringApplications: [
     "Reliability Engineering, Sensor Noise & Kalman Filtering",
     "Monte Carlo Simulation & Uncertainty Quantification",

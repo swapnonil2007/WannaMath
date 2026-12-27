@@ -135,6 +135,8 @@ const SUBSCRIPT_CHAR_MAP: Record<string, string> = {
   i: "ᵢ",
   j: "ⱼ",
   k: "ₖ",
+  x: "ₓ",
+  X: "ₓ",
 };
 
 function toMappedScript(raw: string, map: Record<string, string>): string | null {
@@ -165,7 +167,7 @@ export function stripMathDelimiters(text: string): string {
       const converted = toMappedScript(braced ?? single, SUPERSCRIPT_CHAR_MAP);
       return converted ?? full;
     });
-    expr = expr.replace(/_\{([^{}]+)\}|_([0-9])(?![0-9])/g, (full, braced, single) => {
+    expr = expr.replace(/_\{([^{}]+)\}|_([0-9nijkxX])(?![0-9a-zA-Z])/g, (full, braced, single) => {
       const converted = toMappedScript(braced ?? single, SUBSCRIPT_CHAR_MAP);
       return converted ?? full;
     });

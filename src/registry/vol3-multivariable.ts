@@ -9,7 +9,7 @@ export const VOL3_MULTIVARIABLE: VolumeMetadata = {
   accentToken: "--math-var-z",
   accentHex: "#029091",
   description:
-    "Spatial geometry of scalar and vector fields in ℝ² and ℝ³: level surfaces, tangent planes, directional gradients, double and triple integration, curvilinear coordinates, Jacobians, and the integral theorems of Green, Stokes, and Gauss.",
+    "Surfaces, gradients, double and triple integrals, Jacobians, and the theorems of Green, Stokes, and Gauss.",
   engineeringApplications: [
     "Structural Mechanics, Moments of Inertia & 3D Centroids",
     "Thermodynamics, Heat Flux & Control-Volume Conservation",

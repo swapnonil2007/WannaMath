@@ -8,7 +8,7 @@ import {
 export const dynamic = "force-static";
 
 export const alt =
-  "Wanna Math — Math ain't scary (not anymore) | Interactive Math & Statistics Visualizations";
+  "Wanna Math: Interactive Engineering Math & Statistics";
 
 export const size = OG_IMAGE_SIZE;
 
@@ -24,7 +24,7 @@ export default function OpenGraphImage() {
     eyebrow: "wannamath.app",
     title: "Interactive Math & Statistics Visualizations",
     subtitle:
-      "Synchronized 2D plots, 3D WebGL geometry, statistical simulators, and verified TeX derivations — 100% free and interactive.",
+      "Synchronized 2D plots, 3D WebGL geometry, statistical simulators, and verified TeX derivations. Free and open source.",
     accentHex: "#8D9FCE",
     chips: [
       { label: `${volumes.length} Volumes`, color: "#8D9FCE" },

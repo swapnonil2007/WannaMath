@@ -73,6 +73,8 @@ export function toOgSafeText(input: string, maxLength?: number): string {
     .replace(/Γ/g, "Gamma")
     .replace(/Σ/g, "Sigma")
     .replace(/û/g, "u")
+    .replace(/−/g, "-")
+    .replace(/ₓ/g, "x")
     .replace(/[^\x20-\x7E—–•·±×÷≤≥≠≈°'""…]/g, "")
     .replace(/\s+/g, " ")
     .trim();

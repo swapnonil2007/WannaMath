@@ -369,8 +369,8 @@ export default function HowToUsePage() {
             className="hidden sm:inline-flex"
           />
           <div className="space-y-1">
-            <span className="text-xs font-tabular-mono uppercase tracking-wider text-[var(--math-ink-y)] block">
-              Recommended Routes • Pick One and Dive In
+            <span className="text-xs font-sans font-medium text-[var(--math-ink-y)] block">
+              Suggested Starting Points
             </span>
             <h2 className="font-math-serif text-2xl sm:text-3xl font-semibold text-[var(--text-primary)]">
               Where Should I Begin?

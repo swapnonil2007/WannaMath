@@ -9,7 +9,7 @@ export const VOL5_TRANSFORMS_COMPLEX: VolumeMetadata = {
   accentToken: "--math-bound-lower",
   accentHex: "#D5658B",
   description:
-    "Complex analytic geometry and frequency-domain engineering: conformal mappings, Cauchy-Riemann orthogonality, contour residue integration, Laplace s-plane pole-zero surfaces, and Fourier harmonic analysis.",
+    "Complex mappings, contour integrals, residues, Laplace s-plane poles, and Fourier series/transforms.",
   engineeringApplications: [
     "Control Theory Transfer Functions & s-Plane Root Stability",
     "Digital Signal Processing (DSP) & Spectral Filtering",

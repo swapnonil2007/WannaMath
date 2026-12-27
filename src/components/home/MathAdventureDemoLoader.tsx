@@ -14,13 +14,13 @@ const MathAdventureDemo = lazyWithRetry(() =>
 export function MathAdventureDemoLoader() {
   return (
     <LabErrorBoundary
-      labName="Interactive 4-Stop Math Adventure"
+      labName="Interactive Sandbox"
       minHeightClass="min-h-[420px]"
     >
       <Suspense
         fallback={
           <LabLoadingSkeleton
-            title="Interactive 4-Stop Math Adventure"
+            title="Interactive Sandbox"
             heightClass="min-h-[480px]"
           />
         }

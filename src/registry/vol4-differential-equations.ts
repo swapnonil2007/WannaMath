@@ -9,7 +9,7 @@ export const VOL4_DIFFERENTIAL_EQUATIONS: VolumeMetadata = {
   accentToken: "--math-active-sweep",
   accentHex: "#D35323",
   description:
-    "Continuous-time dynamical systems and physical field equations: first-order direction fields, damped and forced harmonic oscillators, 2D nonlinear phase portraits, bifurcations, and the Heat and Wave partial differential equations.",
+    "Slope fields, harmonic oscillators, 2D phase portraits, and the 1D/2D heat and wave equations.",
   engineeringApplications: [
     "Mechanical & Structural Vibration Isolation (Mass-Spring-Damper)",
     "RLC Circuit Transient & Frequency Response",

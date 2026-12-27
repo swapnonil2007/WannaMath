@@ -97,7 +97,7 @@ export const DOODLE_CATALOG = {
     height: 374,
     facing: "center",
     tone: "color",
-    defaultWhisper: "Our Engineer Butterfly yoo hooooo!!!",
+    defaultWhisper: "Butterfly color palette",
   },
   "cat-confused": {
     file: "cat-confused.webp",
@@ -105,7 +105,7 @@ export const DOODLE_CATALOG = {
     height: 400,
     facing: "right",
     tone: "color",
-    defaultWhisper: "Wait — let's check the hypothesis!",
+    defaultWhisper: "Wait: check the hypothesis",
   },
   "cat-drawing-a-rat": {
     file: "cat-drawing-a-rat.webp",
@@ -129,7 +129,7 @@ export const DOODLE_CATALOG = {
     height: 400,
     facing: "right",
     tone: "color",
-    defaultWhisper: "Spot your starting trail!",
+    defaultWhisper: "Start from any chapter",
   },
   "chilling-planet": {
     file: "chilling-planet.webp",
@@ -153,7 +153,7 @@ export const DOODLE_CATALOG = {
     height: 400,
     facing: "left",
     tone: "color",
-    defaultWhisper: "Pull a slider below!",
+    defaultWhisper: "Adjust the slider to test",
   },
   "coffee-cup": {
     file: "coffee-cup.webp",
@@ -169,7 +169,7 @@ export const DOODLE_CATALOG = {
     height: 400,
     facing: "center",
     tone: "color",
-    defaultWhisper: "Pick any stop!",
+    defaultWhisper: "Choose a topic",
   },
   confused: {
     file: "confused.webp",
@@ -441,7 +441,7 @@ export const DOODLE_CATALOG = {
     height: 352,
     facing: "right",
     tone: "color",
-    defaultWhisper: "Four steps, zero cold axioms",
+    defaultWhisper: "Visual intuition to formal proof",
   },
   "man-giving-flowers-from-a-smartphone": {
     file: "man-giving-flowers-from-a-smartphone.webp",
@@ -569,7 +569,7 @@ export const DOODLE_CATALOG = {
     height: 209,
     facing: "right",
     tone: "color",
-    defaultWhisper: "Rest your eyes — math waits for you",
+    defaultWhisper: "Take a break between chapters",
   },
   "small-flower": {
     file: "small_flower.webp",
@@ -585,7 +585,7 @@ export const DOODLE_CATALOG = {
     height: 238,
     facing: "center",
     tone: "ink",
-    defaultWhisper: "Oops — page spilled out of domain!",
+    defaultWhisper: "Oops: page out of domain",
   },
   stat: {
     file: "stat.webp",

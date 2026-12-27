@@ -9,7 +9,7 @@ export const VOL1_SINGLE_VARIABLE: VolumeMetadata = {
   accentToken: "--math-var-x",
   accentHex: "#8D9FCE",
   description:
-    "Foundations of continuous change and accumulation in one dimension: epsilon-delta limits, secant-to-tangent homotopy, local linearization, Riemann partitions, the Fundamental Theorem of Calculus, and power series convergence.",
+    "Limits, differentiation, Riemann integration, and power series, with interactive sliders for epsilon-delta neighborhoods and Taylor approximations.",
   engineeringApplications: [
     "Kinematics, Velocity & Acceleration Profiles",
     "Sensitivity Analysis & Newton-Raphson Root Finding",

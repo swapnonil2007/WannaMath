@@ -10,10 +10,10 @@ export const CONTENT_LAST_MODIFIED = "2026-12-18";
 
 export const SITE_NAME = "Wanna Math";
 export const BRAND_DISPLAY_NAME = "wanna math";
-export const BRAND_TAGLINE = "Math ain't scary (not anymore)";
+export const BRAND_TAGLINE = "Interactive Engineering Math & Statistics";
 
 export const SITE_TITLE_DEFAULT =
-  "Wanna Math — Interactive Math Visualizations & Textbook";
+  "Wanna Math: Interactive Engineering Math & Statistics";
 
 export const SITE_DESCRIPTION =
   "Free interactive math visualizations & textbook: explore calculus, linear algebra, multivariable 3D, ODEs, transforms, numerical methods & statistics visually.";
@@ -27,9 +27,6 @@ export const CREATOR = {
   affiliation: "IIT Kharagpur",
   githubHandle: "@swapnonil2007",
   githubUrl: "https://github.com/swapnonil2007",
-  linkedinUrl: "https://www.linkedin.com/in/swapnonil-nath-gmb-expert/",
-  websiteUrl: "https://spotmybusiness.in",
-  websiteLabel: "spotmybusiness.in",
 } as const;
 
 export const SITE_KEYWORDS = [
@@ -152,7 +149,7 @@ export function buildPageMetadata({
                 url: "/opengraph-image",
                 width: 1200,
                 height: 630,
-                alt: `${SITE_NAME} — ${BRAND_TAGLINE}`,
+                alt: `${SITE_NAME}: ${BRAND_TAGLINE}`,
               },
             ],
           }),
@@ -169,7 +166,7 @@ export function buildPageMetadata({
                 url: "/twitter-image",
                 width: 1200,
                 height: 630,
-                alt: `${SITE_NAME} — ${BRAND_TAGLINE}`,
+                alt: `${SITE_NAME}: ${BRAND_TAGLINE}`,
               },
             ],
           }),

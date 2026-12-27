@@ -9,7 +9,7 @@ export const VOL2_LINEAR_ALGEBRA: VolumeMetadata = {
   accentToken: "--math-var-y",
   accentHex: "#96B898",
   description:
-    "Matrices as geometric linear transformations of 2D and 3D space: vector span, basis changes, determinants as oriented volume scaling, the four fundamental subspaces, eigensystems, and Singular Value Decomposition (SVD).",
+    "Vectors, matrices as 2D/3D space transformations, determinants, eigenvalues, and SVD.",
   engineeringApplications: [
     "Robotic Manipulator Kinematics & Coordinate Frames",
     "Structural Stiffness Matrices & Modal Vibration Analysis",
